@@ -1,0 +1,313 @@
+// Ported from mickadesign/fluid-functionalism tests/use-fluid-hover-click.test.tsx @ 1f716642
+/**
+ * Gap clicks: the highlight promises a target, and `handlers.onclick` makes
+ * the click keep that promise. A click between rows (a gap, the padding,
+ * past the last row) lands on the highlighted row; a click inside a row, or
+ * on a control that sits between rows, is left alone.
+ */
+import { describe, expect, it, vi } from 'vitest';
+import { fireEvent, render } from '@testing-library/svelte';
+import { flushSync } from 'svelte';
+import {
+	ACTIVE_ATTR,
+	ACTIVE_INDEX_ATTR,
+	type UseFluidHoverOptions,
+	type UseFluidHoverReturn,
+} from '#lib/hooks/use-fluid-hover.svelte.js';
+import List from './fixtures/fluid-hover/List.svelte';
+import Vanishing from './fixtures/fluid-hover/Vanishing.svelte';
+
+// Svelte: the List, Row and BoxedRow components are fixtures in tests/fixtures/fluid-hover.
+// `act(fn)` is `flushSync(fn)`; `rerender(<List … />)` is `rerender({ … })`.
+
+type Api = UseFluidHoverReturn;
+
+const isJSDOM = /jsdom/.test(navigator.userAgent);
+
+const nextFrame = () => new Promise((r) => requestAnimationFrame(() => r(undefined)));
+
+function setup(
+	opts: {
+		boxed?: boolean;
+		disabled?: boolean;
+		gapClick?: UseFluidHoverOptions['gapClick'];
+		nearest?: boolean;
+	} = {},
+) {
+	const clicks = [vi.fn(), vi.fn(), vi.fn()];
+	let api!: Api;
+	const utils = render(List, {
+		expose: (a: Api) => (api = a),
+		rows: clicks,
+		boxed: opts.boxed,
+		disabled: opts.disabled ? (el: HTMLElement) => el.dataset.testid === 'row-1' : undefined,
+		gapClick: opts.gapClick,
+		nearest: opts.nearest,
+	});
+	const highlight = (index: number | null) => flushSync(() => api.setActiveIndex(index));
+	return { ...utils, clicks, highlight };
+}
+
+describe('useFluidHover: gap clicks land on the highlighted row', () => {
+	it('a click between rows activates the highlighted row', () => {
+		const { getByTestId, clicks, highlight } = setup();
+		highlight(1);
+		fireEvent.click(getByTestId('gap'));
+		expect(clicks[1]).toHaveBeenCalledTimes(1);
+		expect(clicks[0]).not.toHaveBeenCalled();
+	});
+
+	it('a click on the container itself counts as a gap', () => {
+		const { getByTestId, clicks, highlight } = setup();
+		highlight(2);
+		fireEvent.click(getByTestId('list'));
+		expect(clicks[2]).toHaveBeenCalledTimes(1);
+	});
+
+	it('does nothing when no row is highlighted', () => {
+		const { getByTestId, clicks, highlight } = setup();
+		highlight(null);
+		fireEvent.click(getByTestId('gap'));
+		for (const c of clicks) expect(c).not.toHaveBeenCalled();
+	});
+
+	it('a row that unmounted during its own click is not a gap', () => {
+		// A "create" row becomes a real item inside its click (the primitive
+		// flushes the pick synchronously), so the click reaches the list from a
+		// detached target. It already landed; routing it again would activate
+		// the highlighted row on top.
+		const clicks = [vi.fn(), vi.fn()];
+		let api!: Api;
+		const { getByTestId } = render(Vanishing, { clicks, expose: (a: Api) => (api = a) });
+		flushSync(() => api.setActiveIndex(0));
+		fireEvent.click(getByTestId('row-1'));
+		expect(clicks[1]).toHaveBeenCalledTimes(1);
+		expect(clicks[0]).not.toHaveBeenCalled();
+	});
+
+	it("a click inside a row is the row's own, not routed", () => {
+		const { getByTestId, clicks, highlight } = setup();
+		highlight(1);
+		fireEvent.click(getByTestId('row-0'));
+		expect(clicks[0]).toHaveBeenCalledTimes(1);
+		expect(clicks[1]).not.toHaveBeenCalled();
+	});
+
+	it('a control between rows keeps its click (the search field)', () => {
+		const { getByTestId, clicks, highlight } = setup();
+		highlight(1);
+		fireEvent.click(getByTestId('search'));
+		for (const c of clicks) expect(c).not.toHaveBeenCalled();
+	});
+
+	it('never activates a disabled row', () => {
+		const { getByTestId, clicks, highlight } = setup({ disabled: true });
+		highlight(1);
+		fireEvent.click(getByTestId('gap'));
+		for (const c of clicks) expect(c).not.toHaveBeenCalled();
+	});
+
+	it('without `nearest` (the default), a gap click lands nowhere, even with a row lit', () => {
+		// The highlight updates a frame after the pointer leaves a row, so a row
+		// can still be lit when a click lands in the gap.
+		const { getByTestId, clicks, highlight } = setup({ nearest: false });
+		highlight(1);
+		fireEvent.click(getByTestId('gap'));
+		for (const c of clicks) expect(c).not.toHaveBeenCalled();
+	});
+
+	it('without `nearest`, a click in the 2px seam between rows lands on the lit row', () => {
+		const { getByTestId, clicks, highlight } = setup({ nearest: false });
+		// Rows 32px tall, 2px apart.
+		[0, 1, 2].forEach((i) => {
+			const top = i * 34;
+			getByTestId(`row-${i}`).getBoundingClientRect = () =>
+				({
+					top,
+					bottom: top + 32,
+					left: 0,
+					right: 200,
+					width: 200,
+					height: 32,
+					x: 0,
+					y: top,
+				}) as DOMRect;
+		});
+		highlight(0);
+		fireEvent.click(getByTestId('gap'), { clientX: 100, clientY: 33 });
+		expect(clicks[0]).toHaveBeenCalledTimes(1);
+		// Past the last row is empty space, not a seam.
+		highlight(2);
+		fireEvent.click(getByTestId('gap'), { clientX: 100, clientY: 103 });
+		expect(clicks[2]).not.toHaveBeenCalled();
+	});
+
+	it('without `nearest`, the pointer crossing the seam keeps the lit row lit', async () => {
+		const { getByTestId, highlight } = setup({ nearest: false });
+		[0, 1, 2].forEach((i) => {
+			const top = i * 34;
+			getByTestId(`row-${i}`).getBoundingClientRect = () =>
+				({
+					top,
+					bottom: top + 32,
+					left: 0,
+					right: 200,
+					width: 200,
+					height: 32,
+					x: 0,
+					y: top,
+				}) as DOMRect;
+		});
+		const list = getByTestId('list');
+		const lit = () => list.getAttribute(ACTIVE_INDEX_ATTR);
+		const move = async (target: HTMLElement, y: number) => {
+			fireEvent.mouseMove(target, { clientX: 100, clientY: y });
+			await nextFrame();
+			flushSync();
+		};
+		highlight(0);
+		await move(getByTestId('gap'), 33);
+		expect(lit()).toBe('0');
+		await move(getByTestId('row-1'), 40);
+		expect(lit()).toBe('1');
+		// Far from any row: empty space puts it out.
+		await move(getByTestId('gap'), 300);
+		expect(lit()).toBeNull();
+	});
+
+	it('`gapClick: false` leaves empty space inert', () => {
+		const { getByTestId, clicks, highlight } = setup({ gapClick: false });
+		highlight(1);
+		fireEvent.click(getByTestId('gap'));
+		for (const c of clicks) expect(c).not.toHaveBeenCalled();
+	});
+
+	// Upstream pins this file to jsdom, and this test leans on jsdom having no layout. In Chromium
+	// the rows have real boxes, so it runs in `unit` only.
+	it.skipIf(!isJSDOM)('`maxDistance` routes only clicks near the highlighted row', () => {
+		const { getByTestId, clicks, highlight } = setup({ gapClick: { maxDistance: 10 } });
+		highlight(1);
+		// jsdom has no layout: every rect is 0x0 at (0,0), so a click at (5,5) is
+		// within 10px and a click at (100,100) is not.
+		fireEvent.click(getByTestId('gap'), { clientX: 100, clientY: 100 });
+		expect(clicks[1]).not.toHaveBeenCalled();
+		fireEvent.click(getByTestId('gap'), { clientX: 5, clientY: 5 });
+		expect(clicks[1]).toHaveBeenCalledTimes(1);
+	});
+
+	it('lands on the control inside a boxed row, so a sidebar link still fires', () => {
+		const { getByTestId, clicks, highlight } = setup({ boxed: true });
+		highlight(0);
+		fireEvent.click(getByTestId('gap'));
+		expect(clicks[0]).toHaveBeenCalledTimes(1);
+	});
+});
+
+describe('useFluidHover: the hover state is in the DOM', () => {
+	it("marks the highlighted row and the container's index", () => {
+		const { getByTestId, highlight } = setup();
+		highlight(1);
+		expect(getByTestId('row-1').hasAttribute(ACTIVE_ATTR)).toBe(true);
+		expect(getByTestId('row-0').hasAttribute(ACTIVE_ATTR)).toBe(false);
+		expect(getByTestId('list').getAttribute(ACTIVE_INDEX_ATTR)).toBe('1');
+	});
+
+	it('moves the mark when the highlight moves, and clears it on null', () => {
+		const { getByTestId, highlight } = setup();
+		highlight(1);
+		highlight(2);
+		expect(getByTestId('row-1').hasAttribute(ACTIVE_ATTR)).toBe(false);
+		expect(getByTestId('row-2').hasAttribute(ACTIVE_ATTR)).toBe(true);
+		expect(getByTestId('list').getAttribute(ACTIVE_INDEX_ATTR)).toBe('2');
+		highlight(null);
+		expect(getByTestId('row-2').hasAttribute(ACTIVE_ATTR)).toBe(false);
+		expect(getByTestId('list').hasAttribute(ACTIVE_INDEX_ATTR)).toBe(false);
+	});
+
+	it('a row remounted under the highlighted index gives the mark up when the highlight moves', async () => {
+		const clicks = [vi.fn(), vi.fn(), vi.fn()];
+		let api!: Api;
+		const expose = (a: Api) => (api = a);
+		const { getByTestId, rerender } = render(List, {
+			expose,
+			rows: clicks,
+			keys: ['a', 'b', 'c'],
+			pin: 1,
+		});
+		expect(getByTestId('row-1').hasAttribute(ACTIVE_ATTR)).toBe(true);
+		// Row 1 remounts (a filtering list re-keys its rows) and the list pins
+		// index 1 again in the same flush: the index never changes, so the
+		// mark reaches the new element through registerItem, not the effect.
+		await rerender({ expose, rows: clicks, keys: ['a', 'b2', 'c'], pin: 1 });
+		expect(getByTestId('list').getAttribute(ACTIVE_INDEX_ATTR)).toBe('1');
+		expect(getByTestId('row-1').hasAttribute(ACTIVE_ATTR)).toBe(true);
+		flushSync(() => api.setActiveIndex(2));
+		expect(getByTestId('row-1').hasAttribute(ACTIVE_ATTR)).toBe(false);
+		expect(getByTestId('row-2').hasAttribute(ACTIVE_ATTR)).toBe(true);
+	});
+});
+
+describe('useFluidHover: rows move index', () => {
+	it('a row that moves off the highlighted index hands the highlight to the row now there', async () => {
+		const clicks = [vi.fn(), vi.fn(), vi.fn()];
+		let api!: Api;
+		const expose = (a: Api) => (api = a);
+		const { rerender, getByTestId } = render(List, {
+			expose,
+			rows: clicks,
+			keys: ['b', 'c', 'd'],
+			pin: 0,
+		});
+		expect(api.activeIndex).toBe(0);
+		expect(getByTestId('row-0').hasAttribute('data-fluid-hover-active')).toBe(true);
+		// The query clears: row "a" returns at the top and "b" moves to index 1,
+		// unregistering index 0 on its way. The list pins index 0 again.
+		await rerender({ expose, rows: [vi.fn(), ...clicks], keys: ['a', 'b', 'c', 'd'], pin: 0 });
+		expect(api.activeIndex).toBe(0);
+		expect(getByTestId('row-0').hasAttribute('data-fluid-hover-active')).toBe(true);
+		expect(getByTestId('row-1').hasAttribute('data-fluid-hover-active')).toBe(false);
+	});
+});
+
+describe('useFluidHover: the highlighted row unregisters', () => {
+	it('clears the highlight so nothing stale stays lit or takes a routed click', async () => {
+		const clicks = [vi.fn(), vi.fn(), vi.fn()];
+		let api!: Api;
+		const expose = (a: Api) => (api = a);
+		const { getByTestId, rerender } = render(List, { expose, rows: clicks });
+		flushSync(() => api.setActiveIndex(2));
+		expect(getByTestId('list').getAttribute(ACTIVE_INDEX_ATTR)).toBe('2');
+		// Row 2 unmounts and unregisters.
+		await rerender({ expose, rows: clicks.slice(0, 2) });
+		expect(getByTestId('list').hasAttribute(ACTIVE_INDEX_ATTR)).toBe(false);
+		fireEvent.click(getByTestId('gap'));
+		for (const c of clicks) expect(c).not.toHaveBeenCalled();
+	});
+});
+
+describe('useFluidHover: events from a portalled child', () => {
+	// React bubbles them through the list, but they happened in another layer
+	// (a dropdown opened from a row, a submenu): no routed click, no pick.
+	// Svelte: a node moved to document.body bubbles through the body, not the list, so these hold
+	// by construction; they are kept to pin it.
+	function setupPortal() {
+		const clicks = [vi.fn(), vi.fn(), vi.fn()];
+		let api!: Api;
+		const utils = render(List, { expose: (a: Api) => (api = a), rows: clicks, portal: true });
+		flushSync(() => api.setActiveIndex(1));
+		return { ...utils, clicks, api: () => api };
+	}
+
+	it('a click in the portal is not routed to the highlighted row', () => {
+		const { getByTestId, clicks } = setupPortal();
+		fireEvent.click(getByTestId('portal'));
+		for (const c of clicks) expect(c).not.toHaveBeenCalled();
+	});
+
+	it('a move in the portal leaves the highlight where it is', async () => {
+		const { getByTestId, api } = setupPortal();
+		fireEvent.mouseMove(getByTestId('portal'), { clientX: 5, clientY: 500 });
+		await new Promise((r) => setTimeout(r, 32));
+		expect(api().activeIndex).toBe(1);
+	});
+});
