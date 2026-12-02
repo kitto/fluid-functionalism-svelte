@@ -994,6 +994,378 @@
 			],
 			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/dialog. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#dialog.",
 			"categories": ["components"]
+		},
+		{
+			"name": "use-touch-primary",
+			"type": "registry:hook",
+			"title": "useTouchPrimary",
+			"description": "Detects touch-primary devices (coarse pointer + touch points), updating live on pointer-mode and media-query changes. Adapted from Lina (https://lina.sameer.sh).",
+			"files": [
+				{
+					"path": "registry/default/hooks/use-touch-primary.svelte.ts",
+					"type": "registry:hook",
+					"target": "use-touch-primary.svelte.ts"
+				}
+			],
+			"docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+			"categories": ["hook"],
+			"registryDependencies": []
+		},
+		{
+			"name": "popup",
+			"type": "registry:lib",
+			"title": "Popup chrome",
+			"description": "Shared popup chrome for the dropdown, select, and combobox popups: side-aware enter/exit motion classes driven by the positioner's resolved data-side, the ScrollArea sizing the list scrolls inside, the navigation-key list, and the clear layer that keeps the page from reacting to the pointer while a popup is open.",
+			"registryDependencies": ["tokens"],
+			"files": [
+				{
+					"path": "registry/default/lib/popup/index.ts",
+					"type": "registry:lib",
+					"target": "popup/index.ts"
+				},
+				{
+					"path": "registry/default/lib/popup/popup-shield.svelte",
+					"type": "registry:lib",
+					"target": "popup/popup-shield.svelte"
+				},
+				{
+					"path": "registry/default/lib/popup/popup.ts",
+					"type": "registry:lib",
+					"target": "popup/popup.ts"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/motion. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#motion.",
+			"categories": ["lib"]
+		},
+		{
+			"name": "scroll-area-base",
+			"type": "registry:ui",
+			"title": "Scroll Area (Base UI)",
+			"description": "Scroll container with a restyled overlay scrollbar that stays discoverable on hover and follows the shape system. Falls back to native overflow scrolling on touch-primary devices. Base UI flavor; adapted from Lina (https://lina.sameer.sh).",
+			"dependencies": ["@kitto/base-ui-svelte"],
+			"registryDependencies": ["utils", "shape-context", "use-touch-primary", "tokens"],
+			"files": [
+				{
+					"path": "registry/base/scroll-area/index.ts",
+					"type": "registry:ui",
+					"target": "scroll-area/index.ts"
+				},
+				{
+					"path": "registry/base/scroll-area/scroll-area.svelte",
+					"type": "registry:ui",
+					"target": "scroll-area/scroll-area.svelte"
+				},
+				{
+					"path": "registry/base/scroll-area/scroll-area.ts",
+					"type": "registry:ui",
+					"target": "scroll-area/scroll-area.ts"
+				},
+				{
+					"path": "registry/base/scroll-area/scroll-bar.svelte",
+					"type": "registry:ui",
+					"target": "scroll-area/scroll-bar.svelte"
+				}
+			],
+			"css": {
+				"@property --sf-start": {
+					"syntax": "\"<number>\"",
+					"inherits": "false",
+					"initial-value": "1"
+				},
+				"@property --sf-end": {
+					"syntax": "\"<number>\"",
+					"inherits": "false",
+					"initial-value": "1"
+				},
+				"@keyframes sf-reveal-start": {
+					"from": {
+						"--sf-start": "1"
+					},
+					"to": {
+						"--sf-start": "0"
+					}
+				},
+				"@keyframes sf-reveal-end": {
+					"from": {
+						"--sf-end": "0"
+					},
+					"to": {
+						"--sf-end": "1"
+					}
+				},
+				".scroll-fade, .scroll-fade-x": {
+					"--scroll-fade-size": "48px"
+				},
+				"@keyframes sf-divider-start": {
+					"from": {
+						"opacity": "0"
+					},
+					"to": {
+						"opacity": "1"
+					}
+				},
+				"@keyframes sf-divider-end": {
+					"from": {
+						"opacity": "1"
+					},
+					"to": {
+						"opacity": "0"
+					}
+				},
+				"@supports (timeline-scope: --sf)": {
+					".scroll-divider": {
+						"position": "relative",
+						"timeline-scope": "--sf-scroller",
+						"--scroll-divider-size": "48px"
+					},
+					".scroll-divider .scroll-fade": {
+						"scroll-timeline-name": "--sf-scroller"
+					},
+					".scroll-divider::before, .scroll-divider::after": {
+						"content": "\"\"",
+						"position": "absolute",
+						"left": "var(--scroll-divider-inset, 0px)",
+						"right": "var(--scroll-divider-inset, 0px)",
+						"height": "1px",
+						"background-color": "var(--border)",
+						"pointer-events": "none",
+						"z-index": "1",
+						"opacity": "0"
+					},
+					".scroll-divider::before": {
+						"top": "0",
+						"animation": "sf-divider-start both linear",
+						"animation-timeline": "--sf-scroller",
+						"animation-range": "0 var(--scroll-divider-size)"
+					},
+					".scroll-divider:first-child::before": {
+						"content": "none"
+					},
+					".scroll-divider::after": {
+						"bottom": "0",
+						"animation": "sf-divider-end both linear",
+						"animation-timeline": "--sf-scroller",
+						"animation-range": "calc(100% - var(--scroll-divider-size)) 100%"
+					},
+					".scroll-divider:last-child::after": {
+						"content": "none"
+					}
+				},
+				"@supports (animation-timeline: scroll())": {
+					".scroll-fade": {
+						"mask-image": "linear-gradient(to bottom, rgba(0, 0, 0, var(--sf-start)) 0, #000 var(--scroll-fade-size), #000 calc(100% - var(--scroll-fade-size)), rgba(0, 0, 0, var(--sf-end)) 100%)",
+						"-webkit-mask-image": "linear-gradient(to bottom, rgba(0, 0, 0, var(--sf-start)) 0, #000 var(--scroll-fade-size), #000 calc(100% - var(--scroll-fade-size)), rgba(0, 0, 0, var(--sf-end)) 100%)",
+						"animation": "sf-reveal-start both linear, sf-reveal-end both linear",
+						"animation-timeline": "scroll(self), scroll(self)",
+						"animation-range-start": "0, calc(100% - var(--scroll-fade-size))",
+						"animation-range-end": "var(--scroll-fade-size), 100%"
+					},
+					".scroll-fade-x": {
+						"mask-image": "linear-gradient(to right, rgba(0, 0, 0, var(--sf-start)) 0, #000 var(--scroll-fade-size), #000 calc(100% - var(--scroll-fade-size)), rgba(0, 0, 0, var(--sf-end)) 100%)",
+						"-webkit-mask-image": "linear-gradient(to right, rgba(0, 0, 0, var(--sf-start)) 0, #000 var(--scroll-fade-size), #000 calc(100% - var(--scroll-fade-size)), rgba(0, 0, 0, var(--sf-end)) 100%)",
+						"animation": "sf-reveal-start both linear, sf-reveal-end both linear",
+						"animation-timeline": "scroll(self inline), scroll(self inline)",
+						"animation-range-start": "0, calc(100% - var(--scroll-fade-size))",
+						"animation-range-end": "var(--scroll-fade-size), 100%"
+					}
+				},
+				"@media (pointer: fine)": {
+					"*": {
+						"scrollbar-width": "thin",
+						"scrollbar-color": "rgb(var(--overlay) / 0.08) transparent"
+					},
+					"::-webkit-scrollbar": {
+						"width": "10px",
+						"height": "10px"
+					},
+					"::-webkit-scrollbar-track, ::-webkit-scrollbar-corner": {
+						"background": "transparent"
+					},
+					"::-webkit-scrollbar-thumb": {
+						"background-color": "rgb(var(--overlay) / 0.08)",
+						"border": "3px solid transparent",
+						"background-clip": "content-box",
+						"border-radius": "9999px"
+					},
+					"::-webkit-scrollbar-thumb:vertical": {
+						"border-left-width": "1px",
+						"border-right-width": "5px"
+					},
+					"::-webkit-scrollbar-thumb:horizontal": {
+						"border-top-width": "1px",
+						"border-bottom-width": "5px"
+					},
+					"::-webkit-scrollbar-thumb:hover": {
+						"background-color": "rgb(var(--overlay) / 0.12)"
+					},
+					"::-webkit-scrollbar-thumb:active": {
+						"background-color": "rgb(var(--overlay) / 0.16)"
+					}
+				}
+			},
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/scrollbars. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#scrollbars.",
+			"categories": ["components"]
+		},
+		{
+			"name": "use-merge-split",
+			"type": "registry:hook",
+			"title": "useMergeSplitBlocks",
+			"description": "React hook + renderer for the selected-background merge/split animation. When one row bridges or splits two contiguous selected runs, their inner edges glide together (or apart) and swap to a single block, instead of one block spring-growing over the union.",
+			"registryDependencies": ["springs", "use-fluid-hover", "tokens", "motion"],
+			"files": [
+				{
+					"path": "registry/default/hooks/use-merge-split/index.ts",
+					"type": "registry:hook",
+					"target": "use-merge-split/index.ts"
+				},
+				{
+					"path": "registry/default/hooks/use-merge-split/selection-backgrounds.svelte",
+					"type": "registry:hook",
+					"target": "use-merge-split/selection-backgrounds.svelte"
+				},
+				{
+					"path": "registry/default/hooks/use-merge-split/use-merge-split.svelte.ts",
+					"type": "registry:hook",
+					"target": "use-merge-split/use-merge-split.svelte.ts"
+				}
+			],
+			"docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+			"categories": ["hook"]
+		},
+		{
+			"name": "dropdown-base",
+			"type": "registry:ui",
+			"title": "Dropdown",
+			"description": "Dropdown menu with fluid hover, animated selection indicator, inline panel or triggered popup with collision-aware positioning, typeahead, and close-on-select. Includes MenuItem, DropdownSearch (a search field inside the popup), submenus (DropdownSub) whose trigger row stays lit across the safe area, and multiple selection with merged backgrounds. Base UI flavor.",
+			"dependencies": ["@kitto/base-ui-svelte", "motion"],
+			"registryDependencies": [
+				"utils",
+				"springs",
+				"font-weight",
+				"shape-context",
+				"surface-context",
+				"surface-classes",
+				"icon-context",
+				"use-fluid-hover",
+				"use-merge-split",
+				"elevated",
+				"scroll-area",
+				"popup",
+				"size-context",
+				"tokens",
+				"type-scale",
+				"key-cap",
+				"motion"
+			],
+			"files": [
+				{
+					"path": "registry/base/dropdown/dropdown-content.svelte",
+					"type": "registry:ui",
+					"target": "dropdown/dropdown-content.svelte"
+				},
+				{
+					"path": "registry/base/dropdown/dropdown-label.svelte",
+					"type": "registry:ui",
+					"target": "dropdown/dropdown-label.svelte"
+				},
+				{
+					"path": "registry/base/dropdown/dropdown-menu.svelte",
+					"type": "registry:ui",
+					"target": "dropdown/dropdown-menu.svelte"
+				},
+				{
+					"path": "registry/base/dropdown/dropdown-separator.svelte",
+					"type": "registry:ui",
+					"target": "dropdown/dropdown-separator.svelte"
+				},
+				{
+					"path": "registry/base/dropdown/dropdown-sub-content.svelte",
+					"type": "registry:ui",
+					"target": "dropdown/dropdown-sub-content.svelte"
+				},
+				{
+					"path": "registry/base/dropdown/dropdown-sub-trigger.svelte",
+					"type": "registry:ui",
+					"target": "dropdown/dropdown-sub-trigger.svelte"
+				},
+				{
+					"path": "registry/base/dropdown/dropdown-sub.svelte",
+					"type": "registry:ui",
+					"target": "dropdown/dropdown-sub.svelte"
+				},
+				{
+					"path": "registry/base/dropdown/dropdown.svelte",
+					"type": "registry:ui",
+					"target": "dropdown/dropdown.svelte"
+				},
+				{
+					"path": "registry/base/dropdown/dropdown.ts",
+					"type": "registry:ui",
+					"target": "dropdown/dropdown.ts"
+				},
+				{
+					"path": "registry/base/dropdown/index.ts",
+					"type": "registry:ui",
+					"target": "dropdown/index.ts"
+				},
+				{
+					"path": "registry/base/dropdown/use-popup-exit.svelte.ts",
+					"type": "registry:ui",
+					"target": "dropdown/use-popup-exit.svelte.ts"
+				},
+				{
+					"path": "registry/default/menu-item/index.ts",
+					"type": "registry:ui",
+					"target": "menu-item/index.ts"
+				},
+				{
+					"path": "registry/default/menu-item/menu-item.svelte",
+					"type": "registry:ui",
+					"target": "menu-item/menu-item.svelte"
+				},
+				{
+					"path": "registry/default/menu-item/menu-item.svelte.ts",
+					"type": "registry:ui",
+					"target": "menu-item/menu-item.svelte.ts"
+				},
+				{
+					"path": "registry/default/dropdown-search/dropdown-empty.svelte",
+					"type": "registry:ui",
+					"target": "dropdown-search/dropdown-empty.svelte"
+				},
+				{
+					"path": "registry/default/dropdown-search/dropdown-search.svelte",
+					"type": "registry:ui",
+					"target": "dropdown-search/dropdown-search.svelte"
+				},
+				{
+					"path": "registry/default/dropdown-search/dropdown-search.svelte.ts",
+					"type": "registry:ui",
+					"target": "dropdown-search/dropdown-search.svelte.ts"
+				},
+				{
+					"path": "registry/default/dropdown-search/index.ts",
+					"type": "registry:ui",
+					"target": "dropdown-search/index.ts"
+				},
+				{
+					"path": "registry/default/dropdown-sub/dropdown-sub.svelte.ts",
+					"type": "registry:ui",
+					"target": "dropdown-sub/dropdown-sub.svelte.ts"
+				},
+				{
+					"path": "registry/default/dropdown-sub/index.ts",
+					"type": "registry:ui",
+					"target": "dropdown-sub/index.ts"
+				},
+				{
+					"path": "registry/default/dropdown-sub/submenu-chevron.svelte",
+					"type": "registry:ui",
+					"target": "dropdown-sub/submenu-chevron.svelte"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/dropdown. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#dropdown.",
+			"categories": ["components"]
 		}
 	]
 }

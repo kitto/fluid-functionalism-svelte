@@ -60,10 +60,22 @@
 			"sha": "1f716642"
 		},
 		"registry/base/dropdown.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/base/dropdown/dropdown-content.svelte",
+				"registry/base/dropdown/dropdown-label.svelte",
+				"registry/base/dropdown/dropdown-menu.svelte",
+				"registry/base/dropdown/dropdown-separator.svelte",
+				"registry/base/dropdown/dropdown-sub-content.svelte",
+				"registry/base/dropdown/dropdown-sub-trigger.svelte",
+				"registry/base/dropdown/dropdown-sub.svelte",
+				"registry/base/dropdown/dropdown.svelte",
+				"registry/base/dropdown/dropdown.ts",
+				"registry/base/dropdown/index.ts",
+				"registry/base/dropdown/use-popup-exit.svelte.ts"
+			],
 			"item": "dropdown-base",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "1f716642"
 		},
 		"registry/base/mobile-drawer.tsx": {
 			"svelte": [],
@@ -78,10 +90,15 @@
 			"sha": null
 		},
 		"registry/base/scroll-area.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/base/scroll-area/index.ts",
+				"registry/base/scroll-area/scroll-area.svelte",
+				"registry/base/scroll-area/scroll-area.ts",
+				"registry/base/scroll-area/scroll-bar.svelte"
+			],
 			"item": "scroll-area-base",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "1f716642"
 		},
 		"registry/base/select.tsx": {
 			"svelte": [],
@@ -270,16 +287,25 @@
 			"sha": null
 		},
 		"registry/default/dropdown-search.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/default/dropdown-search/dropdown-empty.svelte",
+				"registry/default/dropdown-search/dropdown-search.svelte",
+				"registry/default/dropdown-search/dropdown-search.svelte.ts",
+				"registry/default/dropdown-search/index.ts"
+			],
 			"item": "dropdown",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "1f716642"
 		},
 		"registry/default/dropdown-sub.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/default/dropdown-sub/dropdown-sub.svelte.ts",
+				"registry/default/dropdown-sub/index.ts",
+				"registry/default/dropdown-sub/submenu-chevron.svelte"
+			],
 			"item": "dropdown",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "1f716642"
 		},
 		"registry/default/field.tsx": {
 			"svelte": [],
@@ -316,16 +342,20 @@
 			"sha": null
 		},
 		"registry/default/hooks/use-merge-split.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/default/hooks/use-merge-split/index.ts",
+				"registry/default/hooks/use-merge-split/selection-backgrounds.svelte",
+				"registry/default/hooks/use-merge-split/use-merge-split.svelte.ts"
+			],
 			"item": "use-merge-split",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "1f716642"
 		},
 		"registry/default/hooks/use-touch-primary.tsx": {
-			"svelte": [],
+			"svelte": ["registry/default/hooks/use-touch-primary.svelte.ts"],
 			"item": "use-touch-primary",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "1f716642"
 		},
 		"registry/default/input-copy.tsx": {
 			"svelte": [],
@@ -424,10 +454,14 @@
 			"sha": "1f716642"
 		},
 		"registry/default/lib/popup.ts": {
-			"svelte": [],
+			"svelte": [
+				"registry/default/lib/popup/index.ts",
+				"registry/default/lib/popup/popup-shield.svelte",
+				"registry/default/lib/popup/popup.ts"
+			],
 			"item": "popup",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "1f716642"
 		},
 		"registry/default/lib/shape-context.tsx": {
 			"svelte": [
@@ -490,10 +524,14 @@
 			"sha": "1f716642"
 		},
 		"registry/default/menu-item.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/default/menu-item/index.ts",
+				"registry/default/menu-item/menu-item.svelte",
+				"registry/default/menu-item/menu-item.svelte.ts"
+			],
 			"item": "dropdown",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "1f716642"
 		},
 		"registry/default/message-scroller.tsx": {
 			"svelte": [],
