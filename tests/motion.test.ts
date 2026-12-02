@@ -1,0 +1,37 @@
+// The motion adapter (registry/default/lib/motion): the same engine as upstream, driven from
+// Svelte attachments and transitions.
+import { render, screen } from '@testing-library/svelte';
+import { flushSync } from 'svelte';
+import { describe, expect, it } from 'vitest';
+import MotionBox from './fixtures/MotionBox.svelte';
+
+const isJSDOM = /jsdom/.test(navigator.userAgent);
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+describe.skipIf(isJSDOM)('motion adapter', () => {
+	it('starts at `initial` and springs to `animate`', async () => {
+		render(MotionBox, { x: 0 });
+		const box = screen.getByTestId('box');
+		expect(Number(getComputedStyle(box).opacity)).toBeLessThan(0.5);
+		await wait(300);
+		expect(getComputedStyle(box).opacity).toBe('1');
+	});
+
+	it('re-targets when `animate` changes', async () => {
+		const { rerender } = render(MotionBox, { x: 0 });
+		await wait(300);
+		await rerender({ x: 40 });
+		await wait(300);
+		expect(screen.getByTestId('box').style.transform).toBe('translateX(40px)');
+	});
+
+	it('keeps the element mounted through `exit`, then removes it', async () => {
+		const { rerender } = render(MotionBox, { show: true });
+		await wait(300);
+		await rerender({ show: false });
+		flushSync();
+		expect(screen.getByTestId('box')).toBeInTheDocument();
+		await wait(200);
+		expect(screen.queryByTestId('box')).toBeNull();
+	});
+});

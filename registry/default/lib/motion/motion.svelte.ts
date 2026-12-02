@@ -1,0 +1,139 @@
+// Svelte-only, no upstream file: the adapter between upstream's `motion/react` usage and the
+// vanilla `motion` engine. See .upstream/PORTING.md, "Motion".
+//
+//   <motion.div initial={...} animate={...} transition={...}>
+//     → <div {@attach motion(() => ({ initial: ..., animate: ..., transition: ... }))}>
+//   exit={...} inside <AnimatePresence>
+//     → out:presence={{ exit: ..., transition: ... }} on an element that leaves on its own
+//       (an `{#if}` branch, a keyed `{#each}` row)
+//   useReducedMotion() → useReducedMotion()(), or `$derived.by(useReducedMotion())`
+//
+// The same engine and the same spring tokens as upstream, so the curves match.
+import { animate, type AnimationOptions, type DOMKeyframesDefinition } from 'motion';
+import { untrack } from 'svelte';
+import type { Attachment } from 'svelte/attachments';
+import { prefersReducedMotion } from 'svelte/motion';
+import type { TransitionConfig } from 'svelte/transition';
+
+/** A target, optionally carrying its own transition, as `motion/react` accepts it. */
+export type MotionTarget = DOMKeyframesDefinition & { transition?: AnimationOptions };
+
+export interface MotionProps {
+	/** Values set before the first frame. `false` starts at `animate` with no entrance. */
+	initial?: MotionTarget | false;
+	/** Values to animate to. A change starts a new animation from wherever the element is. */
+	animate?: MotionTarget;
+	transition?: AnimationOptions;
+	/** Called when an animation started by a change of `animate` finishes. */
+	onAnimationComplete?: () => void;
+}
+
+function split(target: MotionTarget, fallback?: AnimationOptions) {
+	const { transition, ...values } = target;
+	return { values: values as DOMKeyframesDefinition, transition: transition ?? fallback };
+}
+
+/**
+ * The `motion.*` element as an attachment. `props` is read inside an effect, so the animation
+ * re-targets when anything it reads changes, as a `motion.div` does when its props change.
+ */
+export function motion(props: () => MotionProps): Attachment<HTMLElement | SVGElement> {
+	return (node) => {
+		let controls: ReturnType<typeof animate> | undefined;
+		let mounted = false;
+
+		$effect(() => {
+			const { initial, animate: target, transition, onAnimationComplete } = props();
+			untrack(() => {
+				let values = target ? split(target, transition) : undefined;
+				if (!mounted) {
+					mounted = true;
+					if (initial === false) {
+						if (values) applyInstant(node, values.values as Record<string, unknown>);
+						return;
+					}
+					if (initial) {
+						// `initial` is the first keyframe of the entrance, as in motion/react. It is
+						// also written to the element now, so the frame before motion starts shows it.
+						const from = split(initial).values as Record<string, unknown>;
+						applyInstant(node, from);
+						if (values) {
+							const to = values.values as Record<string, unknown>;
+							const keyframes: Record<string, unknown> = { ...to };
+							for (const key of Object.keys(to)) {
+								if (key in from && !Array.isArray(to[key])) keyframes[key] = [from[key], to[key]];
+							}
+							values = { ...values, values: keyframes as DOMKeyframesDefinition };
+						}
+					}
+				}
+				if (!values) return;
+				controls?.stop();
+				controls = animate(node, values.values, values.transition);
+				if (onAnimationComplete) void controls.then(onAnimationComplete);
+			});
+		});
+
+		return () => controls?.stop();
+	};
+}
+
+const TRANSFORMS = ['x', 'y', 'scale', 'scaleX', 'scaleY', 'rotate'] as const;
+const PIXELS = new Set(['width', 'height', 'top', 'left', 'right', 'bottom']);
+
+/** Writes resolved values straight to the element's style, for the frame before motion runs. */
+function applyInstant(node: HTMLElement | SVGElement, values: Record<string, unknown>) {
+	const style = node.style;
+	const transform: string[] = [];
+	for (const [key, raw] of Object.entries(values)) {
+		const value = Array.isArray(raw) ? raw[0] : raw;
+		if (value === undefined || value === null) continue;
+		if ((TRANSFORMS as readonly string[]).includes(key)) {
+			const unit = key === 'rotate' ? 'deg' : key.startsWith('scale') ? '' : 'px';
+			const fn = key === 'x' ? 'translateX' : key === 'y' ? 'translateY' : key;
+			transform.push(`${fn}(${typeof value === 'number' ? `${value}${unit}` : String(value)})`);
+		} else if (key === 'opacity') {
+			style.opacity = String(value);
+		} else if (typeof value === 'number' && PIXELS.has(key)) {
+			style.setProperty(key, `${value}px`);
+		} else if (typeof value === 'string' || typeof value === 'number') {
+			style.setProperty(
+				key.startsWith('--') ? key : key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`),
+				String(value),
+			);
+		}
+	}
+	if (transform.length) style.transform = transform.join(' ');
+}
+
+export interface PresenceProps {
+	/** The exit target, as `exit` on a `motion.*` element. */
+	exit: MotionTarget;
+	/** The element's transition, used when `exit` carries none. */
+	transition?: AnimationOptions;
+	/** Called once the exit has finished, as AnimatePresence's `onExitComplete`. */
+	onExitComplete?: () => void;
+}
+
+/**
+ * `exit` as a Svelte `out:` transition. Svelte keeps the element in the DOM for the returned
+ * duration while motion runs the exit. Upstream's exits are plain tweens with a fixed duration
+ * (springs.ts), so the duration is known up front.
+ */
+export function presence(
+	node: Element,
+	{ exit, transition, onExitComplete }: PresenceProps,
+): TransitionConfig {
+	const { values, transition: exitTransition } = split(exit, transition);
+	const options = exitTransition ?? {};
+	const controls = animate(node, values, options);
+	if (onExitComplete) void controls.then(onExitComplete);
+	const delay = typeof options.delay === 'number' ? options.delay : 0;
+	const seconds = (options.duration ?? 0.3) + delay;
+	return { duration: Math.round(seconds * 1000) };
+}
+
+/** `useReducedMotion` from motion/react, as a getter over Svelte's own media query. */
+export function useReducedMotion(): () => boolean {
+	return () => prefersReducedMotion.current;
+}

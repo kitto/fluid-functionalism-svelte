@@ -1,0 +1,75 @@
+# fluid-functionalism-svelte
+
+Svelte 5 port of Fluid Functionalism (`mickadesign/fluid-functionalism`), shipped as a shadcn-svelte
+registry. Upstream's registry source and tests at the sha in `.upstream/state.json` are the spec.
+Components that touch a primitive use `@kitto/base-ui-svelte`, our Base UI port. Agents port, review
+and fix; a person approves every merge.
+
+## Commands
+
+```bash
+node scripts/primitives.mjs                # put @kitto/base-ui-svelte at .primitives/ (before install)
+pnpm install
+pnpm dev                                   # docs site
+pnpm test                                  # jsdom
+pnpm test:browser                          # Chromium
+pnpm vitest run --project unit tests/fluid-hover   # one unit
+pnpm check                                 # svelte-check, warnings fail
+pnpm lint && pnpm fmt:check
+pnpm autofix                               # Svelte autofixer on changed .svelte/.svelte.ts files
+pnpm registry:build                        # static/r, served at /r
+node scripts/shims.mjs                     # after editing registry.json
+pnpm build                                 # registry + site, adapter-cloudflare
+```
+
+`PRIMITIVES_DIR=../base-ui-svelte node scripts/primitives.mjs` links a local checkout of the
+primitives instead of cloning the pinned ref. In this cloud container set
+`PLAYWRIGHT_CHROMIUM_PATH=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`.
+
+## Map
+
+- `registry/default`, `registry/base`, `registry/blocks`, `registry/standard`: the same directories as
+  upstream. One upstream `.tsx` with several exports becomes a folder with one `.svelte` file per
+  export and an `index.ts` that re-exports upstream's names. Hooks become `.svelte.ts`. Plain
+  TypeScript is copied unchanged. The first line of every file names its upstream path and sha.
+- `registry.json`: upstream's items, same names. Only the Base UI flavor is ported, under upstream's
+  `-base` names; Radix-only items are absent.
+- `src/lib`: generated import shims, so the site and tests import a registry file by its installed
+  path (`#lib/utils.js`). `scripts/shims.mjs` writes them; never edit by hand.
+- `src/routes`: the docs site. Ours; never synced.
+- `tests/`: upstream's component tests, ported. First line names the source file and sha.
+- `.upstream/map.json`: upstream path to Svelte path(s), sha and status.
+- `.upstream/PORTING.md`: how to translate. `.upstream/DIVERGENCES.md`: every API difference.
+- `.upstream/reference/`: upstream's own guideline files, copied as reference.
+
+## Done means
+
+1. Upstream's tests for the unit are ported first and fail, then pass, in `unit` and `browser`.
+2. `pnpm check`, `pnpm lint`, `pnpm fmt:check`, `pnpm autofix`, `node scripts/shims.mjs --check` pass.
+3. The registry builds, and the item installs (once the install test exists).
+4. `.upstream/map.json` is updated with the upstream sha.
+5. Any API difference has a line in `.upstream/DIVERGENCES.md`.
+6. The PR note lists: upstream files ported, tests skipped with the reason for each, autofixer
+   suggestions not taken and why, and the Svelte docs sections read.
+
+## Hard rules
+
+- Parity first: item names, export names, prop names, defaults, `data-slot` attributes and Tailwind
+  class strings as upstream, class strings byte for byte. Keep upstream's comments.
+- Never skip, loosen or delete a test to get a pass. A test that cannot pass is `it.skip` with a
+  `// DIVERGENCE:`, `// PENDING(<unit>):` or `// TODO(needs-human):` comment, listed in the PR note.
+- No API change without a line in `DIVERGENCES.md`.
+- No new dependency without a stated reason in the PR. Registry dependencies map one to one from
+  upstream's (`lucide-react` → `@lucide/svelte`, `@base-ui/react` → `@kitto/base-ui-svelte`).
+- Runes only. No `export let`, no `on:` directives, no stores for component state.
+- Read the Svelte docs section (Svelte MCP `get-documentation`) before using a feature. Where a
+  best-practice suggestion conflicts with `PORTING.md`, `PORTING.md` wins.
+- Never edit `static/r`, `src/lib` shims or other generated files.
+- Do not claim affiliation with Fluid Functionalism, MUI or Base UI.
+
+## Pointers
+
+- `.upstream/PORTING.md` before porting anything.
+- `.upstream/reference/motion-guidelines.md`, `component-documentation-guidelines.md`, `tone-of-voice.md`.
+- `.claude/skills/`: `svelte-code-writer`, `svelte-core-bestpractices`.
+- The primitives' own conventions: `kitto/base-ui-svelte` `.upstream/PORTING.md`.
