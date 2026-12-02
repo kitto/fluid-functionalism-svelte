@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/lib/key-cap.tsx @ 1f71664 (KeyCaps) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/lib/key-cap.tsx @ 6c7bfa59 (KeyCaps) -->
 <script lang="ts">
 	import type { HTMLAttributes } from 'svelte/elements';
 	import { cn } from '#lib/utils.js';

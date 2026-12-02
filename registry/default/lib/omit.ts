@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/lib/omit.ts @ 1f71664
+// Ported from mickadesign/fluid-functionalism registry/default/lib/omit.ts @ 6c7bfa59
 /**
  * A shallow copy of `object` without `keys`: the same own properties a
  * `{ key: _key, ...rest }` destructure keeps, without the unused binding.

@@ -816,6 +816,11 @@
 					"target": "motion/index.ts"
 				},
 				{
+					"path": "registry/default/lib/motion/motion-config.svelte",
+					"type": "registry:lib",
+					"target": "motion/motion-config.svelte"
+				},
+				{
 					"path": "registry/default/lib/motion/motion.svelte.ts",
 					"type": "registry:lib",
 					"target": "motion/motion.svelte.ts"
@@ -1427,6 +1432,96 @@
 			],
 			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/ask-user-questions. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#ask-user-questions.",
 			"categories": ["components"]
+		},
+		{
+			"name": "fluid-provider",
+			"type": "registry:lib",
+			"title": "Fluid Provider",
+			"description": "One wrapper for the whole system: reduced motion that follows the OS, the radius (rounded, pill or sharp), the size step (default or compact), and the icon set.",
+			"dependencies": ["motion"],
+			"registryDependencies": ["shape-context", "size-context", "icon-context", "motion"],
+			"files": [
+				{
+					"path": "registry/default/lib/fluid-provider/fluid-provider.svelte",
+					"type": "registry:lib",
+					"target": "fluid-provider/fluid-provider.svelte"
+				},
+				{
+					"path": "registry/default/lib/fluid-provider/fluid-provider.ts",
+					"type": "registry:lib",
+					"target": "fluid-provider/fluid-provider.ts"
+				},
+				{
+					"path": "registry/default/lib/fluid-provider/index.ts",
+					"type": "registry:lib",
+					"target": "fluid-provider/index.ts"
+				}
+			],
+			"docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+			"categories": ["lib"]
+		},
+		{
+			"name": "sidebar-menu-grid",
+			"type": "registry:lib",
+			"title": "Sidebar Menu Grid",
+			"description": "Shared popup geometry for sidebar-anchored dropdown menus: trigger width +10px shifted -4px, items on the rows' leading and text axes, trailing glyphs on the trigger chevron's axis.",
+			"files": [
+				{
+					"path": "registry/default/lib/sidebar-menu-grid.ts",
+					"type": "registry:lib",
+					"target": "sidebar-menu-grid.ts"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/sidebar. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#sidebar.",
+			"categories": ["lib"],
+			"registryDependencies": []
+		},
+		{
+			"name": "use-keyboard-nav-gate",
+			"type": "registry:hook",
+			"title": "useKeyboardNavGate",
+			"description": "Gates a popup's keyboard focus ring on keyboard use: seeded at open from the focused element's :focus-visible state, then earned by navigation keys inside the popup.",
+			"registryDependencies": ["popup"],
+			"files": [
+				{
+					"path": "registry/default/hooks/use-keyboard-nav-gate.svelte.ts",
+					"type": "registry:hook",
+					"target": "use-keyboard-nav-gate.svelte.ts"
+				}
+			],
+			"docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+			"categories": ["hook"]
+		},
+		{
+			"name": "use-fluid-hover-standard",
+			"type": "registry:hook",
+			"title": "useFluidHover + FluidHoverHighlight (standard hover)",
+			"description": "Standard hover: the same API as fluid hover, without the glide. The item under the pointer lights with a plain fill; nothing travels between items. Served as r/standard/use-fluid-hover.json.",
+			"registryDependencies": ["utils", "tokens"],
+			"files": [
+				{
+					"path": "registry/standard/hooks/use-fluid-hover.svelte.ts",
+					"type": "registry:hook",
+					"target": "use-fluid-hover.svelte.ts"
+				},
+				{
+					"path": "registry/standard/fluid-hover-highlight/fluid-hover-highlight.svelte",
+					"type": "registry:ui",
+					"target": "fluid-hover-highlight/fluid-hover-highlight.svelte"
+				},
+				{
+					"path": "registry/standard/fluid-hover-highlight/fluid-hover-highlight.ts",
+					"type": "registry:ui",
+					"target": "fluid-hover-highlight/fluid-hover-highlight.ts"
+				},
+				{
+					"path": "registry/standard/fluid-hover-highlight/index.ts",
+					"type": "registry:ui",
+					"target": "fluid-hover-highlight/index.ts"
+				}
+			],
+			"docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+			"categories": ["hook"]
 		}
 	]
 }

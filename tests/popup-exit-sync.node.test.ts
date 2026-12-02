@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism tests/popup-exit-sync.test.mjs @ 1f716642
+// Ported from mickadesign/fluid-functionalism tests/popup-exit-sync.test.mjs @ 6c7bfa59
 /**
  * Base UI popups keep their Motion exit through a local
  * `usePopupExit` hook. Registry files install one by one, so each popup file

@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/base/scroll-area.tsx @ 1f716642
+// Ported from mickadesign/fluid-functionalism registry/base/scroll-area.tsx @ 6c7bfa59
 // Svelte: one component per file in this folder; this file keeps the types and the touch context.
 import { getContext, setContext, type Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';

@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/dropdown-sub.tsx @ 1f716642 (SubmenuChevron) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/dropdown-sub.tsx @ 6c7bfa59 (SubmenuChevron) -->
 <script lang="ts">
 	import { cn } from '#lib/utils.js';
 	import { useIcons } from '#lib/icon-context/index.js';

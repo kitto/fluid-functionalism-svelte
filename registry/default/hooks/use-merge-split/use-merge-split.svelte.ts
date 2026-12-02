@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/hooks/use-merge-split.tsx @ 1f716642
+// Ported from mickadesign/fluid-functionalism registry/default/hooks/use-merge-split.tsx @ 6c7bfa59
 // Svelte: SelectionBackgrounds is selection-backgrounds.svelte; this file keeps the hooks. Both
 // hooks take getters and return getters.
 import { untrack } from 'svelte';

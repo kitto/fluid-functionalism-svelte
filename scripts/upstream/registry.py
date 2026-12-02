@@ -53,7 +53,7 @@ names=sys.argv[1:]
 items=[]
 for n in names:
     if n=='motion':
-        items.append({'name':'motion','type':'registry:lib','title':'Motion adapter','description':'Svelte-only: drives the vanilla motion engine from attachments and out: transitions, standing in for motion/react. Same engine and spring tokens as upstream.','dependencies':['motion'],'files':[{'path':'registry/default/lib/motion/index.ts','type':'registry:lib','target':'motion/index.ts'},{'path':'registry/default/lib/motion/motion.svelte.ts','type':'registry:lib','target':'motion/motion.svelte.ts'}],'categories':['lib'],'registryDependencies':[]})
+        items.append({'name':'motion','type':'registry:lib','title':'Motion adapter','description':'Svelte-only: drives the vanilla motion engine from attachments and out: transitions, standing in for motion/react. Same engine and spring tokens as upstream.','dependencies':['motion'],'files':[{'path':'registry/default/lib/motion/index.ts','type':'registry:lib','target':'motion/index.ts'},{'path':'registry/default/lib/motion/motion-config.svelte','type':'registry:lib','target':'motion/motion-config.svelte'},{'path':'registry/default/lib/motion/motion.svelte.ts','type':'registry:lib','target':'motion/motion.svelte.ts'}],'categories':['lib'],'registryDependencies':[]})
         continue
     if n=='live':
         items.append({'name':'live','type':'registry:lib','title':'Live view','description':'Svelte-only helper: a hook result whose properties read the current value, so call sites keep upstream\'s shape.','files':[{'path':'registry/default/lib/live.ts','type':'registry:lib','target':'live.ts'}],'categories':['lib'],'registryDependencies':[]})
@@ -68,6 +68,8 @@ import re
 PREFIX={'registry:lib':'','registry:hook':'hooks/','registry:ui':'components/ui/','registry:component':'components/','registry:block':'components/'}
 provides={}
 for it in items:
+    # Standard hover installs at fluid hover's paths; imports of those paths name fluid hover.
+    if it['name'].endswith('-standard'): continue
     for f in it['files']:
         installed=PREFIX[f['type']]+f['target']
         stem=re.sub(r'(\.svelte)?\.ts$','',installed)
@@ -81,7 +83,9 @@ for it in items:
             if owner is None: raise SystemExit(f"{f['path']}: no item provides #lib/{imp}")
             # Upstream names the flavor-neutral item (`button`); ours is `button-base`, served as `button`.
             same=owner in deps or (owner.endswith('-base') and owner[:-5] in deps)
-            if owner!=it['name'] and not same: deps.append(owner)
+            # A standard twin's own files sit at its fluid twin's paths.
+            twin=it['name'].endswith('-standard') and owner==it['name'][:-len('-standard')]
+            if owner!=it['name'] and not same and not twin: deps.append(owner)
     it['registryDependencies']=deps
 reg={'$schema':'https://shadcn-svelte.com/schema/registry.json','name':'fluid-functionalism-svelte','homepage':'https://github.com/kitto/fluid-functionalism-svelte',
      'aliases':{'lib':'#lib','utils':'#lib/utils','ui':'#lib/components/ui','hooks':'#lib/hooks','components':'#lib/components'},

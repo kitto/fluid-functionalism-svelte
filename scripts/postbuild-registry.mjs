@@ -9,8 +9,9 @@
 // 2. Writes the Base UI flavor under `base/`, as upstream does: `r/base/<name>.json` for every
 //    item whose upstream name ends in `-base`, under its upstream URL name. Only the Base UI
 //    flavor is ported, so the flat `r/<name>.json` serves it too.
-import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fluidHoverClosure } from './registry-urls.mjs';
 
 const OUT = 'static/r';
 const registry = JSON.parse(readFileSync('registry.json', 'utf8'));
@@ -34,6 +35,9 @@ for (const file of readdirSync(OUT)) {
 	if (!file.endsWith('.json') || file === 'index.json') continue;
 	const path = join(OUT, file);
 	const item = JSON.parse(readFileSync(path, 'utf8'));
+	// Only the payloads shadcn wrote: `dropdown.json` written from `dropdown-base.json` (this run or
+	// an earlier one) already has its URLs rewritten.
+	if (file !== `${item.name}.json`) continue;
 	const flat = {
 		...item,
 		registryDependencies: (item.registryDependencies ?? []).map((/** @type {string} */ d) =>
@@ -53,3 +57,54 @@ for (const file of readdirSync(OUT)) {
 	}
 }
 console.log(`Rewrote registry dependencies in ${OUT}`);
+
+// 3. Emits standard-hover twins, as upstream's step 5. Every item whose install pulls in fluid
+//    hover gets a twin under `standard/` (`standard/<name>.json`, `standard/base/<name>.json`):
+//    the same payload with its dependency URLs pointed at the standard twins, so the chain ends at
+//    `standard/use-fluid-hover.json`, which the `use-fluid-hover-standard` item is served as.
+//    Dependency URLs are relative here, so a dependency outside the closure climbs one more level.
+const STANDARD_HOVER_ITEM = 'use-fluid-hover-standard';
+const closure = fluidHoverClosure(registry.items);
+const standardDir = join(OUT, 'standard');
+rmSync(standardDir, { recursive: true, force: true });
+/** @param {{ registryDependencies?: string[] }} item */
+function pointAtStandard(item) {
+	item.registryDependencies = (item.registryDependencies ?? []).map((dep) => {
+		if (!dep.endsWith('.json')) return dep;
+		const depName = dep.split('/').pop()?.replace(/\.json$/, '') ?? '';
+		return closure.has(depName) ? dep : `../${dep.replace(/^\.\//, '')}`;
+	});
+}
+const hoverFile = join(OUT, `${STANDARD_HOVER_ITEM}.json`);
+if (existsSync(hoverFile)) {
+	mkdirSync(join(standardDir, 'base'), { recursive: true });
+	const hover = JSON.parse(readFileSync(hoverFile, 'utf8'));
+	hover.name = 'use-fluid-hover';
+	pointAtStandard(hover);
+	writeFileSync(join(standardDir, 'use-fluid-hover.json'), `${JSON.stringify(hover, null, '\t')}\n`);
+	rmSync(hoverFile);
+	const indexFile = join(OUT, 'index.json');
+	if (existsSync(indexFile)) {
+		const index = JSON.parse(readFileSync(indexFile, 'utf8'));
+		const list = Array.isArray(index) ? index : index.items;
+		for (const entry of list ?? []) {
+			if (entry.name === STANDARD_HOVER_ITEM) entry.name = 'standard/use-fluid-hover';
+		}
+		writeFileSync(indexFile, `${JSON.stringify(index, null, '\t')}\n`);
+	}
+	for (const sub of ['', 'base']) {
+		const dir = sub ? join(OUT, sub) : OUT;
+		for (const file of readdirSync(dir)) {
+			if (!file.endsWith('.json') || file === 'index.json') continue;
+			const name = file.replace(/\.json$/, '');
+			if (name === 'use-fluid-hover' || !closure.has(name)) continue;
+			const item = JSON.parse(readFileSync(join(dir, file), 'utf8'));
+			pointAtStandard(item);
+			writeFileSync(
+				join(sub ? join(standardDir, sub) : standardDir, file),
+				`${JSON.stringify(item, null, '\t')}\n`,
+			);
+		}
+	}
+	console.log(`Wrote standard-hover twins of ${[...closure].join(', ')}`);
+}
