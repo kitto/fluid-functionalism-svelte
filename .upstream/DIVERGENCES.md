@@ -15,6 +15,13 @@ Every place our public API differs from upstream, and why. One line each, groupe
 
 - Also exports shadcn-svelte's `WithoutChild`, `WithoutChildren`, `WithoutChildrenOrChild` and `WithElementRef` types, because the item overwrites shadcn-svelte's `utils.ts` and its stock components import them.
 
+## button-base
+
+- No `asChild`: a Svelte component cannot read or clone its children. Render as a link with `render="a"` and the link's attributes on the Button (`<Button render="a" href="/docs">`), or a `render` snippet that spreads the props it receives onto its element and renders their `children` (the button's internals) inside.
+- A `render` element's own children are never the label; the label is always the Button's `children`.
+- `ButtonProps` also takes a link's `href`, `target`, `rel`, `download`, `hreflang` and `referrerpolicy`, for `render="a"`.
+- `ref` reaches the element through an attachment, so it is set whether the root is ButtonPrimitive, a tag or a `render` snippet that spreads its props.
+
 ## fluid-hover-highlight
 
 - `onFrame` is accepted but not called yet. Only Table's dividers use it; it lands with Table.

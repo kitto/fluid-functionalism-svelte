@@ -35,6 +35,13 @@ export default defineConfig({
 			{
 				extends: true,
 				resolve: { conditions: ['browser'] },
+				// Every dependency the browser tests reach is known up front, so Vite never finds a new
+				// one mid-run and reloads the page (a first-run failure on a cold cache, as in CI). The
+				// primitives are Svelte source, compiled by the Svelte plugin rather than pre-bundled.
+				optimizeDeps: {
+					include: ['motion', 'class-variance-authority', 'clsx', 'tailwind-merge'],
+					exclude: ['@kitto/base-ui-svelte'],
+				},
 				test: {
 					name: 'browser',
 					setupFiles: ['./vitest-setup.ts'],

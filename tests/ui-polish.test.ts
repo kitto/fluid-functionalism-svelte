@@ -1,0 +1,99 @@
+// Ported from mickadesign/fluid-functionalism tests/ui-polish.test.tsx @ 1f716642
+/**
+ * UI polish guards (the emil-ui-polish audit, 2026-11-02):
+ * - a loading Button is busy, not dimmed like a disabled one;
+ * - the Slider reserves the wider end of its scale (a negative min);
+ * - TableEmpty spans the table and holds the height of its rows;
+ * - shortcut caps paint for the visitor's platform on the server, and
+ *   hydrate without swapping;
+ * - no results keeps the last results' height in CommandMenu, Combobox and
+ *   a searchable Dropdown;
+ * - the file-remove badge never takes taps while hidden, and shows on touch.
+ *
+ * Svelte: the "registry source" guards read files and are in ui-polish.node.test.ts. Only the
+ * Base UI flavor is ported.
+ */
+import { describe, expect, it } from 'vitest';
+import { render } from '@testing-library/svelte';
+import { Button } from '#lib/components/ui/button/index.js';
+import { createRawSnippet } from 'svelte';
+
+const label = (text: string) => createRawSnippet(() => ({ render: () => `<span>${text}</span>` }));
+
+describe.each([['base', Button]] as const)('%s Button loading', (_name, Button) => {
+	it('is busy and disabled, and only real disabled dims', async () => {
+		const { getByRole, rerender } = render(Button, {
+			loading: true,
+			disabled: undefined,
+			children: label('Save'),
+		});
+		const button = getByRole('button');
+		expect(button.getAttribute('aria-busy')).toBe('true');
+		expect(button.hasAttribute('disabled')).toBe(true);
+		expect(button.className).toContain('disabled:not-aria-busy:opacity-50');
+		expect(button.className).not.toMatch(/(^|\s)disabled:opacity-50/);
+		await rerender({ loading: undefined, disabled: true, children: label('Save') });
+		expect(getByRole('button').hasAttribute('aria-busy')).toBe(false);
+	});
+});
+
+describe('base Slider value width', () => {
+	// PENDING(slider): registry/base/slider is not ported yet.
+	// oxlint-disable-next-line vitest/no-disabled-tests
+	it.skip('reserves the negative min when it prints wider than max (compact engine)', () => {});
+	// PENDING(slider)
+	// oxlint-disable-next-line vitest/no-disabled-tests
+	it.skip('joins a range with an en dash, in the ghost and on screen', () => {});
+	// PENDING(slider)
+	// oxlint-disable-next-line vitest/no-disabled-tests
+	it.skip('sizes the comfortable value slot for the longer end', () => {});
+});
+
+describe('TableEmpty', () => {
+	// PENDING(table): registry/default/table is not ported yet.
+	// oxlint-disable-next-line vitest/no-disabled-tests
+	it.skip('spans every column with the headline, explanation and action', () => {});
+	// PENDING(table)
+	// oxlint-disable-next-line vitest/no-disabled-tests
+	it.skip("holds its rows of height from the cells' own padding and borders", () => {});
+});
+
+describe('shortcut caps platform', () => {
+	// PENDING(command-menu): registry/default/command-menu and the docs site settings are not
+	// ported yet. The hydration case also needs an SSR harness.
+	// oxlint-disable-next-line vitest/no-disabled-tests
+	it.skip('draws the platform the server was told, ⌘ by default', () => {});
+	// PENDING(command-menu)
+	// oxlint-disable-next-line vitest/no-disabled-tests
+	it.skip('hydrates a Windows render with no mismatch and no swap', () => {});
+	// PENDING(command-menu)
+	// oxlint-disable-next-line vitest/no-disabled-tests
+	it.skip('reads the platform hint first, the user agent otherwise', () => {});
+});
+
+describe("no results keeps the last results' height", () => {
+	// PENDING(command-menu)
+	// oxlint-disable-next-line vitest/no-disabled-tests
+	it.skip('CommandMenu', () => {});
+
+	describe('base Combobox', () => {
+		// PENDING(combobox): registry/base/combobox is not ported yet.
+		// oxlint-disable-next-line vitest/no-disabled-tests
+		it.skip('floors the popup while nothing matches', () => {});
+	});
+
+	describe('base searchable Dropdown', () => {
+		// PENDING(dropdown): registry/base/dropdown is not ported yet.
+		// oxlint-disable-next-line vitest/no-disabled-tests
+		it.skip("floors the rows' box while nothing matches", () => {});
+	});
+});
+
+describe('InputMessage file remove', () => {
+	// PENDING(input-message): registry/default/input-message is not ported yet.
+	// oxlint-disable-next-line vitest/no-disabled-tests
+	it.skip('takes no taps while hidden on hover devices', () => {});
+	// PENDING(input-message)
+	// oxlint-disable-next-line vitest/no-disabled-tests
+	it.skip('stays visible on touch, where there is no hover to reveal it', () => {});
+});
