@@ -40,16 +40,16 @@ describe('usePopupExit copies', () => {
 		expect(canonical).toContain('preventUnmountOnClose()');
 	});
 
-	for (const path of COPIES.slice(1)) {
-		if (PORTED.has(path)) {
-			it(`${path} matches registry/base/dialog`, () => {
-				expect(hookSource(path)).toBe(canonical);
-			});
-		} else {
-			// PENDING(date-picker, dropdown, mobile-drawer, tooltip, color-picker): not ported yet.
-			// oxlint-disable-next-line vitest/no-disabled-tests
-			it.skip(`${path} matches registry/base/dialog`, () => {});
-		}
+	for (const path of COPIES.slice(1).filter((path) => PORTED.has(path))) {
+		it(`${path} matches registry/base/dialog`, () => {
+			expect(hookSource(path)).toBe(canonical);
+		});
+	}
+
+	for (const path of COPIES.slice(1).filter((path) => !PORTED.has(path))) {
+		// PENDING(date-picker, dropdown, mobile-drawer, tooltip, color-picker): not ported yet.
+		// oxlint-disable-next-line vitest/no-disabled-tests
+		it.skip(`${path} matches registry/base/dialog`, () => {});
 	}
 });
 
