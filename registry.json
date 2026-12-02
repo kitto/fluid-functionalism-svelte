@@ -1366,6 +1366,67 @@
 			],
 			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/dropdown. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#dropdown.",
 			"categories": ["components"]
+		},
+		{
+			"name": "ask-user-questions",
+			"type": "registry:ui",
+			"title": "Ask User Questions",
+			"description": "Stepped question flow with numbered options, keyboard shortcuts (1–9), single or multi-select, inline 'other' text input, optional skip, fluid hover, and multi-question navigation. Auto-advances on selection in single-select.",
+			"dependencies": ["motion", "@kitto/base-ui-svelte"],
+			"registryDependencies": [
+				"utils",
+				"springs",
+				"font-weight",
+				"shape-context",
+				"icon-context",
+				"use-fluid-hover",
+				"use-merge-split",
+				"button",
+				"size-context",
+				"tokens",
+				"type-scale",
+				"key-cap",
+				"motion"
+			],
+			"files": [
+				{
+					"path": "registry/default/ask-user-questions/arrow-left-key.svelte",
+					"type": "registry:ui",
+					"target": "ask-user-questions/arrow-left-key.svelte"
+				},
+				{
+					"path": "registry/default/ask-user-questions/arrow-right-key.svelte",
+					"type": "registry:ui",
+					"target": "ask-user-questions/arrow-right-key.svelte"
+				},
+				{
+					"path": "registry/default/ask-user-questions/ask-user-questions.svelte",
+					"type": "registry:ui",
+					"target": "ask-user-questions/ask-user-questions.svelte"
+				},
+				{
+					"path": "registry/default/ask-user-questions/ask-user-questions.ts",
+					"type": "registry:ui",
+					"target": "ask-user-questions/ask-user-questions.ts"
+				},
+				{
+					"path": "registry/default/ask-user-questions/index.ts",
+					"type": "registry:ui",
+					"target": "ask-user-questions/index.ts"
+				},
+				{
+					"path": "registry/default/ask-user-questions/row.svelte",
+					"type": "registry:ui",
+					"target": "ask-user-questions/row.svelte"
+				},
+				{
+					"path": "registry/default/ask-user-questions/shortcut-chip.svelte",
+					"type": "registry:ui",
+					"target": "ask-user-questions/shortcut-chip.svelte"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/ask-user-questions. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#ask-user-questions.",
+			"categories": ["components"]
 		}
 	]
 }

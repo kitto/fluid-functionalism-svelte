@@ -1,5 +1,5 @@
 {
 	"repository": "kitto/base-ui-svelte",
-	"ref": "4dc6fd9992c027fd8cdfa386f25bbe447169e002",
-	"note": "Head of kitto/base-ui-svelte#2 (Dialog and Menu at Base UI 1.9). Move to a tag once the package is published."
+	"ref": "7ff2b0f3e256d1e48b496000ba77ef62ed462284",
+	"note": "Head of kitto/base-ui-svelte#5 (choice primitives at Base UI 1.9, stacked on #1-#4). Move to a tag once the package is published."
 }
