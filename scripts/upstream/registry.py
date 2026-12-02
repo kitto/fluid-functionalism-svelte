@@ -1,0 +1,89 @@
+"""Writes registry.json from upstream's, for the items named on the command line, in order.
+
+  UPSTREAM_DIR=../fluid-functionalism python3 scripts/upstream/registry.py $(python3 scripts/upstream/items.py)
+
+Upstream items keep their fields; files point at our ports; dependencies map one to one
+(see DEPMAP); own registryDependencies are added from each file's `#lib/...` imports.
+"""
+import json, os, sys
+ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+UP=os.path.join(os.environ.get('UPSTREAM_DIR') or sys.exit('set UPSTREAM_DIR to a fluid-functionalism checkout at the sha in .upstream/state.json'),'registry.json')
+OUT=os.path.join(ROOT,'registry.json')
+up={i['name']:i for i in json.load(open(UP))['items']}
+
+DEPMAP={'lucide-react':'@lucide/svelte','@base-ui/react@^1.9.0':'@kitto/base-ui-svelte'}
+def files_for(name):
+    """Svelte files for an upstream item: walk the folder or single file we wrote."""
+    out=[]
+    for f in up[name].get('files',[]):
+        p=f['path']; t=f['type']
+        if t=='registry:component': t='registry:ui'  # imported from components/ui upstream too
+        stem,ext=os.path.splitext(p)
+        base=os.path.basename(stem)
+        folder=os.path.join(ROOT,stem)
+        if os.path.isdir(folder):
+            kind=p.split('/')[1]  # default / base
+            for fn in sorted(os.listdir(folder)):
+                if fn.endswith('.test.ts'): continue
+                rel=os.path.relpath(os.path.join(folder,fn),ROOT)
+                out.append({'path':rel,'type':t,'target':f'{base}/{fn}'})
+        else:
+            for cand in (stem+'.ts', stem+'.svelte.ts', stem+'.svelte'):
+                if os.path.exists(os.path.join(ROOT,cand)):
+                    out.append({'path':cand,'type':t,'target':os.path.basename(cand)})
+                    break
+            else:
+                raise SystemExit(f'missing port for {p}')
+    return out
+
+def translate(name, extra_deps=(), extra_reg=()):
+    i=dict(up[name])
+    if 'files' in i: i['files']=files_for(name)
+    if 'dependencies' in i:
+        i['dependencies']=[DEPMAP.get(d,d) for d in i['dependencies']]
+    if extra_reg:
+        i['registryDependencies']=list(i.get('registryDependencies',[]))+list(extra_reg)
+    # shadcn-svelte has no `registry:item`; a file-less CSS item installs as a theme.
+    if i.get('type')=='registry:item' and not i.get('files'): i['type']='registry:theme'
+    if 'description' in i:
+        i['description']=i['description'].replace('React context','Svelte context')
+    return i
+
+names=sys.argv[1:]
+items=[]
+for n in names:
+    if n=='motion':
+        items.append({'name':'motion','type':'registry:lib','title':'Motion adapter','description':'Svelte-only: drives the vanilla motion engine from attachments and out: transitions, standing in for motion/react. Same engine and spring tokens as upstream.','dependencies':['motion'],'files':[{'path':'registry/default/lib/motion/index.ts','type':'registry:lib','target':'motion/index.ts'},{'path':'registry/default/lib/motion/motion.svelte.ts','type':'registry:lib','target':'motion/motion.svelte.ts'}],'categories':['lib'],'registryDependencies':[]})
+        continue
+    if n=='live':
+        items.append({'name':'live','type':'registry:lib','title':'Live view','description':'Svelte-only helper: a hook result whose properties read the current value, so call sites keep upstream\'s shape.','files':[{'path':'registry/default/lib/live.ts','type':'registry:lib','target':'live.ts'}],'categories':['lib'],'registryDependencies':[]})
+        continue
+    extra=()
+    if n in ('shape-context','size-context','icon-context'): extra=('live',)
+    it=translate(n, extra_reg=extra)
+    it.setdefault('registryDependencies',[]); it.setdefault('files',[])
+    items.append(it)
+# Own registry deps from the files' `#lib/...` imports, so an item installs what it imports.
+import re
+PREFIX={'registry:lib':'','registry:hook':'hooks/','registry:ui':'components/ui/','registry:component':'components/','registry:block':'components/'}
+provides={}
+for it in items:
+    for f in it['files']:
+        installed=PREFIX[f['type']]+f['target']
+        stem=re.sub(r'(\.svelte)?\.ts$','',installed)
+        provides[stem+'.js']=it['name']; provides[installed]=it['name']; provides[re.sub(r'\.ts$','.js',installed)]=it['name']
+for it in items:
+    deps=list(it['registryDependencies'])
+    for f in it['files']:
+        src=open(os.path.join(ROOT,f['path'])).read()
+        for imp in re.findall(r"from '#lib/([^']+)'",src):
+            owner=provides.get(imp)
+            if owner is None: raise SystemExit(f"{f['path']}: no item provides #lib/{imp}")
+            if owner!=it['name'] and owner not in deps: deps.append(owner)
+    it['registryDependencies']=deps
+reg={'$schema':'https://shadcn-svelte.com/schema/registry.json','name':'fluid-functionalism-svelte','homepage':'https://github.com/kitto/fluid-functionalism-svelte',
+     'aliases':{'lib':'#lib','utils':'#lib/utils','ui':'#lib/components/ui','hooks':'#lib/hooks','components':'#lib/components'},
+     'items':items}
+json.dump(reg,open(OUT,'w'),indent='\t',ensure_ascii=False)
+open(OUT,'a').write('\n')
+print(len(items),'items')

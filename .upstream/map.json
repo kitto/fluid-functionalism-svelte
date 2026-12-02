@@ -292,9 +292,7 @@
 			"sha": "1f716642"
 		},
 		"registry/default/hooks/use-fluid-hover.ts": {
-			"svelte": [
-				"registry/default/hooks/use-fluid-hover.svelte.ts"
-			],
+			"svelte": ["registry/default/hooks/use-fluid-hover.svelte.ts"],
 			"item": "use-fluid-hover",
 			"status": "ported",
 			"sha": "1f716642"
@@ -357,9 +355,7 @@
 			"sha": null
 		},
 		"registry/default/lib/font-weight.ts": {
-			"svelte": [
-				"registry/default/lib/font-weight.ts"
-			],
+			"svelte": ["registry/default/lib/font-weight.ts"],
 			"item": "font-weight",
 			"status": "ported",
 			"sha": "1f716642"
@@ -410,9 +406,7 @@
 			"sha": "1f716642"
 		},
 		"registry/default/lib/omit.ts": {
-			"svelte": [
-				"registry/default/lib/omit.ts"
-			],
+			"svelte": ["registry/default/lib/omit.ts"],
 			"item": "omit",
 			"status": "ported",
 			"sha": "1f716642"
@@ -450,17 +444,13 @@
 			"sha": "1f716642"
 		},
 		"registry/default/lib/springs.ts": {
-			"svelte": [
-				"registry/default/lib/springs.ts"
-			],
+			"svelte": ["registry/default/lib/springs.ts"],
 			"item": "springs",
 			"status": "ported",
 			"sha": "1f716642"
 		},
 		"registry/default/lib/surface-classes.ts": {
-			"svelte": [
-				"registry/default/lib/surface-classes.ts"
-			],
+			"svelte": ["registry/default/lib/surface-classes.ts"],
 			"item": "surface-classes",
 			"status": "ported",
 			"sha": "1f716642"
@@ -476,17 +466,13 @@
 			"sha": "1f716642"
 		},
 		"registry/default/lib/type-scale.ts": {
-			"svelte": [
-				"registry/default/lib/type-scale.ts"
-			],
+			"svelte": ["registry/default/lib/type-scale.ts"],
 			"item": "size-context",
 			"status": "ported",
 			"sha": "1f716642"
 		},
 		"registry/default/lib/utils.ts": {
-			"svelte": [
-				"registry/default/lib/utils.ts"
-			],
+			"svelte": ["registry/default/lib/utils.ts"],
 			"item": "utils",
 			"status": "ported",
 			"sha": "1f716642"

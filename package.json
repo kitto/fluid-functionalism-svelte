@@ -21,7 +21,8 @@
 		"lint": "oxlint",
 		"fmt": "oxfmt .",
 		"fmt:check": "oxfmt --check .",
-		"autofix": "node scripts/autofix.mjs"
+		"autofix": "node scripts/autofix.mjs",
+		"test:install": "pnpm registry:build && node scripts/install-test.mjs"
 	},
 	"dependencies": {
 		"@kitto/base-ui-svelte": "file:.primitives",

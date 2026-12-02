@@ -1,0 +1,247 @@
+// The install test: `shadcn-svelte add` puts registry items into a fresh SvelteKit app, which
+// then type-checks and builds.
+//
+//   pnpm registry:build && node scripts/install-test.mjs [--kit 2|3] [item ...]
+//
+// Items default to every item in registry.json, by their served names (`button`, not
+// `button-base`). `--kit 3` (default) is an app on this repo's toolchain with `#lib`
+// aliases; `--kit 2` is a SvelteKit 2 app with `$lib`, what most projects still run.
+//
+// Offline from shadcn-svelte.com: static/r is served on localhost, along with an empty style index
+// at r/styles/<style>/index.json (the CLI reads the configured registry's index before it adds a
+// URL; its default style is `nova`). The CLI sends every fetch through a proxy and ignores NO_PROXY, so a proxy that only
+// reaches that server is passed with --proxy. @kitto/base-ui-svelte comes from .primitives through
+// a pnpm override until it is on npm.
+import { spawn } from 'node:child_process';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import http from 'node:http';
+import net from 'node:net';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const args = process.argv.slice(2);
+const kitFlag = args.indexOf('--kit');
+const kit = kitFlag === -1 ? '3' : args.splice(kitFlag, 2)[1];
+const items = args.length
+	? args
+	: JSON.parse(readFileSync(join(ROOT, 'registry.json'), 'utf8')).items.map((item) =>
+			item.name.replace(/-base$/, ''),
+		);
+const STYLE = 'nova';
+
+if (!existsSync(join(ROOT, 'static/r/index.json')))
+	fail('static/r is missing: run pnpm registry:build');
+if (!existsSync(join(ROOT, '.primitives/package.json')))
+	fail('.primitives is missing: run node scripts/primitives.mjs');
+
+function fail(message) {
+	console.error(`install-test: ${message}`);
+	process.exit(1);
+}
+
+// Async, so the registry and proxy servers in this process keep answering while it runs. Stdin is
+// closed: the CLI has prompts that `--yes` does not cover, and a closed stdin takes their default.
+async function run(cmd, cmdArgs, cwd) {
+	console.log(`\n$ ${cmd} ${cmdArgs.join(' ')}`);
+	const code = await new Promise((done) =>
+		spawn(cmd, cmdArgs, { cwd, stdio: ['ignore', 'inherit', 'inherit'] }).on('close', done),
+	);
+	if (code !== 0) fail(`${cmd} ${cmdArgs[0]} failed (exit ${code})`);
+}
+
+// --- the registry, served locally ---------------------------------------------------------------
+
+const served = mkdtempSync(join(tmpdir(), 'ff-registry-'));
+cpSync(join(ROOT, 'static/r'), join(served, 'r'), { recursive: true });
+mkdirSync(join(served, 'r/styles', STYLE), { recursive: true });
+writeFileSync(join(served, 'r/styles', STYLE, 'index.json'), '[]\n');
+
+const registry = http.createServer((req, res) => {
+	const path = join(served, decodeURIComponent(new URL(req.url, 'http://x').pathname));
+	if (!path.startsWith(served) || !existsSync(path)) return res.writeHead(404).end();
+	res.writeHead(200, { 'content-type': 'application/json' }).end(readFileSync(path));
+});
+const registryPort = await listen(registry);
+const registryHost = `127.0.0.1:${registryPort}`;
+
+const proxy = http.createServer((req, res) => {
+	const url = new URL(req.url);
+	if (url.host !== registryHost) return res.writeHead(403).end();
+	http.get(url, (up) => {
+		res.writeHead(up.statusCode ?? 502, up.headers);
+		up.pipe(res);
+	});
+});
+proxy.on('connect', (req, socket) => {
+	if (req.url !== registryHost) return socket.end('HTTP/1.1 403 Forbidden\r\n\r\n');
+	const up = net.connect(registryPort, '127.0.0.1', () => {
+		socket.write('HTTP/1.1 200 Connection Established\r\n\r\n');
+		up.pipe(socket);
+		socket.pipe(up);
+	});
+	up.on('error', () => socket.destroy());
+});
+const proxyPort = await listen(proxy);
+
+function listen(server) {
+	return new Promise((done) => server.listen(0, '127.0.0.1', () => done(server.address().port)));
+}
+
+// --- a fresh app --------------------------------------------------------------------------------
+
+const ours = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
+const pin = (name) => ours.devDependencies[name] ?? ours.dependencies[name];
+const app = mkdtempSync(join(tmpdir(), `ff-install-kit${kit}-`));
+const alias = kit === '2' ? '$lib' : '#lib';
+const files = {
+	'src/app.html':
+		'<!doctype html>\n<html lang="en">\n\t<head>\n\t\t<meta charset="utf-8" />\n\t\t%sveltekit.head%\n\t</head>\n\t<body>%sveltekit.body%</body>\n</html>\n',
+	'src/app.css': '@import "tailwindcss";\n',
+	// As `sv create` leaves it. SvelteKit 2 only writes the `$lib` alias when src/lib exists.
+	'src/lib/index.ts':
+		'// place files you want to import through the `$lib` alias in this folder.\n',
+	'src/routes/+layout.ts': 'export const prerender = true;\n',
+	'src/routes/+layout.svelte':
+		'<script lang="ts">\n\timport \'../app.css\';\n\tlet { children } = $props();\n</script>\n\n{@render children()}\n',
+	'components.json': JSON.stringify(
+		{
+			$schema: 'https://shadcn-svelte.com/schema.json',
+			tailwind: { css: 'src/app.css', baseColor: 'neutral' },
+			aliases: {
+				lib: alias,
+				utils: `${alias}/utils`,
+				components: `${alias}/components`,
+				ui: `${alias}/components/ui`,
+				hooks: `${alias}/hooks`,
+			},
+			typescript: true,
+			registry: `http://${registryHost}/r`,
+		},
+		null,
+		'\t',
+	),
+};
+const page = {
+	button: [
+		`import { Button } from '${alias}/components/ui/button/index.js';`,
+		`<Button shortcut="⌘↵">Save</Button>\n<Button render="a" href="#top" variant="secondary">Docs</Button>\n<Button loading>Saving</Button>`,
+	],
+};
+const used = items.filter((item) => page[item]);
+files['src/routes/+page.svelte'] =
+	`<script lang="ts">\n${used.map((item) => `\t${page[item][0]}`).join('\n')}\n</script>\n\n` +
+	`${used.map((item) => page[item][1]).join('\n')}\n`;
+
+const devDependencies =
+	kit === '2'
+		? {
+				'@sveltejs/kit': '^2',
+				'@sveltejs/adapter-static': '^3',
+				'@sveltejs/vite-plugin-svelte': '^6',
+				vite: '^7',
+				typescript: '^5',
+			}
+		: {
+				'@sveltejs/kit': pin('@sveltejs/kit'),
+				'@sveltejs/adapter-static': '^3',
+				'@sveltejs/vite-plugin-svelte': pin('@sveltejs/vite-plugin-svelte'),
+				vite: pin('vite'),
+				typescript: pin('typescript'),
+			};
+Object.assign(devDependencies, {
+	svelte: pin('svelte'),
+	'svelte-check': pin('svelte-check'),
+	tailwindcss: pin('tailwindcss'),
+	'@tailwindcss/vite': pin('@tailwindcss/vite'),
+	'@types/node': pin('@types/node'),
+	// What `shadcn-svelte init` installs; the CLI's stylesheet import needs it.
+	'shadcn-svelte': pin('shadcn-svelte'),
+});
+files['package.json'] = JSON.stringify(
+	{
+		name: 'install-test',
+		private: true,
+		type: 'module',
+		...(kit === '2' ? {} : { imports: { '#lib/*': './src/lib/*' } }),
+		scripts: {
+			build: 'vite build',
+			check: `${kit === '2' ? 'svelte-kit sync && ' : ''}svelte-check --tsconfig ./tsconfig.json --fail-on-warnings`,
+		},
+		devDependencies,
+		pnpm: {
+			overrides: { '@kitto/base-ui-svelte': `link:${join(ROOT, '.primitives')}` },
+		},
+	},
+	null,
+	'\t',
+);
+if (kit === '2') {
+	files['svelte.config.js'] =
+		"import adapter from '@sveltejs/adapter-static';\nimport { vitePreprocess } from '@sveltejs/vite-plugin-svelte';\n\nexport default { preprocess: vitePreprocess(), kit: { adapter: adapter() } };\n";
+	files['vite.config.ts'] =
+		"import { sveltekit } from '@sveltejs/kit/vite';\nimport tailwindcss from '@tailwindcss/vite';\nimport { defineConfig } from 'vite';\n\nexport default defineConfig({ plugins: [tailwindcss(), sveltekit()] });\n";
+	// `sv create`'s tsconfig for SvelteKit 2.
+	files['tsconfig.json'] = `${JSON.stringify(
+		{
+			extends: './.svelte-kit/tsconfig.json',
+			compilerOptions: {
+				allowJs: true,
+				checkJs: true,
+				esModuleInterop: true,
+				forceConsistentCasingInFileNames: true,
+				resolveJsonModule: true,
+				skipLibCheck: true,
+				sourceMap: true,
+				strict: true,
+				moduleResolution: 'bundler',
+			},
+		},
+		null,
+		'\t',
+	)}\n`;
+} else {
+	files['vite.config.ts'] =
+		"import adapter from '@sveltejs/adapter-static';\nimport { sveltekit } from '@sveltejs/kit/vite';\nimport tailwindcss from '@tailwindcss/vite';\nimport { defineConfig } from 'vite';\n\nexport default defineConfig({ plugins: [tailwindcss(), sveltekit({ adapter: adapter() })] });\n";
+	files['tsconfig.json'] =
+		'{ "extends": "$app/tsconfig", "compilerOptions": { "types": ["$app/types"], "strict": true }, "include": ["src"] }\n';
+}
+for (const [path, content] of Object.entries(files)) {
+	mkdirSync(dirname(join(app, path)), { recursive: true });
+	writeFileSync(join(app, path), content);
+}
+console.log(`install-test: SvelteKit ${kit} app at ${app}`);
+
+// --- add, install, check, build -----------------------------------------------------------------
+
+try {
+	await run('pnpm', ['install', '--no-frozen-lockfile'], app);
+	// SvelteKit 2 writes its `$lib` alias into .svelte-kit/tsconfig.json, which the CLI checks
+	// components.json against.
+	if (kit === '2') await run('pnpm', ['exec', 'svelte-kit', 'sync'], app);
+	const cli = join(ROOT, 'node_modules/.bin/shadcn-svelte');
+	const urls = items.map((item) => `http://${registryHost}/r/${item}.json`);
+	await run(
+		cli,
+		[
+			'add',
+			...urls,
+			'--yes',
+			'--overwrite',
+			'--no-deps-install',
+			'--proxy',
+			`http://127.0.0.1:${proxyPort}`,
+		],
+		app,
+	);
+	await run('pnpm', ['install', '--no-frozen-lockfile'], app);
+	await run('pnpm', ['check'], app);
+	await run('pnpm', ['build'], app);
+	console.log(
+		`\ninstall-test: ${items.join(', ')} installed, checked and built (SvelteKit ${kit})`,
+	);
+} finally {
+	registry.close();
+	proxy.close();
+}

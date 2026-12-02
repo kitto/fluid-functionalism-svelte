@@ -148,7 +148,7 @@
 		},
 		{
 			"name": "type-scale",
-			"type": "registry:item",
+			"type": "registry:theme",
 			"title": "Type Scale",
 			"description": "Six type roles (display, title, subtitle, body, caption, micro), each a font size and a line height, at the default and compact steps of the size ladder. Adds text-<role> utilities and the --fs-* / --lh-* variables components read.",
 			"cssVars": {
@@ -200,7 +200,7 @@
 		},
 		{
 			"name": "typography",
-			"type": "registry:item",
+			"type": "registry:theme",
 			"title": "Typography",
 			"description": "The type scale and prose styles in one install. size-context brings the 6 roles, typeClass(), and the --fs-* / --lh-* tokens; the prose styles set rendered markdown and rich-text editors (Tiptap works as is) in those roles: wrap content in .typeset, and h1 is display in bold, h2 title, h3 to h6 subtitle, paragraphs body in the muted color, figcaption and code caption. Zero specificity inside @layer components, so any utility wins; .not-typeset opts a subtree out; spacing only above elements, so streamed content never reflows. Add .typeset-compact for the compact step.",
 			"registryDependencies": ["size-context"],

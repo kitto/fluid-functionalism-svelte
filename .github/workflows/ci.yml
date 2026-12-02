@@ -85,3 +85,23 @@ jobs:
       - run: pnpm build
       - name: Registry output
         run: ls static/r static/r/base && test -f static/r/utils.json
+
+  install:
+    name: Install into SvelteKit ${{ matrix.kit }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        kit: ['2', '3']
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: node scripts/primitives.mjs
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm registry:build
+      - run: node scripts/install-test.mjs --kit ${{ matrix.kit }}
