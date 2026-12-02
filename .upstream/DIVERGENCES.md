@@ -119,7 +119,7 @@ Every place our public API differs from upstream, and why. One line each, groupe
 
 ## icons-untitledui
 
-- Not ported yet. `@untitledui/icons` is React only and there is no Svelte package; waiting on a decision.
+- Not ported (Matt, 2026-12-02). `@untitledui/icons` is React only, and its LICENSE bans redistributing the icons or building icon libraries from them, so the glyphs can't be vendored. The other four sets cover the icon slots.
 
 ## reveal
 
