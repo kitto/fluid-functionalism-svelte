@@ -425,22 +425,31 @@
 			"sha": "6c7bfa59"
 		},
 		"registry/default/lib/icons-hugeicons.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/default/lib/icons-hugeicons/icons-hugeicons.ts",
+				"registry/default/lib/icons-hugeicons/index.ts"
+			],
 			"item": "icons-hugeicons",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/default/lib/icons-phosphor.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/default/lib/icons-phosphor/icons-phosphor.ts",
+				"registry/default/lib/icons-phosphor/index.ts"
+			],
 			"item": "icons-phosphor",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/default/lib/icons-tabler.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/default/lib/icons-tabler/icons-tabler.ts",
+				"registry/default/lib/icons-tabler/index.ts"
+			],
 			"item": "icons-tabler",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/default/lib/icons-untitledui.tsx": {
 			"svelte": [],

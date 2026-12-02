@@ -71,7 +71,11 @@ rmSync(standardDir, { recursive: true, force: true });
 function pointAtStandard(item) {
 	item.registryDependencies = (item.registryDependencies ?? []).map((dep) => {
 		if (!dep.endsWith('.json')) return dep;
-		const depName = dep.split('/').pop()?.replace(/\.json$/, '') ?? '';
+		const depName =
+			dep
+				.split('/')
+				.pop()
+				?.replace(/\.json$/, '') ?? '';
 		return closure.has(depName) ? dep : `../${dep.replace(/^\.\//, '')}`;
 	});
 }
@@ -81,7 +85,10 @@ if (existsSync(hoverFile)) {
 	const hover = JSON.parse(readFileSync(hoverFile, 'utf8'));
 	hover.name = 'use-fluid-hover';
 	pointAtStandard(hover);
-	writeFileSync(join(standardDir, 'use-fluid-hover.json'), `${JSON.stringify(hover, null, '\t')}\n`);
+	writeFileSync(
+		join(standardDir, 'use-fluid-hover.json'),
+		`${JSON.stringify(hover, null, '\t')}\n`,
+	);
 	rmSync(hoverFile);
 	const indexFile = join(OUT, 'index.json');
 	if (existsSync(indexFile)) {

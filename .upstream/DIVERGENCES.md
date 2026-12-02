@@ -88,6 +88,7 @@ Every place our public API differs from upstream, and why. One line each, groupe
 
 - Svelte-only adapter over the vanilla `motion` engine, standing in for `motion/react`. No upstream file.
 - `presenceList` is the AnimatePresence stand-in for keyed swaps; see PORTING.md, "Motion".
+- `MotionConfig` (`motion/motion-config.svelte`) stands in for motion/react's. Its `reducedMotion` applies page-wide while it is mounted, not to its subtree: the adapter drives the vanilla engine from attachments, which have no React tree to scope to. The innermost mounted one wins. Only `reducedMotion` is taken.
 
 ## ask-user-questions
 
@@ -95,3 +96,31 @@ Every place our public API differs from upstream, and why. One line each, groupe
 - `ShortcutChip` takes no `suppressHydrationWarning`; Svelte has none. A Mac client patches the ⌃ glyph to ⌘ on hydration.
 - `ArrowLeftKey` and `ArrowRightKey` are components of their own (`arrow-left-key.svelte`, `arrow-right-key.svelte`) that read the icon from the icon context, where upstream builds them in a `useMemo`. Internal; not exported.
 - Footer button motion uses the adapter's `layoutPosition` (motion/react `layout="position"`), which animates when the button's parent changes its children or size, not after every render.
+
+## fluid-provider
+
+- `children` is a snippet. Reduced motion follows the OS through `MotionConfig`, page-wide while the provider is mounted (see motion).
+
+## use-keyboard-nav-gate
+
+- `useKeyboardNavGate(() => open)` takes a getter. `keyboardNavRef` is a plain `{ current }` object.
+
+## use-fluid-hover-standard
+
+- The same signatures as use-fluid-hover above (getters in, a live object out, lowercase handlers), so a component imports either from the installed path. `handlers.onclick` is present and does nothing, as upstream's standard hook takes no click.
+- The standard highlight calls `onFrame` once per position, where the fluid one doesn't call it yet.
+
+## icons-tabler, icons-phosphor, icons-hugeicons
+
+- The glyphs come from each library's Svelte 5 package: `@tabler/icons-svelte-runes`, `phosphor-svelte` (its `…Icon` names) and `@hugeicons/svelte`. HugeIcons' Play and Pause slots come from `@lucide/svelte`.
+- Tabler and Phosphor glyphs are imported one module each (`@tabler/icons-svelte-runes/icons/x`, `phosphor-svelte/lib/XIcon`): their barrels compile every glyph, which took a test run from 6 to 87 seconds.
+- An adapter is a component function that calls the glyph's component with mapped props through getters, where upstream's is a React function component.
+- `phosphor-svelte` declares a peer dependency on Vite 5 or later.
+
+## icons-untitledui
+
+- Not ported yet. `@untitledui/icons` is React only and there is no Svelte package; waiting on a decision.
+
+## reveal
+
+- `skeleton` stays a bare registry dependency, as upstream, and resolves to shadcn-svelte's Skeleton.

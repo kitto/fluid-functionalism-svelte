@@ -48,9 +48,11 @@ describe('r/standard/ output', () => {
 		for (const slug of closure) {
 			expect(existsSync(join(OUT, 'standard', `${slug}.json`)), `standard/${slug}.json`).toBe(true);
 			if (flavored.has(slug)) {
-				expect(existsSync(join(OUT, 'standard', 'base', `${slug}.json`)), `standard/base/${slug}.json`).toBe(
-					true,
-				);
+				// oxlint-disable-next-line vitest/no-conditional-expect -- as upstream
+				expect(
+					existsSync(join(OUT, 'standard', 'base', `${slug}.json`)),
+					`standard/base/${slug}.json`,
+				).toBe(true);
 			}
 		}
 	});
@@ -66,8 +68,12 @@ describe('r/standard/ output', () => {
 			for (const dep of read(rel).registryDependencies ?? []) {
 				if (!dep.endsWith('.json')) continue;
 				const target = posix.normalize(posix.join(posix.dirname(rel), dep));
-				const name = target.split('/').pop()!.replace(/\.json$/, '');
+				const name = target
+					.split('/')
+					.pop()!
+					.replace(/\.json$/, '');
 				expect(existsSync(join(OUT, target)), `${rel} → ${dep}`).toBe(true);
+				// oxlint-disable-next-line vitest/no-conditional-expect -- as upstream
 				if (closure.has(name)) expect(target.startsWith('standard/'), `${rel} → ${dep}`).toBe(true);
 			}
 		}
@@ -102,7 +108,10 @@ describe('r/standard/ output', () => {
 				}
 			}
 		}
-		const hook = readFileSync(join(ROOT, 'registry/standard/hooks/use-fluid-hover.svelte.ts'), 'utf-8');
+		const hook = readFileSync(
+			join(ROOT, 'registry/standard/hooks/use-fluid-hover.svelte.ts'),
+			'utf-8',
+		);
 		const highlightIndex = readFileSync(
 			join(ROOT, 'registry/standard/fluid-hover-highlight/index.ts'),
 			'utf-8',

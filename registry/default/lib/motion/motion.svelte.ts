@@ -43,7 +43,9 @@ let configStack: { readonly reducedMotion: ReducedMotionConfig }[] = [];
 export type ReducedMotionConfig = 'user' | 'always' | 'never';
 
 /** Registers a MotionConfig setting while its component is mounted. Returns the cleanup. */
-export function pushMotionConfig(config: { readonly reducedMotion: ReducedMotionConfig }): () => void {
+export function pushMotionConfig(config: {
+	readonly reducedMotion: ReducedMotionConfig;
+}): () => void {
 	configStack = [...configStack, config];
 	return () => {
 		configStack = configStack.filter((entry) => entry !== config);

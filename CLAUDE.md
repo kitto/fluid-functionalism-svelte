@@ -39,7 +39,11 @@ primitives instead of cloning the pinned ref. In this cloud container set
 - `registry.json`: upstream's items, same names, written by `scripts/upstream/registry.py`. Only the Base UI flavor is ported, under upstream's
   `-base` names; Radix-only items are absent.
 - `src/lib`: generated import shims, so the site and tests import a registry file by its installed
-  path (`#lib/utils.js`). `scripts/shims.mjs` writes them; never edit by hand.
+  path (`#lib/utils.js`). `scripts/shims.mjs` writes them; never edit by hand. Beside them, as in
+  upstream's `lib/`, site code ported from upstream (`reveal/presets.ts`, `typeset/generate.ts`).
+- `scripts/generate-type-scale.mjs`, `scripts/generate-reveal.mjs`: upstream's generators for the
+  marked blocks in `src/app.css`, `type-scale.ts` and `utils.ts`. Run them after editing their
+  sources; `--check` is what the tests run.
 - `src/routes`: the docs site. Ours; never synced.
 - `tests/`: upstream's component tests, ported. First line names the source file and sha.
 - `.upstream/map.json`: upstream path to Svelte path(s), sha and status.

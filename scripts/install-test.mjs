@@ -2,6 +2,7 @@
 // then type-checks and builds.
 //
 //   pnpm registry:build && node scripts/install-test.mjs [--kit 2|3] [item ...]
+//   node scripts/install-test.mjs standard/ask-user-questions    one item on standard hover
 //
 // Items default to every item in registry.json, by their served names (`button`, not
 // `button-base`). `--kit 3` (default) is an app on this repo's toolchain with `#lib`
@@ -24,11 +25,13 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const kitFlag = args.indexOf('--kit');
 const kit = kitFlag === -1 ? '3' : args.splice(kitFlag, 2)[1];
+// Standard hover installs at fluid hover's paths, so it goes in an app of its own: pass
+// `standard/<item>` (served under r/standard/) to install an item on the standard hover chain.
 const items = args.length
 	? args
-	: JSON.parse(readFileSync(join(ROOT, 'registry.json'), 'utf8')).items.map((item) =>
-			item.name.replace(/-base$/, ''),
-		);
+	: JSON.parse(readFileSync(join(ROOT, 'registry.json'), 'utf8'))
+			.items.filter((item) => !item.name.endsWith('-standard'))
+			.map((item) => item.name.replace(/-base$/, ''));
 const STYLE = 'nova';
 
 if (!existsSync(join(ROOT, 'static/r/index.json')))
@@ -56,15 +59,41 @@ async function run(cmd, cmdArgs, cwd) {
 const served = mkdtempSync(join(tmpdir(), 'ff-registry-'));
 cpSync(join(ROOT, 'static/r'), join(served, 'r'), { recursive: true });
 mkdirSync(join(served, 'r/styles', STYLE), { recursive: true });
-writeFileSync(join(served, 'r/styles', STYLE, 'index.json'), '[]\n');
-
 const registry = http.createServer((req, res) => {
 	const path = join(served, decodeURIComponent(new URL(req.url, 'http://x').pathname));
-	if (!path.startsWith(served) || !existsSync(path)) return res.writeHead(404).end();
+	if (!path.startsWith(served) || !existsSync(path)) {
+		console.error(`install-test: 404 ${req.url}`);
+		return res.writeHead(404).end();
+	}
 	res.writeHead(200, { 'content-type': 'application/json' }).end(readFileSync(path));
 });
 const registryPort = await listen(registry);
 const registryHost = `127.0.0.1:${registryPort}`;
+
+// Upstream's reveal and data-table name shadcn's own `skeleton`, a bare name the CLI looks up in
+// the style index. Offline, shadcn-svelte's copy in tests/fixtures stands in for it.
+const SHADCN = join(ROOT, 'tests/fixtures/shadcn-svelte');
+const skeleton = {
+	name: 'skeleton',
+	type: 'registry:ui',
+	// shadcn-svelte's names its own `utils`; ours is the same file, served beside it.
+	registryDependencies: [`http://${registryHost}/r/utils.json`],
+	files: ['skeleton.svelte', 'index.ts'].map((file) => ({
+		type: 'registry:ui',
+		target: `skeleton/${file}`,
+		// As shadcn-svelte's registry build serves it: `$lib/utils.js` becomes the placeholder the CLI
+		// swaps for the app's utils alias.
+		content: readFileSync(join(SHADCN, 'skeleton', `${file}.txt`), 'utf8').replaceAll(
+			'$lib/utils.js',
+			'$UTILS$.js',
+		),
+	})),
+};
+writeFileSync(
+	join(served, 'r/styles', STYLE, 'index.json'),
+	`${JSON.stringify([{ name: 'skeleton', type: 'registry:ui', relativeUrl: 'skeleton.json', registryDependencies: skeleton.registryDependencies, files: skeleton.files.map(({ target, type }) => ({ target, type })) }])}\n`,
+);
+writeFileSync(join(served, 'r/styles', STYLE, 'skeleton.json'), `${JSON.stringify(skeleton)}\n`);
 
 const proxy = http.createServer((req, res) => {
 	const url = new URL(req.url);
@@ -141,7 +170,7 @@ const page = {
 		`<D.Dialog>\n\t<D.DialogTrigger>Open</D.DialogTrigger>\n\t<D.DialogContent>\n\t\t<D.DialogHeader>\n\t\t\t<D.DialogTitle>Title</D.DialogTitle>\n\t\t\t<D.DialogDescription>Body</D.DialogDescription>\n\t\t</D.DialogHeader>\n\t\t<D.DialogFooter><D.DialogClose>Close</D.DialogClose></D.DialogFooter>\n\t</D.DialogContent>\n</D.Dialog>`,
 	],
 };
-const used = items.filter((item) => page[item]);
+const used = items.map((item) => item.replace(/^standard\//, '')).filter((item) => page[item]);
 files['src/routes/+page.svelte'] =
 	`<script lang="ts">\n${used.map((item) => `\t${page[item][0]}`).join('\n')}\n</script>\n\n` +
 	`${used.map((item) => page[item][1]).join('\n')}\n`;
