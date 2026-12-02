@@ -79,7 +79,9 @@ for it in items:
         for imp in re.findall(r"from '#lib/([^']+)'",src):
             owner=provides.get(imp)
             if owner is None: raise SystemExit(f"{f['path']}: no item provides #lib/{imp}")
-            if owner!=it['name'] and owner not in deps: deps.append(owner)
+            # Upstream names the flavor-neutral item (`button`); ours is `button-base`, served as `button`.
+            same=owner in deps or (owner.endswith('-base') and owner[:-5] in deps)
+            if owner!=it['name'] and not same: deps.append(owner)
     it['registryDependencies']=deps
 reg={'$schema':'https://shadcn-svelte.com/schema/registry.json','name':'fluid-functionalism-svelte','homepage':'https://github.com/kitto/fluid-functionalism-svelte',
      'aliases':{'lib':'#lib','utils':'#lib/utils','ui':'#lib/components/ui','hooks':'#lib/hooks','components':'#lib/components'},

@@ -42,10 +42,22 @@
 			"sha": null
 		},
 		"registry/base/dialog.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/base/dialog/dialog-close.svelte",
+				"registry/base/dialog/dialog-content.svelte",
+				"registry/base/dialog/dialog-description.svelte",
+				"registry/base/dialog/dialog-footer.svelte",
+				"registry/base/dialog/dialog-header.svelte",
+				"registry/base/dialog/dialog-title.svelte",
+				"registry/base/dialog/dialog-trigger.svelte",
+				"registry/base/dialog/dialog.svelte",
+				"registry/base/dialog/dialog.ts",
+				"registry/base/dialog/index.ts",
+				"registry/base/dialog/use-popup-exit.svelte.ts"
+			],
 			"item": "dialog-base",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "1f716642"
 		},
 		"registry/base/dropdown.tsx": {
 			"svelte": [],

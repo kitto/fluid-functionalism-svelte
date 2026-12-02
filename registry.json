@@ -914,6 +914,86 @@
 			},
 			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/button. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#button.",
 			"categories": ["components"]
+		},
+		{
+			"name": "dialog-base",
+			"type": "registry:ui",
+			"title": "Dialog (Base UI)",
+			"description": "Animated modal dialog with spring-based scale and opacity transitions in three widths (sm, lg, and an xl canvas for composed layouts such as a sidebar), plus a container prop to scope it to a region. Base UI flavor.",
+			"dependencies": ["motion", "@kitto/base-ui-svelte", "@lucide/svelte"],
+			"registryDependencies": [
+				"utils",
+				"springs",
+				"omit",
+				"shape-context",
+				"surface-context",
+				"surface-classes",
+				"icon-context",
+				"button",
+				"size-context",
+				"type-scale",
+				"motion",
+				"font-weight"
+			],
+			"files": [
+				{
+					"path": "registry/base/dialog/dialog-close.svelte",
+					"type": "registry:ui",
+					"target": "dialog/dialog-close.svelte"
+				},
+				{
+					"path": "registry/base/dialog/dialog-content.svelte",
+					"type": "registry:ui",
+					"target": "dialog/dialog-content.svelte"
+				},
+				{
+					"path": "registry/base/dialog/dialog-description.svelte",
+					"type": "registry:ui",
+					"target": "dialog/dialog-description.svelte"
+				},
+				{
+					"path": "registry/base/dialog/dialog-footer.svelte",
+					"type": "registry:ui",
+					"target": "dialog/dialog-footer.svelte"
+				},
+				{
+					"path": "registry/base/dialog/dialog-header.svelte",
+					"type": "registry:ui",
+					"target": "dialog/dialog-header.svelte"
+				},
+				{
+					"path": "registry/base/dialog/dialog-title.svelte",
+					"type": "registry:ui",
+					"target": "dialog/dialog-title.svelte"
+				},
+				{
+					"path": "registry/base/dialog/dialog-trigger.svelte",
+					"type": "registry:ui",
+					"target": "dialog/dialog-trigger.svelte"
+				},
+				{
+					"path": "registry/base/dialog/dialog.svelte",
+					"type": "registry:ui",
+					"target": "dialog/dialog.svelte"
+				},
+				{
+					"path": "registry/base/dialog/dialog.ts",
+					"type": "registry:ui",
+					"target": "dialog/dialog.ts"
+				},
+				{
+					"path": "registry/base/dialog/index.ts",
+					"type": "registry:ui",
+					"target": "dialog/index.ts"
+				},
+				{
+					"path": "registry/base/dialog/use-popup-exit.svelte.ts",
+					"type": "registry:ui",
+					"target": "dialog/use-popup-exit.svelte.ts"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/dialog. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#dialog.",
+			"categories": ["components"]
 		}
 	]
 }

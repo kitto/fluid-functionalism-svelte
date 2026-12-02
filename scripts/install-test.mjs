@@ -128,6 +128,10 @@ const page = {
 		`import { Button } from '${alias}/components/ui/button/index.js';`,
 		`<Button shortcut="⌘↵">Save</Button>\n<Button render="a" href="#top" variant="secondary">Docs</Button>\n<Button loading>Saving</Button>`,
 	],
+	dialog: [
+		`import * as D from '${alias}/components/ui/dialog/index.js';`,
+		`<D.Dialog>\n\t<D.DialogTrigger>Open</D.DialogTrigger>\n\t<D.DialogContent>\n\t\t<D.DialogHeader>\n\t\t\t<D.DialogTitle>Title</D.DialogTitle>\n\t\t\t<D.DialogDescription>Body</D.DialogDescription>\n\t\t</D.DialogHeader>\n\t\t<D.DialogFooter><D.DialogClose>Close</D.DialogClose></D.DialogFooter>\n\t</D.DialogContent>\n</D.Dialog>`,
+	],
 };
 const used = items.filter((item) => page[item]);
 files['src/routes/+page.svelte'] =
