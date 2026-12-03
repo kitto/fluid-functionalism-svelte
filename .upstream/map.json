@@ -119,10 +119,14 @@
 			"sha": null
 		},
 		"registry/base/switch.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/base/switch/index.ts",
+				"registry/base/switch/switch.svelte",
+				"registry/base/switch/switch.ts"
+			],
 			"item": "switch-base",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/base/tabs.tsx": {
 			"svelte": [

@@ -96,7 +96,13 @@ const EDGE_OPACITY = 0.3;
 const START_SLACK_MS = 250;
 const TOL = { o: 0.06, x: 3, y: 3, w: 3, h: 3, bg: 16 };
 
-const PAGES = ['/docs/button', '/docs/dialog', '/docs/dropdown', '/docs/ask-user-questions'];
+const PAGES = [
+	'/docs/button',
+	'/docs/dialog',
+	'/docs/dropdown',
+	'/docs/ask-user-questions',
+	'/docs/switch',
+];
 
 // Upstream's sections this site leaves out for now, as "<path> <heading>".
 const PENDING = [
@@ -413,6 +419,17 @@ const TRACES = [
 					(group) =>
 						document.getElementById(group.getAttribute('aria-labelledby') ?? '')?.textContent ?? '',
 				),
+	},
+	{
+		name: 'switch: thumb slides when toggled',
+		path: '/docs/switch',
+		section: 'Basic',
+		selector: '[role="switch"], [role="switch"] > span',
+		bg: true,
+		on: 'pointerdown',
+		ms: 700,
+		before: settle,
+		act: (st) => st.getByRole('switch').click(),
 	},
 ];
 
