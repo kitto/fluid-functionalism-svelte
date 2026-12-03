@@ -35,6 +35,18 @@ describe.skipIf(isJSDOM)('motion adapter', () => {
 		expect(screen.getByTestId('box').style.transform).toBe('rotateX(45deg)');
 	});
 
+	it('calls `onAnimationComplete` only for animations that finish, not ones it interrupts', async () => {
+		const onAnimationComplete = vi.fn();
+		const { rerender } = render(MotionBox, { x: 0, onAnimationComplete });
+		await wait(300);
+		const settled = onAnimationComplete.mock.calls.length;
+		await rerender({ x: 40, onAnimationComplete });
+		await wait(20);
+		await rerender({ x: 80, onAnimationComplete });
+		await wait(300);
+		expect(onAnimationComplete.mock.calls.length - settled).toBe(1);
+	});
+
 	it('keeps the element mounted through `exit`, then removes it', async () => {
 		const { rerender } = render(MotionBox, { show: true });
 		await wait(300);
