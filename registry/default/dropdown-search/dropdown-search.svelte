@@ -125,7 +125,7 @@
 		if (current.clearOnClose && current.value !== '') {
 			current.onValueChange('');
 		}
-		if (!autoFocus) return;
+		if (!current.autoFocus) return;
 		let inner: number | undefined;
 		const outer = requestAnimationFrame(() => {
 			inner = requestAnimationFrame(() => inputRef?.focus());
