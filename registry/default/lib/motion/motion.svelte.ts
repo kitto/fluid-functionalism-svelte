@@ -14,7 +14,15 @@
 //   <MotionConfig reducedMotion="user"> → <MotionConfig reducedMotion="user"> (motion-config.svelte)
 //
 // The same engine and the same spring tokens as upstream, so the curves match.
-import { animate, type AnimationOptions, type DOMKeyframesDefinition } from 'motion';
+import {
+	animate,
+	buildTransform,
+	getValueAsType,
+	numberValueTypes,
+	transformProps,
+	type AnimationOptions,
+	type DOMKeyframesDefinition,
+} from 'motion';
 import { untrack } from 'svelte';
 import type { Attachment } from 'svelte/attachments';
 import { prefersReducedMotion } from 'svelte/motion';
@@ -66,7 +74,7 @@ function withoutTransforms(values: DOMKeyframesDefinition) {
 	const rest: Record<string, unknown> = {};
 	const transforms: Record<string, unknown> = {};
 	for (const [key, value] of Object.entries(values)) {
-		if ((TRANSFORMS as readonly string[]).includes(key)) {
+		if (transformProps.has(key)) {
 			transforms[key] = Array.isArray(value) ? value[value.length - 1] : value;
 		} else {
 			rest[key] = value;
@@ -139,53 +147,6 @@ export function motion(props: () => MotionProps): Attachment<HTMLElement | SVGEl
 	};
 }
 
-// motion's transform keys, in the order it composes them (motion-dom `transformPropOrder`).
-const TRANSFORMS = [
-	'transformPerspective',
-	'x',
-	'y',
-	'z',
-	'translateX',
-	'translateY',
-	'translateZ',
-	'scale',
-	'scaleX',
-	'scaleY',
-	'rotate',
-	'rotateX',
-	'rotateY',
-	'rotateZ',
-	'skew',
-	'skewX',
-	'skewY',
-] as const;
-const TRANSFORM_FUNCTIONS: Record<string, string> = {
-	transformPerspective: 'perspective',
-	x: 'translateX',
-	y: 'translateY',
-	z: 'translateZ',
-};
-
-function transformUnit(key: string) {
-	if (key.startsWith('rotate') || key.startsWith('skew')) return 'deg';
-	return key.startsWith('scale') ? '' : 'px';
-}
-// Numbers on these stay unitless; motion adds `px` to a number on any other property.
-const UNITLESS = new Set([
-	'opacity',
-	'zIndex',
-	'fontWeight',
-	'lineHeight',
-	'flex',
-	'flexGrow',
-	'flexShrink',
-	'order',
-	'fillOpacity',
-	'strokeOpacity',
-	'stopOpacity',
-	'pathLength',
-]);
-
 function cssName(key: string) {
 	return key.startsWith('--') ? key : key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
 }
@@ -199,29 +160,19 @@ function applyInstant(
 	keyframe: 'first' | 'last' = 'first',
 ) {
 	const style = node.style;
-	const transform: [number, string][] = [];
+	const transform: Record<string, string | number> = {};
 	for (const [key, raw] of Object.entries(values)) {
 		const value = Array.isArray(raw) ? (keyframe === 'last' ? raw.at(-1) : raw[0]) : raw;
-		if (value === undefined || value === null) continue;
-		const order = (TRANSFORMS as readonly string[]).indexOf(key);
-		if (order !== -1) {
-			const fn = TRANSFORM_FUNCTIONS[key] ?? key;
-			const text = typeof value === 'number' ? `${value}${transformUnit(key)}` : String(value);
-			transform.push([order, `${fn}(${text})`]);
-		} else if (key === 'opacity') {
-			style.opacity = String(value);
-		} else if (typeof value === 'number' && !key.startsWith('--') && !UNITLESS.has(key)) {
-			style.setProperty(cssName(key), `${value}px`);
-		} else if (typeof value === 'string' || typeof value === 'number') {
-			style.setProperty(cssName(key), String(value));
+		if (typeof value !== 'string' && typeof value !== 'number') continue;
+		if (transformProps.has(key)) {
+			transform[key] = value;
+		} else {
+			// Motion's own value types: `px` on lengths, `deg` on angles, nothing on the rest.
+			style.setProperty(cssName(key), String(getValueAsType(value, numberValueTypes[key])));
 		}
 	}
-	if (transform.length) {
-		style.transform = transform
-			.sort((a, b) => a[0] - b[0])
-			.map(([, fn]) => fn)
-			.join(' ');
-	}
+	// Motion's own serializer, so every transform it supports comes out in its order and units.
+	if (Object.keys(transform).length) style.transform = buildTransform(transform, {});
 }
 
 export interface PresenceProps {
@@ -255,7 +206,7 @@ export function presence(
 	const hadStyle = node.hasAttribute('style');
 	const touched = new Set<string>(pop ? ['position', 'top', 'left', 'width', 'height'] : []);
 	for (const key of Object.keys(values)) {
-		touched.add((TRANSFORMS as readonly string[]).includes(key) ? 'transform' : cssName(key));
+		touched.add(transformProps.has(key) ? 'transform' : cssName(key));
 	}
 	const saved = Array.from(
 		touched,
