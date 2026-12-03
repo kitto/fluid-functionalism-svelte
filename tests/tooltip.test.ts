@@ -1,0 +1,63 @@
+// Ours: upstream's tooltip tests check its sources (tooltip-group-sides, tooltip-shortcut). These
+// pin the behavior of registry/base/tooltip.tsx: the bubble's enter and held exit, the shortcut
+// row, forceOpen, and a TooltipGroup handing one bubble from trigger to trigger.
+import { render, screen, waitFor } from '@testing-library/svelte';
+import { userEvent } from '@testing-library/user-event';
+import { describe, expect, it } from 'vitest';
+import TooltipDemo from './fixtures/tooltip/TooltipDemo.svelte';
+
+const isJSDOM = /jsdom/.test(navigator.userAgent);
+
+describe.skipIf(isJSDOM)('Tooltip', () => {
+	it('opens on hover with its label in the bubble', async () => {
+		render(TooltipDemo);
+		await userEvent.hover(screen.getByRole('button', { name: 'S' }));
+		const bubble = await screen.findByText('Save');
+		expect(bubble.className).toContain('bg-foreground');
+		expect(bubble.className).toContain('[text-box:trim-both_cap_alphabetic]');
+	});
+
+	it('keeps the popup through its exit, then unmounts it', async () => {
+		render(TooltipDemo);
+		const trigger = screen.getByRole('button', { name: 'S' });
+		await userEvent.hover(trigger);
+		await screen.findByText('Save');
+		await userEvent.unhover(trigger);
+		// Held while the exit spring runs.
+		expect(screen.queryByText('Save')).not.toBeNull();
+		await waitFor(() => expect(screen.queryByText('Save')).toBeNull(), { timeout: 2000 });
+	});
+
+	it('draws the shortcut as key caps after a trimmed label', async () => {
+		render(TooltipDemo, { shortcut: '⌘S' });
+		await userEvent.hover(screen.getByRole('button', { name: 'S' }));
+		const label = await screen.findByText('Save');
+		expect(label.className).toBe('[text-box:trim-both_cap_alphabetic]');
+		const row = label.parentElement!;
+		expect(row.className).toBe('flex items-center gap-2');
+		expect(row.querySelectorAll('kbd')).toHaveLength(2);
+	});
+
+	it('shows while forceOpen is true and hides when it turns false', async () => {
+		const view = render(TooltipDemo, { forceOpen: true });
+		expect(await screen.findByText('Save')).toBeTruthy();
+		await view.rerender({ forceOpen: false });
+		await waitFor(() => expect(screen.queryByText('Save')).toBeNull(), { timeout: 2000 });
+	});
+
+	it('hands one bubble from trigger to trigger in a group', async () => {
+		render(TooltipDemo, { group: true });
+		await userEvent.hover(screen.getByRole('button', { name: 'B' }));
+		await screen.findByText('Bold');
+		await userEvent.hover(screen.getByRole('button', { name: 'I' }));
+		await screen.findByText('Italic');
+		// The first bubble is released at once, not faded.
+		await waitFor(() => expect(screen.queryByText('Bold')).toBeNull(), { timeout: 1000 });
+		// Grouped bubbles let the pointer through to the next trigger.
+		const positioner = screen.getByText('Italic').closest('[data-side]')!.parentElement!;
+		expect(
+			positioner.className.includes('pointer-events-none') ||
+				screen.getByText('Italic').closest('.pointer-events-none') !== null,
+		).toBe(true);
+	});
+});

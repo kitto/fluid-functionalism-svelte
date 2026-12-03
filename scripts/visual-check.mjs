@@ -92,6 +92,7 @@ const PAGES = [
 	'/docs/dropdown',
 	'/docs/ask-user-questions',
 	'/docs/switch',
+	'/docs/tooltip',
 ];
 
 // Upstream's sections this site leaves out for now, as "<path> <heading>".
@@ -252,6 +253,10 @@ const settle = async (st) => {
 	await page.waitForTimeout(400);
 };
 
+// A tooltip's bubble. Radix draws the content a second time, clipped, for screen readers;
+// that copy is left out.
+const BUBBLE = '.bg-foreground:not([style*="clip"] *)';
+
 /**
  * A scripted interaction. `before` sets the scene, the sampler arms, then `act` runs; the
  * clock starts at the first `on` event.
@@ -393,6 +398,32 @@ const TRACES = [
 		ms: 700,
 		before: settle,
 		act: (st) => st.getByRole('switch').click(),
+	},
+	{
+		name: 'tooltip: opens on hover',
+		path: '/docs/tooltip',
+		section: 'Basic',
+		selector: BUBBLE,
+		portaled: true,
+		on: 'pointermove',
+		ms: 700,
+		before: settle,
+		act: (st) => moveTo(st.getByRole('button')),
+	},
+	{
+		name: 'tooltip: group bubble glides to the next trigger',
+		path: '/docs/tooltip',
+		section: 'Group',
+		selector: BUBBLE,
+		portaled: true,
+		on: 'pointermove',
+		ms: 700,
+		before: async (st) => {
+			await settle(st);
+			await moveTo(st.getByRole('button').nth(0));
+			await page.waitForTimeout(900);
+		},
+		act: (st) => moveTo(st.getByRole('button').nth(2)),
 	},
 ];
 

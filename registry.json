@@ -1852,6 +1852,73 @@
 			],
 			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/switch. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#switch.",
 			"categories": ["components"]
+		},
+		{
+			"name": "tooltip-base",
+			"type": "registry:ui",
+			"title": "Tooltip (Base UI)",
+			"description": "Floating tooltip with spring-based animations, configurable placement, and rich content support. Base UI flavor.",
+			"dependencies": ["motion", "@mattpilott/base-ui-svelte"],
+			"registryDependencies": [
+				"utils",
+				"springs",
+				"omit",
+				"font-weight",
+				"shape-context",
+				"type-scale",
+				"tokens",
+				"key-cap",
+				"motion"
+			],
+			"files": [
+				{
+					"path": "registry/base/tooltip/group-bubble.svelte",
+					"type": "registry:ui",
+					"target": "tooltip/group-bubble.svelte"
+				},
+				{
+					"path": "registry/base/tooltip/index.ts",
+					"type": "registry:ui",
+					"target": "tooltip/index.ts"
+				},
+				{
+					"path": "registry/base/tooltip/tooltip-group.svelte",
+					"type": "registry:ui",
+					"target": "tooltip/tooltip-group.svelte"
+				},
+				{
+					"path": "registry/base/tooltip/tooltip-portal-container.svelte",
+					"type": "registry:ui",
+					"target": "tooltip/tooltip-portal-container.svelte"
+				},
+				{
+					"path": "registry/base/tooltip/tooltip-provider.svelte",
+					"type": "registry:ui",
+					"target": "tooltip/tooltip-provider.svelte"
+				},
+				{
+					"path": "registry/base/tooltip/tooltip-shortcut.svelte",
+					"type": "registry:ui",
+					"target": "tooltip/tooltip-shortcut.svelte"
+				},
+				{
+					"path": "registry/base/tooltip/tooltip.svelte",
+					"type": "registry:ui",
+					"target": "tooltip/tooltip.svelte"
+				},
+				{
+					"path": "registry/base/tooltip/tooltip.svelte.ts",
+					"type": "registry:ui",
+					"target": "tooltip/tooltip.svelte.ts"
+				},
+				{
+					"path": "registry/base/tooltip/use-popup-exit.svelte.ts",
+					"type": "registry:ui",
+					"target": "tooltip/use-popup-exit.svelte.ts"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/tooltip. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#tooltip.",
+			"categories": ["components"]
 		}
 	]
 }
