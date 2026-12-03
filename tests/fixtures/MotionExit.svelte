@@ -5,7 +5,8 @@
 		show = true,
 		onExitComplete,
 		pop = false,
-	}: { show?: boolean; onExitComplete?: () => void; pop?: boolean } = $props();
+		color = 'blue',
+	}: { show?: boolean; onExitComplete?: () => void; pop?: boolean; color?: string } = $props();
 </script>
 
 <!-- The motion props read no component props, so nothing re-runs the attachment when the branch
@@ -13,6 +14,7 @@
 {#if show}
 	<div
 		data-testid="box"
+		style:color
 		{@attach motion(() => ({
 			initial: { opacity: 0 },
 			animate: { opacity: 1 },
