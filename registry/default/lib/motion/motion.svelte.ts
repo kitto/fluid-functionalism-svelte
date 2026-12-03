@@ -126,11 +126,45 @@ export function presence(
 ): TransitionConfig {
 	const { values, transition: exitTransition } = split(exit, transition);
 	const options = exitTransition ?? {};
-	const controls = animate(node, values, options);
-	if (onExitComplete) void controls.then(onExitComplete);
 	const delay = typeof options.delay === 'number' ? options.delay : 0;
 	const seconds = (options.duration ?? 0.3) + delay;
-	return { duration: Math.round(seconds * 1000) };
+	// The exit follows Svelte's progress instead of running on its own: Svelte runs an outro from
+	// t = 1 to t = 0, and when the branch comes back before the end it stops ticking and sets
+	// t = 1 again. A free-running exit would carry on to its end there, leaving the element hidden
+	// and calling `onExitComplete` for an element that stayed.
+	const style = node.getAttribute('style');
+	const controls = animate(node, values, options);
+	controls.pause();
+	let settled = false;
+	let pending: number | undefined;
+	const restore = () => {
+		settled = true;
+		controls.cancel();
+		if (style === null) node.removeAttribute('style');
+		else node.setAttribute('style', style);
+	};
+	return {
+		duration: Math.round(seconds * 1000),
+		tick(t) {
+			if (pending !== undefined) {
+				cancelAnimationFrame(pending);
+				pending = undefined;
+			}
+			if (settled) return;
+			controls.time = (1 - t) * seconds;
+			if (t === 0) {
+				settled = true;
+				controls.stop();
+				onExitComplete?.();
+			} else if (t === 1) {
+				// t = 1 is also the outro's first frame. Only a reversed outro is followed by no
+				// further tick, so wait two frames before putting the element back.
+				pending = requestAnimationFrame(() => {
+					pending = requestAnimationFrame(restore);
+				});
+			}
+		},
+	};
 }
 
 /** `useReducedMotion` from motion/react, as a getter over Svelte's own media query. */
