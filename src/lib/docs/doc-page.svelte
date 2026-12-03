@@ -22,7 +22,7 @@
 		slug?: string;
 		/** Registry slug used for the auto-injected Installation snippet. Defaults to
 		 *  the page's `systemList` entry, then to `slug`. */
-		installSlug?: string;
+		installSlug?: string | readonly string[];
 		/** Set to false to skip the auto-injected Installation block (when the page provides its own). */
 		showInstall?: boolean;
 		/** Replaces the note under the install command. Defaults to the page's `systemList` entry. */
