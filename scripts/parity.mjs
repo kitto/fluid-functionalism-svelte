@@ -66,6 +66,31 @@ function isClassContext(ancestors) {
 	return false;
 }
 
+/**
+ * Whether a string sits in a cva config's `defaultVariants`, or is a `compoundVariants` entry's
+ * selector value rather than its `class`/`className`.
+ * @param {ts.Node[]} ancestors
+ */
+function isVariantSelector(ancestors) {
+	const parent = ancestors[ancestors.length - 1];
+	for (let i = ancestors.length - 1; i >= 0; i--) {
+		const node = ancestors[i];
+		if (ts.isCallExpression(node)) return false;
+		if (ts.isPropertyAssignment(node) && ts.isIdentifier(node.name)) {
+			if (node.name.text === 'defaultVariants') return true;
+			if (node.name.text === 'compoundVariants') {
+				return !(
+					parent &&
+					ts.isPropertyAssignment(parent) &&
+					ts.isIdentifier(parent.name) &&
+					(parent.name.text === 'class' || parent.name.text === 'className')
+				);
+			}
+		}
+	}
+	return false;
+}
+
 // A token such as `h-9`, `hover:bg-surface-1`, `[&_svg]:size-4` or `-mt-px`.
 const UTILITY = /^!?-?(?:[a-z0-9@*&[\]_.:/()%#,'"=>~+-]+)$/;
 
@@ -183,8 +208,12 @@ export function readUpstream(source, fileName = 'upstream.tsx') {
 				text.trim() !== '' &&
 				(isClassContext(ancestors) || isTailwindValue(text, node, ancestors))
 			) {
-				// Object keys and variant names are not class strings.
-				if (!(parent && ts.isPropertyAssignment(parent) && parent.name === node)) {
+				// Object keys and variant names are not class strings, nor are cva's variant
+				// selectors (`defaultVariants`, and a `compoundVariants` entry's keys but `class`).
+				if (
+					!(parent && ts.isPropertyAssignment(parent) && parent.name === node) &&
+					!isVariantSelector(ancestors)
+				) {
 					classes.set(text, (classes.get(text) ?? 0) + 1);
 				}
 			}
@@ -340,6 +369,27 @@ function exportedNames(text) {
 }
 
 /**
+ * Whether `fn` is exported: `export function f()`, or `export const f = () => {}` (also wrapped,
+ * as in `export const f = wrap(() => {})`). A private helper's defaults are not the port's API,
+ * as upstream's side counts only exported components and hooks.
+ * @param {ts.SignatureDeclaration} fn
+ * @param {ts.Node[]} ancestors the nodes above `fn`, nearest last
+ */
+function isExportedFunction(fn, ancestors) {
+	const exported = (/** @type {ts.Node} */ node) =>
+		ts.canHaveModifiers(node) &&
+		(ts.getModifiers(node) ?? []).some((m) => m.kind === ts.SyntaxKind.ExportKeyword);
+	if (ts.isFunctionDeclaration(fn)) return exported(fn);
+	for (let i = ancestors.length - 1; i >= 0; i--) {
+		const node = ancestors[i];
+		if (ts.isVariableStatement(node)) return exported(node);
+		if (ts.isExportAssignment(node)) return true;
+		if (ts.isBlock(node) || ts.isSourceFile(node) || ts.isClassLike(node)) return false;
+	}
+	return false;
+}
+
+/**
  * The `name=value` defaults the Svelte sources give in a `$props()` destructuring or a
  * destructured first parameter, counted the way `readUpstream` counts upstream's. A body's
  * assignments, locals and comments are not prop defaults.
@@ -373,7 +423,14 @@ function portDefaults(sources) {
 					pattern = node.name;
 				} else if (ts.isParameter(node) && ts.isObjectBindingPattern(node.name)) {
 					const fn = ancestors[ancestors.length - 1];
-					if (fn && ts.isFunctionLike(fn) && fn.parameters[0] === node) pattern = node.name;
+					if (
+						fn &&
+						ts.isFunctionLike(fn) &&
+						fn.parameters[0] === node &&
+						isExportedFunction(fn, ancestors.slice(0, -1))
+					) {
+						pattern = node.name;
+					}
 				}
 				if (!pattern) return;
 				for (const element of pattern.elements) {
