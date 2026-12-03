@@ -6,6 +6,7 @@ import { describe, expect, it, vi } from 'vitest';
 import MotionBox from './fixtures/MotionBox.svelte';
 import MotionExit from './fixtures/MotionExit.svelte';
 import MotionInitial from './fixtures/MotionInitial.svelte';
+import MotionNoInitial from './fixtures/MotionNoInitial.svelte';
 
 const isJSDOM = /jsdom/.test(navigator.userAgent);
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -97,5 +98,12 @@ describe.skipIf(isJSDOM)('motion adapter', () => {
 		const box = screen.getByTestId('box');
 		expect(box.style.borderRadius).toBe('8px');
 		expect(box.style.zIndex).toBe('2');
+	});
+
+	it('shows the last keyframe of `animate` when `initial` is false', () => {
+		render(MotionNoInitial);
+		const box = screen.getByTestId('box');
+		expect(box.style.opacity).toBe('1');
+		expect(box.style.transform).toBe('translateX(24px)');
 	});
 });
