@@ -56,6 +56,14 @@
 		el.dispatchEvent(new Event('input', { bubbles: true }));
 	};
 
+	// Svelte: a file input can't bind its value, so it doesn't get one. Upstream hands `value` to
+	// the native input, which lets a caller clear the selection with `value=""`; this writes it
+	// one way. The browser takes only the empty string on a file input.
+	$effect(() => {
+		const next = value;
+		if (isFile && ref && next === '') ref.value = '';
+	});
+
 	const handleChange: ChangeEventHandler<HTMLInputElement> = (e) => {
 		if (isFile) hasFile = !!e.currentTarget.files?.length;
 		onchange?.(e);
