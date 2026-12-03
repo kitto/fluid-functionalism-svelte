@@ -36,7 +36,7 @@ function plant(from: string, to: string) {
 describe('parity check', () => {
 	it('reads class strings, slots, exports and defaults from upstream', () => {
 		const facts = readUpstream(upstream);
-		expect([...facts.classes]).toEqual([
+		expect([...facts.classes.keys()]).toEqual([
 			'relative inline-flex items-center justify-center gap-[inherit]',
 			'[text-box:trim-both_cap_alphabetic]',
 		]);
@@ -170,5 +170,19 @@ export default A;`;
 		expect(compare(upstreamBranches, [port])).toEqual([]);
 		const planted = port.replace('<span data-slot="area">', '<span data-slot="viewport">');
 		expect(compare(upstreamBranches, [planted])).toEqual(['slot:area']);
+	});
+
+	it('catches a class written in one of the two places upstream writes it', () => {
+		const upstreamTwice = `function T({ on }) { return <><i className={cn("size-4", on ? "text-foreground" : "text-muted-foreground")} /><span className={cn("truncate", on ? "text-foreground" : "text-muted-foreground")} /></>; }`;
+		const both = `<i class={cn('size-4', on ? 'text-foreground' : 'text-muted-foreground')}></i><span class={cn('truncate', on ? 'text-foreground' : 'text-muted-foreground')}></span>`;
+		expect(compare(upstreamTwice, [both])).toEqual([]);
+		const once = both.replace(
+			"cn('truncate', on ? 'text-foreground' : 'text-muted-foreground')",
+			"cn('truncate')",
+		);
+		expect(compare(upstreamTwice, [once])).toEqual([
+			'class:text-foreground',
+			'class:text-muted-foreground',
+		]);
 	});
 });
