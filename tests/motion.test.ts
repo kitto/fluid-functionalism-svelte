@@ -40,6 +40,23 @@ describe.skipIf(isJSDOM)('motion adapter', () => {
 		expect(onAnimationComplete.mock.calls.length - settled).toBe(1);
 	});
 
+	it('keeps a running animation when only `onAnimationComplete` changes', async () => {
+		const { rerender } = render(MotionBox, { x: 0 });
+		await wait(300);
+		const callbacks = [vi.fn()];
+		await rerender({ x: 40, onAnimationComplete: callbacks[0] });
+		// A new callback every 30ms, well inside the 80ms spring: a restart on each would keep
+		// the spring from ever finishing while they arrive.
+		for (let i = 0; i < 10; i += 1) {
+			await wait(30);
+			const next = vi.fn();
+			callbacks.push(next);
+			await rerender({ x: 40, onAnimationComplete: next });
+		}
+		expect(callbacks.reduce((sum, callback) => sum + callback.mock.calls.length, 0)).toBe(1);
+		expect(screen.getByTestId('box').style.transform).toBe('translateX(40px)');
+	});
+
 	it('keeps the element mounted through `exit`, then removes it', async () => {
 		const { rerender } = render(MotionBox, { show: true });
 		await wait(300);
