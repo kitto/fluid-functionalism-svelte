@@ -4,7 +4,12 @@
 	import { useShape } from '#lib/shape-context/index.js';
 	import { useFluidHover } from '#lib/hooks/use-fluid-hover.svelte.js';
 	import { FluidHoverHighlight } from '#lib/components/ui/fluid-hover-highlight/index.js';
-	import { setCardGroupContext, type CardGroupProps, type CardSlot } from './card.svelte.js';
+	import {
+		resetCardContext,
+		setCardGroupContext,
+		type CardGroupProps,
+		type CardSlot,
+	} from './card.svelte.js';
 
 	let {
 		orientation = 'card',
@@ -45,6 +50,7 @@
 		if (sorted.some((slot, i) => slot !== slots[i])) slots = sorted;
 	}
 
+	resetCardContext();
 	setCardGroupContext({
 		get registerItem() {
 			return hover.registerItem;
