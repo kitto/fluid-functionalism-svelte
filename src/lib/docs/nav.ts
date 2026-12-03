@@ -8,6 +8,7 @@ export const PORTED_DOCS: ReadonlySet<string> = new Set([
 	'dialog',
 	'dropdown',
 	'motion',
+	'reveal',
 	'scrollbars',
 	'tabs',
 ]);
