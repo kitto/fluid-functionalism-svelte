@@ -289,12 +289,13 @@ const BUBBLE = '.bg-foreground:not([style*="clip"] *)';
  * A scripted interaction. `before` sets the scene, the sampler arms, then `act` runs; the
  * clock starts at the first `on` event. `changes` reads something the action has to change (a
  * question's title), before the action and after the trace: a trace of identical frames can't
- * tell that apart on its own.
+ * tell that apart on its own. `expect` is what `changes` must read after, when any change
+ * isn't enough (the next question, not just another one).
  * @typedef {{ name: string, path: string, section: string, selector: string,
  *   portaled?: boolean, viewport?: boolean, bg?: boolean, on: string, ms: number,
  *   before?: (st: import('playwright').Locator) => Promise<unknown>,
  *   act: (st: import('playwright').Locator) => Promise<unknown>,
- *   changes?: (st: import('playwright').Locator) => Promise<string> }} TraceCase
+ *   changes?: (st: import('playwright').Locator) => Promise<string>, expect?: string }} TraceCase
  */
 /** @type {TraceCase[]} */
 const TRACES = [
@@ -418,7 +419,8 @@ const TRACES = [
 			await page.waitForTimeout(1200);
 		},
 		act: (st) => st.getByRole('radio').nth(1).click(),
-		// The next question's title replaces this one's.
+		// The next question's title replaces this one's: the second, not any other.
+		expect: 'Which tool do you use most?',
 		changes: (st) =>
 			st
 				.getByRole('radiogroup')
@@ -792,6 +794,8 @@ if (opts.only !== 'shots') {
 			if (c.changes) {
 				const now = await c.changes(stage(n));
 				if (now === was) throw new Error(`still "${now}" after the action`);
+				if (c.expect !== undefined && now !== c.expect)
+					throw new Error(`"${now}" after the action, not "${c.expect}"`);
 			}
 			/** @type {{ t0: number | null, frames: Frames }} */
 			const { t0, frames } = await page.evaluate(() => /** @type {any} */ (window).__vc);
