@@ -185,4 +185,31 @@ export default A;`;
 			'class:text-muted-foreground',
 		]);
 	});
+
+	it("reads a template's whole static tokens as class strings", () => {
+		const source =
+			'export function A({ s }) { return <div className={`p-2 gap-1 ${s.bg} rounded-md size-${s.n}`} />; }';
+		expect([...readUpstream(source).classes.keys()]).toEqual(['p-2 gap-1', 'rounded-md']);
+		expect(
+			compare(source, [
+				'<div class={cn("p-2 gap-1", s.bg, "rounded-md")}></div>\nexport function A() {}',
+			]),
+		).toEqual([]);
+		expect(
+			compare(source, [
+				'<div class={cn("p-2", s.bg, "rounded-md")}></div>\nexport function A() {}',
+			]),
+		).toEqual(['class:p-2 gap-1']);
+	});
+
+	it("doesn't count a class or an export that only a comment names", () => {
+		const source = 'export const A = () => <div className="p-0" />;';
+		expect(compare(source, ['<!-- class="p-0" --><div></div>\n// export const A'])).toEqual([
+			'class:p-0',
+			'export:A',
+		]);
+		expect(
+			compare(source, ['<a href="https://x.dev" class="p-0">a</a>\nexport const A = 1;']),
+		).toEqual([]);
+	});
 });
