@@ -2021,6 +2021,191 @@
 			],
 			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/card. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#card.",
 			"categories": ["components"]
+		},
+		{
+			"name": "input",
+			"type": "registry:ui",
+			"title": "Input",
+			"description": "Single-line text field drawn like the Select trigger: a fixed hairline, a hover fill, and a neutral focus border; file inputs get an icon. Pairs with Field.",
+			"dependencies": ["@lucide/svelte"],
+			"registryDependencies": [
+				"utils",
+				"font-weight",
+				"icon-context",
+				"shape-context",
+				"size-context",
+				"tokens",
+				"type-scale"
+			],
+			"files": [
+				{
+					"path": "registry/default/input/index.ts",
+					"type": "registry:ui",
+					"target": "input/index.ts"
+				},
+				{
+					"path": "registry/default/input/input.svelte",
+					"type": "registry:ui",
+					"target": "input/input.svelte"
+				},
+				{
+					"path": "registry/default/input/input.ts",
+					"type": "registry:ui",
+					"target": "input/input.ts"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/input. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#input.",
+			"categories": ["components"]
+		},
+		{
+			"name": "textarea",
+			"type": "registry:ui",
+			"title": "Textarea",
+			"description": "Multi-line text field with the Input's hairline that grows with its content. Pairs with Field.",
+			"dependencies": [],
+			"registryDependencies": [
+				"utils",
+				"font-weight",
+				"shape-context",
+				"size-context",
+				"tokens",
+				"type-scale"
+			],
+			"files": [
+				{
+					"path": "registry/default/textarea/index.ts",
+					"type": "registry:ui",
+					"target": "textarea/index.ts"
+				},
+				{
+					"path": "registry/default/textarea/textarea.svelte",
+					"type": "registry:ui",
+					"target": "textarea/textarea.svelte"
+				},
+				{
+					"path": "registry/default/textarea/textarea.ts",
+					"type": "registry:ui",
+					"target": "textarea/textarea.ts"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/textarea. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#textarea.",
+			"categories": ["components"]
+		},
+		{
+			"name": "field",
+			"type": "registry:ui",
+			"title": "Field",
+			"description": "Compose a label, a control, helper text, and a validation message into one accessible field: fieldsets, legends, groups, separators, and vertical, horizontal, or responsive layouts.",
+			"dependencies": ["@lucide/svelte"],
+			"registryDependencies": [
+				"utils",
+				"font-weight",
+				"shape-context",
+				"icon-context",
+				"size-context",
+				"tokens",
+				"type-scale",
+				"input",
+				"textarea"
+			],
+			"files": [
+				{
+					"path": "registry/default/field/field-content.svelte",
+					"type": "registry:ui",
+					"target": "field/field-content.svelte"
+				},
+				{
+					"path": "registry/default/field/field-description.svelte",
+					"type": "registry:ui",
+					"target": "field/field-description.svelte"
+				},
+				{
+					"path": "registry/default/field/field-error.svelte",
+					"type": "registry:ui",
+					"target": "field/field-error.svelte"
+				},
+				{
+					"path": "registry/default/field/field-group.svelte",
+					"type": "registry:ui",
+					"target": "field/field-group.svelte"
+				},
+				{
+					"path": "registry/default/field/field-label.svelte",
+					"type": "registry:ui",
+					"target": "field/field-label.svelte"
+				},
+				{
+					"path": "registry/default/field/field-legend.svelte",
+					"type": "registry:ui",
+					"target": "field/field-legend.svelte"
+				},
+				{
+					"path": "registry/default/field/field-separator.svelte",
+					"type": "registry:ui",
+					"target": "field/field-separator.svelte"
+				},
+				{
+					"path": "registry/default/field/field-set.svelte",
+					"type": "registry:ui",
+					"target": "field/field-set.svelte"
+				},
+				{
+					"path": "registry/default/field/field-title.svelte",
+					"type": "registry:ui",
+					"target": "field/field-title.svelte"
+				},
+				{
+					"path": "registry/default/field/field.svelte",
+					"type": "registry:ui",
+					"target": "field/field.svelte"
+				},
+				{
+					"path": "registry/default/field/field.ts",
+					"type": "registry:ui",
+					"target": "field/field.ts"
+				},
+				{
+					"path": "registry/default/field/index.ts",
+					"type": "registry:ui",
+					"target": "field/index.ts"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/field. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#field.",
+			"categories": ["components"]
+		},
+		{
+			"name": "checkbox-base",
+			"type": "registry:ui",
+			"title": "Checkbox (Base UI)",
+			"description": "A single checkbox: a hairline square that darkens on hover and a check that draws itself. Pairs with Field. Base UI flavor.",
+			"dependencies": ["motion", "@mattpilott/base-ui-svelte"],
+			"registryDependencies": [
+				"utils",
+				"shape-context",
+				"omit",
+				"size-context",
+				"tokens",
+				"motion"
+			],
+			"files": [
+				{
+					"path": "registry/base/checkbox/checkbox.svelte",
+					"type": "registry:ui",
+					"target": "checkbox/checkbox.svelte"
+				},
+				{
+					"path": "registry/base/checkbox/checkbox.ts",
+					"type": "registry:ui",
+					"target": "checkbox/checkbox.ts"
+				},
+				{
+					"path": "registry/base/checkbox/index.ts",
+					"type": "registry:ui",
+					"target": "checkbox/index.ts"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/checkbox. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#checkbox.",
+			"categories": ["components"]
 		}
 	]
 }

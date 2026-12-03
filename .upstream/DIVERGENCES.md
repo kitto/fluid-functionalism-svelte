@@ -74,6 +74,7 @@ Every place our public API differs from upstream, and why. One line each, groupe
 ## icon-context
 
 - Icons come from `@lucide/svelte`. `IconComponentProps` takes `class`, not `className`.
+- `IconComponentProps` also names `aria-hidden`, which upstream's components pass to icons. JSX lets any dashed attribute through untyped; Svelte checks it.
 - `useIcon(name)` returns a getter. `useIcons()` returns a live view of the map.
 
 ## key-cap
@@ -124,6 +125,21 @@ Every place our public API differs from upstream, and why. One line each, groupe
 ## reveal
 
 - `skeleton` stays a bare registry dependency, as upstream, and resolves to shadcn-svelte's Skeleton.
+
+## input, textarea
+
+- `value` is bindable (`bind:value`), for upstream's `value` and `onChange`. Native events keep their DOM names: `oninput` fires on every keystroke and on a stepper click, as React's `onChange` does, and `onchange` on commit.
+- A file input renders its own `<input>` without `bind:value`, which Svelte refuses on a file input.
+
+## field
+
+- `FieldLabel` takes `for`, the label's attribute in Svelte, where upstream's React takes `htmlFor`.
+- Field links its descriptions and errors to the control from a MutationObserver over its subtree, a microtask after a message mounts or unmounts. Upstream re-links after every render of the Field.
+- `FieldError` children are a snippet or nothing, so upstream's case of children that are `false` doesn't arise. Any snippet counts as content.
+
+## checkbox-base
+
+- `checked` is bindable (`bind:checked`). An unbound `checked` is overridden locally on toggle, as every bindable prop here (see bind:open in the primitives).
 
 ## card
 

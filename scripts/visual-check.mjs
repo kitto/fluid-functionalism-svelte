@@ -104,6 +104,9 @@ const PAGES = [
 	'/docs/switch',
 	'/docs/tooltip',
 	'/docs/card',
+	'/docs/checkbox',
+	'/docs/input',
+	'/docs/textarea',
 ];
 
 // Upstream's sections this site leaves out for now, as "<path> <heading>".
