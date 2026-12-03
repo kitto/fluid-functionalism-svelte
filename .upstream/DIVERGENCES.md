@@ -144,3 +144,11 @@ Every place our public API differs from upstream, and why. One line each, groupe
 ## card
 
 - A `CardImage` tells its `Card` it is there through context as it initializes, where upstream scans the card's children first. In server-rendered HTML the card renders before its children, so it doesn't know about the image yet: an inline card's leading image, and the classes an image changes, arrive at hydration.
+
+## checkbox-group-base
+
+- `checkedIndices` is read reactively: pass a `SvelteSet`, or a new `Set` on each change.
+
+## radio-group-base
+
+- Each `RadioItem` tells its `RadioGroup` its `value` and `selected` through context as it initializes, where upstream scans the group's children. Rows count in the order they render. In server-rendered HTML a row before the selected one renders before the group knows of the selection, so the first row can also be a tab stop until hydration.

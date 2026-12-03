@@ -51,6 +51,7 @@
 		"Selected 0"
 	],
 	"/docs/checkbox": ["Basic 0", "With a description 0", "Invalid and disabled 0"],
+	"/docs/checkbox-group": ["Basic 0"],
 	"/docs/input": [
 		"Basic 0",
 		"With Field 0",
@@ -59,6 +60,7 @@
 		"Types 0",
 		"With a button 0"
 	],
+	"/docs/radio-group": ["Basic 0"],
 	"/docs/textarea": ["Basic 0", "With Field 0", "Invalid 0", "Disabled 0", "With a button 0"],
 	"/docs/fluid-hover": [
 		"Blink or glide 0",
