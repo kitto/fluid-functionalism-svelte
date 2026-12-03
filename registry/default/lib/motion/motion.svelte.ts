@@ -151,6 +151,18 @@ function cssName(key: string) {
 	return key.startsWith('--') ? key : key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
 }
 
+// Motion's `originX`, `originY` and `originZ` are parts of one `transform-origin`.
+const originProps = ['originX', 'originY', 'originZ'] as const;
+const isOrigin = (key: string): key is (typeof originProps)[number] =>
+	(originProps as readonly string[]).includes(key);
+
+/** The inline property a Motion key writes. */
+function styleName(key: string) {
+	if (transformProps.has(key)) return 'transform';
+	if (isOrigin(key)) return 'transform-origin';
+	return cssName(key);
+}
+
 /** Writes resolved values straight to the element's style, for the frame before motion runs. */
 function applyInstant(
 	node: HTMLElement | SVGElement,
@@ -161,11 +173,14 @@ function applyInstant(
 ) {
 	const style = node.style;
 	const transform: Record<string, string | number> = {};
+	const origin: Partial<Record<(typeof originProps)[number], string>> = {};
 	for (const [key, raw] of Object.entries(values)) {
 		const value = Array.isArray(raw) ? (keyframe === 'last' ? raw.at(-1) : raw[0]) : raw;
 		if (typeof value !== 'string' && typeof value !== 'number') continue;
 		if (transformProps.has(key)) {
 			transform[key] = value;
+		} else if (isOrigin(key)) {
+			origin[key] = String(getValueAsType(value, numberValueTypes[key]));
 		} else {
 			// Motion's own value types: `px` on lengths, `deg` on angles, nothing on the rest.
 			style.setProperty(cssName(key), String(getValueAsType(value, numberValueTypes[key])));
@@ -173,6 +188,10 @@ function applyInstant(
 	}
 	// Motion's own serializer, so every transform it supports comes out in its order and units.
 	if (Object.keys(transform).length) style.transform = buildTransform(transform, {});
+	// Motion's defaults for the parts not given.
+	if (Object.keys(origin).length) {
+		style.transformOrigin = `${origin.originX ?? '50%'} ${origin.originY ?? '50%'} ${origin.originZ ?? '0px'}`;
+	}
 }
 
 export interface PresenceProps {
@@ -206,7 +225,7 @@ export function presence(
 	const hadStyle = node.hasAttribute('style');
 	const touched = new Set<string>(pop ? ['position', 'top', 'left', 'width', 'height'] : []);
 	for (const key of Object.keys(values)) {
-		touched.add(transformProps.has(key) ? 'transform' : cssName(key));
+		touched.add(styleName(key));
 	}
 	const saved = Array.from(
 		touched,
