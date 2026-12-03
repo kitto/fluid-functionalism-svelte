@@ -79,6 +79,9 @@
 		get outlined() {
 			return outlined;
 		},
+		get element() {
+			return ref;
+		},
 		claim: (selected) => {
 			const slot: CardSlot = { selected, element: null };
 			slots = [...slots, slot];

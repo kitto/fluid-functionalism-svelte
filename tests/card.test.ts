@@ -6,6 +6,7 @@ import { userEvent } from '@testing-library/user-event';
 import { tick } from 'svelte';
 import { describe, expect, it, vi } from 'vitest';
 import CardDemo from './fixtures/card/CardDemo.svelte';
+import WrappedCards from './fixtures/card/WrappedCards.svelte';
 
 const cards = () => [...document.querySelectorAll<HTMLElement>('[data-slot="card"]')];
 const indices = () => cards().map((card) => card.dataset.fluidHoverIndex);
@@ -29,6 +30,15 @@ describe('CardGroup', () => {
 		);
 		expect(outer.map((card) => card.dataset.fluidHoverIndex)).toEqual(['0', '1', '2', '3']);
 		expect(outer.map(hasBottom)).toEqual([true, true, true, false]);
+	});
+
+	// Upstream numbers the group's direct children, so a card inside a wrapper element gets no
+	// place of its own.
+	it('numbers only the cards placed directly in the group', async () => {
+		render(WrappedCards);
+		await tick();
+		expect(indices()).toEqual([undefined, undefined, '0']);
+		expect(cards().map(hasBottom)).toEqual([false, false, false]);
 	});
 
 	it('numbers them again when they move', async () => {
