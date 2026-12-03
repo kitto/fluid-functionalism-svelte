@@ -1,12 +1,13 @@
 <!-- Ported from mickadesign/fluid-functionalism lib/docs/ComponentPreview.tsx @ 6c7bfa59 (ComponentPreview) -->
 <script lang="ts">
-	// Svelte: Preview and Code are two plain toggle buttons until Tabs is ported, the code is
-	// plain text until CodeBlock is ported (upstream highlights it with Shiki), and the Inspect
-	// overlay, the expand button and the header tooltips are left out of version 1.
+	// Svelte: the code is plain text until CodeBlock is ported (upstream highlights it with
+	// Shiki), and the Inspect overlay, the expand button and the header tooltips are left out of
+	// version 1.
 	import type { Snippet } from 'svelte';
 	import { fontWeights } from '#lib/font-weight.js';
 	import { useShape } from '#lib/shape-context/index.js';
 	import { useIcon } from '#lib/icon-context/index.js';
+	import { Tabs, TabsItem } from '#lib/components/ui/tabs/index.js';
 
 	export interface PlaybackButton {
 		icon: Snippet;
@@ -72,11 +73,6 @@
 	const replayIcon = useIcon('rotate-ccw');
 	const ReplayIcon = $derived(replayIcon());
 	const showButton = $derived(!!playbackButton || !!onReplay);
-
-	const tabClass = (selected: boolean) =>
-		`h-8 px-3 ${shape.button} text-site-body transition-colors duration-100 cursor-pointer outline-none focus-visible:ring-1 focus-visible:ring-[color:var(--focus-ring,#6B97FF)] ${
-			selected ? 'text-foreground bg-hover' : 'text-muted-foreground hover:text-foreground'
-		}`;
 </script>
 
 {#snippet frame()}
@@ -103,24 +99,10 @@
 					</span>
 				{/if}
 				{#if !hideTabs}
-					<div class="flex items-center gap-1" role="group" aria-label="View">
-						<button
-							type="button"
-							class={tabClass(tab === 0)}
-							aria-pressed={tab === 0}
-							onclick={() => (tab = 0)}
-						>
-							Preview
-						</button>
-						<button
-							type="button"
-							class={tabClass(tab === 1)}
-							aria-pressed={tab === 1}
-							onclick={() => (tab = 1)}
-						>
-							Code
-						</button>
-					</div>
+					<Tabs selectedIndex={tab} onSelect={(i) => (tab = i)}>
+						<TabsItem index={0} label="Preview" />
+						<TabsItem index={1} label="Code" />
+					</Tabs>
 				{/if}
 				<div class="ml-auto flex items-center gap-1">
 					{#if showButton}

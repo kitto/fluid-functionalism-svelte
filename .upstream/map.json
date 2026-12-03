@@ -125,10 +125,16 @@
 			"sha": null
 		},
 		"registry/base/tabs.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/base/tabs/index.ts",
+				"registry/base/tabs/tabs-item.svelte",
+				"registry/base/tabs/tabs-panel.svelte",
+				"registry/base/tabs/tabs.svelte",
+				"registry/base/tabs/tabs.ts"
+			],
 			"item": "tabs-base",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/base/thinking-steps.tsx": {
 			"svelte": [],
