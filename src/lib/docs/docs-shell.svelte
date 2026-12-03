@@ -23,7 +23,9 @@
 	// focus back to its toggle.
 	let summary = $state<HTMLElement>();
 	// At lg the top bar is hidden, so a menu left open there would leave the page inert.
-	const desktop = new MediaQuery('min-width: 1024px');
+	// Tailwind's lg is 64rem, so the query is too: in px the two part ways when the default font
+	// size isn't 16px.
+	const desktop = new MediaQuery('min-width: 64rem');
 	$effect(() => {
 		if (desktop.current) menuOpen = false;
 	});
