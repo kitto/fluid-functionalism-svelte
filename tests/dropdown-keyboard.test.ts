@@ -123,6 +123,16 @@ describe.each([['base']] as const)('%s dropdown search', () => {
 		expect(lit()).toBe('Teamspaces');
 	});
 
+	it('keeps focus on a row when autoFocus turns on while open', async () => {
+		// Upstream reads `autoFocus` through a ref when the menu opens, so a later change
+		// doesn't move focus.
+		const { view, row } = setup({ autoFocus: false });
+		await focus(row('Teamspaces'));
+		await view.rerender({ autoFocus: true });
+		for (let i = 0; i < 3; i++) await new Promise((r) => requestAnimationFrame(r));
+		expect(document.activeElement).toBe(row('Teamspaces'));
+	});
+
 	it('returns to the field from a disabled row past either end', async () => {
 		// Base UI lets arrows land on disabled rows; Radix skips them.
 		const first = setup({ disabled: 'Teamspaces' });
