@@ -22,6 +22,15 @@ describe('CardGroup', () => {
 		expect(indices()).toEqual(['0', '1', '2', '3']);
 	});
 
+	it('numbers only its own cards, not one nested inside a card', () => {
+		render(CardDemo, { nested: true, orientation: 'inline' });
+		const outer = cards().filter(
+			(card) => card.parentElement?.closest('[data-slot="card"]') === null,
+		);
+		expect(outer.map((card) => card.dataset.fluidHoverIndex)).toEqual(['0', '1', '2', '3']);
+		expect(outer.map(hasBottom)).toEqual([true, true, true, false]);
+	});
+
 	it('numbers them again when they move', async () => {
 		const { rerender } = render(CardDemo);
 		await rerender({ titles: ['Four', 'One', 'Three'] });

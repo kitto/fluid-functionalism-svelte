@@ -4,6 +4,7 @@
      navigation, which is built from MobileDrawer. -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import { MediaQuery } from 'svelte/reactivity';
 	import { afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import { ShapeProvider } from '#lib/shape-context/index.js';
@@ -21,6 +22,11 @@
 	// The open menu covers the page, so the page goes inert under it and Escape closes it, giving
 	// focus back to its toggle.
 	let summary = $state<HTMLElement>();
+	// At lg the top bar is hidden, so a menu left open there would leave the page inert.
+	const desktop = new MediaQuery('min-width: 1024px');
+	$effect(() => {
+		if (desktop.current) menuOpen = false;
+	});
 	function closeOnEscape(event: KeyboardEvent) {
 		if (event.key !== 'Escape' || !menuOpen) return;
 		event.preventDefault();
@@ -120,7 +126,7 @@
 				</a>
 				{@render links()}
 			</nav>
-			<main class="min-w-0 flex-1" inert={menuOpen}>
+			<main class="min-w-0 flex-1" inert={menuOpen && !desktop.current}>
 				{@render children()}
 			</main>
 		</div>
