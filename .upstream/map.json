@@ -255,10 +255,27 @@
 			"sha": null
 		},
 		"registry/default/card.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/default/card/card-action.svelte",
+				"registry/default/card/card-button.svelte",
+				"registry/default/card/card-content.svelte",
+				"registry/default/card/card-description.svelte",
+				"registry/default/card/card-eyebrow.svelte",
+				"registry/default/card/card-feature.svelte",
+				"registry/default/card/card-footer.svelte",
+				"registry/default/card/card-group.svelte",
+				"registry/default/card/card-header.svelte",
+				"registry/default/card/card-image-element.svelte",
+				"registry/default/card/card-image.svelte",
+				"registry/default/card/card-media.svelte",
+				"registry/default/card/card-title.svelte",
+				"registry/default/card/card.svelte",
+				"registry/default/card/card.svelte.ts",
+				"registry/default/card/index.ts"
+			],
 			"item": "card",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/default/carousel-dots.tsx": {
 			"svelte": [],
