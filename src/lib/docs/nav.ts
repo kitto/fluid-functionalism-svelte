@@ -9,6 +9,7 @@ export const PORTED_DOCS: ReadonlySet<string> = new Set([
 	'checkbox',
 	'dialog',
 	'dropdown',
+	'fluid-hover',
 	'input',
 	'motion',
 	'reveal',
