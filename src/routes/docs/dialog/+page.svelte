@@ -18,57 +18,7 @@
 	import DocPage from '#lib/docs/doc-page.svelte';
 	import DocSection from '#lib/docs/doc-section.svelte';
 	import { dialogProps, dialogSlotProps, dialogContentProps } from '#lib/docs/api/dialog.js';
-
-	const basicCode = `\u003cscript lang="ts">
-  import { Button } from '$lib/components/ui/button';
-  import {
-    Dialog, DialogTrigger, DialogContent,
-    DialogHeader, DialogFooter, DialogTitle,
-    DialogDescription, DialogClose,
-  } from '$lib/components/ui/dialog';
-\u003c/script>
-
-<Dialog>
-  <DialogTrigger>
-    {#snippet render(props)}<Button variant="tertiary" {...props}>Open dialog</Button>{/snippet}
-  </DialogTrigger>
-  <DialogContent size="sm">
-    <DialogHeader>
-      <DialogTitle>Create teamspace</DialogTitle>
-      <DialogDescription>
-        Add a new teamspace to organize your projects.
-      </DialogDescription>
-    </DialogHeader>
-    <DialogFooter>
-      <DialogClose>
-        {#snippet render(props)}<Button variant="ghost" {...props}>Cancel</Button>{/snippet}
-      </DialogClose>
-      <Button>Create</Button>
-    </DialogFooter>
-  </DialogContent>
-</Dialog>`;
-
-	const sizesCode = `<!-- sm 400 · lg 540 · xl 880; 1 notch narrower in compact regions -->
-<Dialog>
-  <DialogTrigger>
-    {#snippet render(props)}<Button variant="secondary" {...props}>Small</Button>{/snippet}
-  </DialogTrigger>
-  <DialogContent size="sm">…</DialogContent>
-</Dialog>
-
-<Dialog>
-  <DialogTrigger>
-    {#snippet render(props)}<Button variant="secondary" {...props}>Large</Button>{/snippet}
-  </DialogTrigger>
-  <DialogContent size="lg">…</DialogContent>
-</Dialog>
-
-<Dialog>
-  <DialogTrigger>
-    {#snippet render(props)}<Button variant="secondary" {...props}>Extra large</Button>{/snippet}
-  </DialogTrigger>
-  <DialogContent size="xl">…</DialogContent>
-</Dialog>`;
+	import { basicCode, sizesCode } from './code.js';
 
 	const sizes = [
 		{ size: 'sm', label: 'Small' },
