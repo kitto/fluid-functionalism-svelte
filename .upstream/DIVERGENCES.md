@@ -166,3 +166,11 @@ Every place our public API differs from upstream, and why. One line each, groupe
 ## thinking-indicator
 
 - The glyph's morph animates `attrD`, where upstream's `motion.path` animates `d`. Motion's `animate()` writes a key the element's style knows to the style, and Chrome's style takes `d` only as `path("…")`, so a bare `d` never moves. `attrD` writes the `d` attribute, as `motion.path` does.
+
+## carousel-dots
+
+- The autoplay clock reads the props as they are on each frame, untracked, where upstream keeps the latest values behind a ref. Neither restarts the clock when a prop changes.
+
+## code-block
+
+- `title` is a string or a snippet, and `children` a snippet, for upstream's ReactNode.

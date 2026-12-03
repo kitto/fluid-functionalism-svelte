@@ -307,10 +307,15 @@
 			"sha": "6c7bfa59"
 		},
 		"registry/default/carousel-dots.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/default/carousel-dots/carousel-dot.svelte",
+				"registry/default/carousel-dots/carousel-dots.svelte",
+				"registry/default/carousel-dots/carousel-dots.ts",
+				"registry/default/carousel-dots/index.ts"
+			],
 			"item": "carousel-dots",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/default/chat-message.tsx": {
 			"svelte": [],
@@ -319,10 +324,15 @@
 			"sha": null
 		},
 		"registry/default/code-block.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/default/code-block/code-block.svelte",
+				"registry/default/code-block/code-block.ts",
+				"registry/default/code-block/copy-button.svelte",
+				"registry/default/code-block/index.ts"
+			],
 			"item": "code-block",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/default/color-picker.tsx": {
 			"svelte": [],

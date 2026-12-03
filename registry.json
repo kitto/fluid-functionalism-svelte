@@ -2486,6 +2486,128 @@
 			],
 			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/input-group. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#input-group.",
 			"categories": ["components"]
+		},
+		{
+			"name": "carousel-dots",
+			"type": "registry:ui",
+			"title": "Carousel Dots",
+			"description": "Carousel dots, static or on autoplay: fluid-hover click areas, and a current pill that fills over each slide's duration.",
+			"dependencies": ["motion"],
+			"registryDependencies": [
+				"utils",
+				"shape-context",
+				"springs",
+				"use-fluid-hover",
+				"tokens",
+				"motion"
+			],
+			"files": [
+				{
+					"path": "registry/default/carousel-dots/carousel-dot.svelte",
+					"type": "registry:ui",
+					"target": "carousel-dots/carousel-dot.svelte"
+				},
+				{
+					"path": "registry/default/carousel-dots/carousel-dots.svelte",
+					"type": "registry:ui",
+					"target": "carousel-dots/carousel-dots.svelte"
+				},
+				{
+					"path": "registry/default/carousel-dots/carousel-dots.ts",
+					"type": "registry:ui",
+					"target": "carousel-dots/carousel-dots.ts"
+				},
+				{
+					"path": "registry/default/carousel-dots/index.ts",
+					"type": "registry:ui",
+					"target": "carousel-dots/index.ts"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/carousel-dots. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#carousel-dots.",
+			"categories": ["components"]
+		},
+		{
+			"name": "carousel-dots",
+			"type": "registry:ui",
+			"title": "Carousel Dots",
+			"description": "Carousel dots, static or on autoplay: fluid-hover click areas, and a current pill that fills over each slide's duration.",
+			"dependencies": ["motion"],
+			"registryDependencies": [
+				"utils",
+				"shape-context",
+				"springs",
+				"use-fluid-hover",
+				"tokens",
+				"motion"
+			],
+			"files": [
+				{
+					"path": "registry/default/carousel-dots/carousel-dot.svelte",
+					"type": "registry:ui",
+					"target": "carousel-dots/carousel-dot.svelte"
+				},
+				{
+					"path": "registry/default/carousel-dots/carousel-dots.svelte",
+					"type": "registry:ui",
+					"target": "carousel-dots/carousel-dots.svelte"
+				},
+				{
+					"path": "registry/default/carousel-dots/carousel-dots.ts",
+					"type": "registry:ui",
+					"target": "carousel-dots/carousel-dots.ts"
+				},
+				{
+					"path": "registry/default/carousel-dots/index.ts",
+					"type": "registry:ui",
+					"target": "carousel-dots/index.ts"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/carousel-dots. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#carousel-dots.",
+			"categories": ["components"]
+		},
+		{
+			"name": "code-block",
+			"type": "registry:ui",
+			"title": "Code Block",
+			"description": "Code or command output built from the library's own parts: a ghost icon Button with a Tooltip whose copy icon crossfades to a check that draws itself, and the ScrollArea scrollbar with scroll-fade edges. Line numbers, wrapping and a height cap. Ships no highlighter: pass highlighted markup as children and the plain string stays what gets copied.",
+			"dependencies": ["motion", "@lucide/svelte"],
+			"registryDependencies": [
+				"utils",
+				"springs",
+				"icon-context",
+				"shape-context",
+				"size-context",
+				"button",
+				"tooltip",
+				"scroll-area",
+				"type-scale",
+				"tokens",
+				"motion"
+			],
+			"files": [
+				{
+					"path": "registry/default/code-block/code-block.svelte",
+					"type": "registry:ui",
+					"target": "code-block/code-block.svelte"
+				},
+				{
+					"path": "registry/default/code-block/code-block.ts",
+					"type": "registry:ui",
+					"target": "code-block/code-block.ts"
+				},
+				{
+					"path": "registry/default/code-block/copy-button.svelte",
+					"type": "registry:ui",
+					"target": "code-block/copy-button.svelte"
+				},
+				{
+					"path": "registry/default/code-block/index.ts",
+					"type": "registry:ui",
+					"target": "code-block/index.ts"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/code-block. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#code-block.",
+			"categories": ["components"]
 		}
 	]
 }
