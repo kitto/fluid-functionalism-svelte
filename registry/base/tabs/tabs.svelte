@@ -44,9 +44,13 @@
 		// Svelte: an unregister names the element it registered. When keyed tabs swap indices, one
 		// tab can take a slot before the other's cleanup releases it, and that cleanup must leave
 		// the new holder alone. React runs every cleanup before any new effect, so upstream has
-		// no need for this.
-		if (element === null && owner && tabElements.get(index) !== owner) return;
-		hover.registerItem(index, element);
+		// no need for this. The hover hook gets the unregister either way: it keeps its own slots and
+		// lets go of an owner that holds none.
+		hover.registerItem(index, element, owner ?? undefined);
+		if (element === null && owner && tabElements.get(index) !== owner) {
+			if (![...tabElements.values()].includes(owner)) tabObserver?.unobserve(owner);
+			return;
+		}
 		if (tabObserver === null && typeof ResizeObserver !== 'undefined')
 			tabObserver = new ResizeObserver(() => hover.measureItems());
 		const previous = tabElements.get(index);

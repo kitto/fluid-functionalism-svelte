@@ -13,7 +13,8 @@
 // - data-slot values: each must appear as a `data-slot` value in the Svelte files.
 // - exported names: each must be exported from the port's index.ts, or from its one file.
 // - prop defaults: `name = <literal>` in a destructured parameter of an exported component.
-//   The Svelte files must hold the same default, quotes aside.
+//   The Svelte files must hold the same default, quotes aside, in a `$props()` destructuring
+//   or a destructured first parameter.
 //
 // A difference that is intended goes in .upstream/parity.json under the upstream path, keyed
 // `<kind>:<value>`, with the reason as the value. The reason should match a DIVERGENCES.md line.
@@ -131,10 +132,21 @@ export function readUpstream(source, fileName = 'upstream.tsx') {
 	);
 	/** @type {Set<string>} */
 	const classes = new Set();
-	/** @type {Set<string>} */
-	const slots = new Set();
+	/** How many `data-slot` attributes upstream gives each value: one per render branch. */
+	/** @type {Map<string, number>} */
+	const slots = new Map();
 	/** @type {Set<string>} */
 	const exports = new Set();
+	/** The exports that are values, not only types: these must stay importable at runtime. */
+	/** @type {Set<string>} */
+	const valueExports = new Set();
+	/** Names this file declares only as types, so `export { X }` of one exports no value. */
+	const typeNames = new Set(
+		file.statements
+			.filter((n) => ts.isInterfaceDeclaration(n) || ts.isTypeAliasDeclaration(n))
+			.map((n) => /** @type {ts.InterfaceDeclaration} */ (n).name.text),
+	);
+	const addSlot = (/** @type {string} */ value) => slots.set(value, (slots.get(value) ?? 0) + 1);
 	/** How many destructured parameters upstream gives each `name=value` default. */
 	/** @type {Map<string, number>} */
 	const defaults = new Map();
@@ -146,7 +158,7 @@ export function readUpstream(source, fileName = 'upstream.tsx') {
 			const parent = ancestors[ancestors.length - 1];
 			const isSlot = parent && ts.isJsxAttribute(parent) && parent.name.getText() === 'data-slot';
 			if (isSlot) {
-				slots.add(text);
+				addSlot(text);
 			} else if (
 				text.trim() !== '' &&
 				(isClassContext(ancestors) || isTailwindValue(text, node, ancestors))
@@ -166,13 +178,17 @@ export function readUpstream(source, fileName = 'upstream.tsx') {
 			node.initializer.expression
 		) {
 			const value = literalText(node.initializer.expression);
-			if (value !== undefined) slots.add(value);
+			if (value !== undefined) addSlot(value);
 		}
 
 		if (ts.isExportAssignment(node) && !node.isExportEquals) hasDefaultExport = true;
 		if (ts.isExportDeclaration(node) && node.exportClause && ts.isNamedExports(node.exportClause)) {
 			for (const element of node.exportClause.elements) {
 				exports.add(element.name.text);
+				const local = (element.propertyName ?? element.name).text;
+				if (!node.isTypeOnly && !element.isTypeOnly && !typeNames.has(local)) {
+					valueExports.add(element.name.text);
+				}
 			}
 		}
 		const modifiers = ts.canHaveModifiers(node) ? ts.getModifiers(node) : undefined;
@@ -181,17 +197,22 @@ export function readUpstream(source, fileName = 'upstream.tsx') {
 			hasDefaultExport = true;
 		}
 		if (exported) {
-			if ((ts.isFunctionDeclaration(node) || ts.isClassDeclaration(node)) && node.name) {
-				exports.add(node.name.text);
-			} else if (
-				ts.isInterfaceDeclaration(node) ||
-				ts.isTypeAliasDeclaration(node) ||
-				ts.isEnumDeclaration(node)
+			if (
+				(ts.isFunctionDeclaration(node) ||
+					ts.isClassDeclaration(node) ||
+					ts.isEnumDeclaration(node)) &&
+				node.name
 			) {
+				exports.add(node.name.text);
+				valueExports.add(node.name.text);
+			} else if (ts.isInterfaceDeclaration(node) || ts.isTypeAliasDeclaration(node)) {
 				exports.add(node.name.text);
 			} else if (ts.isVariableStatement(node)) {
 				for (const declaration of node.declarationList.declarations) {
-					if (ts.isIdentifier(declaration.name)) exports.add(declaration.name.text);
+					if (ts.isIdentifier(declaration.name)) {
+						exports.add(declaration.name.text);
+						valueExports.add(declaration.name.text);
+					}
 				}
 			}
 		}
@@ -213,7 +234,7 @@ export function readUpstream(source, fileName = 'upstream.tsx') {
 		}
 	});
 
-	return { classes, slots, exports, defaults, hasDefaultExport };
+	return { classes, slots, exports, valueExports, defaults, hasDefaultExport };
 }
 
 /**
@@ -240,28 +261,92 @@ function escape(value) {
 
 /**
  * The names a module's export text makes importable: declared exports, and the exported side
- * of each `export { a as b }` specifier (`b`), with `default` for a default export.
+ * of each `export { a as b }` specifier (`b`), with `default` for a default export. Each maps to
+ * whether it is a value (true) or only a type (false).
  * @param {string} text
  */
 function exportedNames(text) {
-	const names = new Set();
+	/** @type {Map<string, boolean>} */
+	const names = new Map();
+	const add = (/** @type {string} */ name, /** @type {boolean} */ value) =>
+		names.set(name, value || names.get(name) === true);
 	for (const m of text.matchAll(
-		/export\s+(?:declare\s+)?(?:(?:async\s+)?function\*?|const|let|var|class|interface|type|enum)\s+([\w$]+)/g,
+		/export\s+(?:declare\s+)?((?:async\s+)?function\*?|const|let|var|class|interface|type|enum)\s+([\w$]+)/g,
 	)) {
-		names.add(m[1]);
+		add(m[2], m[1] !== 'interface' && m[1] !== 'type');
 	}
-	if (/export\s+default\b/.test(text)) names.add('default');
-	for (const m of text.matchAll(/export\s+(?:type\s+)?\{([^}]*)\}/g)) {
-		for (const spec of m[1].split(',')) {
+	if (/export\s+default\b/.test(text)) add('default', true);
+	for (const m of text.matchAll(/export\s+(type\s+)?\{([^}]*)\}/g)) {
+		for (const spec of m[2].split(',')) {
+			const typeOnly = Boolean(m[1]) || /^\s*type\s/.test(spec);
 			const parts = spec
 				.trim()
 				.replace(/^type\s+/, '')
 				.split(/\s+as\s+/);
 			const name = parts.at(-1)?.trim();
-			if (name) names.add(name);
+			if (name) add(name, !typeOnly);
 		}
 	}
 	return names;
+}
+
+/**
+ * The `name=value` defaults the Svelte sources give in a `$props()` destructuring or a
+ * destructured first parameter, counted the way `readUpstream` counts upstream's. A body's
+ * assignments, locals and comments are not prop defaults.
+ * @param {string[]} sources
+ */
+function portDefaults(sources) {
+	/** @type {Map<string, number>} */
+	const defaults = new Map();
+	for (const source of sources) {
+		const scripts = source.includes('<script')
+			? [...source.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1])
+			: [source];
+		for (const script of scripts) {
+			const file = ts.createSourceFile(
+				'port.ts',
+				script,
+				ts.ScriptTarget.Latest,
+				true,
+				ts.ScriptKind.TS,
+			);
+			walk(file, (node, ancestors) => {
+				/** @type {ts.ObjectBindingPattern | undefined} */
+				let pattern;
+				if (
+					ts.isVariableDeclaration(node) &&
+					ts.isObjectBindingPattern(node.name) &&
+					node.initializer &&
+					ts.isCallExpression(node.initializer) &&
+					node.initializer.expression.getText() === '$props'
+				) {
+					pattern = node.name;
+				} else if (ts.isParameter(node) && ts.isObjectBindingPattern(node.name)) {
+					const fn = ancestors[ancestors.length - 1];
+					if (fn && ts.isFunctionLike(fn) && fn.parameters[0] === node) pattern = node.name;
+				}
+				if (!pattern) return;
+				for (const element of pattern.elements) {
+					if (!element.initializer || element.dotDotDotToken) continue;
+					let initializer = element.initializer;
+					// `open = $bindable(false)` defaults `open` to `false`.
+					if (
+						ts.isCallExpression(initializer) &&
+						initializer.expression.getText() === '$bindable' &&
+						initializer.arguments[0]
+					) {
+						initializer = initializer.arguments[0];
+					}
+					const value = defaultText(initializer);
+					if (value === undefined) continue;
+					const fact = `${(element.propertyName ?? element.name).getText()}=${value}`;
+					defaults.set(fact, (defaults.get(fact) ?? 0) + 1);
+				}
+			});
+		}
+	}
+	return defaults;
 }
 
 /**
@@ -285,28 +370,25 @@ export function compare(upstreamSource, svelteSources, fileName, exportSources =
 		const pattern = new RegExp(`(?:^|${edge})${escape(value)}(?=$|${edge})`);
 		if (!pattern.test(text)) missing.push(`class:${value}`);
 	}
-	for (const value of facts.slots) {
-		const pattern = new RegExp(`data-slot['"]?\\s*[:=]\\s*\\{?\\s*['"\`]${escape(value)}['"\`]`);
-		if (!pattern.test(text)) missing.push(`slot:${value}`);
+	for (const [value, count] of facts.slots) {
+		const pattern = new RegExp(
+			`data-slot['"]?\\s*[:=]\\s*\\{?\\s*['"\`]${escape(value)}['"\`]`,
+			'g',
+		);
+		// Each render branch upstream that carries the slot needs its own here.
+		if ((text.match(pattern)?.length ?? 0) < count) missing.push(`slot:${value}`);
 	}
 	const exported = exportedNames(exportText);
 	for (const name of facts.exports) {
 		if (!exported.has(name)) missing.push(`export:${name}`);
+		else if (facts.valueExports.has(name) && !exported.get(name))
+			missing.push(`export:${name} as a value`);
 	}
 	if (facts.hasDefaultExport && !exported.has('default')) missing.push('export:default');
+	const defaults = portDefaults(svelteSources);
 	for (const [entry, count] of facts.defaults) {
-		const [name, value] = [entry.slice(0, entry.indexOf('=')), entry.slice(entry.indexOf('=') + 1)];
-		const quoted = value.startsWith('"')
-			? `['"\`]${escape(JSON.parse(value))}['"\`]`
-			: escape(value);
-		// A number has to end where upstream's does, so `6` is not found in `60` or `6.5`.
-		const end = value.startsWith('"') ? '' : '(?![\\w.])';
-		const pattern = new RegExp(
-			`\\b${escape(name)}(?:\\s*:\\s*\\w+)?\\s*=\\s*(?:\\$bindable\\()?${quoted}${end}`,
-			'g',
-		);
 		// Each component upstream that defaults it needs its own default here.
-		if ((text.match(pattern)?.length ?? 0) < count) missing.push(`default:${entry}`);
+		if ((defaults.get(entry) ?? 0) < count) missing.push(`default:${entry}`);
 	}
 	return missing;
 }

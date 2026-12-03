@@ -143,4 +143,32 @@ export default A;`;
 		const planted = index.replace(' export default A;', '');
 		expect(compare(tsx, [svelte], 'a.tsx', [planted])).toEqual(['export:default']);
 	});
+
+	it('catches a value export that became type-only', () => {
+		const planted = index.replace(
+			'export { splitKeys as split }',
+			'export type { splitKeys as split }',
+		);
+		expect(compare(tsx, [svelte], 'a.tsx', [planted])).toEqual(['export:split as a value']);
+	});
+
+	it('only counts defaults in the props, not a matching assignment in the body', () => {
+		const planted =
+			svelte.replace('side = 6, open', 'side = 60, open') +
+			'<script>function reset() { side = 6; }</script>';
+		expect(compare(tsx, [planted], 'a.tsx', [index])).toEqual(['default:side=6']);
+	});
+
+	it('reads a default through $bindable', () => {
+		const bound = svelte.replace('side = 6, open = false', 'side = 6, open = $bindable(false)');
+		expect(compare(tsx, [bound], 'a.tsx', [index])).toEqual([]);
+	});
+
+	it('catches a slot renamed in one of two render branches', () => {
+		const upstreamBranches = `function S({ touch }) { return touch ? <div data-slot="area" /> : <span data-slot="area" />; }`;
+		const port = `{#if touch}<div data-slot="area"></div>{:else}<span data-slot="area"></span>{/if}`;
+		expect(compare(upstreamBranches, [port])).toEqual([]);
+		const planted = port.replace('<span data-slot="area">', '<span data-slot="viewport">');
+		expect(compare(upstreamBranches, [planted])).toEqual(['slot:area']);
+	});
 });
