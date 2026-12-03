@@ -1,0 +1,55 @@
+// Ported from mickadesign/fluid-functionalism tests/omit.test.tsx @ 1f716642
+/**
+ * Registry components drop props before a spread with omit() rather than a
+ * `{ key: _key, ...rest }` destructure: a fresh Next app's lint has no `^_`
+ * ignore, so every such binding was a warning in installs. omit() has to keep
+ * exactly what the destructure kept, and the components that switched to it
+ * have to keep passing the rest through while the dropped props stay off the
+ * DOM. These cover the switched sites nothing else renders.
+ */
+import { describe, expect, it } from 'vitest';
+import { omit } from '#lib/omit.js';
+
+describe('omit', () => {
+	it('keeps what a rest destructure keeps, in the same order', () => {
+		const tag = Symbol('tag');
+		const source = { a: 1, b: undefined, c: 3, [tag]: 4 };
+		const { a: _a, c: _c, ...expected } = source;
+		const result = omit(source, ['a', 'c']);
+		expect(result).toEqual(expected);
+		expect(Object.keys(result)).toEqual(Object.keys(expected));
+		expect('b' in result).toBe(true);
+		expect(Object.getOwnPropertySymbols(result)).toEqual([tag]);
+	});
+
+	it('leaves the source alone', () => {
+		const source = Object.freeze({ a: 1, b: 2 });
+		expect(omit(source, ['a'])).toEqual({ b: 2 });
+		expect(source).toEqual({ a: 1, b: 2 });
+	});
+});
+
+describe('base AccordionGroup', () => {
+	// PENDING(accordion): the Base UI accordion is not ported yet. The Radix rows of this file are
+	// not ported at all (Radix flavor out of scope).
+	// oxlint-disable-next-line vitest/no-disabled-tests
+	it.skip('passes HTML props to the root, keeps its own off it, and still opens', () => {});
+});
+
+describe('base Accordion (standalone)', () => {
+	// PENDING(accordion): as above.
+	// oxlint-disable-next-line vitest/no-disabled-tests
+	it.skip("renders its root without the primitive's style", () => {});
+});
+
+describe('base Slider', () => {
+	// PENDING(slider): the Base UI slider is not ported yet.
+	// oxlint-disable-next-line vitest/no-disabled-tests
+	it.skip('passes HTML props through on both engines; compact-only props pick the compact one', () => {});
+});
+
+describe('base Tooltip', () => {
+	// PENDING(tooltip): the Base UI tooltip is not ported yet.
+	// oxlint-disable-next-line vitest/no-disabled-tests
+	it.skip('renders its popup when forced open', () => {});
+});

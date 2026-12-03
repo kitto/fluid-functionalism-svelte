@@ -1,0 +1,5 @@
+{
+	"repository": "kitto/base-ui-svelte",
+	"ref": "4dc6fd9992c027fd8cdfa386f25bbe447169e002",
+	"note": "Head of kitto/base-ui-svelte#2 (Dialog and Menu at Base UI 1.9). Move to a tag once the package is published."
+}

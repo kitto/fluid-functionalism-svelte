@@ -1,0 +1,635 @@
+{
+	"$comment": "Upstream registry file -> Svelte file(s). status: missing | ported (passes its ported tests) | skipped (out of sync scope). sha is the upstream commit the port matches.",
+	"files": {
+		"registry/base/accordion.tsx": {
+			"svelte": [],
+			"item": "accordion-base",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/base/button.tsx": {
+			"svelte": [],
+			"item": "button-base",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/base/checkbox-group.tsx": {
+			"svelte": [],
+			"item": "checkbox-group-base",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/base/checkbox.tsx": {
+			"svelte": [],
+			"item": "checkbox-base",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/base/combobox.tsx": {
+			"svelte": [],
+			"item": "combobox-base",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/base/date-picker.tsx": {
+			"svelte": [],
+			"item": "date-picker-base",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/base/dialog.tsx": {
+			"svelte": [],
+			"item": "dialog-base",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/base/dropdown.tsx": {
+			"svelte": [],
+			"item": "dropdown-base",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/base/mobile-drawer.tsx": {
+			"svelte": [],
+			"item": "mobile-drawer-base",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/base/radio-group.tsx": {
+			"svelte": [],
+			"item": "radio-group-base",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/base/scroll-area.tsx": {
+			"svelte": [],
+			"item": "scroll-area-base",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/base/select.tsx": {
+			"svelte": [],
+			"item": "select-base",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/base/sidebar.tsx": {
+			"svelte": [],
+			"item": "sidebar-base",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/base/slider.tsx": {
+			"svelte": [],
+			"item": "slider-base",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/base/switch.tsx": {
+			"svelte": [],
+			"item": "switch-base",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/base/tabs.tsx": {
+			"svelte": [],
+			"item": "tabs-base",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/base/thinking-steps.tsx": {
+			"svelte": [],
+			"item": "thinking-steps-base",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/base/tooltip.tsx": {
+			"svelte": [],
+			"item": "tooltip-base",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/blocks/dialog-sidebar/settings-dialog.tsx": {
+			"svelte": [],
+			"item": "dialog-sidebar",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/blocks/queued-stack.tsx": {
+			"svelte": [],
+			"item": "queued-stack",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/blocks/sidebar-app/app-sidebar.tsx": {
+			"svelte": [],
+			"item": "sidebar-app",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/blocks/sidebar-app/inset-topbar.tsx": {
+			"svelte": [],
+			"item": "sidebar-inset-topbar",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/blocks/sidebar-app/nav-data.ts": {
+			"svelte": [],
+			"item": "sidebar-app",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/blocks/sidebar-app/page.tsx": {
+			"svelte": [],
+			"item": "sidebar-app",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/blocks/sidebar-app/search-field.tsx": {
+			"svelte": [],
+			"item": "sidebar-search-field",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/blocks/sidebar-user-footer.tsx": {
+			"svelte": [],
+			"item": "sidebar-user-footer",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/blocks/sidebar-workspace-header.tsx": {
+			"svelte": [],
+			"item": "sidebar-workspace-header",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/default/ask-user-questions.tsx": {
+			"svelte": [],
+			"item": "ask-user-questions",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/default/badge.tsx": {
+			"svelte": [],
+			"item": "badge",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/default/banner.tsx": {
+			"svelte": [],
+			"item": "banner",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/default/breadcrumb.tsx": {
+			"svelte": [],
+			"item": "breadcrumb",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/default/calendar.tsx": {
+			"svelte": [],
+			"item": "calendar",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/default/card.tsx": {
+			"svelte": [],
+			"item": "card",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/default/carousel-dots.tsx": {
+			"svelte": [],
+			"item": "carousel-dots",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/default/chat-message.tsx": {
+			"svelte": [],
+			"item": "chat-message",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/default/code-block.tsx": {
+			"svelte": [],
+			"item": "code-block",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/default/color-picker.tsx": {
+			"svelte": [],
+			"item": "color-picker",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/default/command-menu.tsx": {
+			"svelte": [],
+			"item": "command-menu",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/default/confirmation.tsx": {
+			"svelte": [],
+			"item": "confirmation",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/default/context-menu.tsx": {
+			"svelte": [],
+			"item": "context-menu",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/default/data-table.tsx": {
+			"svelte": [],
+			"item": "data-table",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/default/date-picker-core.tsx": {
+			"svelte": [],
+			"item": "date-picker",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/default/dropdown-search.tsx": {
+			"svelte": [],
+			"item": "dropdown",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/default/dropdown-sub.tsx": {
+			"svelte": [],
+			"item": "dropdown",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/default/field.tsx": {
+			"svelte": [],
+			"item": "field",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/default/file-thumbnail.tsx": {
+			"svelte": [],
+			"item": "file-thumbnail",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/default/fluid-hover-highlight.tsx": {
+			"svelte": [],
+			"item": "use-fluid-hover",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/default/hooks/use-fluid-hover.ts": {
+			"svelte": [],
+			"item": "use-fluid-hover",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/default/hooks/use-keyboard-nav-gate.ts": {
+			"svelte": [],
+			"item": "use-keyboard-nav-gate",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/default/hooks/use-merge-split.tsx": {
+			"svelte": [],
+			"item": "use-merge-split",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/default/hooks/use-touch-primary.tsx": {
+			"svelte": [],
+			"item": "use-touch-primary",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/default/input-copy.tsx": {
+			"svelte": [],
+			"item": "input-copy",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/default/input-group.tsx": {
+			"svelte": [],
+			"item": "input-group",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/default/input-message.tsx": {
+			"svelte": [],
+			"item": "input-message",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/default/input.tsx": {
+			"svelte": [],
+			"item": "input",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/default/lib/elevated.tsx": {
+			"svelte": [
+				"registry/default/lib/elevated/elevated.svelte",
+				"registry/default/lib/elevated/index.ts"
+			],
+			"item": "elevated",
+			"status": "ported",
+			"sha": "1f716642"
+		},
+		"registry/default/lib/fluid-provider.tsx": {
+			"svelte": [],
+			"item": "fluid-provider",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/default/lib/font-weight.ts": {
+			"svelte": ["registry/default/lib/font-weight.ts"],
+			"item": "font-weight",
+			"status": "ported",
+			"sha": "1f716642"
+		},
+		"registry/default/lib/icon-context.tsx": {
+			"svelte": [
+				"registry/default/lib/icon-context/icon-context.ts",
+				"registry/default/lib/icon-context/icon-provider.svelte",
+				"registry/default/lib/icon-context/index.ts"
+			],
+			"item": "icon-context",
+			"status": "ported",
+			"sha": "1f716642"
+		},
+		"registry/default/lib/icons-hugeicons.tsx": {
+			"svelte": [],
+			"item": "icons-hugeicons",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/default/lib/icons-phosphor.tsx": {
+			"svelte": [],
+			"item": "icons-phosphor",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/default/lib/icons-tabler.tsx": {
+			"svelte": [],
+			"item": "icons-tabler",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/default/lib/icons-untitledui.tsx": {
+			"svelte": [],
+			"item": "icons-untitledui",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/default/lib/key-cap.tsx": {
+			"svelte": [
+				"registry/default/lib/key-cap/index.ts",
+				"registry/default/lib/key-cap/key-cap.svelte",
+				"registry/default/lib/key-cap/key-cap.ts",
+				"registry/default/lib/key-cap/key-caps.svelte"
+			],
+			"item": "key-cap",
+			"status": "ported",
+			"sha": "1f716642"
+		},
+		"registry/default/lib/omit.ts": {
+			"svelte": ["registry/default/lib/omit.ts"],
+			"item": "omit",
+			"status": "ported",
+			"sha": "1f716642"
+		},
+		"registry/default/lib/popup.ts": {
+			"svelte": [],
+			"item": "popup",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/default/lib/shape-context.tsx": {
+			"svelte": [
+				"registry/default/lib/shape-context/index.ts",
+				"registry/default/lib/shape-context/shape-context.ts",
+				"registry/default/lib/shape-context/shape-provider.svelte"
+			],
+			"item": "shape-context",
+			"status": "ported",
+			"sha": "1f716642"
+		},
+		"registry/default/lib/sidebar-menu-grid.ts": {
+			"svelte": [],
+			"item": "sidebar-menu-grid",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/default/lib/size-context.tsx": {
+			"svelte": [
+				"registry/default/lib/size-context/index.ts",
+				"registry/default/lib/size-context/size-context.ts",
+				"registry/default/lib/size-context/size-provider.svelte"
+			],
+			"item": "size-context",
+			"status": "ported",
+			"sha": "1f716642"
+		},
+		"registry/default/lib/springs.ts": {
+			"svelte": ["registry/default/lib/springs.ts"],
+			"item": "springs",
+			"status": "ported",
+			"sha": "1f716642"
+		},
+		"registry/default/lib/surface-classes.ts": {
+			"svelte": ["registry/default/lib/surface-classes.ts"],
+			"item": "surface-classes",
+			"status": "ported",
+			"sha": "1f716642"
+		},
+		"registry/default/lib/surface-context.tsx": {
+			"svelte": [
+				"registry/default/lib/surface-context/index.ts",
+				"registry/default/lib/surface-context/surface-context.ts",
+				"registry/default/lib/surface-context/surface-provider.svelte"
+			],
+			"item": "surface-context",
+			"status": "ported",
+			"sha": "1f716642"
+		},
+		"registry/default/lib/type-scale.ts": {
+			"svelte": ["registry/default/lib/type-scale.ts"],
+			"item": "size-context",
+			"status": "ported",
+			"sha": "1f716642"
+		},
+		"registry/default/lib/utils.ts": {
+			"svelte": ["registry/default/lib/utils.ts"],
+			"item": "utils",
+			"status": "ported",
+			"sha": "1f716642"
+		},
+		"registry/default/menu-item.tsx": {
+			"svelte": [],
+			"item": "dropdown",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/default/message-scroller.tsx": {
+			"svelte": [],
+			"item": "message-scroller",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/default/sidebar-core.tsx": {
+			"svelte": [],
+			"item": "sidebar",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/default/sidebar-menu.tsx": {
+			"svelte": [],
+			"item": "sidebar",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/default/table.tsx": {
+			"svelte": [],
+			"item": "table",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/default/textarea.tsx": {
+			"svelte": [],
+			"item": "textarea",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/default/thinking-indicator.tsx": {
+			"svelte": [],
+			"item": "thinking-indicator",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/radix/accordion.tsx": {
+			"svelte": [],
+			"item": "accordion",
+			"status": "skipped",
+			"note": "Radix flavor is not ported"
+		},
+		"registry/radix/button.tsx": {
+			"svelte": [],
+			"item": "button",
+			"status": "skipped",
+			"note": "Radix flavor is not ported"
+		},
+		"registry/radix/checkbox-group.tsx": {
+			"svelte": [],
+			"item": "checkbox-group",
+			"status": "skipped",
+			"note": "Radix flavor is not ported"
+		},
+		"registry/radix/checkbox.tsx": {
+			"svelte": [],
+			"item": "checkbox",
+			"status": "skipped",
+			"note": "Radix flavor is not ported"
+		},
+		"registry/radix/combobox.tsx": {
+			"svelte": [],
+			"item": "combobox",
+			"status": "skipped",
+			"note": "Radix flavor is not ported"
+		},
+		"registry/radix/date-picker.tsx": {
+			"svelte": [],
+			"item": "date-picker",
+			"status": "skipped",
+			"note": "Radix flavor is not ported"
+		},
+		"registry/radix/dialog.tsx": {
+			"svelte": [],
+			"item": "dialog",
+			"status": "skipped",
+			"note": "Radix flavor is not ported"
+		},
+		"registry/radix/dropdown.tsx": {
+			"svelte": [],
+			"item": "dropdown",
+			"status": "skipped",
+			"note": "Radix flavor is not ported"
+		},
+		"registry/radix/mobile-drawer.tsx": {
+			"svelte": [],
+			"item": "mobile-drawer",
+			"status": "skipped",
+			"note": "Radix flavor is not ported"
+		},
+		"registry/radix/radio-group.tsx": {
+			"svelte": [],
+			"item": "radio-group",
+			"status": "skipped",
+			"note": "Radix flavor is not ported"
+		},
+		"registry/radix/scroll-area.tsx": {
+			"svelte": [],
+			"item": "scroll-area",
+			"status": "skipped",
+			"note": "Radix flavor is not ported"
+		},
+		"registry/radix/select.tsx": {
+			"svelte": [],
+			"item": "select",
+			"status": "skipped",
+			"note": "Radix flavor is not ported"
+		},
+		"registry/radix/sidebar.tsx": {
+			"svelte": [],
+			"item": "sidebar",
+			"status": "skipped",
+			"note": "Radix flavor is not ported"
+		},
+		"registry/radix/slider.tsx": {
+			"svelte": [],
+			"item": "slider",
+			"status": "skipped",
+			"note": "Radix flavor is not ported"
+		},
+		"registry/radix/switch.tsx": {
+			"svelte": [],
+			"item": "switch",
+			"status": "skipped",
+			"note": "Radix flavor is not ported"
+		},
+		"registry/radix/tabs.tsx": {
+			"svelte": [],
+			"item": "tabs",
+			"status": "skipped",
+			"note": "Radix flavor is not ported"
+		},
+		"registry/radix/thinking-steps.tsx": {
+			"svelte": [],
+			"item": "thinking-steps",
+			"status": "skipped",
+			"note": "Radix flavor is not ported"
+		},
+		"registry/radix/tooltip.tsx": {
+			"svelte": [],
+			"item": "tooltip",
+			"status": "skipped",
+			"note": "Radix flavor is not ported"
+		},
+		"registry/standard/fluid-hover-highlight.tsx": {
+			"svelte": [],
+			"item": "use-fluid-hover-standard",
+			"status": "missing",
+			"sha": null
+		},
+		"registry/standard/hooks/use-fluid-hover.ts": {
+			"svelte": [],
+			"item": "use-fluid-hover-standard",
+			"status": "missing",
+			"sha": null
+		}
+	}
+}

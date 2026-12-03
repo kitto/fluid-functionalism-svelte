@@ -1,0 +1,133 @@
+// The motion adapter (registry/default/lib/motion): the same engine as upstream, driven from
+// Svelte attachments and transitions.
+import { render, screen } from '@testing-library/svelte';
+import { flushSync } from 'svelte';
+import { describe, expect, it, vi } from 'vitest';
+import MotionBox from './fixtures/MotionBox.svelte';
+import MotionExit from './fixtures/MotionExit.svelte';
+import MotionInitial from './fixtures/MotionInitial.svelte';
+import MotionNoInitial from './fixtures/MotionNoInitial.svelte';
+
+const isJSDOM = /jsdom/.test(navigator.userAgent);
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+describe.skipIf(isJSDOM)('motion adapter', () => {
+	it('starts at `initial` and springs to `animate`', async () => {
+		render(MotionBox, { x: 0 });
+		const box = screen.getByTestId('box');
+		expect(Number(getComputedStyle(box).opacity)).toBeLessThan(0.5);
+		await wait(300);
+		expect(getComputedStyle(box).opacity).toBe('1');
+	});
+
+	it('re-targets when `animate` changes', async () => {
+		const { rerender } = render(MotionBox, { x: 0 });
+		await wait(300);
+		await rerender({ x: 40 });
+		await wait(300);
+		expect(screen.getByTestId('box').style.transform).toBe('translateX(40px)');
+	});
+
+	it('calls `onAnimationComplete` only for animations that finish, not ones it interrupts', async () => {
+		const onAnimationComplete = vi.fn();
+		const { rerender } = render(MotionBox, { x: 0, onAnimationComplete });
+		await wait(300);
+		const settled = onAnimationComplete.mock.calls.length;
+		await rerender({ x: 40, onAnimationComplete });
+		await wait(20);
+		await rerender({ x: 80, onAnimationComplete });
+		await wait(300);
+		expect(onAnimationComplete.mock.calls.length - settled).toBe(1);
+	});
+
+	it('keeps a running animation when only `onAnimationComplete` changes', async () => {
+		const { rerender } = render(MotionBox, { x: 0 });
+		await wait(300);
+		const callbacks = [vi.fn()];
+		await rerender({ x: 40, onAnimationComplete: callbacks[0] });
+		// A new callback every 30ms, well inside the 80ms spring: a restart on each would keep
+		// the spring from ever finishing while they arrive.
+		for (let i = 0; i < 10; i += 1) {
+			await wait(30);
+			const next = vi.fn();
+			callbacks.push(next);
+			await rerender({ x: 40, onAnimationComplete: next });
+		}
+		expect(callbacks.reduce((sum, callback) => sum + callback.mock.calls.length, 0)).toBe(1);
+		expect(screen.getByTestId('box').style.transform).toBe('translateX(40px)');
+	});
+
+	it('keeps the element mounted through `exit`, then removes it', async () => {
+		const { rerender } = render(MotionBox, { show: true });
+		await wait(300);
+		await rerender({ show: false });
+		flushSync();
+		expect(screen.getByTestId('box')).toBeInTheDocument();
+		await wait(200);
+		expect(screen.queryByTestId('box')).toBeNull();
+	});
+
+	it('calls `onExitComplete` once the exit has finished', async () => {
+		const onExitComplete = vi.fn();
+		const { rerender } = render(MotionExit, { show: true, onExitComplete });
+		await wait(300);
+		await rerender({ show: false });
+		await wait(200);
+		expect(onExitComplete).toHaveBeenCalledTimes(1);
+	});
+
+	it('drops the exit when the element is shown again before it finishes', async () => {
+		const onExitComplete = vi.fn();
+		const { rerender } = render(MotionExit, { show: true, onExitComplete });
+		await wait(300);
+		await rerender({ show: false });
+		await wait(20);
+		await rerender({ show: true });
+		await wait(200);
+		expect(getComputedStyle(screen.getByTestId('box')).opacity).toBe('1');
+		expect(onExitComplete).not.toHaveBeenCalled();
+	});
+
+	it('keeps style changes made while the element was leaving when it is shown again', async () => {
+		const { rerender } = render(MotionExit, { show: true, color: 'blue' });
+		await wait(300);
+		await rerender({ show: false });
+		await wait(20);
+		await rerender({ show: true, color: 'red' });
+		await wait(200);
+		expect(screen.getByTestId('box').style.color).toBe('red');
+		expect(getComputedStyle(screen.getByTestId('box')).opacity).toBe('1');
+	});
+
+	it("writes `initial` numbers with motion's units before the animation starts", () => {
+		render(MotionInitial);
+		const box = screen.getByTestId('box');
+		expect(box.style.borderRadius).toBe('8px');
+		expect(box.style.zIndex).toBe('2');
+	});
+
+	it('shows the last keyframe of `animate` when `initial` is false', () => {
+		render(MotionNoInitial);
+		const box = screen.getByTestId('box');
+		expect(box.style.opacity).toBe('1');
+		expect(box.style.transform).toBe('translateX(24px)');
+	});
+
+	it("writes Motion's origin keys as one transform-origin when `initial` is false", () => {
+		render(MotionNoInitial, { animate: { originX: 0, originY: 1, scale: 0.5 } });
+		const box = screen.getByTestId('box');
+		expect(box.style.transformOrigin).toBe('0% 100% 0px');
+		expect(box.style.transform).toBe('scale(0.5)');
+	});
+
+	it('writes every Motion transform and value type when `initial` is false', () => {
+		render(MotionNoInitial, {
+			animate: { rotateX: 90, skewX: 10, z: 5, aspectRatio: 1, columnCount: 2, width: 40 },
+		});
+		const box = screen.getByTestId('box');
+		expect(box.style.transform).toBe('translateZ(5px) rotateX(90deg) skewX(10deg)');
+		expect(box.style.aspectRatio).toBe('1 / 1');
+		expect(box.style.columnCount).toBe('2');
+		expect(box.style.width).toBe('40px');
+	});
+});

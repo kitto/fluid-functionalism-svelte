@@ -1,0 +1,12 @@
+{
+	"extends": "$app/tsconfig",
+	"compilerOptions": {
+		"allowJs": true,
+		"checkJs": true,
+		"strict": true,
+		"verbatimModuleSyntax": true,
+		"types": ["$app/types", "vitest/globals", "node", "@testing-library/jest-dom/vitest"]
+	},
+	"include": ["src", "registry", "tests", "*"],
+	"exclude": ["src/service-worker"]
+}

@@ -1,0 +1,9 @@
+node_modules/
+.svelte-kit/
+.wrangler/
+build/
+coverage/
+.primitives
+.vitest-attachments/
+__screenshots__/
+/static/r/
