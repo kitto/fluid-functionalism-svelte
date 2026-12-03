@@ -57,7 +57,7 @@ if (typeof window !== 'undefined' && !('animate' in Element.prototype)) {
 // ResizeObserver exists (the tests stub it), to wait for transform animations before measuring.
 // Without a stand-in that timer throws after the test. Upstream's preset-parity helper installs
 // the same empty one.
-if (typeof window !== 'undefined' && !('getAnimations' in Element.prototype)) {
+if (typeof window !== 'undefined' && typeof Element.prototype.getAnimations !== 'function') {
 	Element.prototype.getAnimations = () => [];
 }
 
