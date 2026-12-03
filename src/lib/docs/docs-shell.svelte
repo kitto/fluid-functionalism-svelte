@@ -18,6 +18,16 @@
 	let menuOpen = $state(false);
 	afterNavigate(() => (menuOpen = false));
 
+	// The open menu covers the page, so the page goes inert under it and Escape closes it, giving
+	// focus back to its toggle.
+	let summary = $state<HTMLElement>();
+	function closeOnEscape(event: KeyboardEvent) {
+		if (event.key !== 'Escape' || !menuOpen) return;
+		event.preventDefault();
+		menuOpen = false;
+		summary?.focus();
+	}
+
 	const groups = [
 		{
 			label: undefined,
@@ -66,6 +76,8 @@
 	{/each}
 {/snippet}
 
+<svelte:window onkeydown={closeOnEscape} />
+
 <!-- Upstream's first visit is sharp (DEFAULT_SETTINGS in lib/docs/site-settings.ts). -->
 <ShapeProvider defaultShape="sharp">
 	<SizeProvider>
@@ -82,6 +94,7 @@
 				</a>
 				<details bind:open={menuOpen} class="ml-auto">
 					<summary
+						bind:this={summary}
 						class="cursor-pointer list-none rounded-lg px-2 py-1.5 text-site-body text-muted-foreground hover:bg-hover hover:text-foreground [&::-webkit-details-marker]:hidden"
 					>
 						Menu
@@ -107,7 +120,7 @@
 				</a>
 				{@render links()}
 			</nav>
-			<main class="min-w-0 flex-1">
+			<main class="min-w-0 flex-1" inert={menuOpen}>
 				{@render children()}
 			</main>
 		</div>
