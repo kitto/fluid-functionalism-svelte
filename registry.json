@@ -855,6 +855,65 @@
 			],
 			"docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
 			"categories": ["hook"]
+		},
+		{
+			"name": "button-base",
+			"type": "registry:ui",
+			"title": "Button (Base UI)",
+			"description": "Animated button with variants (primary, secondary, tertiary, ghost), icon support, loading spinner, and fluid font-weight transitions on hover. Base UI flavor.",
+			"dependencies": [
+				"motion",
+				"@kitto/base-ui-svelte",
+				"class-variance-authority",
+				"@lucide/svelte"
+			],
+			"registryDependencies": [
+				"utils",
+				"omit",
+				"font-weight",
+				"shape-context",
+				"icon-context",
+				"size-context",
+				"tokens",
+				"type-scale",
+				"key-cap"
+			],
+			"files": [
+				{
+					"path": "registry/base/button/button.svelte",
+					"type": "registry:ui",
+					"target": "button/button.svelte"
+				},
+				{
+					"path": "registry/base/button/button.ts",
+					"type": "registry:ui",
+					"target": "button/button.ts"
+				},
+				{
+					"path": "registry/base/button/index.ts",
+					"type": "registry:ui",
+					"target": "button/index.ts"
+				}
+			],
+			"css": {
+				"@keyframes spinner-turn": {
+					"to": {
+						"transform": "rotate(360deg)"
+					}
+				},
+				"@keyframes spinner-breathe": {
+					"0%, 100%": {
+						"stroke-dasharray": "0.01 49.99",
+						"stroke-dashoffset": "-25"
+					},
+					"50%": {
+						"stroke-dasharray": "26 24",
+						"stroke-dashoffset": "-12"
+					}
+				}
+			},
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/button. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#button.",
+			"categories": ["components"]
 		}
 	]
 }

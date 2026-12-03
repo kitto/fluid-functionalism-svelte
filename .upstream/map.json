@@ -8,10 +8,14 @@
 			"sha": null
 		},
 		"registry/base/button.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/base/button/button.svelte",
+				"registry/base/button/button.ts",
+				"registry/base/button/index.ts"
+			],
 			"item": "button-base",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "1f716642"
 		},
 		"registry/base/checkbox-group.tsx": {
 			"svelte": [],
