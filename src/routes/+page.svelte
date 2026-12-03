@@ -8,4 +8,7 @@
 		An unofficial Svelte 5 port, in progress. Not affiliated with Fluid Functionalism, MUI or the
 		Base UI team.
 	</p>
+	<p class="mt-6 text-body">
+		<a href="/docs" class="text-foreground underline underline-offset-4">Read the docs</a>
+	</p>
 </main>

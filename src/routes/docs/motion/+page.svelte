@@ -137,6 +137,12 @@
 	let openFaster = $state(false);
 	const labelClass =
 		'flex items-center justify-center gap-2 text-site-caption text-muted-foreground';
+
+	// Svelte: the examples import the motion adapter (`$lib/motion`) where upstream's import the
+	// motion package, so the page installs that item with the springs.
+	const MOTION_INSTALL = ['springs', 'motion'];
+	const MOTION_INSTALL_NOTE =
+		'Installs the springs lib — the fast / moderate / slow spring presets every component animates with — and the motion adapter the examples below import.';
 </script>
 
 {#snippet modalFrame(open: boolean, exitTransition: AnimationOptions)}
@@ -186,6 +192,8 @@
 <DocPage
 	title="Motion"
 	slug="motion"
+	installSlug={MOTION_INSTALL}
+	installNote={MOTION_INSTALL_NOTE}
 	description="Three spring speeds, exits a little faster than entrances, and one fluid hover shared by every list. Pick a speed, wire it in — every component follows the same pattern."
 >
 	<DocSection title="Three speeds">
