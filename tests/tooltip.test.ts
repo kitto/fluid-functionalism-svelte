@@ -21,11 +21,22 @@ describe.skipIf(isJSDOM)('Tooltip', () => {
 		render(TooltipDemo);
 		const trigger = screen.getByRole('button', { name: 'S' });
 		await userEvent.hover(trigger);
-		await screen.findByText('Save');
+		const bubble = await screen.findByText('Save');
+		await waitFor(() => expect(Number(getComputedStyle(bubble).opacity)).toBe(1));
+		// Held while the exit spring runs: sampled every frame, it shows partway through its
+		// fade before it leaves. A sample, not a check right after unhover, which a slow runner
+		// can reach after the exit has already ended.
+		const seen: number[] = [];
+		let raf = 0;
+		const sample = () => {
+			if (bubble.isConnected) seen.push(Number(getComputedStyle(bubble).opacity));
+			raf = requestAnimationFrame(sample);
+		};
+		sample();
 		await userEvent.unhover(trigger);
-		// Held while the exit spring runs.
-		expect(screen.queryByText('Save')).not.toBeNull();
 		await waitFor(() => expect(screen.queryByText('Save')).toBeNull(), { timeout: 2000 });
+		cancelAnimationFrame(raf);
+		expect(seen.some((o) => o > 0 && o < 1)).toBe(true);
 	});
 
 	it('draws the shortcut as key caps after a trimmed label', async () => {
