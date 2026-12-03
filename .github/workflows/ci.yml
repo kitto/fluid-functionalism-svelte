@@ -145,6 +145,49 @@ jobs:
           kill $PREVIEW; wait $PREVIEW || true
           node scripts/plant-popup-faults.mjs expect planted.json
 
+  visual:
+    name: Screenshots and motion traces
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: node scripts/primitives.mjs
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm build
+      - name: Compare with the upstream recording
+        run: |
+          ./node_modules/.bin/vite preview --port 4173 --strictPort &
+          PREVIEW=$!
+          for i in $(seq 60); do curl -sf -o /dev/null http://localhost:4173/docs && break; sleep 1; done
+          status=0
+          node scripts/visual-check.mjs --url http://localhost:4173 >> "$GITHUB_STEP_SUMMARY" || status=$?
+          kill $PREVIEW; wait $PREVIEW || true
+          exit $status
+      - name: Keep what was taken
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual
+          path: test-results/visual
+          retention-days: 7
+      # The check has to catch faults planted to test it, or a pass above means nothing.
+      - name: Plant faults and expect them caught
+        run: |
+          node scripts/plant-visual-faults.mjs apply
+          pnpm build
+          ./node_modules/.bin/vite preview --port 4173 --strictPort &
+          PREVIEW=$!
+          for i in $(seq 60); do curl -sf -o /dev/null http://localhost:4173/docs && break; sleep 1; done
+          node scripts/visual-check.mjs --url http://localhost:4173 --json planted.json || true
+          kill $PREVIEW; wait $PREVIEW || true
+          node scripts/plant-visual-faults.mjs expect planted.json
+
   install:
     name: Install into SvelteKit ${{ matrix.kit }}
     runs-on: ubuntu-latest

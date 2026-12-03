@@ -1,0 +1,33 @@
+{
+	"/docs/button": [
+		"Playground 0",
+		"Variants 0",
+		"With Icons 0",
+		"Keyboard Shortcut 0",
+		"Loading & Disabled 0"
+	],
+	"/docs/dialog": ["Basic 0", "Sizes 0", "With a sidebar 0"],
+	"/docs/dropdown": [
+		"Playground 0",
+		"Basic 0",
+		"Groups 0",
+		"Triggered menu 0",
+		"Submenus 0",
+		"Multiple selection 0",
+		"Searchable menu 0",
+		"Searchable multiple selection 0",
+		"Create from the query 0"
+	],
+	"/docs/ask-user-questions": [
+		"Playground 0",
+		"Multiple questions 0",
+		"Multi-select 0",
+		"With other 0",
+		"Free text 0",
+		"Free text validation 0",
+		"Skippable 0",
+		"Chip on left 0",
+		"Stacked layout 0",
+		"Controlled 0"
+	]
+}

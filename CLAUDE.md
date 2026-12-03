@@ -27,6 +27,7 @@ pnpm test:install                          # shadcn-svelte add every item into a
 UPSTREAM_DIR=../fluid-functionalism pnpm parity   # class strings, data-slot, exports, defaults vs upstream
 pnpm build && pnpm preview --port 4173 &   # then:
 pnpm popups --url http://localhost:4173      # popup close animations (cut / stuck) on the built site
+pnpm visual --url http://localhost:4173      # probe screenshots + motion traces vs the upstream recording
 ```
 
 `PRIMITIVES_DIR=../base-ui-svelte node scripts/primitives.mjs` links a local checkout of the
@@ -60,6 +61,7 @@ primitives instead of cloning the pinned ref. In this cloud container set
    `pnpm parity` pass. An intended difference goes in `.upstream/parity.json` with its reason.
 3. The registry builds, and the item installs (once the install test exists). A popup that has a
    docs page gets its case in `scripts/verify-popups.mjs` (moved out of `PENDING`), and `pnpm popups` passes.
+   `pnpm visual` passes. After a re-pin, record upstream again first (`scripts/visual-check.mjs`, top).
 4. `.upstream/map.json` is updated with the upstream sha.
 5. Any API difference has a line in `.upstream/DIVERGENCES.md`.
 6. The PR note lists: upstream files ported, tests skipped with the reason for each, autofixer
