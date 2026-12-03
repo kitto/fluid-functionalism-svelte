@@ -44,14 +44,27 @@
 	// Svelte: the group numbers its cards (upstream injects `index` with cloneElement).
 	const nested = isInsideCard();
 	const slot = untrack(() => (nested ? undefined : group?.claim(() => selected)));
-	const index = $derived(slot ? group!.indexOf(slot) : undefined);
+	// Svelte: upstream numbers only the group's direct children, so a card inside a wrapper
+	// element gives its slot back once it can see its parent.
+	let direct = $state(true);
+	const index = $derived(slot && direct ? group!.indexOf(slot) : undefined);
 	$effect(() => {
 		if (!slot) return;
+		const parent = group!.element;
+		if (ref && parent && ref.parentElement !== parent) {
+			if (direct)
+				untrack(() => {
+					group!.release(slot);
+					group!.sort();
+				});
+			direct = false;
+			return;
+		}
 		slot.element = ref;
 		untrack(() => group!.sort());
 	});
 	$effect(() => () => {
-		if (slot) group!.release(slot);
+		if (slot && untrack(() => direct)) group!.release(slot);
 	});
 
 	const orientation = $derived(group?.orientation ?? 'card');
