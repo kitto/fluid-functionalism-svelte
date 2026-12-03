@@ -25,7 +25,8 @@ node scripts/shims.mjs                     # after editing registry.json
 pnpm build                                 # registry + site, adapter-cloudflare
 pnpm test:install                          # shadcn-svelte add every item into a fresh app (--kit 2|3)
 UPSTREAM_DIR=../fluid-functionalism pnpm parity   # class strings, data-slot, exports, defaults vs upstream
-pnpm build && pnpm preview --port 4173 &   # then:
+pnpm build                                   # then, in a second terminal:
+pnpm preview --port 4173 --strictPort        # and once it prints its URL:
 pnpm popups --url http://localhost:4173      # popup close animations (cut / stuck) on the built site
 ```
 
