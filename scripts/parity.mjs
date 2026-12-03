@@ -503,9 +503,10 @@ export function compare(upstreamSource, svelteSources, fileName, exportSources =
 		miss(`class:${value}`, text.match(pattern)?.length ?? 0, count);
 	}
 	for (const [value, count] of facts.slots) {
-		// A selector (`[data-slot="area"]`) names the slot without rendering it, so it doesn't count.
+		// A selector (`[data-slot="area"]`) names the slot without rendering it, so it doesn't count,
+		// and nor does a longer attribute that ends in the name (`legacy-data-slot`).
 		const pattern = new RegExp(
-			`(?<!\\[\\s*)data-slot['"]?\\s*[:=]\\s*\\{?\\s*['"\`]${escape(value)}['"\`]`,
+			`(?<![\\w$-]|\\[\\s*)data-slot['"]?\\s*[:=]\\s*\\{?\\s*['"\`]${escape(value)}['"\`]`,
 			'g',
 		);
 		// Each render branch upstream that carries the slot needs its own here.
@@ -518,6 +519,8 @@ export function compare(upstreamSource, svelteSources, fileName, exportSources =
 			missing.push(`export:${name} as a value`);
 	}
 	if (facts.hasDefaultExport && !exported.has('default')) missing.push('export:default');
+	else if (facts.hasDefaultExport && !exported.get('default'))
+		missing.push('export:default as a value');
 	const defaults = portDefaults(svelteSources);
 	for (const [entry, count] of facts.defaults) {
 		// Each component upstream that defaults it needs its own default here.
