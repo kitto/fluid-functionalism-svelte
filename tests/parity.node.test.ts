@@ -47,7 +47,7 @@ describe('parity check', () => {
 			'ButtonSize',
 			'buttonVariants',
 		]);
-		expect([...facts.defaults]).toEqual(['loading=false']);
+		expect([...facts.defaults.keys()]).toEqual(['loading=false']);
 	});
 
 	it('finds no difference in the ported button', () => {
@@ -100,5 +100,47 @@ describe('parity check', () => {
 	it('catches a changed default', () => {
 		const planted = plant('loading = false', 'loading = true');
 		expect(compare(upstream, planted)).toEqual(['default:loading=false']);
+	});
+
+	// Synthetic sources for the rules a substring search would miss.
+	const tsx = `
+export function A({ side = 6, open = false }) { return <div className={cn("h-9 px-4", "flex")} />; }
+export function B({ open = false }) { return <div className="h-9" />; }
+export { splitKeys as split };
+export default A;`;
+	const svelte = `<script>let { side = 6, open = false } = $props();</script><div class={cn('h-9 px-4', 'flex')}></div>
+<script>let { open = false } = $props();</script><div class="h-9"></div>`;
+	const index = `export { default as A } from './a.svelte'; export { default as B } from './b.svelte'; export { splitKeys as split }; export default A;`;
+
+	it('keeps the synthetic port clean', () => {
+		expect(compare(tsx, [svelte], 'a.tsx', [index])).toEqual([]);
+	});
+
+	it('catches a class string that grew', () => {
+		const planted = svelte.replace(`'h-9 px-4'`, `'h-9 px-45'`);
+		expect(compare(tsx, [planted], 'a.tsx', [index])).toEqual(['class:h-9 px-4']);
+	});
+
+	it('catches a number default that changed past its digits', () => {
+		const planted = svelte.replace('side = 6', 'side = 60');
+		expect(compare(tsx, [planted], 'a.tsx', [index])).toEqual(['default:side=6']);
+	});
+
+	it('catches a default dropped from one of two components', () => {
+		const planted = svelte.replace(
+			'<script>let { open = false } = $props();</script><div class="h-9">',
+			'<div class="h-9">',
+		);
+		expect(compare(tsx, [planted], 'a.tsx', [index])).toEqual(['default:open=false']);
+	});
+
+	it('reads the exported side of an aliased export', () => {
+		const planted = index.replace('splitKeys as split', 'split as splitKeys');
+		expect(compare(tsx, [svelte], 'a.tsx', [planted])).toEqual(['export:split']);
+	});
+
+	it('catches a dropped default export', () => {
+		const planted = index.replace(' export default A;', '');
+		expect(compare(tsx, [svelte], 'a.tsx', [planted])).toEqual(['export:default']);
 	});
 });
