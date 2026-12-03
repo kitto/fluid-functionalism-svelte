@@ -139,7 +139,37 @@ export function motion(props: () => MotionProps): Attachment<HTMLElement | SVGEl
 	};
 }
 
-const TRANSFORMS = ['x', 'y', 'scale', 'scaleX', 'scaleY', 'rotate'] as const;
+// motion's transform keys, in the order it composes them (motion-dom `transformPropOrder`).
+const TRANSFORMS = [
+	'transformPerspective',
+	'x',
+	'y',
+	'z',
+	'translateX',
+	'translateY',
+	'translateZ',
+	'scale',
+	'scaleX',
+	'scaleY',
+	'rotate',
+	'rotateX',
+	'rotateY',
+	'rotateZ',
+	'skew',
+	'skewX',
+	'skewY',
+] as const;
+const TRANSFORM_FUNCTIONS: Record<string, string> = {
+	transformPerspective: 'perspective',
+	x: 'translateX',
+	y: 'translateY',
+	z: 'translateZ',
+};
+
+function transformUnit(key: string) {
+	if (key.startsWith('rotate') || key.startsWith('skew')) return 'deg';
+	return key.startsWith('scale') ? '' : 'px';
+}
 // Numbers on these stay unitless; motion adds `px` to a number on any other property.
 const UNITLESS = new Set([
 	'opacity',
@@ -163,14 +193,15 @@ function cssName(key: string) {
 /** Writes resolved values straight to the element's style, for the frame before motion runs. */
 function applyInstant(node: HTMLElement | SVGElement, values: Record<string, unknown>) {
 	const style = node.style;
-	const transform: string[] = [];
+	const transform: [number, string][] = [];
 	for (const [key, raw] of Object.entries(values)) {
 		const value = Array.isArray(raw) ? raw[0] : raw;
 		if (value === undefined || value === null) continue;
-		if ((TRANSFORMS as readonly string[]).includes(key)) {
-			const unit = key === 'rotate' ? 'deg' : key.startsWith('scale') ? '' : 'px';
-			const fn = key === 'x' ? 'translateX' : key === 'y' ? 'translateY' : key;
-			transform.push(`${fn}(${typeof value === 'number' ? `${value}${unit}` : String(value)})`);
+		const order = (TRANSFORMS as readonly string[]).indexOf(key);
+		if (order !== -1) {
+			const fn = TRANSFORM_FUNCTIONS[key] ?? key;
+			const text = typeof value === 'number' ? `${value}${transformUnit(key)}` : String(value);
+			transform.push([order, `${fn}(${text})`]);
 		} else if (key === 'opacity') {
 			style.opacity = String(value);
 		} else if (typeof value === 'number' && !key.startsWith('--') && !UNITLESS.has(key)) {
@@ -179,7 +210,12 @@ function applyInstant(node: HTMLElement | SVGElement, values: Record<string, unk
 			style.setProperty(cssName(key), String(value));
 		}
 	}
-	if (transform.length) style.transform = transform.join(' ');
+	if (transform.length) {
+		style.transform = transform
+			.sort((a, b) => a[0] - b[0])
+			.map(([, fn]) => fn)
+			.join(' ');
+	}
 }
 
 export interface PresenceProps {

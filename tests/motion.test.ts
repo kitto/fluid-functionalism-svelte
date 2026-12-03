@@ -6,6 +6,7 @@ import { describe, expect, it, vi } from 'vitest';
 import MotionBox from './fixtures/MotionBox.svelte';
 import MotionExit from './fixtures/MotionExit.svelte';
 import MotionInitial from './fixtures/MotionInitial.svelte';
+import MotionReduced from './fixtures/MotionReduced.svelte';
 
 const isJSDOM = /jsdom/.test(navigator.userAgent);
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -25,6 +26,13 @@ describe.skipIf(isJSDOM)('motion adapter', () => {
 		await rerender({ x: 40 });
 		await wait(300);
 		expect(screen.getByTestId('box').style.transform).toBe('translateX(40px)');
+	});
+
+	it('jumps every transform to its target under reduced motion', async () => {
+		const { rerender } = render(MotionReduced, { rotateX: 0 });
+		await rerender({ rotateX: 45 });
+		await wait(40);
+		expect(screen.getByTestId('box').style.transform).toBe('rotateX(45deg)');
 	});
 
 	it('keeps the element mounted through `exit`, then removes it', async () => {
