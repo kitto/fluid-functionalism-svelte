@@ -32,7 +32,7 @@
 // does not shift it; a start more than START_SLACK_MS off upstream's fails on its own. An
 // element that leaves at full opacity where upstream's faded first is reported as a cut.
 import { mkdirSync, readFileSync, writeFileSync, existsSync, rmSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { chromium } from 'playwright';
 
@@ -61,6 +61,12 @@ if (opts.record && opts.only) {
 const origin = opts.url.replace(/\/+$/, '');
 const baseDir = opts.baseline;
 const outDir = opts.out;
+// A comparison writes each current screenshot and trace into --out before it reads the
+// recording, so one directory for both would compare every recording with itself.
+if (!opts.record && resolve(baseDir) === resolve(outDir)) {
+	console.error('--baseline and --out are the same directory: pass a separate --out.');
+	process.exit(2);
+}
 mkdirSync(opts.record ? baseDir : outDir, { recursive: true });
 
 // The recording has to be of the sha this repo is pinned to, or the check compares against
