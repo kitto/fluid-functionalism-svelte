@@ -9,7 +9,7 @@
 	<title>Changelog · Fluid Functionalism for Svelte</title>
 </svelte:head>
 
-<div class="py-20 sm:py-28 w-full max-w-[680px] mx-auto flex flex-col gap-8 px-6">
+<div class="py-20 sm:py-28 w-full max-w-[680px] mx-auto mt-12 lg:mt-0 flex flex-col gap-8 px-6">
 	<div>
 		<h1
 			class="text-site-display text-foreground leading-none mb-2"

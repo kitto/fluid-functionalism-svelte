@@ -40,7 +40,12 @@
 	// measured again, on every render of whatever holds the tabs.
 	const tabElements = new Map<number, HTMLElement>();
 	let tabObserver: ResizeObserver | null = null;
-	function registerTab(index: number, element: HTMLElement | null) {
+	function registerTab(index: number, element: HTMLElement | null, owner?: HTMLElement | null) {
+		// Svelte: an unregister names the element it registered. When keyed tabs swap indices, one
+		// tab can take a slot before the other's cleanup releases it, and that cleanup must leave
+		// the new holder alone. React runs every cleanup before any new effect, so upstream has
+		// no need for this.
+		if (element === null && owner && tabElements.get(index) !== owner) return;
 		hover.registerItem(index, element);
 		if (tabObserver === null && typeof ResizeObserver !== 'undefined')
 			tabObserver = new ResizeObserver(() => hover.measureItems());
