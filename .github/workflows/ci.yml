@@ -156,7 +156,7 @@ jobs:
   visual:
     name: Screenshots and motion traces
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
       - uses: pnpm/action-setup@v4
@@ -167,6 +167,21 @@ jobs:
       - run: node scripts/primitives.mjs
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
+      # Text antialiasing differs from machine to machine, so a recording made elsewhere
+      # fails every screenshot with text in it here. Upstream is recorded again on this
+      # runner, at the pinned sha, and the comparison runs against that recording. The one in
+      # tests/visual/upstream/ serves local runs.
+      - name: Record upstream on this runner
+        run: |
+          sha=$(node -p "require('./.upstream/state.json').sha")
+          git clone --quiet --filter=blob:none https://github.com/mickadesign/fluid-functionalism ../upstream
+          git -C ../upstream checkout --quiet "$sha"
+          (cd ../upstream && npm ci --no-audit --no-fund && npx next build)
+          (cd ../upstream && npx next start -p 3100) &
+          UPSTREAM=$!
+          for i in $(seq 90); do curl -sf -o /dev/null http://localhost:3100/docs && break; sleep 1; done
+          node scripts/visual-check.mjs --url http://localhost:3100 --record --baseline test-results/upstream-here
+          kill $UPSTREAM; wait $UPSTREAM || true
       - run: pnpm build
       - name: Compare with the upstream recording
         run: |
@@ -174,7 +189,7 @@ jobs:
           PREVIEW=$!
           for i in $(seq 60); do curl -sf -o /dev/null http://localhost:4173/docs && break; sleep 1; done
           status=0
-          node scripts/visual-check.mjs --url http://localhost:4173 >> "$GITHUB_STEP_SUMMARY" || status=$?
+          node scripts/visual-check.mjs --url http://localhost:4173 --baseline test-results/upstream-here >> "$GITHUB_STEP_SUMMARY" || status=$?
           kill $PREVIEW; wait $PREVIEW || true
           exit $status
       - name: Keep what was taken
@@ -182,7 +197,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: visual
-          path: test-results/visual
+          path: |
+            test-results/visual
+            test-results/upstream-here
           retention-days: 7
       # The check has to catch faults planted to test it, or a pass above means nothing.
       - name: Plant faults and expect them caught
@@ -192,7 +209,7 @@ jobs:
           ./node_modules/.bin/vite preview --port 4173 --strictPort &
           PREVIEW=$!
           for i in $(seq 60); do curl -sf -o /dev/null http://localhost:4173/docs && break; sleep 1; done
-          node scripts/visual-check.mjs --url http://localhost:4173 --json planted.json || true
+          node scripts/visual-check.mjs --url http://localhost:4173 --baseline test-results/upstream-here --json planted.json || true
           kill $PREVIEW; wait $PREVIEW || true
           node scripts/plant-visual-faults.mjs expect planted.json
 
