@@ -154,6 +154,21 @@ export function readUpstream(source, fileName = 'upstream.tsx') {
 	let hasDefaultExport = false;
 
 	walk(file, (node, ancestors) => {
+		// A template's static spans, `p-2` in `${shape.bg} p-2`, are class strings too: the whole
+		// tokens of each, since a token touching a substitution (`size-${n}`) is only part of one.
+		if (ts.isTemplateExpression(node) && isClassContext(ancestors)) {
+			const chunks = [node.head.text, ...node.templateSpans.map((span) => span.literal.text)];
+			chunks.forEach((chunk, i) => {
+				const tokens = chunk.split(/\s+/);
+				if (i > 0) tokens.shift();
+				if (i < chunks.length - 1) tokens.pop();
+				const whole = tokens.filter(Boolean).join(' ');
+				if (whole && whole.split(' ').every((token) => UTILITY.test(token))) {
+					classes.set(whole, (classes.get(whole) ?? 0) + 1);
+				}
+			});
+		}
+
 		const text = literalText(node);
 		if (text !== undefined) {
 			const parent = ancestors[ancestors.length - 1];
@@ -261,6 +276,18 @@ function escape(value) {
 }
 
 /**
+ * Source without its comments: `<!-- -->` in markup, block comments, and line comments (a `//`
+ * after a colon or a quote is a URL, not a comment).
+ * @param {string} source
+ */
+export function withoutComments(source) {
+	return source
+		.replace(/<!--[\s\S]*?-->/g, '')
+		.replace(/\/\*[\s\S]*?\*\//g, '')
+		.replace(/(^|[^:'"`\\])\/\/[^\n]*/g, '$1');
+}
+
+/**
  * The names a module's export text makes importable: declared exports, and the exported side
  * of each `export { a as b }` specifier (`b`), with `default` for a default export. Each maps to
  * whether it is a value (true) or only a type (false).
@@ -360,8 +387,9 @@ function portDefaults(sources) {
  */
 export function compare(upstreamSource, svelteSources, fileName, exportSources = svelteSources) {
 	const facts = readUpstream(upstreamSource, fileName);
-	const text = svelteSources.join('\n');
-	const exportText = exportSources.join('\n');
+	// Comments are left out, so a class or export named only in one doesn't count.
+	const text = svelteSources.map(withoutComments).join('\n');
+	const exportText = exportSources.map(withoutComments).join('\n');
 	const missing = [];
 
 	// A class string counts only as a whole literal or a whole run of classes inside one: a quote,
