@@ -18,7 +18,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync
 import http from 'node:http';
 import net from 'node:net';
 import { tmpdir } from 'node:os';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join, posix, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -71,8 +71,22 @@ function readItem(name) {
 	return JSON.parse(readFileSync(join(ROOT, 'static/r', `${name}.json`), 'utf8'));
 }
 
-function dependencyName(ref) {
-	return ref.replace(/^.*\//, '').replace(/\.json$/, '');
+// A dependency is a URL relative to the item that names it (`./x.json`, `../x.json`), or a bare
+// name the CLI looks up in its style's index, like shadcn's own `skeleton` (served below).
+const STYLE_ITEMS = {
+	skeleton: {
+		registryDependencies: ['utils.json'],
+		files: ['skeleton.svelte', 'index.ts'].map((file) => ({
+			type: 'registry:ui',
+			target: `skeleton/${file}`,
+			content: '',
+		})),
+	},
+};
+
+function dependencyName(from, ref) {
+	if (!ref.endsWith('.json')) return ref;
+	return posix.join(posix.dirname(from), ref).replace(/\.json$/, '');
 }
 
 function missingImports(name) {
@@ -82,13 +96,15 @@ function missingImports(name) {
 	while (queue.length) {
 		const next = queue.pop();
 		if (closure.has(next)) continue;
-		if (!existsSync(join(ROOT, 'static/r', `${next}.json`))) {
+		const item =
+			STYLE_ITEMS[next] ??
+			(existsSync(join(ROOT, 'static/r', `${next}.json`)) ? readItem(next) : undefined);
+		if (!item) {
 			missing.add(`${next}.json`);
 			continue;
 		}
-		const item = readItem(next);
 		closure.set(next, item);
-		queue.push(...(item.registryDependencies ?? []).map(dependencyName));
+		queue.push(...(item.registryDependencies ?? []).map((ref) => dependencyName(next, ref)));
 	}
 	const provided = new Set();
 	for (const item of closure.values()) {
