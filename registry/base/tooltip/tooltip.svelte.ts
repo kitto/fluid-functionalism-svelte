@@ -15,8 +15,11 @@ export function setTooltipPortalContainer(value: () => HTMLElement | null) {
 	setContext(PORTAL_CONTAINER, value);
 }
 
-export function useTooltipPortalContainer(): HTMLElement | null {
-	return getContext<(() => HTMLElement | null) | undefined>(PORTAL_CONTAINER)?.() ?? null;
+// Svelte: hands back the getter, read during init, so a caller derives the element from it
+// without calling getContext again when the element arrives.
+export function useTooltipPortalContainer(): () => HTMLElement | null {
+	const get = getContext<(() => HTMLElement | null) | undefined>(PORTAL_CONTAINER);
+	return () => get?.() ?? null;
 }
 
 // ---------------------------------------------------------------------------

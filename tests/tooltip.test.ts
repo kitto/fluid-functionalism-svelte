@@ -5,6 +5,7 @@ import { render, screen, waitFor } from '@testing-library/svelte';
 import { userEvent } from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import TooltipDemo from './fixtures/tooltip/TooltipDemo.svelte';
+import TooltipInContainer from './fixtures/tooltip/TooltipInContainer.svelte';
 
 const isJSDOM = /jsdom/.test(navigator.userAgent);
 
@@ -70,5 +71,11 @@ describe.skipIf(isJSDOM)('Tooltip', () => {
 			positioner.className.includes('pointer-events-none') ||
 				screen.getByText('Italic').closest('.pointer-events-none') !== null,
 		).toBe(true);
+	});
+
+	it('portals into a container bound after it mounts', async () => {
+		render(TooltipInContainer);
+		const bubble = await screen.findByText('Inside');
+		await waitFor(() => expect(screen.getByTestId('container').contains(bubble)).toBe(true));
 	});
 });
