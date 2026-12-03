@@ -56,4 +56,15 @@ describe.skipIf(isJSDOM)('motion adapter', () => {
 		expect(getComputedStyle(screen.getByTestId('box')).opacity).toBe('1');
 		expect(onExitComplete).not.toHaveBeenCalled();
 	});
+
+	it('puts a `pop` element back in flow when it is shown again before the exit finishes', async () => {
+		const { rerender } = render(MotionExit, { show: true, pop: true });
+		await wait(300);
+		await rerender({ show: false });
+		expect(screen.getByTestId('box').style.position).toBe('absolute');
+		await wait(20);
+		await rerender({ show: true });
+		await wait(200);
+		expect(screen.getByTestId('box').style.position).toBe('');
+	});
 });

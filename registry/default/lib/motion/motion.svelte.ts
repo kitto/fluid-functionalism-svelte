@@ -134,6 +134,7 @@ export function presence(
 	node: Element,
 	{ exit, transition, onExitComplete, pop }: PresenceProps,
 ): TransitionConfig {
+	const style = node.getAttribute('style');
 	if (pop && node instanceof HTMLElement) popOut(node);
 	const { values, transition: exitTransition } = split(exit, transition);
 	const options = exitTransition ?? {};
@@ -142,8 +143,7 @@ export function presence(
 	// The exit follows Svelte's progress instead of running on its own: Svelte runs an outro from
 	// t = 1 to t = 0, and when the branch comes back before the end it stops ticking and sets
 	// t = 1 again. A free-running exit would carry on to its end there, leaving the element hidden
-	// and calling `onExitComplete` for an element that stayed.
-	const style = node.getAttribute('style');
+	// and calling `onExitComplete` for an element that stayed. Putting it back also undoes `pop`.
 	const controls = animate(node, values, options);
 	controls.pause();
 	let settled = false;
