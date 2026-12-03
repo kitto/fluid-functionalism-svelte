@@ -161,7 +161,7 @@ Every place our public API differs from upstream, and why. One line each, groupe
 
 ## input-group
 
-- `InputField`'s `value` is bindable (`bind:value`), beside upstream's required `value` and `onChange`, which still work as a pair. Both are optional.
+- `InputField`'s `value` is bindable (`bind:value`), and `onChange` is optional. Upstream requires both `value` and `onChange`; `value` stays required here, and the pair still works.
 
 ## thinking-indicator
 

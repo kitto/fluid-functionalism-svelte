@@ -16,7 +16,7 @@
 </script>
 
 <InputGroup>
-	<InputField index={0} label="Name" placeholder="Your name" />
+	<InputField index={0} label="Name" placeholder="Your name" value="" />
 	<InputField
 		index={1}
 		label="Email"
