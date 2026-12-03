@@ -59,6 +59,14 @@ jobs:
       - run: pnpm parity
         env:
           UPSTREAM_DIR: ../upstream
+      # The check has to catch faults planted to test it, or a pass above means nothing.
+      - name: Plant faults and expect them caught
+        run: |
+          node scripts/plant-check-faults.mjs parity apply
+          pnpm parity > parity.txt 2>&1 || true
+          node scripts/plant-check-faults.mjs parity expect parity.txt
+        env:
+          UPSTREAM_DIR: ../upstream
 
   unit:
     name: Tests (jsdom)
@@ -209,3 +217,16 @@ jobs:
       - run: node scripts/install-test.mjs --kit ${{ matrix.kit }}
       # Standard hover installs at fluid hover's paths, so its chain goes in an app of its own.
       - run: node scripts/install-test.mjs --kit ${{ matrix.kit }} standard/ask-user-questions standard/dropdown
+      # The test has to catch faults planted to test it: one its import scan sees before
+      # installing, one only the fresh app's svelte-check sees. Once is enough, on kit 3.
+      - name: Plant faults and expect them caught
+        if: matrix.kit == '3'
+        run: |
+          for fault in dep type; do
+            node scripts/plant-check-faults.mjs install apply --only $fault
+            pnpm registry:build
+            code=0
+            node scripts/install-test.mjs --kit 3 button > "install-$fault.txt" 2>&1 || code=$?
+            node scripts/plant-check-faults.mjs install expect "install-$fault.txt" $code --only $fault
+            git restore registry.json registry
+          done

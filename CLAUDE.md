@@ -28,6 +28,7 @@ UPSTREAM_DIR=../fluid-functionalism pnpm parity   # class strings, data-slot, ex
 pnpm build && pnpm preview --port 4173 &   # then:
 pnpm popups --url http://localhost:4173      # popup close animations (cut / stuck) on the built site
 pnpm visual --url http://localhost:4173      # probe screenshots + motion traces vs the upstream recording
+node scripts/plant-{check,popup,visual}-faults.mjs   # CI's planted faults; a check that misses one fails
 ```
 
 `PRIMITIVES_DIR=../base-ui-svelte node scripts/primitives.mjs` links a local checkout of the
