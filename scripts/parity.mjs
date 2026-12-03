@@ -503,8 +503,9 @@ export function compare(upstreamSource, svelteSources, fileName, exportSources =
 		miss(`class:${value}`, text.match(pattern)?.length ?? 0, count);
 	}
 	for (const [value, count] of facts.slots) {
+		// A selector (`[data-slot="area"]`) names the slot without rendering it, so it doesn't count.
 		const pattern = new RegExp(
-			`data-slot['"]?\\s*[:=]\\s*\\{?\\s*['"\`]${escape(value)}['"\`]`,
+			`(?<!\\[\\s*)data-slot['"]?\\s*[:=]\\s*\\{?\\s*['"\`]${escape(value)}['"\`]`,
 			'g',
 		);
 		// Each render branch upstream that carries the slot needs its own here.

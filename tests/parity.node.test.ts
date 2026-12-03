@@ -164,6 +164,14 @@ export default A;`;
 		expect(compare(tsx, [bound], 'a.tsx', [index])).toEqual([]);
 	});
 
+	it('does not count a selector that names a slot as the slot', () => {
+		const upstream = `function S() { return <div data-slot="area" />; }`;
+		const port = `<script>const area = () => node.querySelector('[data-slot="area"]');</script><div data-slot="area"></div>`;
+		expect(compare(upstream, [port])).toEqual([]);
+		const planted = port.replace('<div data-slot="area">', '<div>');
+		expect(compare(upstream, [planted])).toEqual(['slot:area']);
+	});
+
 	it('catches a slot renamed in one of two render branches', () => {
 		const upstreamBranches = `function S({ touch }) { return touch ? <div data-slot="area" /> : <span data-slot="area" />; }`;
 		const port = `{#if touch}<div data-slot="area"></div>{:else}<span data-slot="area"></span>{/if}`;
