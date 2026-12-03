@@ -5,6 +5,7 @@ import { flushSync } from 'svelte';
 import { describe, expect, it, vi } from 'vitest';
 import MotionBox from './fixtures/MotionBox.svelte';
 import MotionExit from './fixtures/MotionExit.svelte';
+import MotionInitial from './fixtures/MotionInitial.svelte';
 
 const isJSDOM = /jsdom/.test(navigator.userAgent);
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -66,5 +67,23 @@ describe.skipIf(isJSDOM)('motion adapter', () => {
 		await rerender({ show: true });
 		await wait(200);
 		expect(screen.getByTestId('box').style.position).toBe('');
+	});
+
+	it('keeps style changes made while the element was leaving when it is shown again', async () => {
+		const { rerender } = render(MotionExit, { show: true, color: 'blue' });
+		await wait(300);
+		await rerender({ show: false });
+		await wait(20);
+		await rerender({ show: true, color: 'red' });
+		await wait(200);
+		expect(screen.getByTestId('box').style.color).toBe('red');
+		expect(getComputedStyle(screen.getByTestId('box')).opacity).toBe('1');
+	});
+
+	it("writes `initial` numbers with motion's units before the animation starts", () => {
+		render(MotionInitial);
+		const box = screen.getByTestId('box');
+		expect(box.style.borderRadius).toBe('8px');
+		expect(box.style.zIndex).toBe('2');
 	});
 });
