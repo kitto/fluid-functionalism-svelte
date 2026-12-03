@@ -105,7 +105,9 @@ const PAGES = [
 	'/docs/tooltip',
 	'/docs/card',
 	'/docs/checkbox',
+	'/docs/checkbox-group',
 	'/docs/input',
+	'/docs/radio-group',
 	'/docs/textarea',
 	'/docs/fluid-hover',
 ];
@@ -500,6 +502,26 @@ const TRACES = [
 			await page.waitForTimeout(700);
 		},
 		act: (st) => moveTo(st.locator('[data-slot="card-title"]').nth(3)),
+	},
+	{
+		name: 'checkbox-group: checking a neighbour grows the block',
+		path: '/docs/checkbox-group',
+		section: 'Basic',
+		selector: '[data-slot="selection-fill"], [role="checkbox"] svg',
+		on: 'pointerdown',
+		ms: 900,
+		before: settle,
+		act: (st) => st.getByRole('checkbox', { name: 'Bananas' }).click(),
+	},
+	{
+		name: 'radio-group: selection springs to the new row',
+		path: '/docs/radio-group',
+		section: 'Basic',
+		selector: '.bg-active, [role="radio"] .bg-foreground',
+		on: 'pointerdown',
+		ms: 900,
+		before: settle,
+		act: (st) => st.getByRole('radio', { name: 'Option C' }).click(),
 	},
 ];
 

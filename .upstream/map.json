@@ -18,10 +18,15 @@
 			"sha": "6c7bfa59"
 		},
 		"registry/base/checkbox-group.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/base/checkbox-group/checkbox-group.svelte",
+				"registry/base/checkbox-group/checkbox-group.ts",
+				"registry/base/checkbox-group/checkbox-item.svelte",
+				"registry/base/checkbox-group/index.ts"
+			],
 			"item": "checkbox-group-base",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/base/checkbox.tsx": {
 			"svelte": [
@@ -88,10 +93,15 @@
 			"sha": null
 		},
 		"registry/base/radio-group.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/base/radio-group/index.ts",
+				"registry/base/radio-group/radio-group.svelte",
+				"registry/base/radio-group/radio-group.ts",
+				"registry/base/radio-group/radio-item.svelte"
+			],
 			"item": "radio-group-base",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/base/scroll-area.tsx": {
 			"svelte": [

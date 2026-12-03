@@ -146,3 +146,11 @@ Every place our public API differs from upstream, and why. One line each, groupe
 - A `CardImage` tells its `Card` it is there through context as it initializes, where upstream scans the card's children first. In server-rendered HTML the card renders before its children, so it doesn't know about the image yet: an inline card's leading image, and the classes an image changes, arrive at hydration.
 - Cards in a `CardGroup` claim their places as they initialize, where upstream counts the group's children first. In server-rendered HTML each card renders before the ones after it, so it counts as the last: the group's dividers, and the divider a selected card drops, arrive at hydration.
 - A card inside a wrapper element in a `CardGroup` gives its place back once it mounts, as upstream's `cloneElement` numbers only direct children. Upstream also counts the wrapper itself as a place; here only cards count, so the cards after a wrapper number one lower.
+
+## checkbox-group-base
+
+- `checkedIndices` is read reactively: pass a `SvelteSet`, or a new `Set` on each change.
+
+## radio-group-base
+
+- Each `RadioItem` tells its `RadioGroup` its `value` and `selected` through context as it initializes, where upstream scans the group's children. Rows take their place from their `index`. In server-rendered HTML a row before the selected one renders before the group knows of the selection, so the first row can also be a tab stop until hydration.

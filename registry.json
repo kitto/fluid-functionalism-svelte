@@ -2206,6 +2206,90 @@
 			],
 			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/checkbox. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#checkbox.",
 			"categories": ["components"]
+		},
+		{
+			"name": "checkbox-group-base",
+			"type": "registry:ui",
+			"title": "Checkbox Group (Base UI)",
+			"description": "Animated checkbox group with fluid hover, contiguous selection merging, and spring-animated check marks. Base UI flavor.",
+			"dependencies": ["motion", "@mattpilott/base-ui-svelte"],
+			"registryDependencies": [
+				"utils",
+				"springs",
+				"omit",
+				"font-weight",
+				"shape-context",
+				"use-fluid-hover",
+				"use-merge-split",
+				"size-context",
+				"tokens",
+				"motion"
+			],
+			"files": [
+				{
+					"path": "registry/base/checkbox-group/checkbox-group.svelte",
+					"type": "registry:ui",
+					"target": "checkbox-group/checkbox-group.svelte"
+				},
+				{
+					"path": "registry/base/checkbox-group/checkbox-group.ts",
+					"type": "registry:ui",
+					"target": "checkbox-group/checkbox-group.ts"
+				},
+				{
+					"path": "registry/base/checkbox-group/checkbox-item.svelte",
+					"type": "registry:ui",
+					"target": "checkbox-group/checkbox-item.svelte"
+				},
+				{
+					"path": "registry/base/checkbox-group/index.ts",
+					"type": "registry:ui",
+					"target": "checkbox-group/index.ts"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/checkbox-group. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#checkbox-group.",
+			"categories": ["components"]
+		},
+		{
+			"name": "radio-group-base",
+			"type": "registry:ui",
+			"title": "Radio Group (Base UI)",
+			"description": "Animated radio group with fluid hover, spring-animated selection dot. Base UI flavor.",
+			"dependencies": ["motion", "@mattpilott/base-ui-svelte"],
+			"registryDependencies": [
+				"utils",
+				"springs",
+				"font-weight",
+				"shape-context",
+				"use-fluid-hover",
+				"size-context",
+				"tokens",
+				"motion"
+			],
+			"files": [
+				{
+					"path": "registry/base/radio-group/index.ts",
+					"type": "registry:ui",
+					"target": "radio-group/index.ts"
+				},
+				{
+					"path": "registry/base/radio-group/radio-group.svelte",
+					"type": "registry:ui",
+					"target": "radio-group/radio-group.svelte"
+				},
+				{
+					"path": "registry/base/radio-group/radio-group.ts",
+					"type": "registry:ui",
+					"target": "radio-group/radio-group.ts"
+				},
+				{
+					"path": "registry/base/radio-group/radio-item.svelte",
+					"type": "registry:ui",
+					"target": "radio-group/radio-item.svelte"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/radio-group. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#radio-group.",
+			"categories": ["components"]
 		}
 	]
 }
