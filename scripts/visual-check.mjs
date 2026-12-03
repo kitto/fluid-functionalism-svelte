@@ -101,15 +101,18 @@ const PAGES = [
 	'/docs/dialog',
 	'/docs/dropdown',
 	'/docs/ask-user-questions',
+	'/docs/badge',
 	'/docs/switch',
 	'/docs/tooltip',
 	'/docs/card',
 	'/docs/checkbox',
 	'/docs/checkbox-group',
 	'/docs/input',
+	'/docs/input-group',
 	'/docs/radio-group',
 	'/docs/select',
 	'/docs/textarea',
+	'/docs/thinking-indicator',
 	'/docs/fluid-hover',
 ];
 
@@ -126,8 +129,9 @@ const PENDING = [
 ];
 
 // Previews that keep moving on their own, so no two screenshots of one agree, on either site:
-// a scripted cursor that loops while the preview is on screen.
-const LIVE = ['/docs/fluid-hover Blink or glide'];
+// a scripted cursor that loops while the preview is on screen, and the thinking glyph's
+// endless morph.
+const LIVE = ['/docs/fluid-hover Blink or glide', '/docs/thinking-indicator Basic'];
 
 // ---------------------------------------------------------------------------
 // In-page sampler
