@@ -9,6 +9,7 @@ export const PORTED_DOCS: ReadonlySet<string> = new Set([
 	'dropdown',
 	'motion',
 	'scrollbars',
+	'tabs',
 ]);
 
 export const navSystems = systemNavList.filter((entry) => PORTED_DOCS.has(entry.slug));

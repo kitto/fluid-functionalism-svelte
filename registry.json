@@ -1373,6 +1373,62 @@
 			"categories": ["components"]
 		},
 		{
+			"name": "tabs-base",
+			"type": "registry:ui",
+			"title": "Tabs",
+			"description": "Horizontal tab navigation with fluid hover, animated pill selection indicator, and fluid font-weight transitions. Base UI flavor.",
+			"dependencies": ["@mattpilott/base-ui-svelte", "motion", "@lucide/svelte"],
+			"registryDependencies": [
+				"utils",
+				"springs",
+				"font-weight",
+				"shape-context",
+				"icon-context",
+				"use-fluid-hover",
+				"size-context",
+				"tokens",
+				"motion"
+			],
+			"files": [
+				{
+					"path": "registry/base/tabs/index.ts",
+					"type": "registry:ui",
+					"target": "tabs/index.ts"
+				},
+				{
+					"path": "registry/base/tabs/tabs-item.svelte",
+					"type": "registry:ui",
+					"target": "tabs/tabs-item.svelte"
+				},
+				{
+					"path": "registry/base/tabs/tabs-panel.svelte",
+					"type": "registry:ui",
+					"target": "tabs/tabs-panel.svelte"
+				},
+				{
+					"path": "registry/base/tabs/tabs.svelte",
+					"type": "registry:ui",
+					"target": "tabs/tabs.svelte"
+				},
+				{
+					"path": "registry/base/tabs/tabs.ts",
+					"type": "registry:ui",
+					"target": "tabs/tabs.ts"
+				}
+			],
+			"css": {
+				".scrollbar-hide": {
+					"-ms-overflow-style": "none",
+					"scrollbar-width": "none"
+				},
+				".scrollbar-hide::-webkit-scrollbar": {
+					"display": "none"
+				}
+			},
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/tabs. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#tabs.",
+			"categories": ["components"]
+		},
+		{
 			"name": "ask-user-questions",
 			"type": "registry:ui",
 			"title": "Ask User Questions",
