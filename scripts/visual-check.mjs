@@ -27,7 +27,7 @@
 // is timed from its own first movement, so a slow machine that takes longer to mount a popup
 // does not shift it; a start more than START_SLACK_MS off upstream's fails on its own. An
 // element that leaves at full opacity where upstream's faded first is reported as a cut.
-import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync, existsSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { chromium } from 'playwright';
@@ -62,12 +62,13 @@ mkdirSync(opts.record ? baseDir : outDir, { recursive: true });
 // The recording has to be of the sha this repo is pinned to, or the check compares against
 // the wrong upstream.
 const pinned = JSON.parse(readFileSync('.upstream/state.json', 'utf8')).sha;
+const pinFile = join(baseDir, 'pin.json');
 if (opts.record) {
-	writeFileSync(join(baseDir, 'pin.json'), JSON.stringify({ sha: pinned }, null, '\t') + '\n');
+	// Unpinned until the whole recording succeeds (see the end of this file): a run that fails
+	// half way leaves files of two shas, and no pin to vouch for them.
+	rmSync(pinFile, { force: true });
 } else {
-	const recorded = existsSync(join(baseDir, 'pin.json'))
-		? JSON.parse(readFileSync(join(baseDir, 'pin.json'), 'utf8')).sha
-		: null;
+	const recorded = existsSync(pinFile) ? JSON.parse(readFileSync(pinFile, 'utf8')).sha : null;
 	if (recorded !== pinned) {
 		console.error(
 			`The upstream recording is of ${recorded ?? 'no sha'}, but the pin is ${pinned}. Record it again (see the top of this file).`,
@@ -744,4 +745,9 @@ for (const r of results)
 	console.log(`| ${r.case} | ${r.verdict} | ${r.detail.replace(/\|/g, '\\|')} |`);
 console.log(`\n${results.length - failed.length} of ${results.length} passed.`);
 if (opts.json) writeFileSync(opts.json, JSON.stringify({ results }, null, 2));
+if (opts.record) {
+	if (failed.length)
+		console.error('The recording failed, so it is left unpinned: fix it and record again.');
+	else writeFileSync(pinFile, JSON.stringify({ sha: pinned }, null, '\t') + '\n');
+}
 process.exit(failed.length ? 1 : 0);
