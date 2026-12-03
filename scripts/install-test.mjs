@@ -51,6 +51,71 @@ async function run(cmd, cmdArgs, cwd) {
 	if (code !== 0) fail(`${cmd} ${cmdArgs[0]} failed (exit ${code})`);
 }
 
+// --- each item's registry dependencies cover its imports ----------------------------------------
+//
+// One `add` of every item puts each item's providers in the app whether or not the item names
+// them, so a missing `registryDependencies` entry would still build. Check each item alone: every
+// `$LIB$`, `$UTILS$`, `$COMPONENTS$` and `$HOOKS$` import in it or its dependencies must be a file
+// that one of them installs.
+const PLACEHOLDERS = {
+	$LIB$: 'registry:lib',
+	$UTILS$: 'registry:lib',
+	$COMPONENTS$: 'registry:ui',
+	$HOOKS$: 'registry:hook',
+};
+
+function readItem(name) {
+	return JSON.parse(readFileSync(join(ROOT, 'static/r', `${name}.json`), 'utf8'));
+}
+
+function dependencyName(ref) {
+	return ref.replace(/^.*\//, '').replace(/\.json$/, '');
+}
+
+function missingImports(name) {
+	const closure = new Map();
+	const missing = new Set();
+	const queue = [name];
+	while (queue.length) {
+		const next = queue.pop();
+		if (closure.has(next)) continue;
+		if (!existsSync(join(ROOT, 'static/r', `${next}.json`))) {
+			missing.add(`${next}.json`);
+			continue;
+		}
+		const item = readItem(next);
+		closure.set(next, item);
+		queue.push(...(item.registryDependencies ?? []).map(dependencyName));
+	}
+	const provided = new Set();
+	for (const item of closure.values()) {
+		for (const file of item.files ?? []) provided.add(`${file.type}:${file.target}`);
+	}
+	for (const item of closure.values()) {
+		for (const file of item.files ?? []) {
+			for (const [, specifier] of file.content.matchAll(/['"](\$[A-Z]+\$[^'"]*)['"]/g)) {
+				const [, placeholder, rest] = /^(\$[A-Z]+\$)\/?(.*)$/.exec(specifier);
+				// `registry:ui` files install under `$COMPONENTS$/ui/`.
+				const path = placeholder === '$UTILS$' ? 'utils.js' : rest.replace(/^ui\//, '');
+				const target = path.replace(/\.js$/, '.ts');
+				if (!provided.has(`${PLACEHOLDERS[placeholder]}:${target}`)) missing.add(specifier);
+			}
+		}
+	}
+	return [...missing];
+}
+
+const uncovered = items
+	.map((item) => [item, missingImports(item)])
+	.filter(([, missing]) => missing.length);
+if (uncovered.length) {
+	fail(
+		`registryDependencies do not cover these imports:\n${uncovered
+			.map(([item, missing]) => `  ${item}: ${missing.join(', ')}`)
+			.join('\n')}`,
+	);
+}
+
 // --- the registry, served locally ---------------------------------------------------------------
 
 const served = mkdtempSync(join(tmpdir(), 'ff-registry-'));
