@@ -81,16 +81,6 @@
 		),
 	);
 
-	const toneClass = $derived(
-		destructive
-			? isActive
-				? 'text-destructive'
-				: 'text-destructive/80'
-			: isActive || checked
-				? 'text-foreground'
-				: 'text-muted-foreground',
-	);
-
 	// initial={false}: a row checked at mount shows the finished
 	// check instead of drawing it, so default selections don't
 	// animate on page load.
@@ -122,7 +112,16 @@
 			<Icon
 				size={sizeClasses.icon}
 				strokeWidth={isActive || checked ? 2 : 1.5}
-				class={cn('col-start-1 row-start-1 transition-[color,stroke-width] duration-80', toneClass)}
+				class={cn(
+					'col-start-1 row-start-1 transition-[color,stroke-width] duration-80',
+					destructive
+						? isActive
+							? 'text-destructive'
+							: 'text-destructive/80'
+						: isActive || checked
+							? 'text-foreground'
+							: 'text-muted-foreground',
+				)}
 			/>
 		</span>
 	{/if}
@@ -143,7 +142,13 @@
 		<span
 			class={cn(
 				'col-start-1 row-start-1 truncate pt-[0.25em] -mt-[0.25em] pb-[0.25em] -mb-[0.25em] transition-[color,font-variation-settings] duration-80 [text-box:trim-both_cap_alphabetic]',
-				toneClass,
+				destructive
+					? isActive
+						? 'text-destructive'
+						: 'text-destructive/80'
+					: isActive || checked
+						? 'text-foreground'
+						: 'text-muted-foreground',
 			)}
 			style:font-variation-settings={checked ? fontWeights.semibold : fontWeights.normal}
 		>
