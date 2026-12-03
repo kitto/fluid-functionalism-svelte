@@ -110,7 +110,7 @@ export function motion(props: () => MotionProps): Attachment<HTMLElement | SVGEl
 				if (!mounted) {
 					mounted = true;
 					if (initial === false) {
-						if (values) applyInstant(node, values.values as Record<string, unknown>);
+						if (values) applyInstant(node, values.values as Record<string, unknown>, 'last');
 						return;
 					}
 					if (initial) {
@@ -191,11 +191,17 @@ function cssName(key: string) {
 }
 
 /** Writes resolved values straight to the element's style, for the frame before motion runs. */
-function applyInstant(node: HTMLElement | SVGElement, values: Record<string, unknown>) {
+function applyInstant(
+	node: HTMLElement | SVGElement,
+	values: Record<string, unknown>,
+	// `initial` is where an entrance starts, so its first keyframe; an `animate` target applied
+	// without an entrance (`initial: false`) is where it ends, so its last.
+	keyframe: 'first' | 'last' = 'first',
+) {
 	const style = node.style;
 	const transform: [number, string][] = [];
 	for (const [key, raw] of Object.entries(values)) {
-		const value = Array.isArray(raw) ? raw[0] : raw;
+		const value = Array.isArray(raw) ? (keyframe === 'last' ? raw.at(-1) : raw[0]) : raw;
 		if (value === undefined || value === null) continue;
 		const order = (TRANSFORMS as readonly string[]).indexOf(key);
 		if (order !== -1) {
