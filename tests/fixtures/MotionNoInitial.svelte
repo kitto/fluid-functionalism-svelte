@@ -1,12 +1,14 @@
 <script lang="ts">
-	import { motion } from '#lib/motion/index.js';
+	import { motion, type MotionTarget } from '#lib/motion/index.js';
+
+	let { animate = { opacity: [0, 1], x: [0, 24] } }: { animate?: MotionTarget } = $props();
 </script>
 
 <div
 	data-testid="box"
 	{@attach motion(() => ({
 		initial: false,
-		animate: { opacity: [0, 1], x: [0, 24] },
+		animate,
 		transition: { duration: 10 },
 	}))}
 >
