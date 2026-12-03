@@ -17,15 +17,23 @@ for it in ours['items']:
         by_up.setdefault(it['name'],[]).append(p)
 HEADER=re.compile(r'Ported from mickadesign/fluid-functionalism (\S+) @ ([0-9a-f]{7,40})')
 def same_sha(a,b): return a.startswith(b) or b.startswith(a)
+def only_reexports(src):
+    """A barrel (`export … from` lines and comments only) ports nothing, so it needs no header."""
+    code=re.sub(r'/\*.*?\*/|//[^\n]*','',src,flags=re.S)
+    stmts=[t.strip() for t in code.split(';') if t.strip()]
+    return all(re.fullmatch(r'export\s+(type\s+)?(\*|\{[^}]*\})(\s+as\s+\w+)?\s+from\s+[\'"][^\'"]+[\'"]',t,re.S) for t in stmts)
 def port_status(upstream_path,cands):
     """The sha comes from the ports' own headers, not the pin: a file is only `ported` once the
     port that names it says it matches the pinned commit."""
     if not cands: return {'status':'missing','sha':None}
     shas=set()
     for c in cands:
-        for path,sha in HEADER.findall(open(f'{ROOT}/{c}',encoding='utf-8').read()[:600]):
-            if path==upstream_path: shas.add(sha)
-    if not shas: return {'status':'unverified','sha':None}
+        src=open(f'{ROOT}/{c}',encoding='utf-8').read()
+        named={sha for path,sha in HEADER.findall(src[:600]) if path==upstream_path}
+        # Every file of the port but a barrel has to name this upstream file: one without a
+        # header could be unported or stale behind a sibling that was brought up to date.
+        if not named and not only_reexports(src): return {'status':'unverified','sha':None}
+        shas|=named
     sha=max(shas,key=len)
     # Headers that disagree mean some files were re-ported and some were not.
     if not all(same_sha(a,sha) for a in shas):

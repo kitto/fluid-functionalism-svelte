@@ -56,7 +56,7 @@ async function run(cmd, cmdArgs, cwd) {
 // One `add` of every item puts each item's providers in the app whether or not the item names
 // them, so a missing `registryDependencies` entry would still build. Check each item alone: every
 // `$LIB$`, `$UTILS$`, `$COMPONENTS$` and `$HOOKS$` import in it or its dependencies must be a file
-// that one of them installs.
+// that one of them installs, and every package it imports one of them names.
 const PLACEHOLDERS = {
 	$LIB$: 'registry:lib',
 	$UTILS$: 'registry:lib',
@@ -102,7 +102,32 @@ function missingImports(name) {
 			}
 		}
 	}
+	// Bare imports have to be npm `dependencies` of an item in the closure: one `add` of every
+	// item would install a package another item names.
+	const packages = new Set();
+	for (const item of closure.values()) {
+		for (const dep of item.dependencies ?? [])
+			packages.add(packageName(dep.replace(/(.)@.*$/, '$1')));
+	}
+	for (const item of closure.values()) {
+		for (const file of item.files ?? []) {
+			for (const [, specifier] of file.content.matchAll(
+				/(?:\bfrom\s*|\bimport\s*\(?\s*)['"]([^'"./$#][^'"]*)['"]/g,
+			)) {
+				const pkg = packageName(specifier);
+				if (!APP_PACKAGES.has(pkg) && !packages.has(pkg)) missing.add(specifier);
+			}
+		}
+	}
 	return [...missing];
+}
+
+// What every app has: Svelte itself and SvelteKit's own modules.
+const APP_PACKAGES = new Set(['svelte', '@sveltejs/kit']);
+
+function packageName(specifier) {
+	const parts = specifier.split('/');
+	return specifier.startsWith('@') ? parts.slice(0, 2).join('/') : parts[0];
 }
 
 const uncovered = items
@@ -110,7 +135,7 @@ const uncovered = items
 	.filter(([, missing]) => missing.length);
 if (uncovered.length) {
 	fail(
-		`registryDependencies do not cover these imports:\n${uncovered
+		`registryDependencies and dependencies do not cover these imports:\n${uncovered
 			.map(([item, missing]) => `  ${item}: ${missing.join(', ')}`)
 			.join('\n')}`,
 	);
