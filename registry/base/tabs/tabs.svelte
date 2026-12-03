@@ -260,11 +260,15 @@
 							entry.present && focusRect
 								? {
 										initial: false,
+										// Svelte: motion/react animates a value only an interrupted
+										// exit set (opacity) back to its base on re-entry; the adapter
+										// keeps it, so the target names it.
 										animate: {
 											left: focusRect.left - 2,
 											top: focusRect.top - 2,
 											width: focusRect.width + 4,
 											height: focusRect.height + 4,
+											opacity: 1,
 										},
 										transition: {
 											...spring.fast,

@@ -8,6 +8,7 @@
 	import { useRegisterFluidHoverItem } from '#lib/hooks/use-fluid-hover.svelte.js';
 	import CardImageElement from './card-image-element.svelte';
 	import {
+		isInsideCard,
 		setCardContext,
 		useCardGroupContext,
 		type CardImageEntry,
@@ -41,7 +42,8 @@
 	const XIcon = $derived(icons.x);
 
 	// Svelte: the group numbers its cards (upstream injects `index` with cloneElement).
-	const slot = untrack(() => group?.claim(() => selected));
+	const nested = isInsideCard();
+	const slot = untrack(() => (nested ? undefined : group?.claim(() => selected)));
 	const index = $derived(slot ? group!.indexOf(slot) : undefined);
 	$effect(() => {
 		if (!slot) return;
