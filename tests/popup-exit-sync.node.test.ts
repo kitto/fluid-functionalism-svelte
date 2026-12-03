@@ -24,7 +24,10 @@ const COPIES = [
 	'registry/default/color-picker/use-popup-exit.svelte.ts',
 ];
 // PENDING(<unit>): a copy is compared once its folder is ported.
-const PORTED = new Set(['registry/base/dialog/use-popup-exit.svelte.ts']);
+const PORTED = new Set([
+	'registry/base/dialog/use-popup-exit.svelte.ts',
+	'registry/base/dropdown/use-popup-exit.svelte.ts',
+]);
 
 /** The hook file without its first line, which names the upstream file it came from. */
 function hookSource(path: string) {
@@ -47,7 +50,7 @@ describe('usePopupExit copies', () => {
 	}
 
 	for (const path of COPIES.slice(1).filter((path) => !PORTED.has(path))) {
-		// PENDING(date-picker, dropdown, mobile-drawer, tooltip, color-picker): not ported yet.
+		// PENDING(date-picker, mobile-drawer, tooltip, color-picker): not ported yet.
 		// oxlint-disable-next-line vitest/no-disabled-tests
 		it.skip(`${path} matches registry/base/dialog`, () => {});
 	}

@@ -98,3 +98,10 @@ and its re-run together, effect by effect. Code that registers in an effect and 
 cleanup must say who is leaving: a row that moves from index 0 to 1 can clean up index 0 after the
 row now at 0 registered it. `registerItem(index, null, element)` in `use-fluid-hover` is the
 pattern.
+
+A cleanup reads state as it was when its effect last ran, not as it is now: Svelte hands an
+effect's teardown the old values, so a `{#if}` block that removes itself does not see the state
+that removed it. Upstream code that reads a ref refreshed in a layout effect from a cleanup
+(`parentOpenRef` in `dropdown-sub.tsx`) keeps the ref: a plain variable an `$effect.pre`
+refreshes, which runs before any effect's cleanup in the same update. `useSubmenuHost` is the
+example.
