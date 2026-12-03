@@ -7,3 +7,4 @@ coverage/
 .vitest-attachments/
 __screenshots__/
 /static/r/
+/test-results/
