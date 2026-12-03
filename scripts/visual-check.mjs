@@ -278,11 +278,14 @@ const BUBBLE = '.bg-foreground:not([style*="clip"] *)';
 
 /**
  * A scripted interaction. `before` sets the scene, the sampler arms, then `act` runs; the
- * clock starts at the first `on` event.
+ * clock starts at the first `on` event. `changes` reads something the action has to change (a
+ * question's title), before the action and after the trace: a trace of identical frames can't
+ * tell that apart on its own.
  * @typedef {{ name: string, path: string, section: string, selector: string,
  *   portaled?: boolean, viewport?: boolean, bg?: boolean, on: string, ms: number,
  *   before?: (st: import('playwright').Locator) => Promise<unknown>,
- *   act: (st: import('playwright').Locator) => Promise<unknown> }} TraceCase
+ *   act: (st: import('playwright').Locator) => Promise<unknown>,
+ *   changes?: (st: import('playwright').Locator) => Promise<string> }} TraceCase
  */
 /** @type {TraceCase[]} */
 const TRACES = [
@@ -406,6 +409,15 @@ const TRACES = [
 			await page.waitForTimeout(1200);
 		},
 		act: (st) => st.getByRole('radio').nth(1).click(),
+		// The next question's title replaces this one's.
+		changes: (st) =>
+			st
+				.getByRole('radiogroup')
+				.first()
+				.evaluate(
+					(group) =>
+						document.getElementById(group.getAttribute('aria-labelledby') ?? '')?.textContent ?? '',
+				),
 	},
 	{
 		name: 'switch: thumb slides when toggled',
@@ -781,10 +793,15 @@ if (opts.only !== 'shots') {
 				bg: c.bg ?? false,
 			});
 			if (!ok) throw new Error(`preview ${n} not found`);
+			const was = await c.changes?.(stage(n));
 			await c.act(stage(n));
 			await page.waitForFunction(() => /** @type {any} */ (window).__vc?.done, null, {
 				timeout: 10000,
 			});
+			if (c.changes) {
+				const now = await c.changes(stage(n));
+				if (now === was) throw new Error(`still "${now}" after the action`);
+			}
 			/** @type {{ t0: number | null, frames: Frames }} */
 			const { t0, frames } = await page.evaluate(() => /** @type {any} */ (window).__vc);
 			if (t0 === null) throw new Error(`no ${c.on} after arming`);

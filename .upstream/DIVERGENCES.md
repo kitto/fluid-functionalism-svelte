@@ -140,3 +140,7 @@ Every place our public API differs from upstream, and why. One line each, groupe
 ## checkbox-base
 
 - `checked` is bindable (`bind:checked`). An unbound `checked` is overridden locally on toggle, as every bindable prop here (see bind:open in the primitives).
+
+## card
+
+- A `CardImage` tells its `Card` it is there through context as it initializes, where upstream scans the card's children first. In server-rendered HTML the card renders before its children, so it doesn't know about the image yet: an inline card's leading image, and the classes an image changes, arrive at hydration.
