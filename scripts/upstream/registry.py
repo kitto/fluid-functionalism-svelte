@@ -11,7 +11,7 @@ UP=os.path.join(os.environ.get('UPSTREAM_DIR') or sys.exit('set UPSTREAM_DIR to 
 OUT=os.path.join(ROOT,'registry.json')
 up={i['name']:i for i in json.load(open(UP))['items']}
 
-DEPMAP={'lucide-react':'@lucide/svelte','@base-ui/react@^1.9.0':'@kitto/base-ui-svelte',
+DEPMAP={'lucide-react':'@lucide/svelte','@base-ui/react@^1.9.0':'@mattpilott/base-ui-svelte',
         # Icon packs: each library's Svelte 5 package.
         '@tabler/icons-react':'@tabler/icons-svelte-runes','@phosphor-icons/react':'phosphor-svelte',
         '@hugeicons/react':'@hugeicons/svelte'}

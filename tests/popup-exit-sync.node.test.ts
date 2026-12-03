@@ -71,23 +71,23 @@ describe('Base UI version', () => {
 
 	// preventUnmountOnClose on Select/Combobox and the checkbox click that
 	// reaches the row once both need Base UI 1.9.
-	// Svelte: the primitives are @kitto/base-ui-svelte, linked at the ref in
+	// Svelte: the primitives are @mattpilott/base-ui-svelte, linked at the ref in
 	// .upstream/primitives.json until it is on npm, so the dependency carries no
 	// version range yet. Every item whose files import the primitives must
 	// declare it.
 	const users = registry.items.filter((item) =>
 		item.files.some((f) =>
-			readFileSync(join(ROOT, f.path), 'utf-8').includes("from '@kitto/base-ui-svelte"),
+			readFileSync(join(ROOT, f.path), 'utf-8').includes("from '@mattpilott/base-ui-svelte"),
 		),
 	);
 
-	it.each(users.map((item) => item.name))('%s requires @kitto/base-ui-svelte', (name) => {
+	it.each(users.map((item) => item.name))('%s requires @mattpilott/base-ui-svelte', (name) => {
 		const item = registry.items.find((i) => i.name === name)!;
-		expect(item.dependencies).toContain('@kitto/base-ui-svelte');
+		expect(item.dependencies).toContain('@mattpilott/base-ui-svelte');
 	});
 
-	// TODO(needs-human): pin `@kitto/base-ui-svelte@^<version on Base UI 1.9>` once it is
+	// TODO(needs-human): pin `@mattpilott/base-ui-svelte@^<version on Base UI 1.9>` once it is
 	// published, and check the range here as upstream checks `@base-ui/react@^1.9.0`.
 	// oxlint-disable-next-line vitest/no-disabled-tests
-	it.skip('pins a @kitto/base-ui-svelte release on Base UI 1.9', () => {});
+	it.skip('pins a @mattpilott/base-ui-svelte release on Base UI 1.9', () => {});
 });

@@ -17,7 +17,7 @@
 	// trailing chevron, indexed among its parent's rows; the submenu's rows
 	// index from 0 again.
 	// ---------------------------------------------------------------------------
-	import { Menu } from '@kitto/base-ui-svelte/menu';
+	import { Menu } from '@mattpilott/base-ui-svelte/menu';
 	import { useControllableOpen } from '#lib/components/ui/menu-item/index.js';
 	import {
 		setDropdownMenuContext,

@@ -10,7 +10,7 @@
 	// animation (Base UI's unmount held back through actionsRef, see
 	// usePopupExit).
 	// ---------------------------------------------------------------------------
-	import { Menu } from '@kitto/base-ui-svelte/menu';
+	import { Menu } from '@mattpilott/base-ui-svelte/menu';
 	import { useControllableOpen } from '#lib/components/ui/menu-item/index.js';
 	import { SizeProvider } from '#lib/size-context/index.js';
 	import { PopupShield } from '#lib/popup/index.js';

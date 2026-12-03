@@ -1,6 +1,6 @@
 <!-- Fixture for tests/dropdown-submenu.test.ts: upstream's "submenu side" tree. -->
 <script lang="ts">
-	import { DirectionProvider } from '@kitto/base-ui-svelte/direction-provider';
+	import { DirectionProvider } from '@mattpilott/base-ui-svelte/direction-provider';
 	import {
 		DropdownMenu,
 		DropdownTrigger,

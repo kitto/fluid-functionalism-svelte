@@ -1,7 +1,7 @@
 <!-- Ported from mickadesign/fluid-functionalism registry/base/button.tsx @ 6c7bfa59 (Button) -->
 <script lang="ts">
 	import { createAttachmentKey } from 'svelte/attachments';
-	import { Button as ButtonPrimitive } from '@kitto/base-ui-svelte/button';
+	import { Button as ButtonPrimitive } from '@mattpilott/base-ui-svelte/button';
 	import { cn } from '#lib/utils.js';
 	import { omit } from '#lib/omit.js';
 	import { useShape } from '#lib/shape-context/index.js';

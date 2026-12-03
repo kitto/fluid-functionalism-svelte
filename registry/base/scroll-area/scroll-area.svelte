@@ -7,7 +7,7 @@
 	// and expose hover/scroll state as data attributes instead of Radix's
 	// show/hide presence animation.
 	import { createAttachmentKey } from 'svelte/attachments';
-	import { ScrollArea as ScrollAreaPrimitive } from '@kitto/base-ui-svelte/scroll-area';
+	import { ScrollArea as ScrollAreaPrimitive } from '@mattpilott/base-ui-svelte/scroll-area';
 	import { cn } from '#lib/utils.js';
 	import { useTouchPrimary } from '#lib/hooks/use-touch-primary.svelte.js';
 	import ScrollBar from './scroll-bar.svelte';

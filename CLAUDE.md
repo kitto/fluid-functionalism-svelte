@@ -2,13 +2,13 @@
 
 Svelte 5 port of Fluid Functionalism (`mickadesign/fluid-functionalism`), shipped as a shadcn-svelte
 registry. Upstream's registry source and tests at the sha in `.upstream/state.json` are the spec.
-Components that touch a primitive use `@kitto/base-ui-svelte`, our Base UI port. Agents port, review
+Components that touch a primitive use `@mattpilott/base-ui-svelte`, our Base UI port. Agents port, review
 and fix; a person approves every merge.
 
 ## Commands
 
 ```bash
-node scripts/primitives.mjs                # put @kitto/base-ui-svelte at .primitives/ (before install)
+node scripts/primitives.mjs                # put @mattpilott/base-ui-svelte at .primitives/ (before install)
 pnpm install
 pnpm dev                                   # docs site
 pnpm test                                  # jsdom
@@ -68,7 +68,7 @@ primitives instead of cloning the pinned ref. In this cloud container set
   `// DIVERGENCE:`, `// PENDING(<unit>):` or `// TODO(needs-human):` comment, listed in the PR note.
 - No API change without a line in `DIVERGENCES.md`.
 - No new dependency without a stated reason in the PR. Registry dependencies map one to one from
-  upstream's (`lucide-react` → `@lucide/svelte`, `@base-ui/react` → `@kitto/base-ui-svelte`).
+  upstream's (`lucide-react` → `@lucide/svelte`, `@base-ui/react` → `@mattpilott/base-ui-svelte`).
 - Runes only. No `export let`, no `on:` directives, no stores for component state.
 - Read the Svelte docs section (Svelte MCP `get-documentation`) before using a feature. Where a
   best-practice suggestion conflicts with `PORTING.md`, `PORTING.md` wins.

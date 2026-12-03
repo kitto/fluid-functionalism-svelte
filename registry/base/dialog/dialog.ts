@@ -2,7 +2,7 @@
 // Svelte: one component per file in this folder; this file keeps the types and the exit context.
 import { getContext, setContext, type Snippet } from 'svelte';
 import type { HTMLAttributes, HTMLButtonAttributes } from 'svelte/elements';
-import type { DialogRootActions } from '@kitto/base-ui-svelte/dialog';
+import type { DialogRootActions } from '@mattpilott/base-ui-svelte/dialog';
 
 export const DIALOG_OFFSET = 4;
 

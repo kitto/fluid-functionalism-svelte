@@ -1,7 +1,7 @@
 <!-- Ported from mickadesign/fluid-functionalism registry/base/dialog.tsx @ 6c7bfa59 (Dialog) -->
 <script lang="ts">
 	import { untrack } from 'svelte';
-	import { Dialog as DialogPrimitive } from '@kitto/base-ui-svelte/dialog';
+	import { Dialog as DialogPrimitive } from '@mattpilott/base-ui-svelte/dialog';
 	import { setDialogExitContext, type DialogActions, type DialogProps } from './dialog.js';
 	import { usePopupExit } from './use-popup-exit.svelte.js';
 

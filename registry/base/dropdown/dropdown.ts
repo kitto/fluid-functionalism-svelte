@@ -2,7 +2,7 @@
 // Svelte: one component per file in this folder; this file keeps the types and the menu context.
 import { getContext, setContext, type Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
-import type { MenuPositionerProps, MenuRootActions } from '@kitto/base-ui-svelte/menu';
+import type { MenuPositionerProps, MenuRootActions } from '@mattpilott/base-ui-svelte/menu';
 import type { SizeVariant } from '#lib/size-context/index.js';
 
 export interface DropdownProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {

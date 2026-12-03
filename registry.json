@@ -868,7 +868,7 @@
 			"description": "Animated button with variants (primary, secondary, tertiary, ghost), icon support, loading spinner, and fluid font-weight transitions on hover. Base UI flavor.",
 			"dependencies": [
 				"motion",
-				"@kitto/base-ui-svelte",
+				"@mattpilott/base-ui-svelte",
 				"class-variance-authority",
 				"@lucide/svelte"
 			],
@@ -925,7 +925,7 @@
 			"type": "registry:ui",
 			"title": "Dialog (Base UI)",
 			"description": "Animated modal dialog with spring-based scale and opacity transitions in three widths (sm, lg, and an xl canvas for composed layouts such as a sidebar), plus a container prop to scope it to a region. Base UI flavor.",
-			"dependencies": ["motion", "@kitto/base-ui-svelte", "@lucide/svelte"],
+			"dependencies": ["motion", "@mattpilott/base-ui-svelte", "@lucide/svelte"],
 			"registryDependencies": [
 				"utils",
 				"springs",
@@ -1047,7 +1047,7 @@
 			"type": "registry:ui",
 			"title": "Scroll Area (Base UI)",
 			"description": "Scroll container with a restyled overlay scrollbar that stays discoverable on hover and follows the shape system. Falls back to native overflow scrolling on touch-primary devices. Base UI flavor; adapted from Lina (https://lina.sameer.sh).",
-			"dependencies": ["@kitto/base-ui-svelte"],
+			"dependencies": ["@mattpilott/base-ui-svelte"],
 			"registryDependencies": ["utils", "shape-context", "use-touch-primary", "tokens"],
 			"files": [
 				{
@@ -1242,7 +1242,7 @@
 			"type": "registry:ui",
 			"title": "Dropdown",
 			"description": "Dropdown menu with fluid hover, animated selection indicator, inline panel or triggered popup with collision-aware positioning, typeahead, and close-on-select. Includes MenuItem, DropdownSearch (a search field inside the popup), submenus (DropdownSub) whose trigger row stays lit across the safe area, and multiple selection with merged backgrounds. Base UI flavor.",
-			"dependencies": ["@kitto/base-ui-svelte", "motion"],
+			"dependencies": ["@mattpilott/base-ui-svelte", "motion"],
 			"registryDependencies": [
 				"utils",
 				"springs",
@@ -1377,7 +1377,7 @@
 			"type": "registry:ui",
 			"title": "Ask User Questions",
 			"description": "Stepped question flow with numbered options, keyboard shortcuts (1–9), single or multi-select, inline 'other' text input, optional skip, fluid hover, and multi-question navigation. Auto-advances on selection in single-select.",
-			"dependencies": ["motion", "@kitto/base-ui-svelte"],
+			"dependencies": ["motion", "@mattpilott/base-ui-svelte"],
 			"registryDependencies": [
 				"utils",
 				"springs",

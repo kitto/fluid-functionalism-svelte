@@ -1,6 +1,6 @@
 <!-- Ported from mickadesign/fluid-functionalism registry/base/dialog.tsx @ 6c7bfa59 (DialogClose) -->
 <script lang="ts">
-	import { Dialog as DialogPrimitive } from '@kitto/base-ui-svelte/dialog';
+	import { Dialog as DialogPrimitive } from '@mattpilott/base-ui-svelte/dialog';
 	import type { DialogSlotProps } from './dialog.js';
 
 	let { render, children, ref = $bindable(null), ...props }: DialogSlotProps = $props();

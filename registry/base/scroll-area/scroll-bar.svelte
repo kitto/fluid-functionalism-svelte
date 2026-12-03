@@ -1,6 +1,6 @@
 <!-- Ported from mickadesign/fluid-functionalism registry/base/scroll-area.tsx @ 6c7bfa59 (ScrollBar) -->
 <script lang="ts">
-	import { ScrollArea as ScrollAreaPrimitive } from '@kitto/base-ui-svelte/scroll-area';
+	import { ScrollArea as ScrollAreaPrimitive } from '@mattpilott/base-ui-svelte/scroll-area';
 	import { cn } from '#lib/utils.js';
 	import { useShape } from '#lib/shape-context/index.js';
 	import { useScrollAreaTouch, type ScrollBarProps } from './scroll-area.js';
