@@ -535,9 +535,12 @@ export function compare(upstreamSource, svelteSources, fileName, exportSources =
  * @param {string[]} sources
  * @param {number} index
  */
-function publicSources(files, sources, index) {
+export function publicSources(files, sources, index) {
 	const result = [sources[index]];
-	for (const [, target] of sources[index].matchAll(/export\s*\*\s*from\s*['"]\.\/([^'"]+)['"]/g)) {
+	// A commented-out `export * from` re-exports nothing.
+	for (const [, target] of withoutComments(sources[index]).matchAll(
+		/export\s*\*\s*from\s*['"]\.\/([^'"]+)['"]/g,
+	)) {
 		const stem = target.replace(/\.js$/, '');
 		const found = files.findIndex(
 			(file) => /^(.*)\.(ts|svelte\.ts)$/.exec(path.basename(file))?.[1] === stem,
