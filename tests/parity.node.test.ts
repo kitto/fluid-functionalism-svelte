@@ -230,4 +230,32 @@ export default A;`;
 			'default:tone="neutral"',
 		]);
 	});
+
+	it("doesn't count a private helper's default in the port toward an exported one", () => {
+		const source = 'export function useThing({ side = 6 }) { return side; }';
+		const port = [
+			'function helper({ side = 6 }) { return side; }',
+			'export function useThing({ side = 60 }) { return helper({ side }); }',
+		].join('\n');
+		expect(compare(source, [port])).toEqual(['default:side=6']);
+		expect(compare(source, [port.replace('side = 60', 'side = 6')])).toEqual([]);
+	});
+
+	it("reads cva's variant selectors as names, not class strings", () => {
+		const facts = readUpstream(`
+import { cva } from "class-variance-authority";
+const badgeVariants = cva("inline-flex", {
+	variants: { variant: { ghost: "bg-transparent", solid: "bg-foreground" } },
+	compoundVariants: [{ variant: "ghost", className: "px-0" }],
+	defaultVariants: { variant: "solid" },
+});
+export { badgeVariants };
+`);
+		expect([...facts.classes.keys()].sort()).toEqual([
+			'bg-foreground',
+			'bg-transparent',
+			'inline-flex',
+			'px-0',
+		]);
+	});
 });
