@@ -105,6 +105,18 @@ export function useCardContext(): CardContextValue {
 	return getContext<CardContextValue | undefined>(CARD) ?? defaultCardContext;
 }
 
+/** Svelte: whether this component renders inside a Card's content (and not inside a CardGroup
+ *  nested in it). Upstream's group indexes only its direct children through cloneElement, so a
+ *  card nested in a grouped card takes no slot. */
+export function isInsideCard(): boolean {
+	return getContext<CardContextValue | undefined>(CARD) !== undefined;
+}
+
+/** A CardGroup starts a new level: its cards are direct children again. */
+export function resetCardContext() {
+	setContext(CARD, undefined);
+}
+
 // ── Props ────────────────────────────────────────────────
 
 export interface CardGroupProps extends HTMLAttributes<HTMLDivElement> {
