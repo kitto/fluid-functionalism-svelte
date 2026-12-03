@@ -105,8 +105,10 @@ const PAGES = [
 	'/docs/switch',
 	'/docs/tooltip',
 	'/docs/card',
+	'/docs/carousel-dots',
 	'/docs/checkbox',
 	'/docs/checkbox-group',
+	'/docs/code-block',
 	'/docs/input',
 	'/docs/input-group',
 	'/docs/radio-group',
@@ -125,13 +127,19 @@ const PENDING = [
 	'/docs/card Playground',
 	// PENDING(sidebar)
 	'/docs/dialog With a sidebar',
+	// PENDING(highlight): the site has no Shiki highlighter yet.
+	'/docs/code-block Highlighted',
 	'/docs/fluid-hover When to split a list',
 ];
 
 // Previews that keep moving on their own, so no two screenshots of one agree, on either site:
-// a scripted cursor that loops while the preview is on screen, and the thinking glyph's
-// endless morph.
-const LIVE = ['/docs/fluid-hover Blink or glide', '/docs/thinking-indicator Basic'];
+// a scripted cursor that loops while the preview is on screen, the thinking glyph's
+// endless morph, and the carousel pill filling on autoplay.
+const LIVE = [
+	'/docs/fluid-hover Blink or glide',
+	'/docs/thinking-indicator Basic',
+	'/docs/carousel-dots Autoplay',
+];
 
 // ---------------------------------------------------------------------------
 // In-page sampler

@@ -51,8 +51,10 @@
 		"Fully yours — compose anything 0",
 		"Selected 0"
 	],
+	"/docs/carousel-dots": ["Static 0", "Autoplay 0"],
 	"/docs/checkbox": ["Basic 0", "With a description 0", "Invalid and disabled 0"],
 	"/docs/checkbox-group": ["Basic 0"],
+	"/docs/code-block": ["Basic 0", "Highlighted 0", "Output 0"],
 	"/docs/input": [
 		"Basic 0",
 		"With Field 0",
