@@ -108,7 +108,12 @@
 		return run;
 	});
 
-	const hoverPills = presenceList(() => (hoverRect && !isHoveringSelected ? hoverRun : null));
+	// Svelte: read the run on every pass, so a hover that ends (null) is recorded even while no
+	// pill shows; upstream's render sees each hovered index the same way.
+	const hoverPills = presenceList(() => {
+		const key = hoverRun;
+		return hoverRect && !isHoveringSelected ? key : null;
+	});
 	const focusRings = presenceList(() => (focusRect ? 0 : null));
 
 	setTabsContext({
