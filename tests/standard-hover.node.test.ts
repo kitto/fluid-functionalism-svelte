@@ -38,6 +38,15 @@ describe('fluid hover closure', () => {
 });
 
 describe('r/standard/ output', () => {
+	// Svelte: the standard hover item is renamed after the build, so its index entry must follow.
+	it('points every index entry at a file that exists', () => {
+		const index = read('index.json') as Array<{ name: string; relativeUrl?: string }>;
+		const broken = index
+			.filter((entry) => entry.relativeUrl && !existsSync(join(OUT, entry.relativeUrl)))
+			.map((entry) => `${entry.name} -> ${entry.relativeUrl}`);
+		expect(broken).toEqual([]);
+	});
+
 	it('every closure item has its standard twins, flavours included', () => {
 		const flavored = new Set(
 			manifest.items

@@ -95,7 +95,9 @@ if (existsSync(hoverFile)) {
 		const index = JSON.parse(readFileSync(indexFile, 'utf8'));
 		const list = Array.isArray(index) ? index : index.items;
 		for (const entry of list ?? []) {
-			if (entry.name === STANDARD_HOVER_ITEM) entry.name = 'standard/use-fluid-hover';
+			if (entry.name !== STANDARD_HOVER_ITEM) continue;
+			entry.name = 'standard/use-fluid-hover';
+			if ('relativeUrl' in entry) entry.relativeUrl = 'standard/use-fluid-hover.json';
 		}
 		writeFileSync(indexFile, `${JSON.stringify(index, null, '\t')}\n`);
 	}
