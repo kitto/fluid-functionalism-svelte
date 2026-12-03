@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/button.tsx @ 1f716642 (Button) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/button.tsx @ 6c7bfa59 (Button) -->
 <script lang="ts">
 	import { createAttachmentKey } from 'svelte/attachments';
 	import { Button as ButtonPrimitive } from '@kitto/base-ui-svelte/button';

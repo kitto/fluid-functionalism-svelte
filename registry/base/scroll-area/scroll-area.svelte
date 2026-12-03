@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/scroll-area.tsx @ 1f716642 (ScrollArea) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/scroll-area.tsx @ 6c7bfa59 (ScrollArea) -->
 <script lang="ts">
 	// Scroll area built on Base UI — shape-system scrollbar, native overflow
 	// fallback on touch-primary devices. Scrollbar

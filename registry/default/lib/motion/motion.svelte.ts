@@ -11,6 +11,7 @@
 //   <AnimatePresence mode="popLayout"> → out:presence={{ exit, transition, pop: true }}
 //   <AnimatePresence initial={false}> → const group = presenceGroup(); {@attach group.attach} on
 //     the element holding the children, and `initial: group.initial({...})` on each child
+//   <MotionConfig reducedMotion="user"> → <MotionConfig reducedMotion="user"> (motion-config.svelte)
 //
 // The same engine and the same spring tokens as upstream, so the curves match.
 import {
@@ -38,6 +39,62 @@ export interface MotionProps {
 	transition?: AnimationOptions;
 	/** Called when an animation started by a change of `animate` finishes. */
 	onAnimationComplete?: () => void;
+}
+
+/**
+ * MotionConfig's `reducedMotion`, as the innermost mounted `<MotionConfig>` set it. Svelte reads
+ * context only while a component initialises, and an attachment runs later, so the setting is
+ * page-wide rather than scoped to the subtree (see DIVERGENCES.md).
+ */
+let configStack: { readonly reducedMotion: ReducedMotionConfig }[] = [];
+
+export type ReducedMotionConfig = 'user' | 'always' | 'never';
+
+/** Registers a MotionConfig setting while its component is mounted. Returns the cleanup. */
+export function pushMotionConfig(config: {
+	readonly reducedMotion: ReducedMotionConfig;
+}): () => void {
+	configStack = [...configStack, config];
+	return () => {
+		configStack = configStack.filter((entry) => entry !== config);
+	};
+}
+
+/**
+ * Whether transform animations are dropped, as motion/react drops them under
+ * `MotionConfig reducedMotion`: transforms jump to their target, other values still animate.
+ */
+function shouldReduceMotion(): boolean {
+	const setting = configStack.at(-1)?.reducedMotion ?? 'never';
+	return setting === 'always' || (setting === 'user' && prefersReducedMotion.current);
+}
+
+/** Splits transform values out of a target, so they can be applied instantly. */
+function withoutTransforms(values: DOMKeyframesDefinition) {
+	const rest: Record<string, unknown> = {};
+	const transforms: Record<string, unknown> = {};
+	for (const [key, value] of Object.entries(values)) {
+		if (transformProps.has(key)) {
+			transforms[key] = Array.isArray(value) ? value[value.length - 1] : value;
+		} else {
+			rest[key] = value;
+		}
+	}
+	return { rest: rest as DOMKeyframesDefinition, transforms };
+}
+
+/** `animate`, with transforms applied instantly while reduced motion is on. */
+function animateValues(
+	node: Element,
+	values: DOMKeyframesDefinition,
+	options: AnimationOptions | undefined,
+) {
+	if (shouldReduceMotion() && (node instanceof HTMLElement || node instanceof SVGElement)) {
+		const { rest, transforms } = withoutTransforms(values);
+		if (Object.keys(transforms).length) applyInstant(node, transforms);
+		return animate(node, rest, options);
+	}
+	return animate(node, values, options);
 }
 
 // A target that can't be serialized (one holding a MotionValue, say) has no key, so it always
@@ -100,7 +157,7 @@ export function motion(props: () => MotionProps): Attachment<HTMLElement | SVGEl
 				}
 				if (!values) return;
 				controls?.stop();
-				controls = animate(node, values.values, values.transition);
+				controls = animateValues(node, values.values, values.transition);
 				void controls.then(() => onComplete?.());
 			});
 		});
@@ -201,7 +258,8 @@ export function presence(
 	// t = 1 to t = 0, and when the branch comes back before the end it stops ticking and sets
 	// t = 1 again. A free-running exit would carry on to its end there, leaving the element hidden
 	// and calling `onExitComplete` for an element that stayed. Putting it back also undoes `pop`.
-	const controls = animate(node, values, options);
+	// Reduced motion applies transforms at once, as animateValues does for every animation.
+	const controls = animateValues(node, values, options);
 	controls.pause();
 	let settled = false;
 	let pending: number | undefined;
@@ -312,6 +370,8 @@ export function layoutPosition(
 			const dy = last.y - next.y;
 			last = next;
 			if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) return;
+			// Reduced motion drops layout animations: the element is already at its new place.
+			if (shouldReduceMotion()) return;
 			// Start where the element is drawn now: its old place plus any slide still running.
 			const current = currentTranslate(node);
 			const from = { x: dx + current.x, y: dy + current.y };

@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/dropdown.tsx @ 1f716642 (Dropdown) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/dropdown.tsx @ 6c7bfa59 (Dropdown) -->
 <script lang="ts">
 	// ---------------------------------------------------------------------------
 	// Dropdown (inline panel)

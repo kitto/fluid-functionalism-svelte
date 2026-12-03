@@ -27,6 +27,12 @@ importers:
         specifier: 3.4.0
         version: 3.4.0
     devDependencies:
+      '@hugeicons/core-free-icons':
+        specifier: 4.4.0
+        version: 4.4.0
+      '@hugeicons/svelte':
+        specifier: 1.1.5
+        version: 1.1.5(svelte@5.59.2)
       '@sveltejs/adapter-cloudflare':
         specifier: 9.0.1
         version: 9.0.1(@sveltejs/kit@3.4.1(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@8.4.0(@types/node@24.10.1)(esbuild@0.28.2)(jiti@2.7.0)))(svelte@5.59.2)(typescript@6.0.3)(vite@8.4.0(@types/node@24.10.1)(esbuild@0.28.2)(jiti@2.7.0)))(@types/node@24.10.1)(vite@8.4.0(@types/node@24.10.1)(esbuild@0.28.2)(jiti@2.7.0))(workerd@1.20261129.1)(wrangler@4.170.0(@types/node@24.10.1)(vitest@5.1.2))
@@ -39,6 +45,9 @@ importers:
       '@sveltejs/vite-plugin-svelte':
         specifier: 7.3.2
         version: 7.3.2(svelte@5.59.2)(vite@8.4.0(@types/node@24.10.1)(esbuild@0.28.2)(jiti@2.7.0))
+      '@tabler/icons-svelte-runes':
+        specifier: 3.55.0
+        version: 3.55.0(svelte@5.59.2)
       '@tailwindcss/vite':
         specifier: 4.3.5
         version: 4.3.5(vite@8.4.0(@types/node@24.10.1)(esbuild@0.28.2)(jiti@2.7.0))
@@ -69,6 +78,9 @@ importers:
       oxlint:
         specifier: 1.81.0
         version: 1.81.0
+      phosphor-svelte:
+        specifier: 3.1.1
+        version: 3.1.1(svelte@5.59.2)(vite@8.4.0(@types/node@24.10.1)(esbuild@0.28.2)(jiti@2.7.0))
       playwright:
         specifier: 1.63.0
         version: 1.63.0
@@ -422,6 +434,14 @@ packages:
 
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
+
+  '@hugeicons/core-free-icons@4.4.0':
+    resolution: {integrity: sha512-7Mz8bmGoY6tZ6l3C2TXwNMLVSr0I8HPwjjFIERAuJFj3rWwLxdF2ZLkDqdrVuEE1dx5b/VXyIsP4WoSU6Q40KQ==}
+
+  '@hugeicons/svelte@1.1.5':
+    resolution: {integrity: sha512-aau7Z9kJWi3QtakeHeFBj+TqHl7NQBO6/BWbnBTete8On3+L/CD1iSmf4vFNs90fcpQeP+567hT4wImEMNd1Fg==}
+    peerDependencies:
+      svelte: ^5.0.0
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -1011,6 +1031,14 @@ packages:
     peerDependencies:
       svelte: ^5.46.4
       vite: ^8.0.0-beta.7 || ^8.0.0
+
+  '@tabler/icons-svelte-runes@3.55.0':
+    resolution: {integrity: sha512-6R4bCDyP+mYjaWDrKEjmytem64aSMKhyP9NUTi4INKbKvg6+8snsfw7Nw+PaCQ4a2s1fxOMZwiLL6IxgJoFoZg==}
+    peerDependencies:
+      svelte: ^5.0.0
+
+  '@tabler/icons@3.55.0':
+    resolution: {integrity: sha512-ngGMQcduaI9os/6YY7tcWaJamGBNSwZXdpPtfuqw+zV42//tb1JFMZNqJoFeXnLQU9EwHqX9UfR9vxUodNKZkg==}
 
   '@tailwindcss/node@4.3.5':
     resolution: {integrity: sha512-yT53FzV4ke0cr/BguDxhWMpm5MJu1O2muzk+tKw6lKHjODAsYArBbWwFbJiaksfzFv1tpkO9QHGzmfs1hJT66g==}
@@ -1967,6 +1995,15 @@ packages:
   pathe@2.0.3:
     resolution: {integrity: sha512-WUjGcAqP1gQacoQe+OBJsFA7Ld4DyXuUIjZ5cc75cLHvJ7dtNsTugphxIADwspS+AraAUePCKrSVtPLFj/F88w==}
 
+  phosphor-svelte@3.1.1:
+    resolution: {integrity: sha512-M+CeN2s7YAFHWVxctLj41SyXsjWxoIoNi/rZ15XIYh9XEpbgJ2mE2hn54tA30l6WSagaBg2bA/OazlZJVDUkpQ==}
+    peerDependencies:
+      svelte: ^5.0.0 || ^5.0.0-next.96
+      vite: '>=5'
+    peerDependenciesMeta:
+      vite:
+        optional: true
+
   picocolors@1.1.1:
     resolution: {integrity: sha512-xceH2snhtb5M9liqDsmEw56le376mTZkEX/jEb/RxNFyegNul7eNslCXP9FDj/Lcu0X8KEyMceP2ntpaHrDEVA==}
 
@@ -2635,6 +2672,12 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
+  '@hugeicons/core-free-icons@4.4.0': {}
+
+  '@hugeicons/svelte@1.1.5(svelte@5.59.2)':
+    dependencies:
+      svelte: 5.59.2
+
   '@humanfs/core@0.19.2':
     dependencies:
       '@humanfs/types': 0.15.0
@@ -3035,6 +3078,13 @@ snapshots:
       svelte: 5.59.2
       vite: 8.4.0(@types/node@24.10.1)(esbuild@0.28.2)(jiti@2.7.0)
       vitefu: 1.1.4(vite@8.4.0(@types/node@24.10.1)(esbuild@0.28.2)(jiti@2.7.0))
+
+  '@tabler/icons-svelte-runes@3.55.0(svelte@5.59.2)':
+    dependencies:
+      '@tabler/icons': 3.55.0
+      svelte: 5.59.2
+
+  '@tabler/icons@3.55.0': {}
 
   '@tailwindcss/node@4.3.5':
     dependencies:
@@ -3960,6 +4010,14 @@ snapshots:
   path-to-regexp@6.3.0: {}
 
   pathe@2.0.3: {}
+
+  phosphor-svelte@3.1.1(svelte@5.59.2)(vite@8.4.0(@types/node@24.10.1)(esbuild@0.28.2)(jiti@2.7.0)):
+    dependencies:
+      estree-walker: 3.0.3
+      magic-string: 0.30.21
+      svelte: 5.59.2
+    optionalDependencies:
+      vite: 8.4.0(@types/node@24.10.1)(esbuild@0.28.2)(jiti@2.7.0)
 
   picocolors@1.1.1: {}
 

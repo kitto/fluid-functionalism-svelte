@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/ask-user-questions.tsx @ 1f716642
+// Ported from mickadesign/fluid-functionalism registry/default/ask-user-questions.tsx @ 6c7bfa59
 // Svelte: the components are `ask-user-questions.svelte`, `row.svelte` and `shortcut-chip.svelte`;
 // this file keeps the types and the module-level state they share.
 import type { HTMLAttributes } from 'svelte/elements';

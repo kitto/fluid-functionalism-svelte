@@ -1,3 +1,4 @@
+export { default as MotionConfig } from './motion-config.svelte';
 export {
 	layoutPosition,
 	motion,
@@ -10,4 +11,5 @@ export {
 	type MotionTarget,
 	type PresenceProps,
 	type PresenceEntry,
+	type ReducedMotionConfig,
 } from './motion.svelte.js';

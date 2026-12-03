@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/hooks/use-fluid-hover.ts @ 1f716642
+// Ported from mickadesign/fluid-functionalism registry/default/hooks/use-fluid-hover.ts @ 6c7bfa59
 // Svelte: see the notes on useFluidHover, useFluidHoverSelect and useRegisterFluidHoverItem.
 import { untrack } from 'svelte';
 

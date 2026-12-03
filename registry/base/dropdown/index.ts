@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/base/dropdown.tsx @ 1f716642
+// Ported from mickadesign/fluid-functionalism registry/base/dropdown.tsx @ 6c7bfa59
 import { Menu, type MenuTriggerProps } from '@kitto/base-ui-svelte/menu';
 import Dropdown from './dropdown.svelte';
 

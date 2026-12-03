@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/lib/springs.ts @ 1f71664
+// Ported from mickadesign/fluid-functionalism registry/default/lib/springs.ts @ 6c7bfa59
 // Motion tokens. Each tier's value is the ENTER transition — a critically
 // damped spring, except the largest tier which keeps a little bounce. Its
 // `.exit` is the matching EXIT transition — a plain tween, no bounce, one tier

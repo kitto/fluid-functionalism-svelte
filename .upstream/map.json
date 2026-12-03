@@ -15,7 +15,7 @@
 			],
 			"item": "button-base",
 			"status": "ported",
-			"sha": "1f716642"
+			"sha": "6c7bfa59"
 		},
 		"registry/base/checkbox-group.tsx": {
 			"svelte": [],
@@ -57,7 +57,7 @@
 			],
 			"item": "dialog-base",
 			"status": "ported",
-			"sha": "1f716642"
+			"sha": "6c7bfa59"
 		},
 		"registry/base/dropdown.tsx": {
 			"svelte": [
@@ -75,7 +75,7 @@
 			],
 			"item": "dropdown-base",
 			"status": "ported",
-			"sha": "1f716642"
+			"sha": "6c7bfa59"
 		},
 		"registry/base/mobile-drawer.tsx": {
 			"svelte": [],
@@ -98,7 +98,7 @@
 			],
 			"item": "scroll-area-base",
 			"status": "ported",
-			"sha": "1f716642"
+			"sha": "6c7bfa59"
 		},
 		"registry/base/select.tsx": {
 			"svelte": [],
@@ -208,7 +208,7 @@
 			],
 			"item": "ask-user-questions",
 			"status": "ported",
-			"sha": "1f716642"
+			"sha": "6c7bfa59"
 		},
 		"registry/default/badge.tsx": {
 			"svelte": [],
@@ -303,7 +303,7 @@
 			],
 			"item": "dropdown",
 			"status": "ported",
-			"sha": "1f716642"
+			"sha": "6c7bfa59"
 		},
 		"registry/default/dropdown-sub.tsx": {
 			"svelte": [
@@ -313,7 +313,7 @@
 			],
 			"item": "dropdown",
 			"status": "ported",
-			"sha": "1f716642"
+			"sha": "6c7bfa59"
 		},
 		"registry/default/field.tsx": {
 			"svelte": [],
@@ -335,19 +335,19 @@
 			],
 			"item": "use-fluid-hover",
 			"status": "ported",
-			"sha": "1f716642"
+			"sha": "6c7bfa59"
 		},
 		"registry/default/hooks/use-fluid-hover.ts": {
 			"svelte": ["registry/default/hooks/use-fluid-hover.svelte.ts"],
 			"item": "use-fluid-hover",
 			"status": "ported",
-			"sha": "1f716642"
+			"sha": "6c7bfa59"
 		},
 		"registry/default/hooks/use-keyboard-nav-gate.ts": {
-			"svelte": [],
+			"svelte": ["registry/default/hooks/use-keyboard-nav-gate.svelte.ts"],
 			"item": "use-keyboard-nav-gate",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/default/hooks/use-merge-split.tsx": {
 			"svelte": [
@@ -357,13 +357,13 @@
 			],
 			"item": "use-merge-split",
 			"status": "ported",
-			"sha": "1f716642"
+			"sha": "6c7bfa59"
 		},
 		"registry/default/hooks/use-touch-primary.tsx": {
 			"svelte": ["registry/default/hooks/use-touch-primary.svelte.ts"],
 			"item": "use-touch-primary",
 			"status": "ported",
-			"sha": "1f716642"
+			"sha": "6c7bfa59"
 		},
 		"registry/default/input-copy.tsx": {
 			"svelte": [],
@@ -396,19 +396,23 @@
 			],
 			"item": "elevated",
 			"status": "ported",
-			"sha": "1f71664"
+			"sha": "6c7bfa59"
 		},
 		"registry/default/lib/fluid-provider.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/default/lib/fluid-provider/fluid-provider.svelte",
+				"registry/default/lib/fluid-provider/fluid-provider.ts",
+				"registry/default/lib/fluid-provider/index.ts"
+			],
 			"item": "fluid-provider",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/default/lib/font-weight.ts": {
 			"svelte": ["registry/default/lib/font-weight.ts"],
 			"item": "font-weight",
 			"status": "ported",
-			"sha": "1f71664"
+			"sha": "6c7bfa59"
 		},
 		"registry/default/lib/icon-context.tsx": {
 			"svelte": [
@@ -418,25 +422,34 @@
 			],
 			"item": "icon-context",
 			"status": "ported",
-			"sha": "1f71664"
+			"sha": "6c7bfa59"
 		},
 		"registry/default/lib/icons-hugeicons.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/default/lib/icons-hugeicons/icons-hugeicons.ts",
+				"registry/default/lib/icons-hugeicons/index.ts"
+			],
 			"item": "icons-hugeicons",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/default/lib/icons-phosphor.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/default/lib/icons-phosphor/icons-phosphor.ts",
+				"registry/default/lib/icons-phosphor/index.ts"
+			],
 			"item": "icons-phosphor",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/default/lib/icons-tabler.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/default/lib/icons-tabler/icons-tabler.ts",
+				"registry/default/lib/icons-tabler/index.ts"
+			],
 			"item": "icons-tabler",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/default/lib/icons-untitledui.tsx": {
 			"svelte": [],
@@ -453,13 +466,13 @@
 			],
 			"item": "key-cap",
 			"status": "ported",
-			"sha": "1f71664"
+			"sha": "6c7bfa59"
 		},
 		"registry/default/lib/omit.ts": {
 			"svelte": ["registry/default/lib/omit.ts"],
 			"item": "omit",
 			"status": "ported",
-			"sha": "1f71664"
+			"sha": "6c7bfa59"
 		},
 		"registry/default/lib/popup.ts": {
 			"svelte": [
@@ -469,7 +482,7 @@
 			],
 			"item": "popup",
 			"status": "ported",
-			"sha": "1f716642"
+			"sha": "6c7bfa59"
 		},
 		"registry/default/lib/shape-context.tsx": {
 			"svelte": [
@@ -479,13 +492,13 @@
 			],
 			"item": "shape-context",
 			"status": "ported",
-			"sha": "1f71664"
+			"sha": "6c7bfa59"
 		},
 		"registry/default/lib/sidebar-menu-grid.ts": {
-			"svelte": [],
+			"svelte": ["registry/default/lib/sidebar-menu-grid.ts"],
 			"item": "sidebar-menu-grid",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/default/lib/size-context.tsx": {
 			"svelte": [
@@ -495,19 +508,19 @@
 			],
 			"item": "size-context",
 			"status": "ported",
-			"sha": "1f71664"
+			"sha": "6c7bfa59"
 		},
 		"registry/default/lib/springs.ts": {
 			"svelte": ["registry/default/lib/springs.ts"],
 			"item": "springs",
 			"status": "ported",
-			"sha": "1f71664"
+			"sha": "6c7bfa59"
 		},
 		"registry/default/lib/surface-classes.ts": {
 			"svelte": ["registry/default/lib/surface-classes.ts"],
 			"item": "surface-classes",
 			"status": "ported",
-			"sha": "1f71664"
+			"sha": "6c7bfa59"
 		},
 		"registry/default/lib/surface-context.tsx": {
 			"svelte": [
@@ -517,19 +530,19 @@
 			],
 			"item": "surface-context",
 			"status": "ported",
-			"sha": "1f71664"
+			"sha": "6c7bfa59"
 		},
 		"registry/default/lib/type-scale.ts": {
 			"svelte": ["registry/default/lib/type-scale.ts"],
 			"item": "size-context",
 			"status": "ported",
-			"sha": "1f71664"
+			"sha": "6c7bfa59"
 		},
 		"registry/default/lib/utils.ts": {
 			"svelte": ["registry/default/lib/utils.ts"],
 			"item": "utils",
 			"status": "ported",
-			"sha": "1f71664"
+			"sha": "6c7bfa59"
 		},
 		"registry/default/menu-item.tsx": {
 			"svelte": [
@@ -539,7 +552,7 @@
 			],
 			"item": "dropdown",
 			"status": "ported",
-			"sha": "1f716642"
+			"sha": "6c7bfa59"
 		},
 		"registry/default/message-scroller.tsx": {
 			"svelte": [],
@@ -686,16 +699,20 @@
 			"note": "Radix flavor is not ported"
 		},
 		"registry/standard/fluid-hover-highlight.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/standard/fluid-hover-highlight/fluid-hover-highlight.svelte",
+				"registry/standard/fluid-hover-highlight/fluid-hover-highlight.ts",
+				"registry/standard/fluid-hover-highlight/index.ts"
+			],
 			"item": "use-fluid-hover-standard",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/standard/hooks/use-fluid-hover.ts": {
-			"svelte": [],
+			"svelte": ["registry/standard/hooks/use-fluid-hover.svelte.ts"],
 			"item": "use-fluid-hover-standard",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		}
 	}
 }

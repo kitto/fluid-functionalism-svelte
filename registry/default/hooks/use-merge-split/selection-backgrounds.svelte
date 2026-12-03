@@ -1,6 +1,7 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/hooks/use-merge-split.tsx @ 1f716642 (SelectionBackgrounds) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/hooks/use-merge-split.tsx @ 6c7bfa59 (SelectionBackgrounds) -->
 <script lang="ts">
 	import { motion, presence } from '#lib/motion/index.js';
+	import { spring } from '#lib/springs.js';
 	import { cornerDelay, mergeSpring, type SelBlock } from './use-merge-split.svelte.js';
 
 	// Renders the selected-background blocks produced by useMergeSplitBlocks — one
@@ -8,7 +9,16 @@
 	// override (e.g. the commit ghost) applies; otherwise blocks render fully
 	// opaque. Corners are driven numerically so merge/split can straighten and
 	// re-round individual corners.
-	let { blocks }: { blocks: SelBlock[] } = $props();
+	let {
+		blocks,
+		fast = false,
+	}: {
+		blocks: SelBlock[];
+		/** Edges on the fast spring, for a selection that follows the pointer
+		 *  (a drag down the boxes): the moderate one trailed a row behind. */
+		fast?: boolean;
+	} = $props();
+	const edge = $derived(fast ? spring.fast : mergeSpring);
 </script>
 
 {#each blocks as b (b.key)}
@@ -20,8 +30,8 @@
 		class="absolute bg-active pointer-events-none"
 		{@attach motion(() => {
 			const corner = b.delayCorners
-				? { ...mergeSpring, delay: b.cornerDelay ?? cornerDelay }
-				: mergeSpring;
+				? { ...edge, delay: fast ? 0 : (b.cornerDelay ?? cornerDelay) }
+				: edge;
 			const opacity = b.opacity ?? 1;
 			return {
 				initial: b.enterFrom
@@ -51,7 +61,7 @@
 				transition: b.instant
 					? { duration: 0 }
 					: {
-							...mergeSpring,
+							...edge,
 							borderTopLeftRadius: corner,
 							borderTopRightRadius: corner,
 							borderBottomRightRadius: corner,

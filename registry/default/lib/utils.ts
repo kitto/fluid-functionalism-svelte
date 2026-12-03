@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/lib/utils.ts @ 1f71664
+// Ported from mickadesign/fluid-functionalism registry/default/lib/utils.ts @ 6c7bfa59
 import { clsx, type ClassValue } from 'clsx';
 import { extendTailwindMerge } from 'tailwind-merge';
 

@@ -105,3 +105,5 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm registry:build
       - run: node scripts/install-test.mjs --kit ${{ matrix.kit }}
+      # Standard hover installs at fluid hover's paths, so its chain goes in an app of its own.
+      - run: node scripts/install-test.mjs --kit ${{ matrix.kit }} standard/ask-user-questions standard/dropdown

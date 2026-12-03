@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism tests/dropdown-inline-shape.test.tsx @ 1f716642
+// Ported from mickadesign/fluid-functionalism tests/dropdown-inline-shape.test.tsx @ 6c7bfa59
 /**
  * The inline Dropdown panel keeps the popup's rounded corners, in both
  * flavors. A class-string edit once dropped `${shape.container}` from the

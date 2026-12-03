@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/lib/surface-context.tsx @ 1f71664 (SurfaceProvider) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/lib/surface-context.tsx @ 6c7bfa59 (SurfaceProvider) -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { setSurfaceContext } from './surface-context.js';

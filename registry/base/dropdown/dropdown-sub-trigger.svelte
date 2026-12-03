@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/dropdown.tsx @ 1f716642 (DropdownSubTrigger) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/dropdown.tsx @ 6c7bfa59 (DropdownSubTrigger) -->
 <script lang="ts">
 	import { Menu } from '@kitto/base-ui-svelte/menu';
 	import {

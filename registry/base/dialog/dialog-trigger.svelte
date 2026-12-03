@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/dialog.tsx @ 1f716642 (DialogTrigger) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/dialog.tsx @ 6c7bfa59 (DialogTrigger) -->
 <script lang="ts">
 	import { Dialog as DialogPrimitive } from '@kitto/base-ui-svelte/dialog';
 	import type { DialogSlotProps } from './dialog.js';

@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/hooks/use-touch-primary.tsx @ 1f716642
+// Ported from mickadesign/fluid-functionalism registry/default/hooks/use-touch-primary.tsx @ 6c7bfa59
 
 // Adapted from Lina by SameerJS6 (https://lina.sameer.sh) — use-has-primary-touch.
 // Detects touch-primary devices (coarse pointer + touch points), updating live

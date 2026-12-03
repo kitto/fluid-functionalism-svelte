@@ -1,0 +1,8 @@
+// Copied from huntabyte/shadcn-svelte docs/src/lib/registry/ui/skeleton/index.ts (MIT).
+import Root from "./skeleton.svelte";
+
+export {
+	Root,
+	//
+	Root as Skeleton,
+};
