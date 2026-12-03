@@ -6,6 +6,7 @@ import { userEvent } from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import TooltipDemo from './fixtures/tooltip/TooltipDemo.svelte';
 import TooltipInContainer from './fixtures/tooltip/TooltipInContainer.svelte';
+import TooltipFollow from './fixtures/tooltip/TooltipFollow.svelte';
 
 const isJSDOM = /jsdom/.test(navigator.userAgent);
 
@@ -77,5 +78,24 @@ describe.skipIf(isJSDOM)('Tooltip', () => {
 		render(TooltipInContainer);
 		const bubble = await screen.findByText('Inside');
 		await waitFor(() => expect(screen.getByTestId('container').contains(bubble)).toBe(true));
+	});
+
+	it('drops the cursor offset when follow mode is turned off', async () => {
+		const { rerender } = render(TooltipFollow, { followCursor: 'y' });
+		const bubble = await screen.findByText('Follow');
+		const trigger = screen.getByRole('button', { name: 'F' });
+		const rect = trigger.getBoundingClientRect();
+		trigger.dispatchEvent(
+			new PointerEvent('pointermove', {
+				bubbles: true,
+				clientX: rect.left + rect.width / 2,
+				clientY: rect.top + rect.height / 2 + 60,
+			}),
+		);
+		// The popup's own element, around the bubble, carries the offset.
+		const follower = () => bubble.parentElement!;
+		await waitFor(() => expect(follower().style.transform).toContain('60px'));
+		await rerender({ followCursor: undefined });
+		await waitFor(() => expect(follower().style.transform).toBe(''));
 	});
 });
