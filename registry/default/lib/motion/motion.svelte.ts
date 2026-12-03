@@ -79,7 +79,25 @@ export function motion(props: () => MotionProps): Attachment<HTMLElement | SVGEl
 }
 
 const TRANSFORMS = ['x', 'y', 'scale', 'scaleX', 'scaleY', 'rotate'] as const;
-const PIXELS = new Set(['width', 'height', 'top', 'left', 'right', 'bottom']);
+// Numbers on these stay unitless; motion adds `px` to a number on any other property.
+const UNITLESS = new Set([
+	'opacity',
+	'zIndex',
+	'fontWeight',
+	'lineHeight',
+	'flex',
+	'flexGrow',
+	'flexShrink',
+	'order',
+	'fillOpacity',
+	'strokeOpacity',
+	'stopOpacity',
+	'pathLength',
+]);
+
+function cssName(key: string) {
+	return key.startsWith('--') ? key : key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
+}
 
 /** Writes resolved values straight to the element's style, for the frame before motion runs. */
 function applyInstant(node: HTMLElement | SVGElement, values: Record<string, unknown>) {
@@ -94,13 +112,10 @@ function applyInstant(node: HTMLElement | SVGElement, values: Record<string, unk
 			transform.push(`${fn}(${typeof value === 'number' ? `${value}${unit}` : String(value)})`);
 		} else if (key === 'opacity') {
 			style.opacity = String(value);
-		} else if (typeof value === 'number' && PIXELS.has(key)) {
-			style.setProperty(key, `${value}px`);
+		} else if (typeof value === 'number' && !key.startsWith('--') && !UNITLESS.has(key)) {
+			style.setProperty(cssName(key), `${value}px`);
 		} else if (typeof value === 'string' || typeof value === 'number') {
-			style.setProperty(
-				key.startsWith('--') ? key : key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`),
-				String(value),
-			);
+			style.setProperty(cssName(key), String(value));
 		}
 	}
 	if (transform.length) style.transform = transform.join(' ');
@@ -132,7 +147,18 @@ export function presence(
 	// t = 1 to t = 0, and when the branch comes back before the end it stops ticking and sets
 	// t = 1 again. A free-running exit would carry on to its end there, leaving the element hidden
 	// and calling `onExitComplete` for an element that stayed.
-	const style = node.getAttribute('style');
+	// The inline properties the exit writes, as they were. Putting back only these keeps style
+	// changes made while the element was leaving.
+	const inline = (node as HTMLElement | SVGElement).style;
+	const hadStyle = node.hasAttribute('style');
+	const saved = Array.from(
+		new Set(
+			Object.keys(values).map((key) =>
+				(TRANSFORMS as readonly string[]).includes(key) ? 'transform' : cssName(key),
+			),
+		),
+		(name) => [name, inline.getPropertyValue(name), inline.getPropertyPriority(name)] as const,
+	);
 	const controls = animate(node, values, options);
 	controls.pause();
 	let settled = false;
@@ -140,8 +166,11 @@ export function presence(
 	const restore = () => {
 		settled = true;
 		controls.cancel();
-		if (style === null) node.removeAttribute('style');
-		else node.setAttribute('style', style);
+		for (const [name, value, priority] of saved) {
+			if (value) inline.setProperty(name, value, priority);
+			else inline.removeProperty(name);
+		}
+		if (!hadStyle && inline.length === 0) node.removeAttribute('style');
 	};
 	return {
 		duration: Math.round(seconds * 1000),
