@@ -110,11 +110,20 @@ export function motion(props: () => MotionProps): Attachment<HTMLElement | SVGEl
 	return (node) => {
 		let controls: ReturnType<typeof animate> | undefined;
 		let mounted = false;
+		let lastTarget: string | undefined;
+		let onComplete: (() => void) | undefined;
 
 		$effect(() => {
 			const { initial, animate: target, transition, onAnimationComplete } = props();
+			onComplete = onAnimationComplete;
 			untrack(() => {
 				let values = target ? split(target, transition) : undefined;
+				// Svelte: the effect re-runs when anything `props` reads changes, such as a new
+				// `onAnimationComplete`. Like motion/react, which animates only the values that
+				// changed, an unchanged target leaves the running animation alone.
+				const key = values ? JSON.stringify(values) : undefined;
+				if (mounted && key === lastTarget) return;
+				lastTarget = key;
 				if (!mounted) {
 					mounted = true;
 					if (initial === false) {
@@ -139,7 +148,7 @@ export function motion(props: () => MotionProps): Attachment<HTMLElement | SVGEl
 				if (!values) return;
 				controls?.stop();
 				controls = animateValues(node, values.values, values.transition);
-				if (onAnimationComplete) void controls.then(onAnimationComplete);
+				void controls.then(() => onComplete?.());
 			});
 		});
 
