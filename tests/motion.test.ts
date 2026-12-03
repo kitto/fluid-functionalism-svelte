@@ -95,4 +95,15 @@ describe.skipIf(isJSDOM)('motion adapter', () => {
 		expect(box.style.opacity).toBe('1');
 		expect(box.style.transform).toBe('translateX(24px)');
 	});
+
+	it('writes every Motion transform and value type when `initial` is false', () => {
+		render(MotionNoInitial, {
+			animate: { rotateX: 90, skewX: 10, z: 5, aspectRatio: 1, columnCount: 2, width: 40 },
+		});
+		const box = screen.getByTestId('box');
+		expect(box.style.transform).toBe('translateZ(5px) rotateX(90deg) skewX(10deg)');
+		expect(box.style.aspectRatio).toBe('1 / 1');
+		expect(box.style.columnCount).toBe('2');
+		expect(box.style.width).toBe('40px');
+	});
 });
