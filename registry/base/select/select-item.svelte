@@ -37,7 +37,16 @@
 
 	const collector = useSelectCollector();
 	if (collector) {
-		const remove = untrack(() => collector.add({ value, label: children }));
+		const remove = untrack(() =>
+			collector.add({
+				get value() {
+					return value;
+				},
+				get label() {
+					return children;
+				},
+			}),
+		);
 		$effect(() => () => remove());
 	}
 

@@ -71,6 +71,7 @@ export function useSelectContentContext() {
 // SelectContent renders its children once more, outside the popup, in a collecting pass: there
 // each SelectItem hands its value and label to the Select and draws nothing.
 export interface SelectCollector {
+	/** The item's pair reads its props through getters, so it stays current. */
 	add: (item: { value: string; label: Snippet }) => () => void;
 }
 

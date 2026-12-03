@@ -31,13 +31,16 @@
 	// Svelte: the SelectItems hand their `{ value, label }` pairs over from SelectContent's
 	// collecting pass (see select.ts), for upstream's collectSelectItems. A label is the item's
 	// children snippet, which Base UI's Value renders.
-	let items = $state.raw<{ value: string; label: Snippet }[]>([]);
+	// Each pair reads the item's props through getters, so a pair follows its item's `value` and
+	// children as they change, as upstream's walk of the children does on every render.
+	let collected = $state.raw<{ value: string; label: Snippet }[]>([]);
 	const collect = (item: { value: string; label: Snippet }) => {
-		items = [...items, item];
+		collected = [...collected, item];
 		return () => {
-			items = items.filter((entry) => entry !== item);
+			collected = collected.filter((entry) => entry !== item);
 		};
 	};
+	const items = $derived(collected.map(({ value, label }) => ({ value, label })));
 
 	// Svelte: the primitive's `value` is bindable, so its own write is vetoed and the value stays
 	// here, as upstream's always-controlled root leaves it.
