@@ -48,6 +48,12 @@ if (!opts.url) {
 	);
 	process.exit(2);
 }
+// A recording is of one sha, whole: half of it re-recorded would sit under a pin the other
+// half was not made at.
+if (opts.record && opts.only) {
+	console.error('--record takes both screenshots and traces: drop --only.');
+	process.exit(2);
+}
 const origin = opts.url.replace(/\/+$/, '');
 const baseDir = opts.baseline;
 const outDir = opts.out;
