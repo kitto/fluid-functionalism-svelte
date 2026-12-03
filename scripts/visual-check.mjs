@@ -130,10 +130,19 @@ function arm({ stage, selector, portaled, viewport, on, ms, bg }) {
 			op *= Number(getComputedStyle(e).opacity);
 		return op;
 	};
+	// Chromium serializes a computed color as rgb(), color(srgb …) in 0–1 channels, or oklab()
+	// out of a color-mix: a canvas pixel puts every one of them in 0–255 sRGB bytes.
+	const paint = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext(
+		'2d',
+		{ willReadFrequently: true },
+	);
 	/** @param {string} c */
 	const rgba = (c) => {
-		const m = c.match(/[\d.]+/g)?.map(Number) ?? [0, 0, 0, 0];
-		return [m[0], m[1], m[2], Math.round((m[3] ?? 1) * 255)];
+		if (!paint) return [0, 0, 0, 0];
+		paint.clearRect(0, 0, 1, 1);
+		paint.fillStyle = c;
+		paint.fillRect(0, 0, 1, 1);
+		return [...paint.getImageData(0, 0, 1, 1).data];
 	};
 	/** @type {{ t0: number | null, frames: Array<[number, Array<null | Record<string, unknown>>]>, done: boolean }} */
 	const state = { t0: null, frames: [], done: false };
