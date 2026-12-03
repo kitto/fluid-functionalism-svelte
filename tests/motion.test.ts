@@ -2,8 +2,9 @@
 // Svelte attachments and transitions.
 import { render, screen } from '@testing-library/svelte';
 import { flushSync } from 'svelte';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import MotionBox from './fixtures/MotionBox.svelte';
+import MotionExit from './fixtures/MotionExit.svelte';
 
 const isJSDOM = /jsdom/.test(navigator.userAgent);
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -33,5 +34,37 @@ describe.skipIf(isJSDOM)('motion adapter', () => {
 		expect(screen.getByTestId('box')).toBeInTheDocument();
 		await wait(200);
 		expect(screen.queryByTestId('box')).toBeNull();
+	});
+
+	it('calls `onExitComplete` once the exit has finished', async () => {
+		const onExitComplete = vi.fn();
+		const { rerender } = render(MotionExit, { show: true, onExitComplete });
+		await wait(300);
+		await rerender({ show: false });
+		await wait(200);
+		expect(onExitComplete).toHaveBeenCalledTimes(1);
+	});
+
+	it('drops the exit when the element is shown again before it finishes', async () => {
+		const onExitComplete = vi.fn();
+		const { rerender } = render(MotionExit, { show: true, onExitComplete });
+		await wait(300);
+		await rerender({ show: false });
+		await wait(20);
+		await rerender({ show: true });
+		await wait(200);
+		expect(getComputedStyle(screen.getByTestId('box')).opacity).toBe('1');
+		expect(onExitComplete).not.toHaveBeenCalled();
+	});
+
+	it('puts a `pop` element back in flow when it is shown again before the exit finishes', async () => {
+		const { rerender } = render(MotionExit, { show: true, pop: true });
+		await wait(300);
+		await rerender({ show: false });
+		expect(screen.getByTestId('box').style.position).toBe('absolute');
+		await wait(20);
+		await rerender({ show: true });
+		await wait(200);
+		expect(screen.getByTestId('box').style.position).toBe('');
 	});
 });
