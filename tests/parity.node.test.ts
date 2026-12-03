@@ -144,6 +144,11 @@ export default A;`;
 		expect(compare(tsx, [svelte], 'a.tsx', [planted])).toEqual(['export:default']);
 	});
 
+	it('catches a default export that became type-only', () => {
+		const planted = index.replace(' export default A;', ' export { type Props as default };');
+		expect(compare(tsx, [svelte], 'a.tsx', [planted])).toEqual(['export:default as a value']);
+	});
+
 	it('catches a value export that became type-only', () => {
 		const planted = index.replace(
 			'export { splitKeys as split }',
@@ -169,6 +174,14 @@ export default A;`;
 		const port = `<script>const area = () => node.querySelector('[data-slot="area"]');</script><div data-slot="area"></div>`;
 		expect(compare(upstream, [port])).toEqual([]);
 		const planted = port.replace('<div data-slot="area">', '<div>');
+		expect(compare(upstream, [planted])).toEqual(['slot:area']);
+	});
+
+	it('does not count a longer attribute that ends in data-slot', () => {
+		const upstream = `function S() { return <div data-slot="area" />; }`;
+		const port = `<div data-slot="area"></div>`;
+		expect(compare(upstream, [port])).toEqual([]);
+		const planted = port.replace('data-slot="area"', 'legacy-data-slot="area"');
 		expect(compare(upstream, [planted])).toEqual(['slot:area']);
 	});
 
