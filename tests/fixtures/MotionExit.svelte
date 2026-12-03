@@ -1,7 +1,11 @@
 <script lang="ts">
 	import { motion, presence } from '#lib/motion/index.js';
 
-	let { show = true, onExitComplete }: { show?: boolean; onExitComplete?: () => void } = $props();
+	let {
+		show = true,
+		onExitComplete,
+		color = 'blue',
+	}: { show?: boolean; onExitComplete?: () => void; color?: string } = $props();
 </script>
 
 <!-- The motion props read no component props, so nothing re-runs the attachment when the branch
@@ -9,6 +13,7 @@
 {#if show}
 	<div
 		data-testid="box"
+		style:color
 		{@attach motion(() => ({
 			initial: { opacity: 0 },
 			animate: { opacity: 1 },
