@@ -90,8 +90,13 @@ describe.skipIf(isJSDOM)('Switch thumb', () => {
 		screen.getByRole('switch').click();
 		// Its right edge comes to rest 2px inside the track's: 16 + 16, or 14 + 18 where the
 		// runner's real pointer happens to sit over the row and stretches the thumb into a pill.
-		await waitFor(() => expect(thumbX() + thumbWidth()).toBeCloseTo(32, 0), { timeout: 2000 });
-		expect(thumbX()).toBeGreaterThanOrEqual(14);
+		await waitFor(
+			() => {
+				expect(thumbX() + thumbWidth()).toBeCloseTo(32, 0);
+				expect(Math.min(Math.abs(thumbX() - 14), Math.abs(thumbX() - 16))).toBeLessThan(0.5);
+			},
+			{ timeout: 2000 },
+		);
 	});
 
 	// Drags a mouse across the row by `dx` px from the track's middle.
