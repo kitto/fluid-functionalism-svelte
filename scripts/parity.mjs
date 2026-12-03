@@ -152,6 +152,10 @@ export function readUpstream(source, fileName = 'upstream.tsx') {
 	/** @type {Map<string, number>} */
 	const defaults = new Map();
 	let hasDefaultExport = false;
+	/** Local names a module makes importable, by name or as its default. */
+	const publicLocals = new Set();
+	/** @type {{ owner: string; fact: string }[]} */
+	const ownedDefaults = [];
 
 	walk(file, (node, ancestors) => {
 		// A template's static spans, `p-2` in `${shape.bg} p-2`, are class strings too: the whole
@@ -197,11 +201,15 @@ export function readUpstream(source, fileName = 'upstream.tsx') {
 			if (value !== undefined) addSlot(value);
 		}
 
-		if (ts.isExportAssignment(node) && !node.isExportEquals) hasDefaultExport = true;
+		if (ts.isExportAssignment(node) && !node.isExportEquals) {
+			hasDefaultExport = true;
+			if (ts.isIdentifier(node.expression)) publicLocals.add(node.expression.text);
+		}
 		if (ts.isExportDeclaration(node) && node.exportClause && ts.isNamedExports(node.exportClause)) {
 			for (const element of node.exportClause.elements) {
 				exports.add(element.name.text);
 				const local = (element.propertyName ?? element.name).text;
+				publicLocals.add(local);
 				if (!node.isTypeOnly && !element.isTypeOnly && !typeNames.has(local)) {
 					valueExports.add(element.name.text);
 				}
@@ -209,10 +217,15 @@ export function readUpstream(source, fileName = 'upstream.tsx') {
 		}
 		const modifiers = ts.canHaveModifiers(node) ? ts.getModifiers(node) : undefined;
 		const exported = modifiers?.some((m) => m.kind === ts.SyntaxKind.ExportKeyword);
-		if (exported && modifiers?.some((m) => m.kind === ts.SyntaxKind.DefaultKeyword)) {
+		const exportedDefault =
+			exported && modifiers?.some((m) => m.kind === ts.SyntaxKind.DefaultKeyword);
+		if (exportedDefault) {
 			hasDefaultExport = true;
-		}
-		if (exported) {
+			// `export default function Widget` exports `default`, not `Widget`.
+			if ((ts.isFunctionDeclaration(node) || ts.isClassDeclaration(node)) && node.name) {
+				publicLocals.add(node.name.text);
+			}
+		} else if (exported) {
 			if (
 				(ts.isFunctionDeclaration(node) ||
 					ts.isClassDeclaration(node) ||
@@ -221,6 +234,7 @@ export function readUpstream(source, fileName = 'upstream.tsx') {
 			) {
 				exports.add(node.name.text);
 				valueExports.add(node.name.text);
+				publicLocals.add(node.name.text);
 			} else if (ts.isInterfaceDeclaration(node) || ts.isTypeAliasDeclaration(node)) {
 				exports.add(node.name.text);
 			} else if (ts.isVariableStatement(node)) {
@@ -228,6 +242,7 @@ export function readUpstream(source, fileName = 'upstream.tsx') {
 					if (ts.isIdentifier(declaration.name)) {
 						exports.add(declaration.name.text);
 						valueExports.add(declaration.name.text);
+						publicLocals.add(declaration.name.text);
 					}
 				}
 			}
@@ -238,17 +253,22 @@ export function readUpstream(source, fileName = 'upstream.tsx') {
 		if (ts.isParameter(node) && ts.isObjectBindingPattern(node.name)) {
 			const fn = ancestors[ancestors.length - 1];
 			if (!fn || !ts.isFunctionLike(fn) || fn.parameters[0] !== node) return;
-			if (!isComponentOrHook(fn, ancestors)) return;
+			const owner = componentOrHookName(fn, ancestors);
+			if (!owner) return;
 			for (const element of node.name.elements) {
 				if (!element.initializer || element.dotDotDotToken) continue;
 				const value = defaultText(element.initializer);
 				if (value === undefined) continue;
 				const name = (element.propertyName ?? element.name).getText();
-				const fact = `${name}=${value}`;
-				defaults.set(fact, (defaults.get(fact) ?? 0) + 1);
+				ownedDefaults.push({ owner, fact: `${name}=${value}` });
 			}
 		}
 	});
+
+	// Only exported components and hooks: a private helper's defaults are the port's own business.
+	for (const { owner, fact } of ownedDefaults) {
+		if (publicLocals.has(owner)) defaults.set(fact, (defaults.get(fact) ?? 0) + 1);
+	}
 
 	return { classes, slots, exports, valueExports, defaults, hasDefaultExport };
 }
@@ -257,17 +277,18 @@ export function readUpstream(source, fileName = 'upstream.tsx') {
  * @param {ts.SignatureDeclaration} fn
  * @param {ts.Node[]} ancestors
  */
-function isComponentOrHook(fn, ancestors) {
-	const named = (/** @type {string} */ name) => /^[A-Z]/.test(name) || /^use[A-Z]/.test(name);
+function componentOrHookName(fn, ancestors) {
+	const named = (/** @type {string} */ name) =>
+		/^[A-Z]/.test(name) || /^use[A-Z]/.test(name) ? name : undefined;
 	if (ts.isFunctionDeclaration(fn) && fn.name) return named(fn.name.text);
 	for (let i = ancestors.length - 2; i >= 0; i--) {
 		const node = ancestors[i];
 		if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name)) {
 			return named(node.name.text);
 		}
-		if (ts.isSourceFile(node) || ts.isBlock(node)) return false;
+		if (ts.isSourceFile(node) || ts.isBlock(node)) return undefined;
 	}
-	return false;
+	return undefined;
 }
 
 /** @param {string} value */
