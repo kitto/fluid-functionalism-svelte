@@ -179,7 +179,12 @@ ${END}
 </DropdownMenu>`;
 
 export const searchableMultipleCode = `${SCRIPT}
-  // imports as in Searchable menu
+  import {
+    DropdownMenu, DropdownTrigger, DropdownContent, DropdownSearch, DropdownEmpty,
+  } from '$lib/components/ui/dropdown';
+  import { MenuItem } from '$lib/components/ui/menu-item';
+  import { Button } from '$lib/components/ui/button';
+
   const LABELS = ['Bug', 'Feature', 'Docs', 'Design', 'Performance' /* … */];
   let labels = $state<string[]>(['Bug', 'Design']);
   let query = $state('');
@@ -203,7 +208,13 @@ ${END}
 </DropdownMenu>`;
 
 export const creatableCode = `${SCRIPT}
-  // imports as in Searchable menu, plus Plus from '@lucide/svelte'
+  import {
+    DropdownMenu, DropdownTrigger, DropdownContent, DropdownSearch, DropdownEmpty,
+  } from '$lib/components/ui/dropdown';
+  import { MenuItem } from '$lib/components/ui/menu-item';
+  import { Button } from '$lib/components/ui/button';
+  import { Plus } from '@lucide/svelte';
+
   // The library's own components; a created row joins them.
   let components = $state(['Accordion', 'Badge', 'Button' /* … */]);
   let used = $state<string[]>(['Button', 'Combobox']);
