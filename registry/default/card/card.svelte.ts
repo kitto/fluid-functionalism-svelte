@@ -47,6 +47,8 @@ export interface CardGroupContextValue {
 	/** Inner hairline dividers are drawn between adjacent cards. */
 	readonly divided: boolean;
 	readonly outlined: boolean;
+	/** Svelte: the group's element, so a card can tell it is a direct child. */
+	readonly element: HTMLElement | null;
 	/** Svelte: joins the group; the slot's place is `indexOf(slot)`. */
 	claim: (selected: () => boolean) => CardSlot;
 	release: (slot: CardSlot) => void;
