@@ -40,9 +40,15 @@
 	let containerRef = $state<HTMLDivElement | null>(null);
 	// Each child's `value`, in order, so a `value`-controlled group can find
 	// the row index its selected background sits on.
-	// Svelte: the rows announce themselves in render order, for upstream's scan of its children.
+	// Svelte: the rows announce themselves as they mount, for upstream's scan of its children,
+	// and are put back in order by their `index`, so a row keyed in ahead of the others still
+	// lines up with its rect.
 	let items = $state.raw<RadioItemEntry[]>([]);
-	const childValues = $derived(items.map((item) => item.value()));
+	const childValues = $derived.by(() => {
+		const values: (string | undefined)[] = [];
+		for (const item of items) values[item.index()] = item.value();
+		return values;
+	});
 	const hover = useFluidHover(() => containerRef);
 
 	let focusedIndex = $state<number | null>(null);

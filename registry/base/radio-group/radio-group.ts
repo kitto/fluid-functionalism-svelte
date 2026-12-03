@@ -14,6 +14,8 @@ export const pointerFocusRedirect = { current: false };
 
 /** Svelte: what a row tells its group, for upstream's scan of the group's children. */
 export interface RadioItemEntry {
+	/** The row's `index`: its place among the group's rows. */
+	index: () => number;
 	value: () => string | undefined;
 	selected: () => boolean | undefined;
 }

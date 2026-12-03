@@ -3,8 +3,10 @@
 // onValueChange, arrows select as native radios do, and a group with nothing selected keeps
 // its first row tabbable.
 import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
+import { flushSync } from 'svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import RadioModes from './fixtures/choice/RadioModes.svelte';
+import RadioKeyed from './fixtures/choice/RadioKeyed.svelte';
 
 afterEach(cleanup);
 
@@ -49,5 +51,32 @@ describe('RadioGroup', () => {
 		expect(tabStops()).toEqual([first]);
 		await fireEvent.click(second);
 		expect(tabStops()).toEqual([second]);
+	});
+
+	it('places the selected background on a row keyed in ahead of the others', async () => {
+		// jsdom lays nothing out: every row is 36px tall, placed by its index.
+		vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(36);
+		vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(288);
+		vi.spyOn(HTMLElement.prototype, 'offsetTop', 'get').mockImplementation(
+			function (this: HTMLElement) {
+				const index = this.getAttribute('data-fluid-hover-index');
+				return index === null ? 0 : Number(index) * 36;
+			},
+		);
+		try {
+			const { container, rerender } = render(RadioKeyed, {
+				options: ['Medium', 'Large'],
+				value: '',
+			});
+			// Small mounts last but is the first row.
+			await rerender({ options: ['Small', 'Medium', 'Large'], value: '' });
+			await rerender({ options: ['Small', 'Medium', 'Large'], value: 'small' });
+			await vi.waitFor(() => {
+				flushSync();
+				expect(container.querySelector<HTMLElement>('.bg-active')?.style.top).toBe('0px');
+			});
+		} finally {
+			vi.restoreAllMocks();
+		}
 	});
 });

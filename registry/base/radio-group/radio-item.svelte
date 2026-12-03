@@ -38,6 +38,7 @@
 	// Svelte: tells the group this row's value and `selected`, for upstream's scan of its children.
 	const remove = untrack(() =>
 		group.addItem({
+			index: () => index,
 			value: () => value,
 			selected: () => selected,
 		}),
