@@ -6,6 +6,7 @@ import { userEvent } from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import SelectDemo from './fixtures/select/SelectDemo.svelte';
 import SelectOptions from './fixtures/select/SelectOptions.svelte';
+import SelectBound from './fixtures/select/SelectBound.svelte';
 
 const isJSDOM = /jsdom/.test(navigator.userAgent);
 
@@ -64,6 +65,19 @@ describe.skipIf(isJSDOM)('Select', () => {
 		await waitFor(() => expect(trigger.getAttribute('aria-expanded')).toBe('false'), {
 			timeout: 2000,
 		});
+	});
+
+	// Svelte: `value` is bindable (DIVERGENCES.md, select-base).
+	it.each([
+		['an empty string', ''],
+		['nothing', undefined],
+	])('writes a pick back to a bound value that starts as %s', async (_label, initial) => {
+		render(SelectBound, { initial });
+		await userEvent.click(screen.getByRole('combobox'));
+		await screen.findByRole('listbox');
+		await userEvent.click(screen.getByRole('option', { name: 'Banana' }));
+		expect(screen.getByTestId('bound').textContent).toBe('banana');
+		expect(screen.getByRole('combobox').textContent).toContain('Banana');
 	});
 
 	it('closes at once on Escape', async () => {
