@@ -108,6 +108,37 @@ jobs:
       - name: Registry output
         run: ls static/r static/r/base && test -f static/r/utils.json
 
+  popups:
+    name: Popup exit check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: node scripts/primitives.mjs
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm build
+      - name: Check the site
+        run: |
+          pnpm preview --port 4173 --strictPort &
+          for i in $(seq 60); do curl -sf -o /dev/null http://localhost:4173/docs && break; sleep 1; done
+          node scripts/verify-popups.mjs --url http://localhost:4173 >> "$GITHUB_STEP_SUMMARY"
+      # The check has to catch faults planted to test it, or a pass above means nothing.
+      - name: Plant faults and expect them caught
+        run: |
+          node scripts/plant-popup-faults.mjs apply
+          pnpm build
+          # A fresh server on another port: preview keeps the build it started with.
+          pnpm preview --port 4174 --strictPort &
+          for i in $(seq 60); do curl -sf -o /dev/null http://localhost:4174/docs && break; sleep 1; done
+          node scripts/verify-popups.mjs --url http://localhost:4174 --json planted.json || true
+          node scripts/plant-popup-faults.mjs expect planted.json
+
   install:
     name: Install into SvelteKit ${{ matrix.kit }}
     runs-on: ubuntu-latest
