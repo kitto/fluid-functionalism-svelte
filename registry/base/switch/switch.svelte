@@ -146,6 +146,9 @@
 
 	// Pinned to the top-left and placed only by the x and y transforms;
 	// width and height carry the hover and press shapes.
+	// Svelte: the resting geometry goes into the markup, as Motion renders it on the server, so
+	// the thumb is never drawn unsized before the attachment runs.
+	const initialThumbStyle = `width: ${motionWidth.get()}px; height: ${motionHeight.get()}px; transform: translateX(${motionX.get()}px) translateY(${motionY.get()}px);`;
 	const thumbStyle: Attachment<HTMLElement> = (node) => {
 		// Svelte: written once before Motion's first frame, so the thumb is never drawn unsized.
 		node.style.width = `${motionWidth.get()}px`;
@@ -338,6 +341,7 @@
 				'absolute top-0 left-0 block bg-white shadow-sm',
 				sharp ? 'rounded-none' : 'rounded-full',
 			)}
+			style={initialThumbStyle}
 			{@attach thumbStyle}
 		/>
 	</SwitchPrimitive.Root>
