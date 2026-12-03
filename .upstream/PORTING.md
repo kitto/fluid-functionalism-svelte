@@ -72,15 +72,29 @@ object whose properties are getters over the provider's state.
 Upstream uses `motion/react`. We use the same `motion` package (vanilla), the same version, and
 `springs.ts` unchanged, through the adapter in `registry/default/lib/motion`:
 
-| motion/react                              | Svelte                                                                                    |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `<motion.div initial animate transition>` | `<div {@attach motion(() => ({ initial, animate, transition }))}>`                        |
-| `exit` inside `AnimatePresence`           | `out:presence={{ exit, transition }}` on an element whose own block leaves                |
-| `AnimatePresence` + `key` change          | a keyed `{#each}` over `[key]` (or `[]` when absent): the old row exits as the new enters |
-| `useReducedMotion()`                      | `useReducedMotion()` from the adapter, a getter over `prefersReducedMotion`               |
-| `useMotionValue`, `useTransform`          | `motionValue`, `transformValue` from `motion`                                             |
-| `layout`, `layoutId`, `Reorder`           | not in the adapter yet                                                                    |
+| motion/react                              | Svelte                                                                       |
+| ----------------------------------------- | ---------------------------------------------------------------------------- |
+| `<motion.div initial animate transition>` | `<div {@attach motion(() => ({ initial, animate, transition }))}>`           |
+| `exit` inside `AnimatePresence`           | `out:presence={{ exit, transition }}` on an element whose own block leaves   |
+| `AnimatePresence` + `key` change          | `presenceList(() => key)` and a keyed `{#each}` over its entries (see below) |
+| `useReducedMotion()`                      | `useReducedMotion()` from the adapter, a getter over `prefersReducedMotion`  |
+| `useMotionValue`, `useTransform`          | `motionValue`, `transformValue` from `motion`                                |
+| `layout`, `layoutId`, `Reorder`           | not in the adapter yet                                                       |
 
 Svelte transitions are local: `out:` plays when the element's own `{#if}` or `{#each}` row is
 removed, not when an outer block is. That matches AnimatePresence, which only animates its direct
 children.
+
+On a key change, Svelte's keyed `{#each}` inserts the entering row before the one still running
+its `out:` transition, so the leaving row paints on top. AnimatePresence keeps the leaving child in
+place and puts the entering one after it. `presenceList` keeps that order: render every entry, give
+`present` entries their `animate`, give leaving ones the `exit` target and call `done(key)` from
+`onAnimationComplete`. `fluid-hover-highlight.svelte` is the worked example.
+
+## Effect order
+
+React runs every effect cleanup in a commit before any new effect. Svelte runs one effect's cleanup
+and its re-run together, effect by effect. Code that registers in an effect and unregisters in its
+cleanup must say who is leaving: a row that moves from index 0 to 1 can clean up index 0 after the
+row now at 0 registered it. `registerItem(index, null, element)` in `use-fluid-hover` is the
+pattern.

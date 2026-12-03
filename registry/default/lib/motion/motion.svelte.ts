@@ -223,6 +223,71 @@ export function presence(
 	};
 }
 
+export interface PresenceEntry<K> {
+	key: K;
+	/** False while the child runs its exit. Animate it to its `exit` target and call `done(key)`
+	 *  when that finishes. */
+	present: boolean;
+}
+
+/**
+ * AnimatePresence over one keyed child that swaps (`<AnimatePresence>{show && <motion.div
+ * key={session} exit={...} />}</AnimatePresence>`). A leaving child keeps its place in the DOM and
+ * the entering one goes after it, as AnimatePresence orders them. Svelte's keyed `{#each}` with an
+ * `out:` transition inserts the entering child before the leaving one instead, which changes which
+ * paints on top. A child whose key comes back while it is leaving is kept and animates back, as in
+ * AnimatePresence.
+ *
+ *   const items = presenceList(() => (rect ? session : null));
+ *   {#each items.entries as entry (entry.key)}
+ *     <div {@attach motion(() => entry.present ? { animate } : { animate: exit,
+ *       onAnimationComplete: () => items.done(entry.key) })}>
+ *   {/each}
+ */
+export function presenceList<K>(current: () => K | null): {
+	readonly entries: PresenceEntry<K>[];
+	done(key: K): void;
+} {
+	let version = $state(0);
+	let order: K[] = [];
+	const exited = new Set<K>();
+	// The same entry object while its state holds, so a leaving child's effects do not re-run (and
+	// restart its exit) every time the current key's surroundings change.
+	const cache = new Map<K, PresenceEntry<K>>();
+
+	const entries = $derived.by(() => {
+		void version;
+		const key = current();
+		order = order.filter((k) => {
+			if (k === key || !exited.has(k)) return true;
+			exited.delete(k);
+			cache.delete(k);
+			return false;
+		});
+		if (key !== null && !order.includes(key)) {
+			exited.delete(key);
+			order = [...order, key];
+		}
+		return order.map((k) => {
+			const present = k === key;
+			let entry = cache.get(k);
+			if (entry?.present !== present) cache.set(k, (entry = { key: k, present }));
+			return entry!;
+		});
+	});
+
+	return {
+		get entries() {
+			return entries;
+		},
+		done(key) {
+			if (key === untrack(current)) return;
+			exited.add(key);
+			version++;
+		},
+	};
+}
+
 /** `useReducedMotion` from motion/react, as a getter over Svelte's own media query. */
 export function useReducedMotion(): () => boolean {
 	return () => prefersReducedMotion.current;

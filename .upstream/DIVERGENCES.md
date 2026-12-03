@@ -15,6 +15,20 @@ Every place our public API differs from upstream, and why. One line each, groupe
 
 - Also exports shadcn-svelte's `WithoutChild`, `WithoutChildren`, `WithoutChildrenOrChild` and `WithElementRef` types, because the item overwrites shadcn-svelte's `utils.ts` and its stock components import them.
 
+## fluid-hover-highlight
+
+- `onFrame` is accepted but not called yet. Only Table's dividers use it; it lands with Table.
+- `class`, not `className`.
+
+## use-fluid-hover
+
+- `useFluidHover(() => element, () => options)`: getters, not a ref and an options object.
+- `handlers` are `onmousemove`, `onmouseenter`, `onmouseleave`, `onclick`, spread with `{...hover.handlers}`.
+- `registerItem(index, null, owner?)` takes the leaving element as an optional third argument, and leaves the slot alone when another element holds it. Svelte runs effect cleanups interleaved with re-runs, unlike React; see PORTING.md, "Effect order".
+- `useFluidHoverSelect(store, select)` returns a getter: `$derived.by(useFluidHoverSelect(...))`.
+- `useRegisterFluidHoverItem(() => registerItem, () => index, () => element)`: getters, not values and a ref.
+- `sessionRef` is a plain `{ current }` object.
+
 ## icon-context
 
 - Icons come from `@lucide/svelte`. `IconComponentProps` takes `class`, not `className`.
@@ -31,3 +45,4 @@ Every place our public API differs from upstream, and why. One line each, groupe
 ## motion (new item)
 
 - Svelte-only adapter over the vanilla `motion` engine, standing in for `motion/react`. No upstream file.
+- `presenceList` is the AnimatePresence stand-in for keyed swaps; see PORTING.md, "Motion".

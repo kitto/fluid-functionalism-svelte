@@ -278,16 +278,20 @@
 			"sha": null
 		},
 		"registry/default/fluid-hover-highlight.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/default/fluid-hover-highlight/fluid-hover-highlight.svelte",
+				"registry/default/fluid-hover-highlight/fluid-hover-highlight.ts",
+				"registry/default/fluid-hover-highlight/index.ts"
+			],
 			"item": "use-fluid-hover",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "1f716642"
 		},
 		"registry/default/hooks/use-fluid-hover.ts": {
-			"svelte": [],
+			"svelte": ["registry/default/hooks/use-fluid-hover.svelte.ts"],
 			"item": "use-fluid-hover",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "1f716642"
 		},
 		"registry/default/hooks/use-keyboard-nav-gate.ts": {
 			"svelte": [],
