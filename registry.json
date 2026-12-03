@@ -2527,45 +2527,6 @@
 			"categories": ["components"]
 		},
 		{
-			"name": "carousel-dots",
-			"type": "registry:ui",
-			"title": "Carousel Dots",
-			"description": "Carousel dots, static or on autoplay: fluid-hover click areas, and a current pill that fills over each slide's duration.",
-			"dependencies": ["motion"],
-			"registryDependencies": [
-				"utils",
-				"shape-context",
-				"springs",
-				"use-fluid-hover",
-				"tokens",
-				"motion"
-			],
-			"files": [
-				{
-					"path": "registry/default/carousel-dots/carousel-dot.svelte",
-					"type": "registry:ui",
-					"target": "carousel-dots/carousel-dot.svelte"
-				},
-				{
-					"path": "registry/default/carousel-dots/carousel-dots.svelte",
-					"type": "registry:ui",
-					"target": "carousel-dots/carousel-dots.svelte"
-				},
-				{
-					"path": "registry/default/carousel-dots/carousel-dots.ts",
-					"type": "registry:ui",
-					"target": "carousel-dots/carousel-dots.ts"
-				},
-				{
-					"path": "registry/default/carousel-dots/index.ts",
-					"type": "registry:ui",
-					"target": "carousel-dots/index.ts"
-				}
-			],
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/carousel-dots. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#carousel-dots.",
-			"categories": ["components"]
-		},
-		{
 			"name": "code-block",
 			"type": "registry:ui",
 			"title": "Code Block",
