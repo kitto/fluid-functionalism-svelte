@@ -10,9 +10,11 @@
 	import { usePopupShape } from '#lib/shape-context/index.js';
 	import { menuRows, rowsBox, useDropdownSearchHostContext } from './dropdown-search.svelte.js';
 
+	// Svelte: React's `onChange` fires on every keystroke, which is `oninput` here, so `oninput` is
+	// left out too: the field's own handler drives `onValueChange`.
 	export interface DropdownSearchProps extends Omit<
 		HTMLInputAttributes,
-		'value' | 'onchange' | 'size' | 'defaultValue'
+		'value' | 'onchange' | 'oninput' | 'size' | 'defaultValue'
 	> {
 		/** The query. Filter the MenuItems you render against it. */
 		value: string;
