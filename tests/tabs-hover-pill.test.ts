@@ -84,6 +84,20 @@ describe('base Tabs hover pill', () => {
 		expect(pill()).toBe(first);
 	});
 
+	// Svelte: no upstream case. The run is a lazy derived, so this pins that it still sees the
+	// hover end while no pill reads it.
+	it('starts a new pill when the hover leaves and comes back before the old one fades', async () => {
+		const { container, hover, pill } = await setup();
+		hover(2);
+		const first = pill();
+		const tabs = [...container.querySelectorAll<HTMLElement>('[role="tab"]')];
+		tabs[2].blur();
+		flushSync();
+		hover(3);
+		expect(pill()).not.toBe(first);
+		expect(pill()!.style.left).toBe('240px');
+	});
+
 	it('starts a new pill when the hover jumps across the selected tab', async () => {
 		const { hover, pill } = await setup();
 		hover(0);
