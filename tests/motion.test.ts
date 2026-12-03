@@ -107,6 +107,13 @@ describe.skipIf(isJSDOM)('motion adapter', () => {
 		expect(box.style.transform).toBe('translateX(24px)');
 	});
 
+	it("writes Motion's origin keys as one transform-origin when `initial` is false", () => {
+		render(MotionNoInitial, { animate: { originX: 0, originY: 1, scale: 0.5 } });
+		const box = screen.getByTestId('box');
+		expect(box.style.transformOrigin).toBe('0% 100% 0px');
+		expect(box.style.transform).toBe('scale(0.5)');
+	});
+
 	it('writes every Motion transform and value type when `initial` is false', () => {
 		render(MotionNoInitial, {
 			animate: { rotateX: 90, skewX: 10, z: 5, aspectRatio: 1, columnCount: 2, width: 40 },
