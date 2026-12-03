@@ -212,4 +212,22 @@ export default A;`;
 			compare(source, ['<a href="https://x.dev" class="p-0">a</a>\nexport const A = 1;']),
 		).toEqual([]);
 	});
+
+	it('reads `export default function Widget` as the default export only', () => {
+		const source = 'export default function Widget() { return <div />; }';
+		expect(compare(source, ['<div></div>\n<script>export default 1;</script>'])).toEqual([]);
+		expect(compare(source, ['<div></div>'])).toEqual(['export:default']);
+	});
+
+	it("leaves a private helper's defaults to the port", () => {
+		const source = [
+			'function Icon({ size = 16 }) { return <svg />; }',
+			'export function Badge({ tone = "neutral" }) { return <Icon />; }',
+		].join('\n');
+		const port = '<script>let { tone = "neutral" } = $props();</script>\nexport function Badge';
+		expect(compare(source, [port])).toEqual([]);
+		expect(compare(source, [port.replace('"neutral"', '"loud"')])).toEqual([
+			'default:tone="neutral"',
+		]);
+	});
 });
