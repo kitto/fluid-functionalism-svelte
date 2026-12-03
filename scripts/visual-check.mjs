@@ -13,6 +13,10 @@
 //       Takes the same screenshots and traces here and compares them with the baseline.
 //       Exits 1 on any FAIL.
 //
+// Both take --baseline <dir> for a recording kept elsewhere. CI records upstream on its own
+// runner and compares with that: text antialiasing differs from machine to machine, so a
+// screenshot recorded on one fails on another wherever there is text.
+//
 // Screenshots: every preview stage ([data-preview-stage]) on the probe pages, taken with
 // animations finished. A stage passes when its size is within SIZE_PX of upstream's and at
 // most SHOT_RATIO of its pixels differ by more than PIXEL_DELTA in any channel.
