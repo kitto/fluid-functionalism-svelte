@@ -53,4 +53,12 @@ if (typeof window !== 'undefined' && !('animate' in Element.prototype)) {
 	SVGElement.prototype.animate = animate;
 }
 
+// jsdom has no `getAnimations`. Base UI's ScrollArea viewport calls it a tick after mounting, where
+// ResizeObserver exists (the tests stub it), to wait for transform animations before measuring.
+// Without a stand-in that timer throws after the test. Upstream's preset-parity helper installs
+// the same empty one.
+if (typeof window !== 'undefined' && typeof Element.prototype.getAnimations !== 'function') {
+	Element.prototype.getAnimations = () => [];
+}
+
 afterEach(() => cleanup());
