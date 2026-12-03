@@ -38,6 +38,28 @@ jobs:
         env:
           BASE_REF: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || 'HEAD~1' }}
 
+  parity:
+    name: Upstream parity
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Upstream at the pinned sha
+        run: |
+          sha=$(node -p "require('./.upstream/state.json').sha")
+          git clone -q --filter=blob:none "$(node -p "require('./.upstream/state.json').upstream")" ../upstream
+          git -C ../upstream checkout -q "$sha"
+      - run: node scripts/primitives.mjs
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm parity
+        env:
+          UPSTREAM_DIR: ../upstream
+
   unit:
     name: Tests (jsdom)
     runs-on: ubuntu-latest
