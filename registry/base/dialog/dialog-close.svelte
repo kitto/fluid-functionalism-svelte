@@ -1,0 +1,10 @@
+<!-- Ported from mickadesign/fluid-functionalism registry/base/dialog.tsx @ 1f716642 (DialogClose) -->
+<script lang="ts">
+	import { Dialog as DialogPrimitive } from '@kitto/base-ui-svelte/dialog';
+	import type { DialogSlotProps } from './dialog.js';
+
+	let { render, children, ref = $bindable(null), ...props }: DialogSlotProps = $props();
+</script>
+
+<!-- Svelte: the props are plain button attributes, a subset of the primitive's. -->
+<DialogPrimitive.Close bind:ref {render} {children} {...props as Record<string, unknown>} />

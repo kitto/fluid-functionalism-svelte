@@ -23,6 +23,11 @@ Every place our public API differs from upstream, and why. One line each, groupe
 - `ButtonProps` also takes a link's `href`, `target`, `rel`, `download`, `hreflang` and `referrerpolicy`, for `render="a"`.
 - `ref` reaches the element through an attachment, so it is set whether the root is ButtonPrimitive, a tag or a `render` snippet that spreads its props.
 
+## dialog-base
+
+- `DialogTrigger` and `DialogClose` take no `asChild`. `render` is a tag name or a snippet: `{#snippet render(props)}<Button {...props}>Open</Button>{/snippet}`.
+- `usePopupExit` lives in its own file per popup folder (`use-popup-exit.svelte.ts`) with a generic actions type, so the copies are identical files. Upstream keeps it inside each component file.
+
 ## fluid-hover-highlight
 
 - `onFrame` is accepted but not called yet. Only Table's dividers use it; it lands with Table.

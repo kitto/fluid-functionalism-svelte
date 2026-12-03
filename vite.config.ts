@@ -39,7 +39,14 @@ export default defineConfig({
 				// one mid-run and reloads the page (a first-run failure on a cold cache, as in CI). The
 				// primitives are Svelte source, compiled by the Svelte plugin rather than pre-bundled.
 				optimizeDeps: {
-					include: ['motion', 'class-variance-authority', 'clsx', 'tailwind-merge'],
+					include: [
+						'motion',
+						'class-variance-authority',
+						'clsx',
+						'tailwind-merge',
+						'@lucide/svelte',
+						'@testing-library/user-event',
+					],
 					exclude: ['@kitto/base-ui-svelte'],
 				},
 				test: {
