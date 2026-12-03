@@ -40,7 +40,12 @@
 	const shape = usePopupShape();
 	let containerRef = $state<HTMLDivElement | null>(null);
 	$effect.pre(() => {
-		ref = containerRef;
+		const node = containerRef;
+		ref = node;
+		// React clears a forwarded ref on unmount.
+		return () => {
+			if (ref === node) ref = null;
+		};
 	});
 	const hover = useFluidHover(
 		() => containerRef,
