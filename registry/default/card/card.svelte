@@ -134,9 +134,6 @@
 			};
 		},
 	});
-
-	const overlayClass =
-		'absolute inset-0 z-20 outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-[color:var(--focus-ring,#6B97FF)] rounded-[inherit]';
 </script>
 
 {#snippet card()}
@@ -219,7 +216,7 @@
 					target={external ? '_blank' : undefined}
 					rel={external ? 'noopener noreferrer' : undefined}
 					aria-label={label}
-					class={overlayClass}
+					class="absolute inset-0 z-20 outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-[color:var(--focus-ring,#6B97FF)] rounded-[inherit]"
 				></a>
 			{:else}
 				<button
@@ -227,7 +224,7 @@
 					{onclick}
 					aria-label={label}
 					aria-pressed={selected || undefined}
-					class={overlayClass}
+					class="absolute inset-0 z-20 outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-[color:var(--focus-ring,#6B97FF)] rounded-[inherit]"
 				></button>
 			{/if}
 		{/if}
