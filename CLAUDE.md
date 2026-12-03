@@ -24,6 +24,7 @@ pnpm exec oxfmt registry.json .upstream/map.json   # after either script
 node scripts/shims.mjs                     # after editing registry.json
 pnpm build                                 # registry + site, adapter-cloudflare
 pnpm test:install                          # shadcn-svelte add every item into a fresh app (--kit 2|3)
+UPSTREAM_DIR=../fluid-functionalism pnpm parity   # class strings, data-slot, exports, defaults vs upstream
 ```
 
 `PRIMITIVES_DIR=../base-ui-svelte node scripts/primitives.mjs` links a local checkout of the
@@ -53,7 +54,8 @@ primitives instead of cloning the pinned ref. In this cloud container set
 ## Done means
 
 1. Upstream's tests for the unit are ported first and fail, then pass, in `unit` and `browser`.
-2. `pnpm check`, `pnpm lint`, `pnpm fmt:check`, `pnpm autofix`, `node scripts/shims.mjs --check` pass.
+2. `pnpm check`, `pnpm lint`, `pnpm fmt:check`, `pnpm autofix`, `node scripts/shims.mjs --check` and
+   `pnpm parity` pass. An intended difference goes in `.upstream/parity.json` with its reason.
 3. The registry builds, and the item installs (once the install test exists).
 4. `.upstream/map.json` is updated with the upstream sha.
 5. Any API difference has a line in `.upstream/DIVERGENCES.md`.

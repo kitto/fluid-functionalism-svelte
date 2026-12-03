@@ -22,7 +22,8 @@
 		"fmt": "oxfmt .",
 		"fmt:check": "oxfmt --check .",
 		"autofix": "node scripts/autofix.mjs",
-		"test:install": "pnpm registry:build && node scripts/install-test.mjs"
+		"test:install": "pnpm registry:build && node scripts/install-test.mjs",
+		"parity": "node scripts/parity.mjs"
 	},
 	"dependencies": {
 		"@lucide/svelte": "0.564.0",

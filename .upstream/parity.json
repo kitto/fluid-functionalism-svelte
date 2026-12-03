@@ -1,0 +1,6 @@
+{
+	"$comment": "Differences from upstream that scripts/parity.mjs accepts, by upstream path. Key: <kind>:<value>. Value: the reason, matching a DIVERGENCES.md line.",
+	"registry/base/button.tsx": {
+		"default:asChild=false": "No asChild: a Svelte component cannot read or clone its children (DIVERGENCES.md, Button)."
+	}
+}
