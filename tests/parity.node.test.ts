@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { compare, readUpstream } from '../scripts/parity.mjs';
+import { compare, publicSources, readUpstream } from '../scripts/parity.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const button = readFileSync(join(ROOT, 'registry/base/button/button.svelte'), 'utf8');
@@ -175,6 +175,14 @@ export default A;`;
 		expect(compare(upstream, [port])).toEqual([]);
 		const planted = port.replace('<div data-slot="area">', '<div>');
 		expect(compare(upstream, [planted])).toEqual(['slot:area']);
+	});
+
+	it('does not follow a commented-out star re-export', () => {
+		const files = ['lib/size/index.ts', 'lib/size/size-context.ts'];
+		const sources = ["export * from './size-context.js';", 'export function useSize() {}'];
+		expect(publicSources(files, sources, 0)).toEqual(sources);
+		const planted = ["// export * from './size-context.js';", sources[1]];
+		expect(publicSources(files, planted, 0)).toEqual([planted[0]]);
 	});
 
 	it('does not count a longer attribute that ends in data-slot', () => {
