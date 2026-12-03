@@ -1,0 +1,138 @@
+<!-- Ported from mickadesign/fluid-functionalism lib/docs/DocPage.tsx @ 6c7bfa59 (DocPage) -->
+<script lang="ts">
+	// Svelte: the install block is a shadcn-svelte command with a copy button, where upstream
+	// copies an install prompt for a coding agent (the plan leaves Copy prompt out of version 1).
+	// The prev/next arrows have no tooltip until Tooltip is ported, and step through the pages
+	// this site has (nav.ts).
+	import type { Snippet } from 'svelte';
+	import { fontWeights } from '#lib/font-weight.js';
+	import { useSizeVariant } from '#lib/size-context/index.js';
+	import { useIcon } from '#lib/icon-context/index.js';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import { systemList } from './components.js';
+	import { navOrder } from './nav.js';
+	import InstallCommand from './install-command.svelte';
+
+	interface DocPageProps {
+		title: string;
+		description: string | Snippet;
+		/** A short paragraph under the description, read before the install. */
+		intro?: string | Snippet;
+		/** Slug used for prev/next navigation (must match a `componentList` entry). */
+		slug?: string;
+		/** Registry slug used for the auto-injected Installation snippet. Defaults to
+		 *  the page's `systemList` entry, then to `slug`. */
+		installSlug?: string;
+		/** Set to false to skip the auto-injected Installation block (when the page provides its own). */
+		showInstall?: boolean;
+		/** Replaces the note under the install command. Defaults to the page's `systemList` entry. */
+		installNote?: string;
+		children: Snippet;
+	}
+
+	let {
+		title,
+		description,
+		intro,
+		slug,
+		installSlug: installSlugProp,
+		showInstall = true,
+		installNote: installNoteProp,
+		children,
+	}: DocPageProps = $props();
+
+	const system = $derived(systemList.find((s) => s.slug === slug));
+	const installSlug = $derived(installSlugProp ?? system?.installSlug ?? slug);
+	const installNote = $derived(installNoteProp ?? system?.installNote);
+	const arrowRight = useIcon('arrow-right');
+	// Square buttons have no provider-following value, so the prev/next arrows
+	// derive their step explicitly (see /docs/sizes).
+	const sizeVariant = useSizeVariant();
+	const iconSize = $derived(sizeVariant() === 'compact' ? 'icon-compact' : 'icon');
+
+	const currentIndex = $derived(slug ? navOrder.findIndex((c) => c.slug === slug) : -1);
+	const prev = $derived(currentIndex > 0 ? navOrder[currentIndex - 1] : null);
+	const next = $derived(
+		currentIndex >= 0 && currentIndex < navOrder.length - 1 ? navOrder[currentIndex + 1] : null,
+	);
+</script>
+
+{#snippet text(value: string | Snippet)}
+	{#if typeof value === 'string'}{value}{:else}{@render value()}{/if}
+{/snippet}
+
+<div class="flex flex-col gap-8 px-6">
+	<div>
+		<!-- The title and the arrows share a row, centered on each other; the
+		     description runs full width below them. -->
+		<div class="flex items-center justify-between gap-4">
+			<!-- Page chrome rides the type-scale roles (see /docs/sizes):
+			     display for the h1, body for the description. -->
+			<h1
+				class="text-site-display text-foreground leading-none"
+				style:font-variation-settings={fontWeights.bold}
+			>
+				{title}
+			</h1>
+			{#if slug}
+				{@const ArrowRight = arrowRight()}
+				<!-- -my-2: the 36px buttons (28px compact) overhang the title's
+				     line box instead of stretching the row, so the description
+				     stays 8px under the title at every size. -->
+				<div class="flex items-center gap-1 shrink-0 -my-2">
+					{#if prev}
+						<Button
+							render="a"
+							href="/docs/{prev.slug}"
+							variant="ghost"
+							size={iconSize}
+							aria-label="Previous: {prev.name}"
+						>
+							<ArrowRight class="rotate-180" />
+						</Button>
+					{:else}
+						<Button variant="ghost" size={iconSize} disabled aria-label="No previous component">
+							<ArrowRight class="rotate-180" />
+						</Button>
+					{/if}
+					{#if next}
+						<Button
+							render="a"
+							href="/docs/{next.slug}"
+							variant="ghost"
+							size={iconSize}
+							aria-label="Next: {next.name}"
+						>
+							<ArrowRight />
+						</Button>
+					{:else}
+						<Button variant="ghost" size={iconSize} disabled aria-label="No next component">
+							<ArrowRight />
+						</Button>
+					{/if}
+				</div>
+			{/if}
+		</div>
+		<p class="mt-2 text-site-body text-muted-foreground">{@render text(description)}</p>
+		{#if intro}
+			<p class="mt-4 text-site-body text-muted-foreground">{@render text(intro)}</p>
+		{/if}
+	</div>
+	{#if slug && showInstall && installSlug}
+		<div class="flex flex-col gap-4">
+			<div class="flex min-w-0 flex-col gap-2">
+				<h2
+					class="text-site-title text-foreground leading-none"
+					style:font-variation-settings={fontWeights.semibold}
+				>
+					Installation
+				</h2>
+				<p class="text-site-body text-muted-foreground">
+					{installNote ?? 'Base UI flavor. Adds the component and the items it depends on.'}
+				</p>
+			</div>
+			<InstallCommand slug={installSlug} />
+		</div>
+	{/if}
+	{@render children()}
+</div>
