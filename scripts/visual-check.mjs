@@ -97,6 +97,7 @@ const PAGES = [
 	'/docs/ask-user-questions',
 	'/docs/switch',
 	'/docs/tooltip',
+	'/docs/card',
 ];
 
 // Upstream's sections this site leaves out for now, as "<path> <heading>".
@@ -105,6 +106,7 @@ const PENDING = [
 	'/docs/button Playground',
 	'/docs/dropdown Playground',
 	'/docs/ask-user-questions Playground',
+	'/docs/card Playground',
 	// PENDING(sidebar)
 	'/docs/dialog With a sidebar',
 ];
@@ -428,6 +430,20 @@ const TRACES = [
 			await page.waitForTimeout(900);
 		},
 		act: (st) => moveTo(st.getByRole('button').nth(2)),
+	},
+	{
+		name: 'card: highlight moves across the grid',
+		path: '/docs/card',
+		section: 'Grid: 2-D fluid hover',
+		selector: '[data-slot="fluid-hover-highlight"]',
+		on: 'pointermove',
+		ms: 600,
+		before: async (st) => {
+			await settle(st);
+			await moveTo(st.locator('[data-slot="card-title"]').nth(0));
+			await page.waitForTimeout(700);
+		},
+		act: (st) => moveTo(st.locator('[data-slot="card-title"]').nth(3)),
 	},
 ];
 

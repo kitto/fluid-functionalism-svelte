@@ -1919,6 +1919,108 @@
 			],
 			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/tooltip. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#tooltip.",
 			"categories": ["components"]
+		},
+		{
+			"name": "card",
+			"type": "registry:ui",
+			"title": "Card",
+			"description": "shadcn's compositional card (Card, CardHeader, CardTitle, CardDescription, CardAction, CardContent, CardFooter) with the Fluid Functionalism layer: transparent substrate, weight-animated title, media/logo/feature/image slots, and a CardGroup that owns stacked, inline, and grid layouts plus 2-D fluid-hover highlighting.",
+			"dependencies": ["motion"],
+			"registryDependencies": [
+				"utils",
+				"springs",
+				"font-weight",
+				"shape-context",
+				"icon-context",
+				"use-fluid-hover",
+				"size-context",
+				"tokens",
+				"type-scale"
+			],
+			"files": [
+				{
+					"path": "registry/default/card/card-action.svelte",
+					"type": "registry:ui",
+					"target": "card/card-action.svelte"
+				},
+				{
+					"path": "registry/default/card/card-button.svelte",
+					"type": "registry:ui",
+					"target": "card/card-button.svelte"
+				},
+				{
+					"path": "registry/default/card/card-content.svelte",
+					"type": "registry:ui",
+					"target": "card/card-content.svelte"
+				},
+				{
+					"path": "registry/default/card/card-description.svelte",
+					"type": "registry:ui",
+					"target": "card/card-description.svelte"
+				},
+				{
+					"path": "registry/default/card/card-eyebrow.svelte",
+					"type": "registry:ui",
+					"target": "card/card-eyebrow.svelte"
+				},
+				{
+					"path": "registry/default/card/card-feature.svelte",
+					"type": "registry:ui",
+					"target": "card/card-feature.svelte"
+				},
+				{
+					"path": "registry/default/card/card-footer.svelte",
+					"type": "registry:ui",
+					"target": "card/card-footer.svelte"
+				},
+				{
+					"path": "registry/default/card/card-group.svelte",
+					"type": "registry:ui",
+					"target": "card/card-group.svelte"
+				},
+				{
+					"path": "registry/default/card/card-header.svelte",
+					"type": "registry:ui",
+					"target": "card/card-header.svelte"
+				},
+				{
+					"path": "registry/default/card/card-image-element.svelte",
+					"type": "registry:ui",
+					"target": "card/card-image-element.svelte"
+				},
+				{
+					"path": "registry/default/card/card-image.svelte",
+					"type": "registry:ui",
+					"target": "card/card-image.svelte"
+				},
+				{
+					"path": "registry/default/card/card-media.svelte",
+					"type": "registry:ui",
+					"target": "card/card-media.svelte"
+				},
+				{
+					"path": "registry/default/card/card-title.svelte",
+					"type": "registry:ui",
+					"target": "card/card-title.svelte"
+				},
+				{
+					"path": "registry/default/card/card.svelte",
+					"type": "registry:ui",
+					"target": "card/card.svelte"
+				},
+				{
+					"path": "registry/default/card/card.svelte.ts",
+					"type": "registry:ui",
+					"target": "card/card.svelte.ts"
+				},
+				{
+					"path": "registry/default/card/index.ts",
+					"type": "registry:ui",
+					"target": "card/index.ts"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/card. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#card.",
+			"categories": ["components"]
 		}
 	]
 }
