@@ -5,12 +5,32 @@ import { render, screen, waitFor } from '@testing-library/svelte';
 import { userEvent } from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import SelectDemo from './fixtures/select/SelectDemo.svelte';
+import SelectOptions from './fixtures/select/SelectOptions.svelte';
 
 const isJSDOM = /jsdom/.test(navigator.userAgent);
 
 describe.skipIf(isJSDOM)('Select', () => {
 	it("shows a controlled value's label before the popup has opened", () => {
 		render(SelectDemo, { value: 'banana' });
+		expect(screen.getByRole('combobox').textContent).toContain('Banana');
+	});
+
+	it("follows a reused item's new value", async () => {
+		const { rerender } = render(SelectOptions, {
+			value: 'b',
+			options: [
+				{ value: 'a', label: 'Apple' },
+				{ value: 'x', label: 'Banana' },
+			],
+		});
+		expect(screen.getByRole('combobox').textContent).not.toContain('Banana');
+		await rerender({
+			value: 'b',
+			options: [
+				{ value: 'a', label: 'Apple' },
+				{ value: 'b', label: 'Banana' },
+			],
+		});
 		expect(screen.getByRole('combobox').textContent).toContain('Banana');
 	});
 
