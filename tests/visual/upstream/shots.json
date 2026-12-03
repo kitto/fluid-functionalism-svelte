@@ -59,5 +59,12 @@
 		"Types 0",
 		"With a button 0"
 	],
-	"/docs/textarea": ["Basic 0", "With Field 0", "Invalid 0", "Disabled 0", "With a button 0"]
+	"/docs/textarea": ["Basic 0", "With Field 0", "Invalid 0", "Disabled 0", "With a button 0"],
+	"/docs/fluid-hover": [
+		"Blink or glide 0",
+		"Show the math 0",
+		"3 axes 0",
+		"When to split a list 0",
+		"What it costs 0"
+	]
 }

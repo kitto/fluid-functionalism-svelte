@@ -101,6 +101,7 @@ const PAGES = [
 	'/docs/checkbox',
 	'/docs/input',
 	'/docs/textarea',
+	'/docs/fluid-hover',
 ];
 
 // Upstream's sections this site leaves out for now, as "<path> <heading>".
@@ -112,7 +113,12 @@ const PENDING = [
 	'/docs/card Playground',
 	// PENDING(sidebar)
 	'/docs/dialog With a sidebar',
+	'/docs/fluid-hover When to split a list',
 ];
+
+// Previews that keep moving on their own, so no two screenshots of one agree, on either site:
+// a scripted cursor that loops while the preview is on screen.
+const LIVE = ['/docs/fluid-hover Blink or glide'];
 
 // ---------------------------------------------------------------------------
 // In-page sampler
@@ -439,6 +445,20 @@ const TRACES = [
 		act: (st) => moveTo(st.getByRole('button').nth(2)),
 	},
 	{
+		name: 'fluid-hover: nearest highlight glides down the list',
+		path: '/docs/fluid-hover',
+		section: 'Show the math',
+		selector: '[data-slot="fluid-hover-highlight"]',
+		on: 'pointermove',
+		ms: 600,
+		before: async (st) => {
+			await settle(st);
+			await moveTo(st.getByRole('button', { name: 'Inbox' }));
+			await page.waitForTimeout(700);
+		},
+		act: (st) => moveTo(st.getByRole('button', { name: 'Archive' })),
+	},
+	{
 		name: 'card: highlight moves across the grid',
 		path: '/docs/card',
 		section: 'Grid: 2-D fluid hover',
@@ -700,6 +720,10 @@ if (opts.only !== 'traces') {
 		for (const [n, key] of keys.entries()) {
 			const name = `shot ${path} ${key}`;
 			const file = `${slug(`${path} ${key}`)}.png`;
+			if (LIVE.includes(`${path} ${key.replace(/ \d+$/, '')}`)) {
+				report(name, 'LIVE', 'moves on its own, not screenshotted');
+				continue;
+			}
 			const st = stage(n);
 			await st.scrollIntoViewIfNeeded();
 			await page.mouse.move(2, 2);
