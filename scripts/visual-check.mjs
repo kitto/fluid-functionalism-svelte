@@ -186,6 +186,10 @@ function arm({ stage, selector, portaled, viewport, on, ms, bg }) {
 
 const browser = await chromium.launch({
 	executablePath: process.env.CHROMIUM_PATH || process.env.PLAYWRIGHT_CHROMIUM_PATH || undefined,
+	// Grayscale, unhinted text everywhere. Where the system asks for subpixel (LCD) text, as
+	// Ubuntu's does, Chromium draws it on plain layers and grayscale on composited ones, so
+	// a layer one site promotes and the other doesn't would fail every screenshot with text.
+	args: ['--disable-lcd-text', '--font-render-hinting=none'],
 });
 const context = await browser.newContext({
 	viewport: VIEWPORT,
