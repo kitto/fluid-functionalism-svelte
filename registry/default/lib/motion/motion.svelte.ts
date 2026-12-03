@@ -7,6 +7,10 @@
 //     → out:presence={{ exit: ..., transition: ... }} on an element that leaves on its own
 //       (an `{#if}` branch, a keyed `{#each}` row)
 //   useReducedMotion() → useReducedMotion()(), or `$derived.by(useReducedMotion())`
+//   layout="position" → {@attach layoutPosition(() => ({ transition: ... }))}
+//   <AnimatePresence mode="popLayout"> → out:presence={{ exit, transition, pop: true }}
+//   <AnimatePresence initial={false}> → const group = presenceGroup(); {@attach group.attach} on
+//     the element holding the children, and `initial: group.initial({...})` on each child
 //
 // The same engine and the same spring tokens as upstream, so the curves match.
 import {
@@ -159,6 +163,12 @@ export interface PresenceProps {
 	transition?: AnimationOptions;
 	/** Called once the exit has finished, as AnimatePresence's `onExitComplete`. */
 	onExitComplete?: () => void;
+	/**
+	 * AnimatePresence's `mode="popLayout"`: the leaving element is taken out of flow (absolutely
+	 * positioned where it was, against its offset parent) as its exit starts, so its siblings move
+	 * to their new places while it fades instead of after. The parent should be positioned.
+	 */
+	pop?: boolean;
 }
 
 /**
@@ -168,24 +178,29 @@ export interface PresenceProps {
  */
 export function presence(
 	node: Element,
-	{ exit, transition, onExitComplete }: PresenceProps,
+	{ exit, transition, onExitComplete, pop }: PresenceProps,
 ): TransitionConfig {
 	const { values, transition: exitTransition } = split(exit, transition);
+	// The inline properties the exit and `pop` write, as they were. Putting back only these keeps
+	// style changes made while the element was leaving.
+	const inline = (node as HTMLElement | SVGElement).style;
+	const hadStyle = node.hasAttribute('style');
+	const touched = new Set<string>(pop ? ['position', 'top', 'left', 'width', 'height'] : []);
+	for (const key of Object.keys(values)) {
+		touched.add(styleName(key));
+	}
+	const saved = Array.from(
+		touched,
+		(name) => [name, inline.getPropertyValue(name), inline.getPropertyPriority(name)] as const,
+	);
+	if (pop && node instanceof HTMLElement) popOut(node);
 	const options = exitTransition ?? {};
 	const delay = typeof options.delay === 'number' ? options.delay : 0;
 	const seconds = (options.duration ?? 0.3) + delay;
 	// The exit follows Svelte's progress instead of running on its own: Svelte runs an outro from
 	// t = 1 to t = 0, and when the branch comes back before the end it stops ticking and sets
 	// t = 1 again. A free-running exit would carry on to its end there, leaving the element hidden
-	// and calling `onExitComplete` for an element that stayed.
-	// The inline properties the exit writes, as they were. Putting back only these keeps style
-	// changes made while the element was leaving.
-	const inline = (node as HTMLElement | SVGElement).style;
-	const hadStyle = node.hasAttribute('style');
-	const saved = Array.from(
-		new Set(Object.keys(values).map(styleName)),
-		(name) => [name, inline.getPropertyValue(name), inline.getPropertyPriority(name)] as const,
-	);
+	// and calling `onExitComplete` for an element that stayed. Putting it back also undoes `pop`.
 	const controls = animate(node, values, options);
 	controls.pause();
 	let settled = false;
@@ -220,6 +235,147 @@ export function presence(
 				});
 			}
 		},
+	};
+}
+
+/** Pins an element where it is, out of flow, as motion's PopChild does for `popLayout`. */
+function popOut(node: HTMLElement) {
+	const { offsetTop: top, offsetLeft: left, offsetWidth: width, offsetHeight: height } = node;
+	node.style.position = 'absolute';
+	node.style.top = `${top}px`;
+	node.style.left = `${left}px`;
+	node.style.width = `${width}px`;
+	node.style.height = `${height}px`;
+}
+
+/**
+ * AnimatePresence's `initial={false}`: children that are present when the group mounts show their
+ * `animate` values at once; children that enter later play their `initial`. Attach `attach` to the
+ * element that holds the children (a remount of that element starts a new group), and pass each
+ * child's entrance through `initial`.
+ *
+ *   const group = presenceGroup();
+ *   <div {@attach group.attach}>
+ *     {#if show}<div {@attach motion(() => ({ initial: group.initial({ opacity: 0 }), ... }))}
+ *       out:presence={...}>{/if}
+ *   </div>
+ */
+export function presenceGroup(): {
+	attach: Attachment;
+	initial: (target: MotionTarget) => MotionTarget | false;
+} {
+	let ready = false;
+	return {
+		attach() {
+			// Children mounting with the group read `initial` in effects of this same flush, before
+			// the microtask.
+			ready = false;
+			let live = true;
+			queueMicrotask(() => {
+				if (live) ready = true;
+			});
+			return () => {
+				live = false;
+				ready = false;
+			};
+		},
+		initial: (target) => (ready ? target : false),
+	};
+}
+
+export interface LayoutProps {
+	/** The transition for the slide, as a `motion.*` element's `transition`. */
+	transition?: AnimationOptions;
+}
+
+/**
+ * `layout="position"` on a `motion.*` element: when the element's place on the page changes
+ * (a sibling enters or leaves, its parent resizes), it jumps there and slides in from where it
+ * was, with a transform. Its size is never animated. Motion measures before and after every React
+ * commit; here the parent's child list and size are observed, which is where an enter, exit or
+ * reflow next to the element shows. A move that neither touches the parent's children nor its size
+ * (an ancestor's sibling changing) is not animated.
+ */
+export function layoutPosition(
+	props: () => LayoutProps = () => ({}),
+): Attachment<HTMLElement | SVGElement> {
+	return (node) => {
+		const parent = node.parentElement;
+		if (!parent) return;
+		let controls: ReturnType<typeof animate> | undefined;
+		let last = measureLayout(node);
+
+		const check = () => {
+			if (!node.isConnected) return;
+			const next = measureLayout(node);
+			const dx = last.x - next.x;
+			const dy = last.y - next.y;
+			last = next;
+			if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) return;
+			// Start where the element is drawn now: its old place plus any slide still running.
+			const current = currentTranslate(node);
+			const from = { x: dx + current.x, y: dy + current.y };
+			const { transition } = untrack(props);
+			controls?.stop();
+			// Motion writes its first frame on the next animation frame; the browser paints before
+			// that, so put the element back where it was now, as motion/react's projection does in a
+			// layout effect. Any other transform (a scale running) is kept.
+			setTranslate(node, from);
+			controls = animate(node, { x: [from.x, 0], y: [from.y, 0] }, transition);
+		};
+		// A scroll or window resize moves the element without a layout change: re-base only.
+		const rebase = () => {
+			if (node.isConnected) last = measureLayout(node);
+		};
+
+		const mutations = new MutationObserver(check);
+		mutations.observe(parent, { childList: true });
+		const resize = new ResizeObserver(check);
+		resize.observe(parent);
+		const win = node.ownerDocument.defaultView;
+		win?.addEventListener('scroll', rebase, { capture: true, passive: true });
+		win?.addEventListener('resize', rebase);
+
+		return () => {
+			mutations.disconnect();
+			resize.disconnect();
+			win?.removeEventListener('scroll', rebase, { capture: true });
+			win?.removeEventListener('resize', rebase);
+			controls?.stop();
+		};
+	};
+}
+
+/** Replaces the translate part of the element's transform, keeping the rest. */
+function setTranslate(node: HTMLElement | SVGElement, { x, y }: { x: number; y: number }) {
+	const win = node.ownerDocument.defaultView;
+	const transform = win?.getComputedStyle(node).transform;
+	if (typeof DOMMatrix === 'undefined') return;
+	const matrix = new DOMMatrix(!transform || transform === 'none' ? undefined : transform);
+	matrix.m41 = x;
+	matrix.m42 = y;
+	node.style.transform = matrix.toString();
+}
+
+/** The translate part of the element's current transform, from its computed matrix. */
+function currentTranslate(node: Element) {
+	const win = node.ownerDocument.defaultView;
+	const transform = win?.getComputedStyle(node).transform;
+	if (!transform || transform === 'none' || typeof DOMMatrixReadOnly === 'undefined') {
+		return { x: 0, y: 0 };
+	}
+	const matrix = new DOMMatrixReadOnly(transform);
+	return { x: matrix.m41, y: matrix.m42 };
+}
+
+/** The element's centre without its transform: its layout position. A scale about the centre
+ *  (the default origin) leaves the centre where it is. */
+function measureLayout(node: Element) {
+	const rect = node.getBoundingClientRect();
+	const translate = currentTranslate(node);
+	return {
+		x: rect.left + rect.width / 2 - translate.x,
+		y: rect.top + rect.height / 2 - translate.y,
 	};
 }
 

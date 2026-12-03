@@ -79,7 +79,10 @@ Upstream uses `motion/react`. We use the same `motion` package (vanilla), the sa
 | `AnimatePresence` + `key` change          | `presenceList(() => key)` and a keyed `{#each}` over its entries (see below) |
 | `useReducedMotion()`                      | `useReducedMotion()` from the adapter, a getter over `prefersReducedMotion`  |
 | `useMotionValue`, `useTransform`          | `motionValue`, `transformValue` from `motion`                                |
-| `layout`, `layoutId`, `Reorder`           | not in the adapter yet                                                       |
+| `layout="position"`                       | `{@attach layoutPosition(() => ({ transition }))}`                           |
+| `AnimatePresence mode="popLayout"`        | `out:presence={{ exit, transition, pop: true }}`, in a positioned parent     |
+| `AnimatePresence initial={false}`         | `presenceGroup()`: `{@attach group.attach}` and `initial: group.initial(…)`  |
+| `layout` (size), `layoutId`, `Reorder`    | not in the adapter yet                                                       |
 
 Svelte transitions are local: `out:` plays when the element's own `{#if}` or `{#each}` row is
 removed, not when an outer block is. That matches AnimatePresence, which only animates its direct

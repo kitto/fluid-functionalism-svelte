@@ -197,10 +197,18 @@
 			"sha": null
 		},
 		"registry/default/ask-user-questions.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/default/ask-user-questions/arrow-left-key.svelte",
+				"registry/default/ask-user-questions/arrow-right-key.svelte",
+				"registry/default/ask-user-questions/ask-user-questions.svelte",
+				"registry/default/ask-user-questions/ask-user-questions.ts",
+				"registry/default/ask-user-questions/index.ts",
+				"registry/default/ask-user-questions/row.svelte",
+				"registry/default/ask-user-questions/shortcut-chip.svelte"
+			],
 			"item": "ask-user-questions",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "1f716642"
 		},
 		"registry/default/badge.tsx": {
 			"svelte": [],

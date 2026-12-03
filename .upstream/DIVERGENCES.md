@@ -88,3 +88,10 @@ Every place our public API differs from upstream, and why. One line each, groupe
 
 - Svelte-only adapter over the vanilla `motion` engine, standing in for `motion/react`. No upstream file.
 - `presenceList` is the AnimatePresence stand-in for keyed swaps; see PORTING.md, "Motion".
+
+## ask-user-questions
+
+- `currentIndex` and `answers` are bindable (PORTING.md). A controlled flow also writes the new value back to the prop on change; upstream leaves it to the parent.
+- `ShortcutChip` takes no `suppressHydrationWarning`; Svelte has none. A Mac client patches the ⌃ glyph to ⌘ on hydration.
+- `ArrowLeftKey` and `ArrowRightKey` are components of their own (`arrow-left-key.svelte`, `arrow-right-key.svelte`) that read the icon from the icon context, where upstream builds them in a `useMemo`. Internal; not exported.
+- Footer button motion uses the adapter's `layoutPosition` (motion/react `layout="position"`), which animates when the button's parent changes its children or size, not after every render.

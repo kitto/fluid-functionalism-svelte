@@ -222,6 +222,10 @@ const page = {
 		`import * as M from '${alias}/components/ui/dropdown/index.js';\n\timport { MenuItem } from '${alias}/components/ui/menu-item/index.js';`,
 		`<M.DropdownMenu>\n\t<M.DropdownTrigger>Menu</M.DropdownTrigger>\n\t<M.DropdownContent checkedIndex={0}>\n\t\t<M.DropdownLabel>Sort</M.DropdownLabel>\n\t\t<MenuItem index={0} label="Name" checked />\n\t\t<MenuItem index={1} label="Date" checked={false} />\n\t\t<M.DropdownSeparator />\n\t\t<M.DropdownSub>\n\t\t\t<M.DropdownSubTrigger index={2} label="More" />\n\t\t\t<M.DropdownSubContent>\n\t\t\t\t<MenuItem index={0} label="Archive" />\n\t\t\t</M.DropdownSubContent>\n\t\t</M.DropdownSub>\n\t</M.DropdownContent>\n</M.DropdownMenu>`,
 	],
+	'ask-user-questions': [
+		`import { AskUserQuestions } from '${alias}/components/ui/ask-user-questions/index.js';`,
+		`<AskUserQuestions questions={[{ title: 'Role?', options: [{ title: 'Designer' }, { title: 'Engineer' }], allowOther: true }, { title: 'Stack?', multiSelect: true, options: [{ title: 'Svelte' }, { title: 'React' }] }, { title: 'Name?', freeText: true }]} />`,
+	],
 	dialog: [
 		`import * as D from '${alias}/components/ui/dialog/index.js';`,
 		`<D.Dialog>\n\t<D.DialogTrigger>Open</D.DialogTrigger>\n\t<D.DialogContent>\n\t\t<D.DialogHeader>\n\t\t\t<D.DialogTitle>Title</D.DialogTitle>\n\t\t\t<D.DialogDescription>Body</D.DialogDescription>\n\t\t</D.DialogHeader>\n\t\t<D.DialogFooter><D.DialogClose>Close</D.DialogClose></D.DialogFooter>\n\t</D.DialogContent>\n</D.Dialog>`,
