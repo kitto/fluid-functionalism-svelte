@@ -6,7 +6,8 @@ import type { IconComponent } from '#lib/icon-context/index.js';
 import type { SizeVariant } from '#lib/size-context/index.js';
 
 export interface TabsContextValue {
-	registerTab: (index: number, element: HTMLElement | null) => void;
+	/** `owner`, on an unregister: the element that registered, so a slot another tab now holds stays. */
+	registerTab: (index: number, element: HTMLElement | null, owner?: HTMLElement | null) => void;
 	readonly hoveredIndex: number | null;
 	readonly selectedIndex: number;
 	readonly idPrefix: string | undefined;

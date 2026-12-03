@@ -135,8 +135,10 @@ export function readUpstream(source, fileName = 'upstream.tsx') {
 	const slots = new Set();
 	/** @type {Set<string>} */
 	const exports = new Set();
-	/** @type {Set<string>} */
-	const defaults = new Set();
+	/** How many destructured parameters upstream gives each `name=value` default. */
+	/** @type {Map<string, number>} */
+	const defaults = new Map();
+	let hasDefaultExport = false;
 
 	walk(file, (node, ancestors) => {
 		const text = literalText(node);
@@ -167,6 +169,7 @@ export function readUpstream(source, fileName = 'upstream.tsx') {
 			if (value !== undefined) slots.add(value);
 		}
 
+		if (ts.isExportAssignment(node) && !node.isExportEquals) hasDefaultExport = true;
 		if (ts.isExportDeclaration(node) && node.exportClause && ts.isNamedExports(node.exportClause)) {
 			for (const element of node.exportClause.elements) {
 				exports.add(element.name.text);
@@ -174,6 +177,9 @@ export function readUpstream(source, fileName = 'upstream.tsx') {
 		}
 		const modifiers = ts.canHaveModifiers(node) ? ts.getModifiers(node) : undefined;
 		const exported = modifiers?.some((m) => m.kind === ts.SyntaxKind.ExportKeyword);
+		if (exported && modifiers?.some((m) => m.kind === ts.SyntaxKind.DefaultKeyword)) {
+			hasDefaultExport = true;
+		}
 		if (exported) {
 			if ((ts.isFunctionDeclaration(node) || ts.isClassDeclaration(node)) && node.name) {
 				exports.add(node.name.text);
@@ -201,12 +207,13 @@ export function readUpstream(source, fileName = 'upstream.tsx') {
 				const value = defaultText(element.initializer);
 				if (value === undefined) continue;
 				const name = (element.propertyName ?? element.name).getText();
-				defaults.add(`${name}=${value}`);
+				const fact = `${name}=${value}`;
+				defaults.set(fact, (defaults.get(fact) ?? 0) + 1);
 			}
 		}
 	});
 
-	return { classes, slots, exports, defaults };
+	return { classes, slots, exports, defaults, hasDefaultExport };
 }
 
 /**
@@ -232,6 +239,32 @@ function escape(value) {
 }
 
 /**
+ * The names a module's export text makes importable: declared exports, and the exported side
+ * of each `export { a as b }` specifier (`b`), with `default` for a default export.
+ * @param {string} text
+ */
+function exportedNames(text) {
+	const names = new Set();
+	for (const m of text.matchAll(
+		/export\s+(?:declare\s+)?(?:(?:async\s+)?function\*?|const|let|var|class|interface|type|enum)\s+([\w$]+)/g,
+	)) {
+		names.add(m[1]);
+	}
+	if (/export\s+default\b/.test(text)) names.add('default');
+	for (const m of text.matchAll(/export\s+(?:type\s+)?\{([^}]*)\}/g)) {
+		for (const spec of m[1].split(',')) {
+			const parts = spec
+				.trim()
+				.replace(/^type\s+/, '')
+				.split(/\s+as\s+/);
+			const name = parts.at(-1)?.trim();
+			if (name) names.add(name);
+		}
+	}
+	return names;
+}
+
+/**
  * Lists the upstream facts the Svelte sources do not keep.
  * @param {string} upstreamSource
  * @param {string[]} svelteSources
@@ -245,29 +278,35 @@ export function compare(upstreamSource, svelteSources, fileName, exportSources =
 	const exportText = exportSources.join('\n');
 	const missing = [];
 
+	// A class string counts only as a whole literal or a whole run of classes inside one: a quote,
+	// brace, paren, comma or space on each side, so `h-9` is not found inside `h-9.5`.
+	const edge = '[\\s\'"`{}(),]';
 	for (const value of facts.classes) {
-		if (!text.includes(value)) missing.push(`class:${value}`);
+		const pattern = new RegExp(`(?:^|${edge})${escape(value)}(?=$|${edge})`);
+		if (!pattern.test(text)) missing.push(`class:${value}`);
 	}
 	for (const value of facts.slots) {
 		const pattern = new RegExp(`data-slot['"]?\\s*[:=]\\s*\\{?\\s*['"\`]${escape(value)}['"\`]`);
 		if (!pattern.test(text)) missing.push(`slot:${value}`);
 	}
+	const exported = exportedNames(exportText);
 	for (const name of facts.exports) {
-		const pattern = new RegExp(
-			`export\\s+(?:(?:async\\s+)?function\\*?|const|let|var|class|interface|type|enum)\\s+${escape(name)}\\b` +
-				`|export\\s+(?:type\\s+)?\\{[^}]*\\b(?:as\\s+)?${escape(name)}\\b[^}]*\\}`,
-		);
-		if (!pattern.test(exportText)) missing.push(`export:${name}`);
+		if (!exported.has(name)) missing.push(`export:${name}`);
 	}
-	for (const entry of facts.defaults) {
+	if (facts.hasDefaultExport && !exported.has('default')) missing.push('export:default');
+	for (const [entry, count] of facts.defaults) {
 		const [name, value] = [entry.slice(0, entry.indexOf('=')), entry.slice(entry.indexOf('=') + 1)];
 		const quoted = value.startsWith('"')
 			? `['"\`]${escape(JSON.parse(value))}['"\`]`
 			: escape(value);
+		// A number has to end where upstream's does, so `6` is not found in `60` or `6.5`.
+		const end = value.startsWith('"') ? '' : '(?![\\w.])';
 		const pattern = new RegExp(
-			`\\b${escape(name)}(?:\\s*:\\s*\\w+)?\\s*=\\s*(?:\\$bindable\\()?${quoted}`,
+			`\\b${escape(name)}(?:\\s*:\\s*\\w+)?\\s*=\\s*(?:\\$bindable\\()?${quoted}${end}`,
+			'g',
 		);
-		if (!pattern.test(text)) missing.push(`default:${entry}`);
+		// Each component upstream that defaults it needs its own default here.
+		if ((text.match(pattern)?.length ?? 0) < count) missing.push(`default:${entry}`);
 	}
 	return missing;
 }

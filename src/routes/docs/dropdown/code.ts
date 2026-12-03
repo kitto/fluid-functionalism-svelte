@@ -56,7 +56,15 @@ export const triggeredCode = `${SCRIPT}
   import { DropdownMenu, DropdownTrigger, DropdownContent } from '$lib/components/ui/dropdown';
   import { MenuItem } from '$lib/components/ui/menu-item';
   import { Button } from '$lib/components/ui/button';
-  // items as in Basic
+  import { SquareLibrary, Clock, Star, Users, Lock } from '@lucide/svelte';
+
+  const items = [
+    { icon: SquareLibrary, label: 'Teamspaces' },
+    { icon: Clock, label: 'Recents' },
+    { icon: Star, label: 'Favorites' },
+    { icon: Users, label: 'Shared' },
+    { icon: Lock, label: 'Private' },
+  ];
   let view = $state(0);
 ${END}
 

@@ -43,7 +43,7 @@
 		const element = internalRef;
 		const i = index;
 		tabs.registerTab(i, element);
-		return () => tabs.registerTab(i, null);
+		return () => tabs.registerTab(i, null, element);
 	});
 
 	const isSelected = $derived(tabs.selectedIndex === index);
