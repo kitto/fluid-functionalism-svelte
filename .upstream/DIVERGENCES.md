@@ -158,3 +158,11 @@ Every place our public API differs from upstream, and why. One line each, groupe
 
 - Upstream walks `SelectContent`'s children for each `SelectItem`'s value and label, so the trigger can show an initial value's label before the popup has opened. A Svelte component can't read its children, so `SelectContent` renders them a second time, outside the popup, with a collector in context: each `SelectItem` hands over its value and its children snippet as the label and draws nothing, and `SelectGroup`, `SelectLabel` and `SelectSeparator` draw nothing either. Anything else placed directly in `SelectContent` renders in both places. In server-rendered HTML the items render after the trigger, so the trigger shows the placeholder (or nothing) until hydration.
 - `SelectItem` passes no `label` to the primitive's item: its children are a snippet, never a string. Typeahead reads the row's text instead, as Base UI does without one.
+
+## input-group
+
+- `InputField`'s `value` is bindable (`bind:value`), beside upstream's required `value` and `onChange`, which still work as a pair. Both are optional.
+
+## thinking-indicator
+
+- The glyph's morph animates `attrD`, where upstream's `motion.path` animates `d`. Motion's `animate()` writes a key the element's style knows to the style, and Chrome's style takes `d` only as `path("…")`, so a bare `d` never moves. `attrD` writes the `d` attribute, as `motion.path` does.

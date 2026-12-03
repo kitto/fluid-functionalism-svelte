@@ -2373,6 +2373,119 @@
 			],
 			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/select. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#select.",
 			"categories": ["components"]
+		},
+		{
+			"name": "badge",
+			"type": "registry:ui",
+			"title": "Badge",
+			"description": "Compact label with solid, dot, and ghost variants, Tailwind color palette, and three sizes.",
+			"dependencies": ["class-variance-authority"],
+			"registryDependencies": ["utils", "shape-context", "size-context", "type-scale", "tokens"],
+			"files": [
+				{
+					"path": "registry/default/badge/badge.svelte",
+					"type": "registry:ui",
+					"target": "badge/badge.svelte"
+				},
+				{
+					"path": "registry/default/badge/badge.ts",
+					"type": "registry:ui",
+					"target": "badge/badge.ts"
+				},
+				{
+					"path": "registry/default/badge/index.ts",
+					"type": "registry:ui",
+					"target": "badge/index.ts"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/badge. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#badge.",
+			"categories": ["components"]
+		},
+		{
+			"name": "thinking-indicator",
+			"type": "registry:ui",
+			"title": "Thinking Indicator",
+			"description": "Animated loading indicator with morphing SVG path (circle to infinity loop) and shimmer text rotation. Cycles through customizable status words.",
+			"dependencies": ["motion"],
+			"registryDependencies": ["utils", "font-weight", "size-context", "type-scale", "motion"],
+			"files": [
+				{
+					"path": "registry/default/thinking-indicator/index.ts",
+					"type": "registry:ui",
+					"target": "thinking-indicator/index.ts"
+				},
+				{
+					"path": "registry/default/thinking-indicator/thinking-indicator.svelte",
+					"type": "registry:ui",
+					"target": "thinking-indicator/thinking-indicator.svelte"
+				},
+				{
+					"path": "registry/default/thinking-indicator/thinking-indicator.ts",
+					"type": "registry:ui",
+					"target": "thinking-indicator/thinking-indicator.ts"
+				}
+			],
+			"css": {
+				"@keyframes shimmer": {
+					"0%": {
+						"background-position": "0% 0"
+					},
+					"100%": {
+						"background-position": "100% 0"
+					}
+				},
+				".shimmer-text": {
+					"color": "transparent",
+					"background": "linear-gradient(90deg, #a3a3a3 0%, #a3a3a3 35%, #525252 50%, #a3a3a3 65%, #a3a3a3 100%)",
+					"background-size": "300% 100%",
+					"background-clip": "text",
+					"-webkit-background-clip": "text",
+					"animation": "shimmer 1.5s ease-in-out infinite"
+				}
+			},
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/thinking-indicator. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#thinking-indicator.",
+			"categories": ["components"]
+		},
+		{
+			"name": "input-group",
+			"type": "registry:ui",
+			"title": "Input Group",
+			"description": "Grouped input fields with fluid hover highlighting, animated label transitions, optional icons, and error states.",
+			"dependencies": ["@lucide/svelte", "@mattpilott/base-ui-svelte"],
+			"registryDependencies": [
+				"utils",
+				"font-weight",
+				"shape-context",
+				"icon-context",
+				"use-fluid-hover",
+				"size-context",
+				"tokens",
+				"type-scale"
+			],
+			"files": [
+				{
+					"path": "registry/default/input-group/index.ts",
+					"type": "registry:ui",
+					"target": "input-group/index.ts"
+				},
+				{
+					"path": "registry/default/input-group/input-field.svelte",
+					"type": "registry:ui",
+					"target": "input-group/input-field.svelte"
+				},
+				{
+					"path": "registry/default/input-group/input-group.svelte",
+					"type": "registry:ui",
+					"target": "input-group/input-group.svelte"
+				},
+				{
+					"path": "registry/default/input-group/input-group.ts",
+					"type": "registry:ui",
+					"target": "input-group/input-group.ts"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/input-group. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#input-group.",
+			"categories": ["components"]
 		}
 	]
 }

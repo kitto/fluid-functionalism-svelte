@@ -4,6 +4,7 @@ import { componentList, docOrder, systemNavList } from './components.js';
 
 export const PORTED_DOCS: ReadonlySet<string> = new Set([
 	'ask-user-questions',
+	'badge',
 	'button',
 	'card',
 	'checkbox',
@@ -12,6 +13,7 @@ export const PORTED_DOCS: ReadonlySet<string> = new Set([
 	'dropdown',
 	'fluid-hover',
 	'input',
+	'input-group',
 	'motion',
 	'radio-group',
 	'reveal',
@@ -19,6 +21,7 @@ export const PORTED_DOCS: ReadonlySet<string> = new Set([
 	'scrollbars',
 	'switch',
 	'textarea',
+	'thinking-indicator',
 	'tooltip',
 	'tabs',
 ]);

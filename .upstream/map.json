@@ -256,10 +256,14 @@
 			"sha": "6c7bfa59"
 		},
 		"registry/default/badge.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/default/badge/badge.svelte",
+				"registry/default/badge/badge.ts",
+				"registry/default/badge/index.ts"
+			],
 			"item": "badge",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/default/banner.tsx": {
 			"svelte": [],
@@ -447,10 +451,15 @@
 			"sha": null
 		},
 		"registry/default/input-group.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/default/input-group/index.ts",
+				"registry/default/input-group/input-field.svelte",
+				"registry/default/input-group/input-group.svelte",
+				"registry/default/input-group/input-group.ts"
+			],
 			"item": "input-group",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/default/input-message.tsx": {
 			"svelte": [],
@@ -668,10 +677,14 @@
 			"sha": "6c7bfa59"
 		},
 		"registry/default/thinking-indicator.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/default/thinking-indicator/index.ts",
+				"registry/default/thinking-indicator/thinking-indicator.svelte",
+				"registry/default/thinking-indicator/thinking-indicator.ts"
+			],
 			"item": "thinking-indicator",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/radix/accordion.tsx": {
 			"svelte": [],
