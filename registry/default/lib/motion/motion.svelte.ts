@@ -97,6 +97,16 @@ function animateValues(
 	return animate(node, values, options);
 }
 
+// A target that can't be serialized (one holding a MotionValue, say) has no key, so it always
+// animates.
+function targetKey(target: ReturnType<typeof split>) {
+	try {
+		return JSON.stringify(target);
+	} catch {
+		return undefined;
+	}
+}
+
 function split(target: MotionTarget, fallback?: AnimationOptions) {
 	const { transition, ...values } = target;
 	return { values: values as DOMKeyframesDefinition, transition: transition ?? fallback };
@@ -121,8 +131,8 @@ export function motion(props: () => MotionProps): Attachment<HTMLElement | SVGEl
 				// Svelte: the effect re-runs when anything `props` reads changes, such as a new
 				// `onAnimationComplete`. Like motion/react, which animates only the values that
 				// changed, an unchanged target leaves the running animation alone.
-				const key = values ? JSON.stringify(values) : undefined;
-				if (mounted && key === lastTarget) return;
+				const key = values ? targetKey(values) : undefined;
+				if (mounted && key !== undefined && key === lastTarget) return;
 				lastTarget = key;
 				if (!mounted) {
 					mounted = true;
