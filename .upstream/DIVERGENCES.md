@@ -9,6 +9,7 @@ Every place our public API differs from upstream, and why. One line each, groupe
 - Hook arguments that change are getters (`useSize(() => size)`), and a hook that returns a primitive returns a getter (`useSurface()()`). A Svelte component's script runs once; see PORTING.md, "Hooks".
 - Registry files import with `#lib/…` paths and explicit `.js` extensions. shadcn-svelte rewrites them to the app's `$lib` or `#lib` aliases on install.
 - Only the Base UI flavor is ported. Items keep upstream's `-base` names; `r/<name>.json` and `r/base/<name>.json` both serve the Base UI flavor, where upstream's flat URL is Radix.
+- Items upstream types `registry:item` with no files (`type-scale`, `typography`) are `registry:theme`. shadcn-svelte has no `registry:item`; a theme writes the same CSS.
 - `registryDependencies` in the built JSON are relative URLs (`./utils.json`), where upstream writes absolute ones. shadcn-svelte resolves them against the item's own URL.
 
 ## utils

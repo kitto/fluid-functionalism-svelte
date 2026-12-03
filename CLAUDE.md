@@ -18,8 +18,12 @@ pnpm check                                 # svelte-check, warnings fail
 pnpm lint && pnpm fmt:check
 pnpm autofix                               # Svelte autofixer on changed .svelte/.svelte.ts files
 pnpm registry:build                        # static/r, served at /r
+UPSTREAM_DIR=../fluid-functionalism python3 scripts/upstream/registry.py $(python3 scripts/upstream/items.py) <new-item>
+UPSTREAM_DIR=../fluid-functionalism python3 scripts/upstream/map.py
+pnpm exec oxfmt registry.json .upstream/map.json   # after either script
 node scripts/shims.mjs                     # after editing registry.json
 pnpm build                                 # registry + site, adapter-cloudflare
+pnpm test:install                          # shadcn-svelte add every item into a fresh app (--kit 2|3)
 ```
 
 `PRIMITIVES_DIR=../base-ui-svelte node scripts/primitives.mjs` links a local checkout of the
@@ -32,13 +36,13 @@ primitives instead of cloning the pinned ref. In this cloud container set
   upstream. One upstream `.tsx` with several exports becomes a folder with one `.svelte` file per
   export and an `index.ts` that re-exports upstream's names. Hooks become `.svelte.ts`. Plain
   TypeScript is copied unchanged. The first line of every file names its upstream path and sha.
-- `registry.json`: upstream's items, same names. Only the Base UI flavor is ported, under upstream's
+- `registry.json`: upstream's items, same names, written by `scripts/upstream/registry.py`. Only the Base UI flavor is ported, under upstream's
   `-base` names; Radix-only items are absent.
 - `src/lib`: generated import shims, so the site and tests import a registry file by its installed
   path (`#lib/utils.js`). `scripts/shims.mjs` writes them; never edit by hand.
 - `src/routes`: the docs site. Ours; never synced.
 - `tests/`: upstream's component tests, ported. First line names the source file and sha.
-- `.upstream/map.json`: upstream path to Svelte path(s), sha and status.
+- `.upstream/map.json`: upstream path to Svelte path(s), sha and status. The sha and status come from the ports' `Ported from … @ <sha>` headers, so a port counts as ported only once its header names the pinned sha.
 - `.upstream/PORTING.md`: how to translate. `.upstream/DIVERGENCES.md`: every API difference.
 - `.upstream/reference/`: upstream's own guideline files, copied as reference.
 
