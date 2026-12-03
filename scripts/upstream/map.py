@@ -34,6 +34,8 @@ def port_status(upstream_path,cands):
         # header could be unported or stale behind a sibling that was brought up to date.
         if not named and not only_reexports(src): return {'status':'unverified','sha':None}
         shas|=named
+    # Barrels alone port nothing either: no file names this upstream file.
+    if not shas: return {'status':'unverified','sha':None}
     sha=max(shas,key=len)
     # Headers that disagree mean some files were re-ported and some were not.
     if not all(same_sha(a,sha) for a in shas):
