@@ -80,7 +80,8 @@
 		return () => clearTimeout(id);
 	});
 	const shape = useShape();
-	const portalContainer = $derived(useTooltipPortalContainer());
+	const getPortalContainer = useTooltipPortalContainer();
+	const portalContainer = $derived(getPortalContainer());
 	const hasAmbientProvider = useTooltipGroupContext();
 
 	const slideOffset = $derived(getSlideOffset(side));
