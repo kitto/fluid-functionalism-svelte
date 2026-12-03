@@ -1,5 +1,5 @@
 {
-	"$comment": "Upstream registry file -> Svelte file(s). status: missing | ported (passes its ported tests) | skipped (out of sync scope). sha is the upstream commit the port matches.",
+	"$comment": "Upstream registry file -> Svelte file(s). status: missing | ported (its headers name the pinned sha) | stale (its headers name an older sha) | unverified (no header names this file) | skipped (out of sync scope). sha is the upstream commit the port matches, read from its headers.",
 	"files": {
 		"registry/base/accordion.tsx": {
 			"svelte": [],
@@ -346,7 +346,7 @@
 			],
 			"item": "elevated",
 			"status": "ported",
-			"sha": "1f716642"
+			"sha": "1f71664"
 		},
 		"registry/default/lib/fluid-provider.tsx": {
 			"svelte": [],
@@ -358,7 +358,7 @@
 			"svelte": ["registry/default/lib/font-weight.ts"],
 			"item": "font-weight",
 			"status": "ported",
-			"sha": "1f716642"
+			"sha": "1f71664"
 		},
 		"registry/default/lib/icon-context.tsx": {
 			"svelte": [
@@ -368,7 +368,7 @@
 			],
 			"item": "icon-context",
 			"status": "ported",
-			"sha": "1f716642"
+			"sha": "1f71664"
 		},
 		"registry/default/lib/icons-hugeicons.tsx": {
 			"svelte": [],
@@ -403,13 +403,13 @@
 			],
 			"item": "key-cap",
 			"status": "ported",
-			"sha": "1f716642"
+			"sha": "1f71664"
 		},
 		"registry/default/lib/omit.ts": {
 			"svelte": ["registry/default/lib/omit.ts"],
 			"item": "omit",
 			"status": "ported",
-			"sha": "1f716642"
+			"sha": "1f71664"
 		},
 		"registry/default/lib/popup.ts": {
 			"svelte": [],
@@ -425,7 +425,7 @@
 			],
 			"item": "shape-context",
 			"status": "ported",
-			"sha": "1f716642"
+			"sha": "1f71664"
 		},
 		"registry/default/lib/sidebar-menu-grid.ts": {
 			"svelte": [],
@@ -441,19 +441,19 @@
 			],
 			"item": "size-context",
 			"status": "ported",
-			"sha": "1f716642"
+			"sha": "1f71664"
 		},
 		"registry/default/lib/springs.ts": {
 			"svelte": ["registry/default/lib/springs.ts"],
 			"item": "springs",
 			"status": "ported",
-			"sha": "1f716642"
+			"sha": "1f71664"
 		},
 		"registry/default/lib/surface-classes.ts": {
 			"svelte": ["registry/default/lib/surface-classes.ts"],
 			"item": "surface-classes",
 			"status": "ported",
-			"sha": "1f716642"
+			"sha": "1f71664"
 		},
 		"registry/default/lib/surface-context.tsx": {
 			"svelte": [
@@ -463,19 +463,19 @@
 			],
 			"item": "surface-context",
 			"status": "ported",
-			"sha": "1f716642"
+			"sha": "1f71664"
 		},
 		"registry/default/lib/type-scale.ts": {
 			"svelte": ["registry/default/lib/type-scale.ts"],
 			"item": "size-context",
 			"status": "ported",
-			"sha": "1f716642"
+			"sha": "1f71664"
 		},
 		"registry/default/lib/utils.ts": {
 			"svelte": ["registry/default/lib/utils.ts"],
 			"item": "utils",
 			"status": "ported",
-			"sha": "1f716642"
+			"sha": "1f71664"
 		},
 		"registry/default/menu-item.tsx": {
 			"svelte": [],
