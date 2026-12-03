@@ -105,10 +105,18 @@
 	};
 
 	// Svelte: Motion's `styleEffect` carries the cursor-follow value that upstream puts in the
-	// outer `motion.div`'s style.
+	// outer `motion.div`'s style. It leaves its last transform behind when it stops, where
+	// motion.div drops a value taken out of its style, so the cleanup clears it.
 	const follow: Attachment<HTMLElement> = (node) => {
-		if (followCursor === 'y') return styleEffect(node, { y: followOffset });
-		if (followCursor === 'x') return styleEffect(node, { x: followOffset });
+		if (!followCursor) return;
+		const stop = styleEffect(
+			node,
+			followCursor === 'y' ? { y: followOffset } : { x: followOffset },
+		);
+		return () => {
+			stop();
+			node.style.transform = '';
+		};
 	};
 </script>
 
