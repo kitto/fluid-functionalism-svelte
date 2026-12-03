@@ -6,7 +6,7 @@
 
 	let { onRef }: { onRef: (el: HTMLElement | null) => void } = $props();
 	let show = $state(true);
-	let ref = $state<HTMLElement | null>(null);
+	let ref = $state<HTMLDivElement | null>(null);
 	$effect(() => onRef(ref));
 </script>
 
