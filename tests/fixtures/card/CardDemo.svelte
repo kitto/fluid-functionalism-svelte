@@ -18,6 +18,7 @@
 		selected = -1,
 		image = false,
 		clickable = true,
+		nested = false,
 		onpick,
 	}: {
 		titles?: string[];
@@ -27,6 +28,8 @@
 		selected?: number;
 		image?: boolean;
 		clickable?: boolean;
+		/** Puts a card inside the first card. */
+		nested?: boolean;
 		onpick?: (title: string) => void;
 	} = $props();
 </script>
@@ -45,6 +48,13 @@
 			<CardFooter>
 				<CardButton>Act</CardButton>
 			</CardFooter>
+			{#if nested && i === 0}
+				<Card label="Inner">
+					<CardHeader>
+						<CardTitle>Inner</CardTitle>
+					</CardHeader>
+				</Card>
+			{/if}
 		</Card>
 	{/each}
 </CardGroup>
