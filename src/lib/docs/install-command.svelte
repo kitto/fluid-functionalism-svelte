@@ -4,7 +4,8 @@
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { useIcon } from '#lib/icon-context/index.js';
 
-	let { slug }: { slug: string } = $props();
+	// One registry item, or several installed by one command.
+	let { slug }: { slug: string | readonly string[] } = $props();
 
 	// The site is prerendered, so the host is only known in the browser. The registry sits at
 	// /r on whatever host serves the site, and its dependencies resolve relative to the item.
@@ -13,7 +14,11 @@
 		origin = location.origin;
 	});
 
-	const command = $derived(`npx shadcn-svelte@latest add ${origin}/r/${slug}.json`);
+	const command = $derived(
+		`npx shadcn-svelte@latest add ${(typeof slug === 'string' ? [slug] : slug)
+			.map((item) => `${origin}/r/${item}.json`)
+			.join(' ')}`,
+	);
 	const copyIcon = useIcon('copy');
 	const checkIcon = useIcon('check');
 	let copied = $state(false);
