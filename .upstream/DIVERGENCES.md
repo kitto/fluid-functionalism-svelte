@@ -124,3 +124,7 @@ Every place our public API differs from upstream, and why. One line each, groupe
 ## reveal
 
 - `skeleton` stays a bare registry dependency, as upstream, and resolves to shadcn-svelte's Skeleton.
+
+## card
+
+- A `CardImage` tells its `Card` it is there through context as it initializes, where upstream scans the card's children first. In server-rendered HTML the card renders before its children, so it doesn't know about the image yet: an inline card's leading image, and the classes an image changes, arrive at hydration.
