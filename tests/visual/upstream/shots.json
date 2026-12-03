@@ -30,5 +30,15 @@
 		"Stacked layout 0",
 		"Controlled 0"
 	],
-	"/docs/switch": ["Basic 0", "Disabled 0"]
+	"/docs/switch": ["Basic 0", "Disabled 0"],
+	"/docs/tooltip": [
+		"Basic 0",
+		"Placement 0",
+		"Rich Content 0",
+		"Keyboard shortcut 0",
+		"Group 0",
+		"Vertical group 0",
+		"Follow cursor 0",
+		"Delay 0"
+	]
 }

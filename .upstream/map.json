@@ -147,10 +147,20 @@
 			"sha": null
 		},
 		"registry/base/tooltip.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/base/tooltip/group-bubble.svelte",
+				"registry/base/tooltip/index.ts",
+				"registry/base/tooltip/tooltip-group.svelte",
+				"registry/base/tooltip/tooltip-portal-container.svelte",
+				"registry/base/tooltip/tooltip-provider.svelte",
+				"registry/base/tooltip/tooltip-shortcut.svelte",
+				"registry/base/tooltip/tooltip.svelte",
+				"registry/base/tooltip/tooltip.svelte.ts",
+				"registry/base/tooltip/use-popup-exit.svelte.ts"
+			],
 			"item": "tooltip-base",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/blocks/dialog-sidebar/settings-dialog.tsx": {
 			"svelte": [],
