@@ -72,20 +72,16 @@ function isClassContext(ancestors) {
  * @param {ts.Node[]} ancestors
  */
 function isVariantSelector(ancestors) {
-	const parent = ancestors[ancestors.length - 1];
+	// A `class`/`className` value can nest the string in an array or a conditional.
+	let inClass = false;
 	for (let i = ancestors.length - 1; i >= 0; i--) {
 		const node = ancestors[i];
 		if (ts.isCallExpression(node)) return false;
 		if (ts.isPropertyAssignment(node) && ts.isIdentifier(node.name)) {
-			if (node.name.text === 'defaultVariants') return true;
-			if (node.name.text === 'compoundVariants') {
-				return !(
-					parent &&
-					ts.isPropertyAssignment(parent) &&
-					ts.isIdentifier(parent.name) &&
-					(parent.name.text === 'class' || parent.name.text === 'className')
-				);
-			}
+			const name = node.name.text;
+			if (name === 'class' || name === 'className') inClass = true;
+			if (name === 'defaultVariants') return true;
+			if (name === 'compoundVariants') return !inClass;
 		}
 	}
 	return false;
@@ -379,10 +375,28 @@ function isExportedFunction(fn, ancestors) {
 	const exported = (/** @type {ts.Node} */ node) =>
 		ts.canHaveModifiers(node) &&
 		(ts.getModifiers(node) ?? []).some((m) => m.kind === ts.SyntaxKind.ExportKeyword);
-	if (ts.isFunctionDeclaration(fn)) return exported(fn);
+	// `const f = …; export { f }` (or `export { f as g }`) exports it from a later statement.
+	const exportedLater = (/** @type {string | undefined} */ name) => {
+		const file = fn.getSourceFile();
+		return (
+			name !== undefined &&
+			file.statements.some(
+				(st) =>
+					ts.isExportDeclaration(st) &&
+					!st.moduleSpecifier &&
+					st.exportClause !== undefined &&
+					ts.isNamedExports(st.exportClause) &&
+					st.exportClause.elements.some((el) => (el.propertyName ?? el.name).text === name),
+			)
+		);
+	};
+	if (ts.isFunctionDeclaration(fn)) return exported(fn) || exportedLater(fn.name?.text);
+	/** @type {string | undefined} */
+	let name;
 	for (let i = ancestors.length - 1; i >= 0; i--) {
 		const node = ancestors[i];
-		if (ts.isVariableStatement(node)) return exported(node);
+		if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name)) name = node.name.text;
+		if (ts.isVariableStatement(node)) return exported(node) || exportedLater(name);
 		if (ts.isExportAssignment(node)) return true;
 		if (ts.isBlock(node) || ts.isSourceFile(node) || ts.isClassLike(node)) return false;
 	}
@@ -469,6 +483,16 @@ export function compare(upstreamSource, svelteSources, fileName, exportSources =
 	const text = svelteSources.map(withoutComments).join('\n');
 	const exportText = exportSources.map(withoutComments).join('\n');
 	const missing = [];
+	// A fact upstream writes more than once, or that the port keeps only some of, names its count,
+	// so an allowance for one omission doesn't also cover losing the rest.
+	const miss = (
+		/** @type {string} */ key,
+		/** @type {number} */ found,
+		/** @type {number} */ count,
+	) => {
+		if (found >= count) return;
+		missing.push(count === 1 && found === 0 ? key : `${key} (${found} of ${count})`);
+	};
 
 	// A class string counts only as a whole literal or a whole run of classes inside one: a quote,
 	// brace, paren, comma or space on each side, so `h-9` is not found inside `h-9.5`.
@@ -476,7 +500,7 @@ export function compare(upstreamSource, svelteSources, fileName, exportSources =
 	for (const [value, count] of facts.classes) {
 		const pattern = new RegExp(`(?:^|${edge})${escape(value)}(?=$|${edge})`, 'g');
 		// Each place upstream writes it needs its own here, as with slots.
-		if ((text.match(pattern)?.length ?? 0) < count) missing.push(`class:${value}`);
+		miss(`class:${value}`, text.match(pattern)?.length ?? 0, count);
 	}
 	for (const [value, count] of facts.slots) {
 		const pattern = new RegExp(
@@ -484,7 +508,7 @@ export function compare(upstreamSource, svelteSources, fileName, exportSources =
 			'g',
 		);
 		// Each render branch upstream that carries the slot needs its own here.
-		if ((text.match(pattern)?.length ?? 0) < count) missing.push(`slot:${value}`);
+		miss(`slot:${value}`, text.match(pattern)?.length ?? 0, count);
 	}
 	const exported = exportedNames(exportText);
 	for (const name of facts.exports) {
@@ -496,7 +520,7 @@ export function compare(upstreamSource, svelteSources, fileName, exportSources =
 	const defaults = portDefaults(svelteSources);
 	for (const [entry, count] of facts.defaults) {
 		// Each component upstream that defaults it needs its own default here.
-		if ((defaults.get(entry) ?? 0) < count) missing.push(`default:${entry}`);
+		miss(`default:${entry}`, defaults.get(entry) ?? 0, count);
 	}
 	return missing;
 }
