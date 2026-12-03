@@ -32,7 +32,7 @@ Every place our public API differs from upstream, and why. One line each, groupe
 
 - `DropdownTrigger` is Base UI's `Menu.Trigger`, so `render` is a tag name or a snippet, as for `DialogTrigger`.
 - `DropdownContext` is a context key. Provide it with `setDropdownContext({ ... })`, an object whose fields are getters, in place of `DropdownContext.Provider`. `DropdownSearchHostContext` the same, with `setDropdownSearchHostContext`.
-- `MenuItemRenderOptions.element` is a snippet that takes the primitive's props and draws the row div with them merged in (React: an element passed as `render`). `renderMenuItem` is a snippet. MenuItem imports `mergeProps` from `@kitto/base-ui-svelte` to merge them.
+- `MenuItemRenderOptions.element` is a snippet that takes the primitive's props and draws the row div with them merged in (React: an element passed as `render`). `renderMenuItem` is a snippet. MenuItem imports `mergeProps` from `@mattpilott/base-ui-svelte` to merge them.
 - `MenuItem`'s `leading` is a snippet.
 - `useControllableOpen(open, defaultOpen, onOpenChange)` takes getters and returns `[open getter, setOpen]`.
 - `useSubmenuHost(container, hover, open)` takes getters for the container and `open`; `useReportSubmenu` takes getters.
@@ -43,7 +43,7 @@ Every place our public API differs from upstream, and why. One line each, groupe
 ## scroll-area-base
 
 - `ScrollArea`'s `ref` reaches the primitive root through an attachment in its props; the primitive root takes no `ref`.
-- PENDING(scroll-area primitive): `@kitto/base-ui-svelte/scroll-area` is still at snapshot quality. Its scrollbar sets no `data-hovering` and its thumb sizes itself inline, so the scrollbar shows only while scrolling, not on hover. The classes are upstream's and start working when the primitive is ported at 1.9.
+- PENDING(scroll-area primitive): `@mattpilott/base-ui-svelte/scroll-area` is still at snapshot quality. Its scrollbar sets no `data-hovering` and its thumb sizes itself inline, so the scrollbar shows only while scrolling, not on hover. The classes are upstream's and start working when the primitive is ported at 1.9.
 
 ## popup
 

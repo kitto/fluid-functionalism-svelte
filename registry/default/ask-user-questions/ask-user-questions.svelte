@@ -9,7 +9,7 @@
 		mergeProps,
 		Radio as RadioPrimitive,
 		RadioGroup as RadioGroupPrimitive,
-	} from '@kitto/base-ui-svelte';
+	} from '@mattpilott/base-ui-svelte';
 	import { cn } from '#lib/utils.js';
 	import { spring } from '#lib/springs.js';
 	import { fontWeights } from '#lib/font-weight.js';

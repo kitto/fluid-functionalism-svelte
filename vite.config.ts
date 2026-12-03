@@ -47,7 +47,7 @@ export default defineConfig({
 						'@lucide/svelte',
 						'@testing-library/user-event',
 					],
-					exclude: ['@kitto/base-ui-svelte'],
+					exclude: ['@mattpilott/base-ui-svelte'],
 				},
 				test: {
 					name: 'browser',

@@ -10,8 +10,8 @@
 	// `checkedIndex`.
 	// ---------------------------------------------------------------------------
 	import { untrack } from 'svelte';
-	import { mergeProps } from '@kitto/base-ui-svelte';
-	import { Menu } from '@kitto/base-ui-svelte/menu';
+	import { mergeProps } from '@mattpilott/base-ui-svelte';
+	import { Menu } from '@mattpilott/base-ui-svelte/menu';
 	import {
 		setDropdownContext,
 		type MenuItemRenderOptions,

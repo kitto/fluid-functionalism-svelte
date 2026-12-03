@@ -25,8 +25,8 @@
 		"test:install": "pnpm registry:build && node scripts/install-test.mjs"
 	},
 	"dependencies": {
-		"@kitto/base-ui-svelte": "file:.primitives",
 		"@lucide/svelte": "0.564.0",
+		"@mattpilott/base-ui-svelte": "file:.primitives",
 		"class-variance-authority": "0.7.1",
 		"clsx": "2.1.1",
 		"motion": "14.1.0",

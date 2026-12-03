@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Puts the primitives package, @kitto/base-ui-svelte, at .primitives/ so `pnpm install` can take
+// Puts the primitives package, @mattpilott/base-ui-svelte, at .primitives/ so `pnpm install` can take
 // it as a `file:` dependency. It is not on npm yet. Once it is, package.json pins a published
 // version and this script goes away.
 //

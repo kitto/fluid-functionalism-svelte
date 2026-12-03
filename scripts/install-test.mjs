@@ -11,7 +11,7 @@
 // Offline from shadcn-svelte.com: static/r is served on localhost, along with an empty style index
 // at r/styles/<style>/index.json (the CLI reads the configured registry's index before it adds a
 // URL; its default style is `nova`). The CLI sends every fetch through a proxy and ignores NO_PROXY, so a proxy that only
-// reaches that server is passed with --proxy. @kitto/base-ui-svelte comes from .primitives through
+// reaches that server is passed with --proxy. @mattpilott/base-ui-svelte comes from .primitives through
 // a pnpm override until it is on npm.
 import { spawn } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
@@ -293,7 +293,7 @@ files['package.json'] = JSON.stringify(
 		},
 		devDependencies,
 		pnpm: {
-			overrides: { '@kitto/base-ui-svelte': `link:${join(ROOT, '.primitives')}` },
+			overrides: { '@mattpilott/base-ui-svelte': `link:${join(ROOT, '.primitives')}` },
 		},
 	},
 	null,

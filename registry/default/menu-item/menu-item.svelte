@@ -2,7 +2,7 @@
 <script lang="ts">
 	import { animate } from 'motion';
 	import type { HTMLAttributes } from 'svelte/elements';
-	import { mergeProps } from '@kitto/base-ui-svelte';
+	import { mergeProps } from '@mattpilott/base-ui-svelte';
 	import { KeyCaps } from '#lib/key-cap/index.js';
 	import { cn } from '#lib/utils.js';
 	import { fontWeights } from '#lib/font-weight.js';

@@ -1,6 +1,6 @@
 <!-- Ported from mickadesign/fluid-functionalism registry/base/dropdown.tsx @ 6c7bfa59 (DropdownSubTrigger) -->
 <script lang="ts">
-	import { Menu } from '@kitto/base-ui-svelte/menu';
+	import { Menu } from '@mattpilott/base-ui-svelte/menu';
 	import {
 		MenuItem,
 		setDropdownContext,

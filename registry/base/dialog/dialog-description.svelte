@@ -1,7 +1,7 @@
 <!-- Ported from mickadesign/fluid-functionalism registry/base/dialog.tsx @ 6c7bfa59 (DialogDescription) -->
 <script lang="ts">
 	import type { HTMLAttributes } from 'svelte/elements';
-	import { Dialog as DialogPrimitive } from '@kitto/base-ui-svelte/dialog';
+	import { Dialog as DialogPrimitive } from '@mattpilott/base-ui-svelte/dialog';
 	import { cn } from '#lib/utils.js';
 	import { typeClass, useSizeVariant } from '#lib/size-context/index.js';
 
