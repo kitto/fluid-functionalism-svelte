@@ -66,7 +66,8 @@
 	{/each}
 {/snippet}
 
-<ShapeProvider defaultShape="rounded">
+<!-- Upstream's first visit is sharp (DEFAULT_SETTINGS in lib/docs/site-settings.ts). -->
+<ShapeProvider defaultShape="sharp">
 	<SizeProvider>
 		<div class="flex min-h-dvh w-full">
 			<header
