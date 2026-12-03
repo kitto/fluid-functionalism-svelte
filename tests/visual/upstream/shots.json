@@ -61,6 +61,15 @@
 		"With a button 0"
 	],
 	"/docs/radio-group": ["Basic 0"],
+	"/docs/select": [
+		"Basic 0",
+		"Variants 0",
+		"With Icons 0",
+		"Groups 0",
+		"Scrollable List 0",
+		"Error State 0",
+		"Disabled 0"
+	],
 	"/docs/textarea": ["Basic 0", "With Field 0", "Invalid 0", "Disabled 0", "With a button 0"],
 	"/docs/fluid-hover": [
 		"Blink or glide 0",

@@ -1,0 +1,57 @@
+// Ours: upstream has no Select tests. These pin what registry/base/select.tsx promises: the
+// trigger shows an item's label before the popup has ever opened, a pick holds the popup for
+// its acknowledgment before closing, and (Svelte) the collecting pass draws nothing.
+import { render, screen, waitFor } from '@testing-library/svelte';
+import { userEvent } from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
+import SelectDemo from './fixtures/select/SelectDemo.svelte';
+
+const isJSDOM = /jsdom/.test(navigator.userAgent);
+
+describe.skipIf(isJSDOM)('Select', () => {
+	it("shows a controlled value's label before the popup has opened", () => {
+		render(SelectDemo, { value: 'banana' });
+		expect(screen.getByRole('combobox').textContent).toContain('Banana');
+	});
+
+	it('shows the placeholder with nothing selected', () => {
+		render(SelectDemo, {});
+		expect(screen.getByRole('combobox').textContent).toContain('Pick a fruit');
+	});
+
+	it('draws no rows, labels or separators outside the popup', () => {
+		const { container } = render(SelectDemo, { value: 'banana' });
+		expect(screen.queryAllByRole('option')).toHaveLength(0);
+		expect(screen.queryAllByRole('separator')).toHaveLength(0);
+		expect(container.textContent).not.toContain('Sweet');
+		expect(container.textContent).not.toContain('Lemon');
+	});
+
+	it('reports a pick, holds the popup for the acknowledgment, then closes', async () => {
+		const onValueChange = vi.fn();
+		render(SelectDemo, { defaultValue: 'apple', onValueChange });
+		const trigger = screen.getByRole('combobox');
+		await userEvent.click(trigger);
+		const listbox = await screen.findByRole('listbox');
+		expect(screen.getAllByRole('separator')).toHaveLength(1);
+		expect(screen.getByText('Sweet')).toBeTruthy();
+		await userEvent.click(screen.getByRole('option', { name: 'Lemon' }));
+		expect(onValueChange).toHaveBeenCalledWith('lemon');
+		expect(trigger.textContent).toContain('Lemon');
+		// Still open just after the pick: the close waits for selectionAckMs.
+		expect(trigger.getAttribute('aria-expanded')).toBe('true');
+		expect(listbox.isConnected).toBe(true);
+		await waitFor(() => expect(trigger.getAttribute('aria-expanded')).toBe('false'), {
+			timeout: 2000,
+		});
+	});
+
+	it('closes at once on Escape', async () => {
+		render(SelectDemo, { value: 'apple' });
+		const trigger = screen.getByRole('combobox');
+		await userEvent.click(trigger);
+		await screen.findByRole('listbox');
+		await userEvent.keyboard('{Escape}');
+		expect(trigger.getAttribute('aria-expanded')).toBe('false');
+	});
+});

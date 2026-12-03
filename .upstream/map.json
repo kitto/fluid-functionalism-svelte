@@ -115,10 +115,21 @@
 			"sha": "6c7bfa59"
 		},
 		"registry/base/select.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/base/select/index.ts",
+				"registry/base/select/select-collect.svelte",
+				"registry/base/select/select-content.svelte",
+				"registry/base/select/select-group.svelte",
+				"registry/base/select/select-item.svelte",
+				"registry/base/select/select-label.svelte",
+				"registry/base/select/select-separator.svelte",
+				"registry/base/select/select-trigger.svelte",
+				"registry/base/select/select.svelte",
+				"registry/base/select/select.ts"
+			],
 			"item": "select-base",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/base/sidebar.tsx": {
 			"svelte": [],

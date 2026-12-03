@@ -102,6 +102,7 @@ const PAGES = [
 	'/docs/checkbox-group',
 	'/docs/input',
 	'/docs/radio-group',
+	'/docs/select',
 	'/docs/textarea',
 	'/docs/fluid-hover',
 ];
@@ -514,6 +515,32 @@ const TRACES = [
 		ms: 900,
 		before: settle,
 		act: (st) => st.getByRole('radio', { name: 'Option C' }).click(),
+	},
+	{
+		name: 'select: opens',
+		path: '/docs/select',
+		section: 'Basic',
+		selector: '[role="listbox"]',
+		portaled: true,
+		on: 'pointerdown',
+		ms: 600,
+		before: settle,
+		act: (st) => st.getByRole('combobox').click(),
+	},
+	{
+		name: 'select: a pick holds, then closes',
+		path: '/docs/select',
+		section: 'Basic',
+		selector: '[role="listbox"], [role="listbox"] .bg-active',
+		portaled: true,
+		on: 'pointerdown',
+		ms: 900,
+		before: async (st) => {
+			await settle(st);
+			await st.getByRole('combobox').click();
+			await page.waitForTimeout(700);
+		},
+		act: () => page.getByRole('option', { name: 'Banana' }).click(),
 	},
 ];
 

@@ -2290,6 +2290,89 @@
 			],
 			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/radio-group. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#radio-group.",
 			"categories": ["components"]
+		},
+		{
+			"name": "select-base",
+			"type": "registry:ui",
+			"title": "Select",
+			"description": "Animated select menu with collision-aware positioning, typeahead, fluid hover, spring-animated popover, and animated checkmark. Base UI flavor.",
+			"dependencies": [
+				"@mattpilott/base-ui-svelte",
+				"motion",
+				"class-variance-authority",
+				"@lucide/svelte"
+			],
+			"registryDependencies": [
+				"utils",
+				"springs",
+				"shape-context",
+				"surface-context",
+				"surface-classes",
+				"icon-context",
+				"use-fluid-hover",
+				"elevated",
+				"scroll-area",
+				"use-keyboard-nav-gate",
+				"popup",
+				"size-context",
+				"tokens",
+				"type-scale",
+				"motion"
+			],
+			"files": [
+				{
+					"path": "registry/base/select/index.ts",
+					"type": "registry:ui",
+					"target": "select/index.ts"
+				},
+				{
+					"path": "registry/base/select/select-collect.svelte",
+					"type": "registry:ui",
+					"target": "select/select-collect.svelte"
+				},
+				{
+					"path": "registry/base/select/select-content.svelte",
+					"type": "registry:ui",
+					"target": "select/select-content.svelte"
+				},
+				{
+					"path": "registry/base/select/select-group.svelte",
+					"type": "registry:ui",
+					"target": "select/select-group.svelte"
+				},
+				{
+					"path": "registry/base/select/select-item.svelte",
+					"type": "registry:ui",
+					"target": "select/select-item.svelte"
+				},
+				{
+					"path": "registry/base/select/select-label.svelte",
+					"type": "registry:ui",
+					"target": "select/select-label.svelte"
+				},
+				{
+					"path": "registry/base/select/select-separator.svelte",
+					"type": "registry:ui",
+					"target": "select/select-separator.svelte"
+				},
+				{
+					"path": "registry/base/select/select-trigger.svelte",
+					"type": "registry:ui",
+					"target": "select/select-trigger.svelte"
+				},
+				{
+					"path": "registry/base/select/select.svelte",
+					"type": "registry:ui",
+					"target": "select/select.svelte"
+				},
+				{
+					"path": "registry/base/select/select.ts",
+					"type": "registry:ui",
+					"target": "select/select.ts"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/select. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#select.",
+			"categories": ["components"]
 		}
 	]
 }
