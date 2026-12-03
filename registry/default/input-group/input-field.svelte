@@ -62,7 +62,12 @@
 	const bgClass = $derived(isActive && !isFocused && !disabled ? 'bg-hover' : 'bg-transparent');
 
 	$effect(() => {
-		ref = internalRef;
+		const node = internalRef;
+		ref = node;
+		// React clears a forwarded ref on unmount.
+		return () => {
+			if (ref === node) ref = null;
+		};
 	});
 </script>
 
