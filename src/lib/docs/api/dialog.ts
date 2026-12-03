@@ -40,7 +40,7 @@ export const dialogContentProps: PropDef[] = [
 		type: '"sm" | "lg" | "xl"',
 		default: '"sm"',
 		description:
-			'Width: 400, 540, or 880. Compact regions narrow each by 1 notch: 360, 480, 800. xl is the canvas for layouts; add className="p-0" and a fixed height.',
+			'Width: 400, 540, or 880. Compact regions narrow each by 1 notch: 360, 480, 800. xl is the canvas for layouts; add class="p-0" and a fixed height.',
 	},
 	{
 		name: 'container',
