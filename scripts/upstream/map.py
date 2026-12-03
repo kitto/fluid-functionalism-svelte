@@ -2,7 +2,7 @@
 
   UPSTREAM_DIR=../fluid-functionalism python3 scripts/upstream/map.py
 """
-import json,os,sys
+import json,os,re,sys
 ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 UP=os.path.join(os.environ.get('UPSTREAM_DIR') or sys.exit('set UPSTREAM_DIR to a fluid-functionalism checkout at the sha in .upstream/state.json'),'registry.json')
 ours=json.load(open(f'{ROOT}/registry.json'))
@@ -15,6 +15,22 @@ for it in ours['items']:
         parts=p.split('/')
         # registry/default/lib/shape-context/x -> registry/default/lib/shape-context.tsx|.ts
         by_up.setdefault(it['name'],[]).append(p)
+HEADER=re.compile(r'Ported from mickadesign/fluid-functionalism (\S+) @ ([0-9a-f]{7,40})')
+def same_sha(a,b): return a.startswith(b) or b.startswith(a)
+def port_status(upstream_path,cands):
+    """The sha comes from the ports' own headers, not the pin: a file is only `ported` once the
+    port that names it says it matches the pinned commit."""
+    if not cands: return {'status':'missing','sha':None}
+    shas=set()
+    for c in cands:
+        for path,sha in HEADER.findall(open(f'{ROOT}/{c}',encoding='utf-8').read()[:600]):
+            if path==upstream_path: shas.add(sha)
+    if not shas: return {'status':'unverified','sha':None}
+    sha=max(shas,key=len)
+    # Headers that disagree mean some files were re-ported and some were not.
+    if not all(same_sha(a,sha) for a in shas):
+        return {'status':'stale','sha':sorted(a for a in shas if not same_sha(a,SHA))[0]}
+    return {'status':'ported' if same_sha(sha,SHA) else 'stale','sha':sha}
 files={}
 for it in json.load(open(UP))['items']:
     for f in it.get('files',[]):
@@ -30,8 +46,8 @@ for it in json.load(open(UP))['items']:
         else:
             for ext in ('.ts','.svelte.ts','.svelte'):
                 if os.path.exists(f'{ROOT}/{stem}{ext}'): cands=[stem+ext]; break
-        files[p]={'svelte':cands,'item':it['name'],'status':'ported' if cands else 'missing','sha':SHA if cands else None}
-out={'$comment':'Upstream registry file -> Svelte file(s). status: missing | ported (passes its ported tests) | skipped (out of sync scope). sha is the upstream commit the port matches.','files':dict(sorted(files.items()))}
+        files[p]={'svelte':cands,'item':it['name'],**port_status(p,cands)}
+out={'$comment':'Upstream registry file -> Svelte file(s). status: missing | ported (its headers name the pinned sha) | stale (its headers name an older sha) | unverified (no header names this file) | skipped (out of sync scope). sha is the upstream commit the port matches, read from its headers.','files':dict(sorted(files.items()))}
 json.dump(out,open(f'{ROOT}/.upstream/map.json','w'),indent='\t'); open(f'{ROOT}/.upstream/map.json','a').write('\n')
 from collections import Counter
 print(Counter(v['status'] for v in files.values()))

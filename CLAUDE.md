@@ -42,7 +42,7 @@ primitives instead of cloning the pinned ref. In this cloud container set
   path (`#lib/utils.js`). `scripts/shims.mjs` writes them; never edit by hand.
 - `src/routes`: the docs site. Ours; never synced.
 - `tests/`: upstream's component tests, ported. First line names the source file and sha.
-- `.upstream/map.json`: upstream path to Svelte path(s), sha and status.
+- `.upstream/map.json`: upstream path to Svelte path(s), sha and status. The sha and status come from the ports' `Ported from … @ <sha>` headers, so a port counts as ported only once its header names the pinned sha.
 - `.upstream/PORTING.md`: how to translate. `.upstream/DIVERGENCES.md`: every API difference.
 - `.upstream/reference/`: upstream's own guideline files, copied as reference.
 

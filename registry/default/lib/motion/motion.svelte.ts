@@ -9,7 +9,15 @@
 //   useReducedMotion() → useReducedMotion()(), or `$derived.by(useReducedMotion())`
 //
 // The same engine and the same spring tokens as upstream, so the curves match.
-import { animate, type AnimationOptions, type DOMKeyframesDefinition } from 'motion';
+import {
+	animate,
+	buildTransform,
+	getValueAsType,
+	numberValueTypes,
+	transformProps,
+	type AnimationOptions,
+	type DOMKeyframesDefinition,
+} from 'motion';
 import { untrack } from 'svelte';
 import type { Attachment } from 'svelte/attachments';
 import { prefersReducedMotion } from 'svelte/motion';
@@ -78,23 +86,6 @@ export function motion(props: () => MotionProps): Attachment<HTMLElement | SVGEl
 	};
 }
 
-const TRANSFORMS = ['x', 'y', 'scale', 'scaleX', 'scaleY', 'rotate'] as const;
-// Numbers on these stay unitless; motion adds `px` to a number on any other property.
-const UNITLESS = new Set([
-	'opacity',
-	'zIndex',
-	'fontWeight',
-	'lineHeight',
-	'flex',
-	'flexGrow',
-	'flexShrink',
-	'order',
-	'fillOpacity',
-	'strokeOpacity',
-	'stopOpacity',
-	'pathLength',
-]);
-
 function cssName(key: string) {
 	return key.startsWith('--') ? key : key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
 }
@@ -108,23 +99,19 @@ function applyInstant(
 	keyframe: 'first' | 'last' = 'first',
 ) {
 	const style = node.style;
-	const transform: string[] = [];
+	const transform: Record<string, string | number> = {};
 	for (const [key, raw] of Object.entries(values)) {
 		const value = Array.isArray(raw) ? (keyframe === 'last' ? raw.at(-1) : raw[0]) : raw;
-		if (value === undefined || value === null) continue;
-		if ((TRANSFORMS as readonly string[]).includes(key)) {
-			const unit = key === 'rotate' ? 'deg' : key.startsWith('scale') ? '' : 'px';
-			const fn = key === 'x' ? 'translateX' : key === 'y' ? 'translateY' : key;
-			transform.push(`${fn}(${typeof value === 'number' ? `${value}${unit}` : String(value)})`);
-		} else if (key === 'opacity') {
-			style.opacity = String(value);
-		} else if (typeof value === 'number' && !key.startsWith('--') && !UNITLESS.has(key)) {
-			style.setProperty(cssName(key), `${value}px`);
-		} else if (typeof value === 'string' || typeof value === 'number') {
-			style.setProperty(cssName(key), String(value));
+		if (typeof value !== 'string' && typeof value !== 'number') continue;
+		if (transformProps.has(key)) {
+			transform[key] = value;
+		} else {
+			// Motion's own value types: `px` on lengths, `deg` on angles, nothing on the rest.
+			style.setProperty(cssName(key), String(getValueAsType(value, numberValueTypes[key])));
 		}
 	}
-	if (transform.length) style.transform = transform.join(' ');
+	// Motion's own serializer, so every transform it supports comes out in its order and units.
+	if (Object.keys(transform).length) style.transform = buildTransform(transform, {});
 }
 
 export interface PresenceProps {
@@ -159,9 +146,7 @@ export function presence(
 	const hadStyle = node.hasAttribute('style');
 	const saved = Array.from(
 		new Set(
-			Object.keys(values).map((key) =>
-				(TRANSFORMS as readonly string[]).includes(key) ? 'transform' : cssName(key),
-			),
+			Object.keys(values).map((key) => (transformProps.has(key) ? 'transform' : cssName(key))),
 		),
 		(name) => [name, inline.getPropertyValue(name), inline.getPropertyPriority(name)] as const,
 	);
