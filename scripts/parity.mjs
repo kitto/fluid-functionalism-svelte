@@ -130,8 +130,9 @@ export function readUpstream(source, fileName = 'upstream.tsx') {
 		true,
 		ts.ScriptKind.TSX,
 	);
-	/** @type {Set<string>} */
-	const classes = new Set();
+	/** How many times upstream writes each class literal: one per place it styles. */
+	/** @type {Map<string, number>} */
+	const classes = new Map();
 	/** How many `data-slot` attributes upstream gives each value: one per render branch. */
 	/** @type {Map<string, number>} */
 	const slots = new Map();
@@ -165,7 +166,7 @@ export function readUpstream(source, fileName = 'upstream.tsx') {
 			) {
 				// Object keys and variant names are not class strings.
 				if (!(parent && ts.isPropertyAssignment(parent) && parent.name === node)) {
-					classes.add(text);
+					classes.set(text, (classes.get(text) ?? 0) + 1);
 				}
 			}
 		}
@@ -366,9 +367,10 @@ export function compare(upstreamSource, svelteSources, fileName, exportSources =
 	// A class string counts only as a whole literal or a whole run of classes inside one: a quote,
 	// brace, paren, comma or space on each side, so `h-9` is not found inside `h-9.5`.
 	const edge = '[\\s\'"`{}(),]';
-	for (const value of facts.classes) {
-		const pattern = new RegExp(`(?:^|${edge})${escape(value)}(?=$|${edge})`);
-		if (!pattern.test(text)) missing.push(`class:${value}`);
+	for (const [value, count] of facts.classes) {
+		const pattern = new RegExp(`(?:^|${edge})${escape(value)}(?=$|${edge})`, 'g');
+		// Each place upstream writes it needs its own here, as with slots.
+		if ((text.match(pattern)?.length ?? 0) < count) missing.push(`class:${value}`);
 	}
 	for (const [value, count] of facts.slots) {
 		const pattern = new RegExp(
