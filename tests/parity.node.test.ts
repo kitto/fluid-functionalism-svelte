@@ -131,7 +131,7 @@ export default A;`;
 			'<script>let { open = false } = $props();</script><div class="h-9">',
 			'<div class="h-9">',
 		);
-		expect(compare(tsx, [planted], 'a.tsx', [index])).toEqual(['default:open=false']);
+		expect(compare(tsx, [planted], 'a.tsx', [index])).toEqual(['default:open=false (1 of 2)']);
 	});
 
 	it('reads the exported side of an aliased export', () => {
@@ -169,7 +169,7 @@ export default A;`;
 		const port = `{#if touch}<div data-slot="area"></div>{:else}<span data-slot="area"></span>{/if}`;
 		expect(compare(upstreamBranches, [port])).toEqual([]);
 		const planted = port.replace('<span data-slot="area">', '<span data-slot="viewport">');
-		expect(compare(upstreamBranches, [planted])).toEqual(['slot:area']);
+		expect(compare(upstreamBranches, [planted])).toEqual(['slot:area (1 of 2)']);
 	});
 
 	it('catches a class written in one of the two places upstream writes it', () => {
@@ -181,8 +181,17 @@ export default A;`;
 			"cn('truncate')",
 		);
 		expect(compare(upstreamTwice, [once])).toEqual([
-			'class:text-foreground',
-			'class:text-muted-foreground',
+			'class:text-foreground (1 of 2)',
+			'class:text-muted-foreground (1 of 2)',
+		]);
+		// An allowance for losing one place doesn't cover losing both.
+		const none = once.replace(
+			"cn('size-4', on ? 'text-foreground' : 'text-muted-foreground')",
+			"cn('size-4')",
+		);
+		expect(compare(upstreamTwice, [none])).toEqual([
+			'class:text-foreground (0 of 2)',
+			'class:text-muted-foreground (0 of 2)',
 		]);
 	});
 
@@ -257,5 +266,27 @@ export { badgeVariants };
 			'inline-flex',
 			'px-0',
 		]);
+	});
+
+	it("reads a compound variant's class nested in an array or a conditional as a class", () => {
+		const facts = readUpstream(`
+import { cva } from "class-variance-authority";
+const v = cva("", {
+	variants: { variant: { ghost: "", solid: "" } },
+	compoundVariants: [
+		{ variant: "ghost", class: ["px-0", wide ? "w-full" : "w-auto"] },
+	],
+});
+export { v };
+`);
+		expect([...facts.classes.keys()].sort()).toEqual(['px-0', 'w-auto', 'w-full']);
+	});
+
+	it('counts the defaults of a function exported by a later specifier', () => {
+		const source = 'export function useThing({ side = 6 }) { return side; }';
+		const port = 'const useThing = ({ side = 6 }) => side;\nexport { useThing };';
+		expect(compare(source, [port])).toEqual([]);
+		const renamed = 'function inner({ side = 6 }) { return side; }\nexport { inner as useThing };';
+		expect(compare(source, [renamed])).toEqual([]);
 	});
 });
