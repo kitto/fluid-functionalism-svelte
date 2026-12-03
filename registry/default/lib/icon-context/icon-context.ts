@@ -98,6 +98,9 @@ export type IconComponentProps = {
 	size?: number;
 	strokeWidth?: number;
 	class?: string;
+	// Svelte: JSX lets upstream pass any dashed attribute (`aria-hidden`) without typing it;
+	// Svelte checks it, so the one upstream passes is named here.
+	'aria-hidden'?: boolean | 'true' | 'false';
 };
 
 export type IconComponent = Component<IconComponentProps>;

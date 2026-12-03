@@ -24,10 +24,14 @@
 			"sha": null
 		},
 		"registry/base/checkbox.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/base/checkbox/checkbox.svelte",
+				"registry/base/checkbox/checkbox.ts",
+				"registry/base/checkbox/index.ts"
+			],
 			"item": "checkbox-base",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/base/combobox.tsx": {
 			"svelte": [],
@@ -353,10 +357,23 @@
 			"sha": "6c7bfa59"
 		},
 		"registry/default/field.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/default/field/field-content.svelte",
+				"registry/default/field/field-description.svelte",
+				"registry/default/field/field-error.svelte",
+				"registry/default/field/field-group.svelte",
+				"registry/default/field/field-label.svelte",
+				"registry/default/field/field-legend.svelte",
+				"registry/default/field/field-separator.svelte",
+				"registry/default/field/field-set.svelte",
+				"registry/default/field/field-title.svelte",
+				"registry/default/field/field.svelte",
+				"registry/default/field/field.ts",
+				"registry/default/field/index.ts"
+			],
 			"item": "field",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/default/file-thumbnail.tsx": {
 			"svelte": [],
@@ -421,10 +438,14 @@
 			"sha": null
 		},
 		"registry/default/input.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/default/input/index.ts",
+				"registry/default/input/input.svelte",
+				"registry/default/input/input.ts"
+			],
 			"item": "input",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/default/lib/elevated.tsx": {
 			"svelte": [
@@ -616,10 +637,14 @@
 			"sha": null
 		},
 		"registry/default/textarea.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/default/textarea/index.ts",
+				"registry/default/textarea/textarea.svelte",
+				"registry/default/textarea/textarea.ts"
+			],
 			"item": "textarea",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/default/thinking-indicator.tsx": {
 			"svelte": [],
