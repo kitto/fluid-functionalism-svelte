@@ -58,9 +58,10 @@
 	checked={isChecked}
 	{indeterminate}
 	onCheckedChange={(next) => {
-		// Svelte: a bound `checked` takes the change, as upstream's parent does from onCheckedChange.
-		if (checked === undefined) uncontrolled = next;
-		else checked = next;
+		// Svelte: `checked` takes the change too, so a parent that binds it gets it, even one
+		// that starts it unset; upstream's parent takes it from onCheckedChange instead.
+		uncontrolled = next;
+		checked = next;
 		onCheckedChange?.(next);
 	}}
 	onkeydown={(e: KeyboardEvent & { currentTarget: EventTarget & HTMLElement }) => {

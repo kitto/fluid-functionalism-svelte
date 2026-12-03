@@ -5,6 +5,7 @@ import { cleanup, render, screen } from '@testing-library/svelte';
 import { userEvent } from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import CheckboxBound from './fixtures/checkbox/CheckboxBound.svelte';
+import CheckboxUnsetBound from './fixtures/checkbox/CheckboxUnsetBound.svelte';
 
 afterEach(cleanup);
 
@@ -20,6 +21,18 @@ describe('Checkbox', () => {
 		expect(screen.getByTestId('state').textContent).toBe('true');
 		expect(onCheckedChange).toHaveBeenLastCalledWith(true);
 		await userEvent.keyboard(' ');
+		expect(box).toHaveAttribute('aria-checked', 'false');
+		expect(screen.getByTestId('state').textContent).toBe('false');
+	});
+
+	it('hands every toggle to a bound value that starts unset', async () => {
+		render(CheckboxUnsetBound);
+		const box = screen.getByRole('checkbox', { name: 'Unset' });
+		expect(screen.getByTestId('state').textContent).toBe('undefined');
+		await userEvent.click(box);
+		expect(box).toHaveAttribute('aria-checked', 'true');
+		expect(screen.getByTestId('state').textContent).toBe('true');
+		await userEvent.click(box);
 		expect(box).toHaveAttribute('aria-checked', 'false');
 		expect(screen.getByTestId('state').textContent).toBe('false');
 	});
