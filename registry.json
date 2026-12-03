@@ -1817,6 +1817,41 @@
 			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/reveal. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#reveal.",
 			"categories": ["theme"],
 			"files": []
+		},
+		{
+			"name": "switch-base",
+			"type": "registry:ui",
+			"title": "Switch (Base UI)",
+			"description": "Animated toggle switch with spring-based thumb animation and fluid font-weight label transitions. Base UI flavor.",
+			"dependencies": ["motion", "@mattpilott/base-ui-svelte"],
+			"registryDependencies": [
+				"utils",
+				"springs",
+				"omit",
+				"font-weight",
+				"shape-context",
+				"size-context",
+				"tokens"
+			],
+			"files": [
+				{
+					"path": "registry/base/switch/index.ts",
+					"type": "registry:ui",
+					"target": "switch/index.ts"
+				},
+				{
+					"path": "registry/base/switch/switch.svelte",
+					"type": "registry:ui",
+					"target": "switch/switch.svelte"
+				},
+				{
+					"path": "registry/base/switch/switch.ts",
+					"type": "registry:ui",
+					"target": "switch/switch.ts"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/switch. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#switch.",
+			"categories": ["components"]
 		}
 	]
 }
