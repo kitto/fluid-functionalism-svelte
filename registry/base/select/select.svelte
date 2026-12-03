@@ -13,7 +13,8 @@
 
 	let {
 		children,
-		value,
+		// Svelte: `value` is bindable (DIVERGENCES.md, select-base).
+		value = $bindable(),
 		defaultValue,
 		onValueChange,
 		disabled = false,
@@ -44,10 +45,13 @@
 
 	// Svelte: the primitive's `value` is bindable, so its own write is vetoed and the value stays
 	// here, as upstream's always-controlled root leaves it.
+	// `value` takes the change too, so a parent that binds it gets it, even one that starts it
+	// unset; upstream's parent takes it from onValueChange instead.
 	const handleValueChange = (next: string | null, details: { cancel: () => void }) => {
 		details.cancel();
 		const v = next ?? '';
-		if (value === undefined) internalValue = v;
+		internalValue = v;
+		value = v;
 		onValueChange?.(v);
 	};
 
