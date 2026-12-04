@@ -43,7 +43,6 @@ const PENDING = [
 	['select: Escape', 'select'],
 	['select: pick an item', 'select'],
 	['combobox: Escape', 'combobox'],
-	['command menu: run a command', 'command-menu'],
 	['tooltip: pointer leaves', 'compare-bases'],
 	['uncontrolled dialog: Escape', 'compare-bases'],
 	['checkbox square: two clicks', 'compare-bases'],
@@ -301,6 +300,21 @@ await run('dialog: Escape', () =>
 		open: () => page.locator('button', { hasText: 'Open dialog' }).first().click(),
 		popup: { selector: '[role="dialog"]' },
 		close: () => page.keyboard.press('Escape'),
+	}),
+);
+
+// Running a command closes the menu from code, not from a dismiss gesture.
+await run('command menu: run a command', () =>
+	closeCase({
+		path: '/docs/dialog',
+		open: async () => {
+			await page.keyboard.press('ControlOrMeta+k');
+			await page.waitForTimeout(700);
+			await page.keyboard.type('Radius');
+			await page.waitForTimeout(300);
+		},
+		popup: { selector: '[role="dialog"]' },
+		close: () => page.keyboard.press('Enter'),
 	}),
 );
 

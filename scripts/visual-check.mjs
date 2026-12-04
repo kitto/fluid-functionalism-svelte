@@ -113,6 +113,7 @@ const PAGES = [
 	'/docs/checkbox',
 	'/docs/checkbox-group',
 	'/docs/code-block',
+	'/docs/command-menu',
 	'/docs/context-menu',
 	'/docs/input',
 	'/docs/input-copy',
@@ -144,6 +145,7 @@ const PENDING = [
 	'/docs/input-message Playground',
 	'/docs/calendar Playground',
 	'/docs/date-picker Playground',
+	'/docs/command-menu Playground',
 	// PENDING(queued-stack): the QueuedStack block is not ported yet.
 	'/docs/input-message Queued messages',
 	// PENDING(highlight): the site has no Shiki highlighter yet.
