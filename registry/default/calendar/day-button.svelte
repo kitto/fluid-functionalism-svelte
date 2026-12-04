@@ -27,9 +27,13 @@
 
 	const n = $derived(dayNumber(day.date));
 	const index = $derived(n - grid.gridStart);
+	const outside = $derived(day.outside);
 	// Outside days and a grid sliding out stay out of the hover scope.
+	// Svelte: read through `outside`, so a new `day` object for the same day (DayPicker
+	// rebuilds them when its props change) doesn't re-register the button: that
+	// remeasures, and the highlight blinks out for a frame.
 	useRegisterFluidHoverItem(
-		() => (!day.outside ? grid.registerItem : undefined),
+		() => (!outside ? grid.registerItem : undefined),
 		() => index,
 		() => ref,
 	);
@@ -53,7 +57,6 @@
 	// while a range is picked, and the caller's function needn't run then.
 	// Svelte: a $derived over the function, the day number and outside, as upstream's useMemo.
 	const dayDetail = $derived(cal.dayDetail);
-	const outside = $derived(day.outside);
 	const detail = $derived.by(() => {
 		void n;
 		const date = day.date;
