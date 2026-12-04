@@ -94,3 +94,33 @@ const workPerMove = performance.now() - t0;
 
 // The highlight is 1 element that travels on a transform: while it moves,
 // its top / left / width / height are never written.`;
+
+export const LISTS_CODE = `<SidebarGroup>
+  <SidebarGroupLabel>Workspace</SidebarGroupLabel>
+  <SidebarMenu>                     <!-- list 1 -->
+    <SidebarMenuItem>
+      <SidebarMenuButton icon={MessageCircle} aria-expanded={open} onclick={toggle} label="Chat">
+        <Chevron {open} />                <!-- turns 90° while open -->
+      </SidebarMenuButton>
+      <SidebarMenuSub {open}>       <!-- children stay in list 1 -->
+        <SidebarMenuSubItem><SidebarMenuSubButton href="#">Today</SidebarMenuSubButton></SidebarMenuSubItem>
+        <SidebarMenuSubItem><SidebarMenuSubButton href="#">Yesterday</SidebarMenuSubButton></SidebarMenuSubItem>
+      </SidebarMenuSub>
+    </SidebarMenuItem>
+    <SidebarMenuItem><SidebarMenuButton icon={Brain}>Agents</SidebarMenuButton></SidebarMenuItem>
+    <SidebarMenuItem>
+      <SidebarMenuButton icon={SquareLibrary} disabled>Knowledge</SidebarMenuButton>
+    </SidebarMenuItem>
+    <SidebarMenuItem><SidebarMenuButton icon={Play}>Runs</SidebarMenuButton></SidebarMenuItem>
+  </SidebarMenu>
+</SidebarGroup>
+
+<SidebarSeparator />                <!-- a different kind of thing follows -->
+
+<SidebarGroup>
+  <SidebarGroupLabel>Account</SidebarGroupLabel>
+  <SidebarMenu>                     <!-- list 2 -->
+    <SidebarMenuItem><SidebarMenuButton icon={User}>Profile</SidebarMenuButton></SidebarMenuItem>
+    <SidebarMenuItem><SidebarMenuButton icon={ArrowLeft}>Log out</SidebarMenuButton></SidebarMenuItem>
+  </SidebarMenu>
+</SidebarGroup>`;

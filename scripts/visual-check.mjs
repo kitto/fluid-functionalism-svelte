@@ -129,7 +129,6 @@ const PENDING = [
 	'/docs/dialog With a sidebar',
 	// PENDING(highlight): the site has no Shiki highlighter yet.
 	'/docs/code-block Highlighted',
-	'/docs/fluid-hover When to split a list',
 ];
 
 // Previews that keep moving on their own, so no two screenshots of one agree, on either site:
