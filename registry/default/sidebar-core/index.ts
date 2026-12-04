@@ -29,6 +29,7 @@ export {
 	useSidebar,
 	useTriggerOpen,
 	chain,
+	useSnippetText,
 } from './sidebar-core.svelte.js';
 export type {
 	SidebarContextValue,

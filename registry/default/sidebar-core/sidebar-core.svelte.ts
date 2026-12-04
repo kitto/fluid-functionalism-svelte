@@ -292,3 +292,36 @@ export function chain<E extends Event>(
 		ours(event);
 	};
 }
+
+/** Svelte: upstream reads a label's leading text out of its children. A snippet can't be read,
+ *  so a part renders it into a span, attaches this, and draws `text` as the label when the
+ *  snippet rendered text and nothing else. `text` is null until the span mounts, or when the
+ *  snippet renders an element. */
+export function useSnippetText(): {
+	readonly text: string | null;
+	attach: (node: HTMLElement) => () => void;
+} {
+	let text = $state<string | null>(null);
+	return {
+		get text() {
+			return text;
+		},
+		attach(node) {
+			const read = () => {
+				let only = true;
+				for (const child of node.childNodes) {
+					if (child.nodeType === Node.ELEMENT_NODE) {
+						only = false;
+						break;
+					}
+				}
+				const content = only ? (node.textContent ?? '').trim() : '';
+				text = content || null;
+			};
+			read();
+			const observer = new MutationObserver(read);
+			observer.observe(node, { childList: true, characterData: true, subtree: true });
+			return () => observer.disconnect();
+		},
+	};
+}

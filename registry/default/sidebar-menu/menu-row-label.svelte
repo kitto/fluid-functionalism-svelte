@@ -6,10 +6,12 @@
 	// span, which would clip an inline SVG, and where `ml-auto` can push a
 	// trailing control to the row's end.
 	// Svelte: the leading text is `label` (or a string `children`) and the rest is the
-	// `children` snippet; a component can't split its children.
+	// `children` snippet; a component can't split its children. Without `label`, a snippet that
+	// renders only text is the label, read from the DOM once it mounts (useSnippetText).
 	import type { Snippet } from 'svelte';
 	import { cn } from '#lib/utils.js';
 	import { fontWeights } from '#lib/font-weight.js';
+	import { useSnippetText } from '#lib/components/ui/sidebar-core/index.js';
 
 	let {
 		label: labelProp,
@@ -25,20 +27,44 @@
 		textClass: string;
 	} = $props();
 
-	const label = $derived(labelProp ?? (typeof content === 'string' ? content : ''));
 	const rest = $derived(typeof content === 'function' ? content : undefined);
+	const probe = useSnippetText();
+	// A snippet is the label only when there is no `label` to lead it.
+	const probing = $derived(labelProp === undefined && !!rest);
+	const label = $derived(
+		labelProp ?? (typeof content === 'string' ? content : probing ? (probe.text ?? '') : ''),
+	);
+	const restAfterLabel = $derived(probing ? undefined : rest);
 </script>
 
-{#if !label}
+{#if probing}
+	<!-- Svelte: the snippet renders here once. It is the row's content until it turns out to be
+	     text alone, and then only the source of the label below. -->
 	<span
+		{@attach probe.attach}
+		hidden={label ? true : undefined}
 		class={cn(
-			'flex min-w-0 flex-1 items-center gap-2 transition-colors duration-80',
+			label ? 'hidden' : 'flex',
+			'min-w-0 flex-1 items-center gap-2 transition-colors duration-80',
 			lit ? 'text-foreground' : 'text-muted-foreground',
 			textClass,
 		)}
 	>
 		{@render rest?.()}
 	</span>
+{/if}
+{#if !label}
+	{#if !probing}
+		<span
+			class={cn(
+				'flex min-w-0 flex-1 items-center gap-2 transition-colors duration-80',
+				lit ? 'text-foreground' : 'text-muted-foreground',
+				textClass,
+			)}
+		>
+			{@render rest?.()}
+		</span>
+	{/if}
 {:else}
 	<span class={cn('inline-grid min-w-0 text-left', textClass)}>
 		<!-- Ghost: reserves width at the heaviest weight, hidden from AT.
@@ -65,5 +91,5 @@
 			{label}
 		</span>
 	</span>
-	{@render rest?.()}
+	{@render restAfterLabel?.()}
 {/if}

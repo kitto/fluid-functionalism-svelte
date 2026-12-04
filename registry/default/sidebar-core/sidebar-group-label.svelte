@@ -7,7 +7,11 @@
 	import { useSize, useSizeVariant, typeClass } from '#lib/size-context/index.js';
 	import { useIcons } from '#lib/icon-context/index.js';
 	import SlotElement from './slot-element.svelte';
-	import { useSidebarGroup, type SidebarGroupLabelProps } from './sidebar-core.svelte.js';
+	import {
+		useSidebarGroup,
+		useSnippetText,
+		type SidebarGroupLabelProps,
+	} from './sidebar-core.svelte.js';
 
 	let {
 		class: className,
@@ -30,9 +34,15 @@
 	// Truncate only the leading text; element children (count badges,
 	// trailing controls) stay flex siblings so the row's gap keeps spacing
 	// them — same split MenuRowLabel does for menu rows.
-	// Svelte: the leading text is `label`, or `children` given as a string.
-	const leadingText = $derived(label ?? (typeof children === 'string' ? children : undefined));
-	const rest = $derived(typeof children === 'function' ? children : undefined);
+	// Svelte: the leading text is `label`, or `children` given as a string. Without `label`, a
+	// snippet that renders only text is the leading text, read from the DOM once it mounts.
+	const snippet = $derived(typeof children === 'function' ? children : undefined);
+	const probe = useSnippetText();
+	const probing = $derived(label === undefined && !!snippet);
+	const leadingText = $derived(
+		label ?? (typeof children === 'string' ? children : probing ? probe.text : undefined),
+	);
+	const rest = $derived(probing ? undefined : snippet);
 
 	function attachRef(node: HTMLElement) {
 		ref = node;
@@ -43,6 +53,15 @@
 </script>
 
 {#snippet labelContent()}
+	{#if probing}
+		<!-- Svelte: the snippet renders here once; while it is text alone it only feeds the
+		     truncating span. -->
+		<span
+			{@attach probe.attach}
+			hidden={leadingText ? true : undefined}
+			class={leadingText ? 'hidden' : 'contents'}>{@render snippet?.()}</span
+		>
+	{/if}
 	{#if leadingText}<span class="min-w-0 truncate">{leadingText}</span>{/if}{@render rest?.()}
 {/snippet}
 
