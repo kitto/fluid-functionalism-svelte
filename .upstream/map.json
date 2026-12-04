@@ -53,10 +53,15 @@
 			"sha": null
 		},
 		"registry/base/date-picker.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/base/date-picker/date-picker-popover.svelte",
+				"registry/base/date-picker/date-picker.svelte",
+				"registry/base/date-picker/index.ts",
+				"registry/base/date-picker/use-popup-exit.svelte.ts"
+			],
 			"item": "date-picker-base",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/base/dialog.tsx": {
 			"svelte": [
@@ -516,10 +521,19 @@
 			"sha": null
 		},
 		"registry/default/date-picker-core.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/default/date-picker-core/date-picker-core.svelte",
+				"registry/default/date-picker-core/date-picker-core.ts",
+				"registry/default/date-picker-core/date-picker-popup-frame.svelte",
+				"registry/default/date-picker-core/index.ts",
+				"registry/default/date-picker-core/preset-list.svelte",
+				"registry/default/date-picker-core/preset-row.svelte",
+				"registry/default/date-picker-core/time-field.svelte",
+				"registry/default/date-picker-core/time-row.svelte"
+			],
 			"item": "date-picker",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/default/dropdown-search.tsx": {
 			"svelte": [
