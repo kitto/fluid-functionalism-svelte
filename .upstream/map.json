@@ -351,10 +351,23 @@
 			"sha": "6c7bfa59"
 		},
 		"registry/default/breadcrumb.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/default/breadcrumb/breadcrumb-button.svelte",
+				"registry/default/breadcrumb/breadcrumb-ellipsis.svelte",
+				"registry/default/breadcrumb/breadcrumb-item.svelte",
+				"registry/default/breadcrumb/breadcrumb-link.svelte",
+				"registry/default/breadcrumb/breadcrumb-list.svelte",
+				"registry/default/breadcrumb/breadcrumb-page.svelte",
+				"registry/default/breadcrumb/breadcrumb.svelte",
+				"registry/default/breadcrumb/breadcrumb.svelte.ts",
+				"registry/default/breadcrumb/crumb-content.svelte",
+				"registry/default/breadcrumb/crumb-separator.svelte",
+				"registry/default/breadcrumb/full-name.svelte",
+				"registry/default/breadcrumb/index.ts"
+			],
 			"item": "breadcrumb",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/default/calendar.tsx": {
 			"svelte": [],

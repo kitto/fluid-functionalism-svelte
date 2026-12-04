@@ -73,8 +73,9 @@
 {#snippet root()}
 	<!-- Non-modal: the page keeps scrolling and the Positioner tracks the
 	     anchor, so the popup follows its trigger instead of detaching. -->
+	<!-- Svelte: a no-op setter keeps the Root controlled, as in Base UI (PORTING.md, Controlled roots). -->
 	<Menu.Root
-		open={popupExit.rootOpen}
+		bind:open={() => popupExit.rootOpen, () => {}}
 		onOpenChange={handleOpenChange}
 		actionsRef={popupExit.actionsRef}
 		{disabled}

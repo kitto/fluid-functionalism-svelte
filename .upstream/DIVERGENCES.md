@@ -272,3 +272,13 @@ Every place our public API differs from upstream, and why. One line each, groupe
 - `value` is bindable (`bind:value`), and `onChange` is optional. An unbound `value` is overridden locally on change, as `value` is in select-base; `value` with `onChange` still works.
 - `ref` is bindable (`bind:ref`), for forwardRef. On the default step it lands on the bordered row, as upstream's forwarded ref does.
 - `trackStyle` and `fillStyle` take a CSS declaration string, for CSSProperties.
+
+## breadcrumb
+
+- No `asChild` on `BreadcrumbLink`. `render` is a tag name (`render="span"`) or a snippet that spreads the props it receives onto its element (a framework's link) and renders their `children` inside. The crumb's own props win over the app's where both set one, as upstream merges them onto the child; classes and styles join and both handlers run.
+- A crumb's text is read from its children once they mount (Matt, 2026-12-04, "Read it from the DOM, as Sidebar does"). Children that render text alone are the label that truncates and the full name in the cut-name tooltip; in server-rendered HTML that text renders untruncated and the tooltip arrives at hydration. Children that render an element render as upstream's label-less content. Text beside an icon goes in the `label` prop, which renders after the children, where upstream finds the text among them.
+- An ellipsis-only `BreadcrumbButton` gets its "Show hidden steps" name once its children mount, so in server-rendered HTML it arrives at hydration.
+- Every crumb sits inside its cut-name `Tooltip`, which stays closed while the name fits or the crumb's menu is open. Upstream adds the tooltip only once it has text, which here would remount the crumb when its text is read.
+- `separator` is a string, a snippet or `null`, for a ReactNode.
+- `useBreadcrumbCollapse(() => options)` takes its options as a getter and returns `{ listRef, hidden }`: `listRef` is an attachment for `BreadcrumbList` (`{@attach listRef}`) and `hidden` is a live value. Upstream returns a ref object and a number.
+- `ref` is bindable (`bind:ref`) on every part, for forwardRef.

@@ -3637,6 +3637,88 @@
 			],
 			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/dialog. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#dialog-sidebar.",
 			"categories": ["blocks"]
+		},
+		{
+			"name": "breadcrumb",
+			"type": "registry:ui",
+			"title": "Breadcrumb",
+			"description": "A trail of links to the current page with one fluid hover across every crumb. Steps can lead with an icon, open a Dropdown, or collapse behind an ellipsis.",
+			"dependencies": ["motion"],
+			"registryDependencies": [
+				"utils",
+				"font-weight",
+				"shape-context",
+				"size-context",
+				"icon-context",
+				"use-fluid-hover",
+				"tooltip",
+				"tokens",
+				"type-scale"
+			],
+			"files": [
+				{
+					"path": "registry/default/breadcrumb/breadcrumb-button.svelte",
+					"type": "registry:ui",
+					"target": "breadcrumb/breadcrumb-button.svelte"
+				},
+				{
+					"path": "registry/default/breadcrumb/breadcrumb-ellipsis.svelte",
+					"type": "registry:ui",
+					"target": "breadcrumb/breadcrumb-ellipsis.svelte"
+				},
+				{
+					"path": "registry/default/breadcrumb/breadcrumb-item.svelte",
+					"type": "registry:ui",
+					"target": "breadcrumb/breadcrumb-item.svelte"
+				},
+				{
+					"path": "registry/default/breadcrumb/breadcrumb-link.svelte",
+					"type": "registry:ui",
+					"target": "breadcrumb/breadcrumb-link.svelte"
+				},
+				{
+					"path": "registry/default/breadcrumb/breadcrumb-list.svelte",
+					"type": "registry:ui",
+					"target": "breadcrumb/breadcrumb-list.svelte"
+				},
+				{
+					"path": "registry/default/breadcrumb/breadcrumb-page.svelte",
+					"type": "registry:ui",
+					"target": "breadcrumb/breadcrumb-page.svelte"
+				},
+				{
+					"path": "registry/default/breadcrumb/breadcrumb.svelte",
+					"type": "registry:ui",
+					"target": "breadcrumb/breadcrumb.svelte"
+				},
+				{
+					"path": "registry/default/breadcrumb/breadcrumb.svelte.ts",
+					"type": "registry:ui",
+					"target": "breadcrumb/breadcrumb.svelte.ts"
+				},
+				{
+					"path": "registry/default/breadcrumb/crumb-content.svelte",
+					"type": "registry:ui",
+					"target": "breadcrumb/crumb-content.svelte"
+				},
+				{
+					"path": "registry/default/breadcrumb/crumb-separator.svelte",
+					"type": "registry:ui",
+					"target": "breadcrumb/crumb-separator.svelte"
+				},
+				{
+					"path": "registry/default/breadcrumb/full-name.svelte",
+					"type": "registry:ui",
+					"target": "breadcrumb/full-name.svelte"
+				},
+				{
+					"path": "registry/default/breadcrumb/index.ts",
+					"type": "registry:ui",
+					"target": "breadcrumb/index.ts"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/breadcrumb. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#breadcrumb.",
+			"categories": ["components"]
 		}
 	]
 }
