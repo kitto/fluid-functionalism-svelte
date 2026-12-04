@@ -210,6 +210,36 @@ export const PROMPT_ENTRIES: Record<string, PromptEntry> = {
 			'color: BadgeColor (default "gray"). accent (the app\'s --fluid-accent), or a Tailwind palette name: gray, red, orange, amber, yellow, lime, green, emerald, teal, cyan, blue, indigo, violet, purple, fuchsia, pink, rose.',
 		],
 	},
+	breadcrumb: {
+		usage: `<script lang="ts">
+  import {
+    Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList,
+    BreadcrumbPage,
+  } from '$lib/components/ui/breadcrumb';
+</script>
+
+<Breadcrumb>
+  <BreadcrumbList>
+    <BreadcrumbItem>
+      <BreadcrumbLink href="/">Home</BreadcrumbLink>
+    </BreadcrumbItem>
+    <BreadcrumbItem>
+      <BreadcrumbLink href="/docs">Docs</BreadcrumbLink>
+    </BreadcrumbItem>
+    <BreadcrumbItem>
+      <BreadcrumbPage>Breadcrumb</BreadcrumbPage>
+    </BreadcrumbItem>
+  </BreadcrumbList>
+</Breadcrumb>`,
+		props: [
+			'Breadcrumb size: "default" | "compact". Pins the trail to 28px or 24px crumbs.',
+			'BreadcrumbLink render: a tag name, or a snippet that spreads the props it receives onto a framework link and renders their children.',
+			"BreadcrumbButton: a <button> crumb. Spread a DropdownTrigger render snippet's props onto it to open a menu from a step; its chevron points down while open.",
+			'Breadcrumb separator: string | Snippet | null (default chevron-right). The trailing glyph of every crumb but the last.',
+			'BreadcrumbEllipsis: the collapsed middle; wrap it in a BreadcrumbButton with an aria-label.',
+			'useBreadcrumbCollapse(() => ({ count })): returns { listRef, hidden }; attach listRef to BreadcrumbList ({@attach listRef}) and hide the middle steps while hidden > 0.',
+		],
+	},
 	banner: {
 		usage: `<script lang="ts">
   import {
