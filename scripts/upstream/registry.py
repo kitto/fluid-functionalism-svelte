@@ -15,8 +15,29 @@ DEPMAP={'lucide-react':'@lucide/svelte','@base-ui/react@^1.9.0':'@mattpilott/bas
         # Icon packs: each library's Svelte 5 package.
         '@tabler/icons-react':'@tabler/icons-svelte-runes','@phosphor-icons/react':'phosphor-svelte',
         '@hugeicons/react':'@hugeicons/svelte'}
+def block_files(name):
+    """A block's port is one folder, registry/blocks/<name>/, installed at components/<name>/.
+    Upstream groups several blocks' files under components/sidebar-app/; one folder per item
+    keeps each item's index.ts its own. A `+page.svelte` is the block's page, installed at the
+    route upstream's page target names (app/<route>/page.tsx -> <route>/+page.svelte, which
+    shadcn-svelte writes under the app's routes folder)."""
+    folder=os.path.join(ROOT,'registry','blocks',name)
+    if not os.path.isdir(folder): raise SystemExit(f'missing port for block {name}')
+    pages=[f['target'] for f in up[name].get('files',[]) if f['type']=='registry:page']
+    out=[]
+    for fn in sorted(os.listdir(folder)):
+        if fn.endswith('.test.ts'): continue
+        rel=os.path.relpath(os.path.join(folder,fn),ROOT)
+        if fn=='+page.svelte':
+            route=os.path.dirname(pages[0]).removeprefix('app/')
+            out.append({'path':rel,'type':'registry:page','target':f'{route}/+page.svelte'})
+        else:
+            out.append({'path':rel,'type':'registry:component','target':f'{name}/{fn}'})
+    return out
+
 def files_for(name):
     """Svelte files for an upstream item: walk the folder or single file we wrote."""
+    if up[name].get('type')=='registry:block': return block_files(name)
     out=[]
     for f in up[name].get('files',[]):
         p=f['path']; t=f['type']
@@ -74,6 +95,7 @@ for it in items:
     # Standard hover installs at fluid hover's paths; imports of those paths name fluid hover.
     if it['name'].endswith('-standard'): continue
     for f in it['files']:
+        if f['type'] not in PREFIX: continue  # a page is never imported
         installed=PREFIX[f['type']]+f['target']
         stem=re.sub(r'(\.svelte)?\.ts$','',installed)
         provides[stem+'.js']=it['name']; provides[installed]=it['name']; provides[re.sub(r'\.ts$','.js',installed)]=it['name']

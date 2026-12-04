@@ -1,7 +1,6 @@
 <!-- Ported from mickadesign/fluid-functionalism app/docs/fluid-hover/page.tsx @ 6c7bfa59 -->
 <script lang="ts">
-	// Svelte: Code and UseList are snippets. PENDING(sidebar): the "When to split a list" section
-	// draws a Sidebar, so it waits for that port.
+	// Svelte: Code and UseList are snippets.
 	// The demos exist to show the glide, so this page stays fluid whatever
 	// the Hover setting says.
 	// Svelte: this site has no Hover setting yet, so there is no HoverModeOverride to wrap it in.
@@ -13,6 +12,7 @@
 	import PlainVsFluidDemo from './plain-vs-fluid-demo.svelte';
 	import ShowTheMathDemo from './show-the-math-demo.svelte';
 	import AxesDemo from './axes-demo.svelte';
+	import ListsDemo from './lists-demo.svelte';
 	import CostDemo from './cost-demo.svelte';
 </script>
 
@@ -78,6 +78,14 @@
 			card.
 		</p>
 		<AxesDemo />
+	</DocSection>
+
+	<DocSection title="When to split a list">
+		<p class="text-site-body text-muted-foreground">
+			Split at the divider. Rows that are alternatives to each other share 1 list, children
+			included, and the highlight never crosses into the next one.
+		</p>
+		<ListsDemo />
 	</DocSection>
 
 	<DocSection title="What it costs">
