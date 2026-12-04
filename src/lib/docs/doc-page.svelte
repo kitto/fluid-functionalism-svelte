@@ -15,6 +15,7 @@
 	import { navOrder } from './nav.js';
 	import CopyPromptButton from './copy-prompt-button.svelte';
 	import { DUAL_FLAVOR_SLUGS, buildInstallPrompt } from './install-prompt.js';
+	import { useHoverMode } from './hover-mode.svelte.js';
 
 	interface DocPageProps {
 		title: string;
@@ -48,6 +49,7 @@
 	const installSlug = $derived(installSlugProp ?? system?.installSlug ?? slug);
 	const installNote = $derived(installNoteProp ?? system?.installNote);
 	const arrowRight = useIcon('arrow-right');
+	const hover = useHoverMode();
 	// Square buttons have no provider-following value, so the prev/next arrows
 	// derive their step explicitly (see /docs/sizes).
 	const sizeVariant = useSizeVariant();
@@ -164,7 +166,12 @@
 			</div>
 			<CopyPromptButton
 				prompt={() =>
-					buildInstallPrompt({ slug: slug!, installSlug, site: window.location.origin })}
+					buildInstallPrompt({
+						slug: slug!,
+						installSlug,
+						site: window.location.origin,
+						hover: hover(),
+					})}
 			/>
 		</div>
 	{/if}
