@@ -1,0 +1,111 @@
+<!-- Ported from mickadesign/fluid-functionalism app/components/sidebar-layout.tsx @ 6c7bfa59 (SidebarLayout) -->
+<script lang="ts">
+	// Svelte: the command menu, the right panel, the release marks and the "[" toast land in
+	// later steps of the site port. pageOrder holds the pages this site has (nav.ts).
+	import type { Snippet } from 'svelte';
+	import { goto } from '$app/navigation';
+	import { page } from '$app/state';
+	import { inKeyboardScope } from '#lib/keyboard-scope.js';
+	import { navComponents, navSystems } from '#lib/docs/nav.js';
+	import {
+		SidebarProvider,
+		SidebarTrigger,
+		SidebarInset,
+	} from '#lib/components/ui/sidebar/index.js';
+	import SiteSidebar from './site-sidebar.svelte';
+	import CloseSheetOnNavigate from './close-sheet-on-navigate.svelte';
+	import DesktopReopenTrigger from './desktop-reopen-trigger.svelte';
+
+	let { children, defaultOpen = true }: { children: Snippet; defaultOpen?: boolean } = $props();
+
+	const pageOrder = [
+		'/',
+		'/docs',
+		'/changelog',
+		...navSystems.map((s) => `/docs/${s.slug}`),
+		...navComponents.map((c) => `/docs/${c.slug}`),
+	];
+
+	const pathname = $derived(page.url.pathname.replace(/(.)\/$/, '$1'));
+	// Svelte: our test pages (/probe) stand where upstream's full-screen pages do.
+	const isFullscreen = $derived(pathname.startsWith('/probe'));
+
+	// Arrow key navigation between pages — a plain index so held keys keep advancing (a
+	// handler reading the current path would lose key-repeat events between navigations).
+	let expectedIndex = pageOrder.indexOf(page.url.pathname.replace(/(.)\/$/, '$1'));
+	$effect(() => {
+		expectedIndex = pageOrder.indexOf(pathname);
+	});
+
+	function handleKeyDown(e: KeyboardEvent) {
+		// Keys typed in a preview belong to the component in it.
+		if (inKeyboardScope(e.target)) return;
+		if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+		if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+		// A component already used this key (a DataTable resize handle).
+		if (e.defaultPrevented) return;
+
+		const tag = (e.target as HTMLElement).tagName;
+		const role = (e.target as HTMLElement).getAttribute?.('role');
+		if (
+			tag === 'INPUT' ||
+			tag === 'TEXTAREA' ||
+			tag === 'SELECT' ||
+			(e.target as HTMLElement).isContentEditable ||
+			role === 'slider' ||
+			role === 'separator' ||
+			role === 'tablist' ||
+			role === 'radiogroup' ||
+			role === 'listbox' ||
+			role === 'menu'
+		)
+			return;
+
+		// Also skip if focus is inside a component that uses arrow keys
+		const closest = (e.target as HTMLElement).closest?.(
+			'[role=slider],[role=tablist],[role=radiogroup],[role=listbox],[role=menu],[role=menubar]',
+		);
+		if (closest) return;
+
+		const currentIndex = expectedIndex;
+		if (currentIndex === -1) return;
+
+		const nextIndex = e.key === 'ArrowLeft' ? currentIndex - 1 : currentIndex + 1;
+		if (nextIndex < 0 || nextIndex >= pageOrder.length) return;
+
+		e.preventDefault();
+		expectedIndex = nextIndex;
+		void goto(pageOrder[nextIndex]);
+	}
+</script>
+
+<svelte:window onkeydown={handleKeyDown} />
+
+{#if isFullscreen}
+	<main class="min-h-screen">
+		{@render children()}
+	</main>
+{:else}
+	<!-- The Sidebar component, dogfooded: the provider owns the desktop
+	     collapse (⌘B + cookie persistence) and the mobile sheet. The site
+	     switches rail ↔ sheet at xl, so the breakpoint is 1280 instead of the
+	     component's 768 default. -->
+	<SidebarProvider {defaultOpen} mobileBreakpoint={1280} class="min-h-screen">
+		<SiteSidebar />
+		<CloseSheetOnNavigate />
+
+		<!-- Mobile trigger for the sheet; desktop collapse uses [ or the rail.
+		     It floats over the page, so a blurred page-colored ground keeps
+		     the icon legible over headings scrolling under it. -->
+		<SidebarTrigger
+			class="xl:hidden fixed top-4 left-4 z-[calc(var(--z-sticky,30)+1)] bg-background/70 backdrop-blur-md"
+			aria-label="Open navigation"
+		/>
+		<DesktopReopenTrigger />
+
+		<!-- Main content -->
+		<SidebarInset class="min-w-0">
+			{@render children()}
+		</SidebarInset>
+	</SidebarProvider>
+{/if}
