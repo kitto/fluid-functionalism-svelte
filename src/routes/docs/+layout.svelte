@@ -1,8 +1,12 @@
 <!-- Ours: /docs inside the docs shell, with upstream's app/docs/layout.tsx column. -->
 <script lang="ts">
 	import DocsShell from '#lib/docs/docs-shell.svelte';
+	import { setHighlighted } from '#lib/docs/highlighted.js';
 
-	let { children } = $props();
+	let { data, children } = $props();
+
+	// The page's samples, colored at build time (+layout.server.ts).
+	setHighlighted(() => data.highlighted);
 </script>
 
 <DocsShell>

@@ -102,6 +102,7 @@ const PAGES = [
 	'/docs/dropdown',
 	'/docs/ask-user-questions',
 	'/docs/badge',
+	'/docs/banner',
 	'/docs/switch',
 	'/docs/tooltip',
 	'/docs/card',
@@ -109,6 +110,7 @@ const PAGES = [
 	'/docs/checkbox',
 	'/docs/checkbox-group',
 	'/docs/code-block',
+	'/docs/context-menu',
 	'/docs/input',
 	'/docs/input-copy',
 	'/docs/input-group',
@@ -126,11 +128,9 @@ const PENDING = [
 	'/docs/dropdown Playground',
 	'/docs/ask-user-questions Playground',
 	'/docs/card Playground',
-	// PENDING(sidebar)
-	'/docs/dialog With a sidebar',
+	'/docs/banner Playground',
 	// PENDING(highlight): the site has no Shiki highlighter yet.
 	'/docs/code-block Highlighted',
-	'/docs/fluid-hover When to split a list',
 ];
 
 // Previews that keep moving on their own, so no two screenshots of one agree, on either site:

@@ -83,6 +83,16 @@
 		"When to split a list 0",
 		"What it costs 0"
 	],
+	"/docs/banner": [
+		"Playground 0",
+		"Statuses 0",
+		"Actions 0",
+		"Fixed 0",
+		"Custom icon 0",
+		"Confirmation 0",
+		"Confirmation with the AI SDK 0"
+	],
+	"/docs/context-menu": ["Usage 0", "Pick what opens it 0"],
 	"/docs/input-copy": [
 		"Basic 0",
 		"With Label 0",

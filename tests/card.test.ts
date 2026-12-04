@@ -112,6 +112,29 @@ describe('Card', () => {
 		expect(column.querySelector('[data-slot="card-footer"]')).toHaveClass('flex-wrap');
 	});
 
+	it('draws a stacked image from the image prop ahead of the header', () => {
+		render(CardDemo, { imageProp: true });
+		const card = cards()[0];
+		const images = card.querySelectorAll('[data-slot="card-image"]');
+		expect(images).toHaveLength(1);
+		expect(images[0]).toHaveClass('aspect-[16/9]');
+		expect(
+			images[0].compareDocumentPosition(card.querySelector('[data-slot="card-header"]')!) &
+				Node.DOCUMENT_POSITION_FOLLOWING,
+		).toBeTruthy();
+	});
+
+	it('lays an inline card out around the image prop', () => {
+		render(CardDemo, { imageProp: true, orientation: 'inline' });
+		const card = cards()[0];
+		expect(card.querySelectorAll('[data-slot="card-image"]')).toHaveLength(1);
+		const image = card.querySelector('[data-slot="card-image"]')!;
+		expect(image).toHaveClass('size-40');
+		const column = image.nextElementSibling!;
+		expect(column).toHaveClass('flex-col', 'justify-center');
+		expect(column.querySelector('[data-slot="card-footer"]')).toHaveClass('flex-wrap');
+	});
+
 	it('lays its parts out as its own children when there is no inline image', () => {
 		render(CardDemo, { orientation: 'inline' });
 		const header = cards()[0].querySelector('[data-slot="card-header"]')!;
