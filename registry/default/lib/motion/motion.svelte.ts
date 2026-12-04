@@ -368,7 +368,12 @@ export function presence(
 		touched,
 		(name) => [name, inline.getPropertyValue(name), inline.getPropertyPriority(name)] as const,
 	);
-	if (pop && node instanceof HTMLElement) popOut(node);
+	if (pop && node instanceof HTMLElement) {
+		popOut(node);
+		// Its siblings have moved into the place it left: tell their `layoutPosition`, which
+		// would otherwise see the move only once the element is gone.
+		node.parentElement?.dispatchEvent(new CustomEvent(POP_EVENT));
+	}
 	const options = exitTransition ?? {};
 	const delay = typeof options.delay === 'number' ? options.delay : 0;
 	const seconds = (options.duration ?? 0.3) + delay;
@@ -413,6 +418,9 @@ export function presence(
 		},
 	};
 }
+
+/** Sent to the parent of an element `pop` takes out of flow. */
+const POP_EVENT = 'motion:pop';
 
 /** Pins an element where it is, out of flow, as motion's PopChild does for `popLayout`. */
 function popOut(node: HTMLElement) {
@@ -469,7 +477,7 @@ export interface LayoutProps {
  * (a sibling enters or leaves, its parent resizes), it jumps there and slides in from where it
  * was, with a transform. Its size is never animated. Motion measures before and after every React
  * commit; here the parent's child list and size are observed, which is where an enter, exit or
- * reflow next to the element shows. A move that neither touches the parent's children nor its size
+ * reflow next to the element shows, and a sibling that `presence` pops out of flow. A move that neither touches the parent's children nor its size
  * (an ancestor's sibling changing) is not animated.
  */
 export function layoutPosition(
@@ -508,6 +516,8 @@ export function layoutPosition(
 
 		const mutations = new MutationObserver(check);
 		mutations.observe(parent, { childList: true });
+		// A sibling leaving with `pop` moves out of flow before it leaves the child list.
+		parent.addEventListener(POP_EVENT, check);
 		const resize = new ResizeObserver(check);
 		resize.observe(parent);
 		const win = node.ownerDocument.defaultView;
@@ -516,6 +526,7 @@ export function layoutPosition(
 
 		return () => {
 			mutations.disconnect();
+			parent.removeEventListener(POP_EVENT, check);
 			resize.disconnect();
 			win?.removeEventListener('scroll', rebase, { capture: true });
 			win?.removeEventListener('resize', rebase);

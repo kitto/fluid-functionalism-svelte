@@ -13,12 +13,18 @@
  * Svelte: the "registry source" guards read files and are in ui-polish.node.test.ts. Only the
  * Base UI flavor is ported.
  */
-import { describe, expect, it } from 'vitest';
-import { render } from '@testing-library/svelte';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { fireEvent, render } from '@testing-library/svelte';
+import { tick } from 'svelte';
 import { Button } from '#lib/components/ui/button/index.js';
 import { Slider } from '#lib/components/ui/slider/index.js';
 import { createRawSnippet } from 'svelte';
 import Empty from './fixtures/table/Empty.svelte';
+import Frameworks from './fixtures/combobox/Frameworks.svelte';
+
+// jsdom does no layout: every box reports this height, so "the height the
+// last results showed" is a known number.
+const BOX_HEIGHT = 168;
 
 // jsdom has no ResizeObserver; the slider observes its track with one.
 class ResizeObserverStub {
@@ -128,10 +134,52 @@ describe("no results keeps the last results' height", () => {
 	// oxlint-disable-next-line vitest/no-disabled-tests
 	it.skip('CommandMenu', () => {});
 
-	describe('base Combobox', () => {
-		// PENDING(combobox): registry/base/combobox is not ported yet.
-		// oxlint-disable-next-line vitest/no-disabled-tests
-		it.skip('floors the popup while nothing matches', () => {});
+	describe.each([['base', Frameworks]] as const)('%s Combobox', (_name, Frameworks) => {
+		// Svelte: BOX_HEIGHT's stub is scoped to this block, the only ported case that reads it.
+		const boxProps = ['offsetHeight', 'clientHeight'] as const;
+		let saved: (PropertyDescriptor | undefined)[] = [];
+		beforeEach(() => {
+			saved = boxProps.map(
+				(p) =>
+					Object.getOwnPropertyDescriptor(HTMLElement.prototype, p) ??
+					Object.getOwnPropertyDescriptor(Element.prototype, p),
+			);
+			for (const p of boxProps) {
+				Object.defineProperty(HTMLElement.prototype, p, {
+					configurable: true,
+					get: () => BOX_HEIGHT,
+				});
+			}
+		});
+		afterEach(() => {
+			boxProps.forEach((p, i) => {
+				delete (HTMLElement.prototype as unknown as Record<string, unknown>)[p];
+				const d = saved[i];
+				if (d && !Object.getOwnPropertyDescriptor(Element.prototype, p))
+					Object.defineProperty(HTMLElement.prototype, p, d);
+			});
+		});
+
+		it('floors the popup while nothing matches', async () => {
+			const { getByRole, findByRole } = render(Frameworks);
+			const input = getByRole('combobox');
+			input.focus();
+			await fireEvent.keyDown(input, { key: 'ArrowDown' });
+			await fireEvent.input(input, { target: { value: 'n' } });
+			const option = await findByRole('option', { name: 'Next.js' });
+			const surface = option.closest<HTMLElement>('[data-slot="scroll-area"]')!.parentElement!;
+			expect(surface.style.minHeight).toBe('');
+			await fireEvent.input(input, { target: { value: 'zzz' } });
+			await tick();
+			expect(surface.style.minHeight).toBe(`${BOX_HEIGHT}px`);
+			// The empty list gives up its flex-1 so ComboboxEmpty centers in the floor.
+			expect(surface.querySelector('[data-slot="scroll-area"]')!.className).toContain(
+				'[&:not(:has([role=option]))]:flex-none',
+			);
+			await fireEvent.input(input, { target: { value: 're' } });
+			await tick();
+			expect(surface.style.minHeight).toBe('');
+		});
 	});
 
 	describe('base searchable Dropdown', () => {

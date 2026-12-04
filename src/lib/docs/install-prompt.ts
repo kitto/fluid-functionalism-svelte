@@ -22,6 +22,7 @@ export const DUAL_FLAVOR_SLUGS: ReadonlySet<string> = new Set([
 	'button',
 	'checkbox',
 	'checkbox-group',
+	'combobox',
 	'dialog',
 	'dropdown',
 	'mobile-drawer',
