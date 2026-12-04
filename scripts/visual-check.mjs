@@ -122,6 +122,7 @@ const PAGES = [
 	'/docs/table',
 	'/docs/accordion',
 	'/docs/chat-message',
+	'/docs/thinking-steps',
 ];
 
 // Upstream's sections this site leaves out for now, as "<path> <heading>".
@@ -144,6 +145,11 @@ const LIVE = [
 	'/docs/fluid-hover Blink or glide',
 	'/docs/thinking-indicator Basic',
 	'/docs/carousel-dots Autoplay',
+	// Streamed steps that play while the preview is on screen.
+	'/docs/thinking-steps Streaming',
+	'/docs/thinking-steps Streaming Text',
+	'/docs/thinking-steps With Images',
+	'/docs/thinking-steps Full Example',
 ];
 
 // Previews that show a picture of this site's own in place of upstream's (upstream's sample

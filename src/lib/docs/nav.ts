@@ -29,6 +29,7 @@ export const PORTED_DOCS: ReadonlySet<string> = new Set([
 	'switch',
 	'textarea',
 	'thinking-indicator',
+	'thinking-steps',
 	'tooltip',
 	'tabs',
 	'table',

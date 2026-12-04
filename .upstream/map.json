@@ -185,10 +185,23 @@
 			"sha": "6c7bfa59"
 		},
 		"registry/base/thinking-steps.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/base/thinking-steps/collapse-panel.svelte",
+				"registry/base/thinking-steps/index.ts",
+				"registry/base/thinking-steps/thinking-step-details.svelte",
+				"registry/base/thinking-steps/thinking-step-image.svelte",
+				"registry/base/thinking-steps/thinking-step-source.svelte",
+				"registry/base/thinking-steps/thinking-step-sources.svelte",
+				"registry/base/thinking-steps/thinking-step.svelte",
+				"registry/base/thinking-steps/thinking-steps-content.svelte",
+				"registry/base/thinking-steps/thinking-steps-header.svelte",
+				"registry/base/thinking-steps/thinking-steps.svelte",
+				"registry/base/thinking-steps/thinking-steps.ts",
+				"registry/base/thinking-steps/trigger-row.svelte"
+			],
 			"item": "thinking-steps-base",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/base/tooltip.tsx": {
 			"svelte": [

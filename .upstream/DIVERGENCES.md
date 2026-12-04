@@ -258,3 +258,11 @@ Every place our public API differs from upstream, and why. One line each, groupe
 
 - `children` is a snippet, and `triggerRef` a `{ current }` box (Base UI's `finalFocus` takes one), for a React ref.
 - Its own copy of `use-popup-exit.svelte.ts`, as the dialog's (tests/popup-exit-sync.node.test.ts keeps them identical).
+
+## thinking-steps-base
+
+- `open` is bindable (`bind:open`). A toggle writes it back; an unbound `open` is overridden locally, as every bindable prop here. `onOpenChange` still fires.
+- The header's `children` is a snippet; with none, the header reads "Thinking" (upstream defaults the prop to that string).
+- `meta` on ThinkingStepsHeader and ThinkingStep is a string, a number or a snippet, for upstream's ReactNode. `children` everywhere is a snippet.
+- `ThinkingStepsOpenContext` and `ThinkingStepsRunningContext` are one internal context (`setThinkingStepsContext` / `useThinkingSteps`), an object of getters. Neither is exported upstream.
+- An open panel waits for its first measured height before it animates, where upstream's first target is 0 for the commit before the measure lands. Both snap to the measured height on mount.

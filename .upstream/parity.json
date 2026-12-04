@@ -8,5 +8,8 @@
 	},
 	"registry/blocks/sidebar-app/page.tsx": {
 		"export:default": "The page is a SvelteKit +page.svelte, whose component is the route's default with no export statement (DIVERGENCES.md, sidebar-app)."
+	},
+	"registry/base/thinking-steps.tsx": {
+		"default:children=\"Thinking\"": "children is a snippet, so the header renders \"Thinking\" when none is passed rather than defaulting the prop (DIVERGENCES.md, thinking-steps-base)."
 	}
 }

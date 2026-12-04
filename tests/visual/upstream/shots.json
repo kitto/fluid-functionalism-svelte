@@ -109,5 +109,14 @@
 		"Multi Expand 0",
 		"Row highlight 0"
 	],
-	"/docs/chat-message": ["Conversation 0", "Roles 0", "Attachments 0"]
+	"/docs/chat-message": ["Conversation 0", "Roles 0", "Attachments 0"],
+	"/docs/thinking-steps": [
+		"Basic 0",
+		"Minimal 0",
+		"Streaming 0",
+		"Streaming Text 0",
+		"With Images 0",
+		"Full Example 0",
+		"Reasoning, tools and plans 0"
+	]
 }

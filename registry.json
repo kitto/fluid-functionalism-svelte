@@ -2571,6 +2571,108 @@
 			"categories": ["components"]
 		},
 		{
+			"name": "thinking-steps-base",
+			"type": "registry:ui",
+			"title": "Thinking Steps",
+			"description": "Collapsible AI reasoning steps with animated expand/collapse, per-step icons, sources, and nested details. Base UI flavor.",
+			"dependencies": ["@mattpilott/base-ui-svelte", "motion", "@lucide/svelte"],
+			"registryDependencies": [
+				"utils",
+				"springs",
+				"omit",
+				"font-weight",
+				"shape-context",
+				"size-context",
+				"icon-context",
+				"badge",
+				"tokens",
+				"type-scale",
+				"motion"
+			],
+			"files": [
+				{
+					"path": "registry/base/thinking-steps/collapse-panel.svelte",
+					"type": "registry:ui",
+					"target": "thinking-steps/collapse-panel.svelte"
+				},
+				{
+					"path": "registry/base/thinking-steps/index.ts",
+					"type": "registry:ui",
+					"target": "thinking-steps/index.ts"
+				},
+				{
+					"path": "registry/base/thinking-steps/thinking-step-details.svelte",
+					"type": "registry:ui",
+					"target": "thinking-steps/thinking-step-details.svelte"
+				},
+				{
+					"path": "registry/base/thinking-steps/thinking-step-image.svelte",
+					"type": "registry:ui",
+					"target": "thinking-steps/thinking-step-image.svelte"
+				},
+				{
+					"path": "registry/base/thinking-steps/thinking-step-source.svelte",
+					"type": "registry:ui",
+					"target": "thinking-steps/thinking-step-source.svelte"
+				},
+				{
+					"path": "registry/base/thinking-steps/thinking-step-sources.svelte",
+					"type": "registry:ui",
+					"target": "thinking-steps/thinking-step-sources.svelte"
+				},
+				{
+					"path": "registry/base/thinking-steps/thinking-step.svelte",
+					"type": "registry:ui",
+					"target": "thinking-steps/thinking-step.svelte"
+				},
+				{
+					"path": "registry/base/thinking-steps/thinking-steps-content.svelte",
+					"type": "registry:ui",
+					"target": "thinking-steps/thinking-steps-content.svelte"
+				},
+				{
+					"path": "registry/base/thinking-steps/thinking-steps-header.svelte",
+					"type": "registry:ui",
+					"target": "thinking-steps/thinking-steps-header.svelte"
+				},
+				{
+					"path": "registry/base/thinking-steps/thinking-steps.svelte",
+					"type": "registry:ui",
+					"target": "thinking-steps/thinking-steps.svelte"
+				},
+				{
+					"path": "registry/base/thinking-steps/thinking-steps.ts",
+					"type": "registry:ui",
+					"target": "thinking-steps/thinking-steps.ts"
+				},
+				{
+					"path": "registry/base/thinking-steps/trigger-row.svelte",
+					"type": "registry:ui",
+					"target": "thinking-steps/trigger-row.svelte"
+				}
+			],
+			"css": {
+				"@keyframes shimmer": {
+					"0%": {
+						"background-position": "0% 0"
+					},
+					"100%": {
+						"background-position": "100% 0"
+					}
+				},
+				".shimmer-text": {
+					"color": "transparent",
+					"background": "linear-gradient(90deg, #a3a3a3 0%, #a3a3a3 35%, #525252 50%, #a3a3a3 65%, #a3a3a3 100%)",
+					"background-size": "300% 100%",
+					"background-clip": "text",
+					"-webkit-background-clip": "text",
+					"animation": "shimmer 1.5s ease-in-out infinite"
+				}
+			},
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/thinking-steps. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#thinking-steps.",
+			"categories": ["components"]
+		},
+		{
 			"name": "mobile-drawer-base",
 			"type": "registry:ui",
 			"title": "Mobile Drawer",
