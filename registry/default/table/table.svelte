@@ -170,8 +170,8 @@
 	// most of what a sweep down the table cost. With nothing read per
 	// frame, the browser lays the frame out once.
 	// Svelte: there is no new `children` per render to reset on; the observers below drop the
-	// edges when rows come, go or resize, and a row moved within its group is a child-list
-	// change too.
+	// edges when rows come, go or resize (each row is watched, so one whose content rewraps in
+	// place counts), and a row moved within its group is a child-list change too.
 	let ruleEdges: { tr: HTMLTableRowElement; bottom: number }[] | null = null;
 	const ruleState = new WeakMap<HTMLTableRowElement, boolean>();
 	$effect(() => {
@@ -181,9 +181,17 @@
 			ruleEdges = null;
 		};
 		const sizes = new ResizeObserver(drop);
-		sizes.observe(container);
+		const watchSizes = () => {
+			sizes.disconnect();
+			sizes.observe(container);
+			container.querySelectorAll('thead > tr, tbody > tr').forEach((tr) => sizes.observe(tr));
+		};
+		watchSizes();
 		// Rows coming and going (not what the fill carries beside the table).
-		const rows = new MutationObserver(drop);
+		const rows = new MutationObserver(() => {
+			drop();
+			watchSizes();
+		});
 		container
 			.querySelectorAll('thead, tbody')
 			.forEach((part) => rows.observe(part, { childList: true }));
