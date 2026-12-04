@@ -1,0 +1,40 @@
+<!-- Ported from mickadesign/fluid-functionalism registry/default/sidebar-menu.tsx @ 6c7bfa59 (SidebarMenuItem) -->
+<script lang="ts">
+	import { cn } from '#lib/utils.js';
+	import { useSize } from '#lib/size-context/index.js';
+	import {
+		rowHeightClass,
+		setMenuItemContext,
+		useMenuRow,
+		type SidebarMenuItemProps,
+	} from './sidebar-menu.svelte.js';
+
+	let {
+		class: className,
+		children,
+		ref = $bindable(null),
+		...props
+	}: SidebarMenuItemProps = $props();
+
+	const item = useMenuRow();
+	setMenuItemContext(item);
+	const size = useSize();
+
+	function attach(node: HTMLLIElement) {
+		ref = node;
+		const detach = item.attachRow(node);
+		return () => {
+			detach();
+			if (ref === node) ref = null;
+		};
+	}
+</script>
+
+<li
+	{@attach attach}
+	data-sidebar="menu-item"
+	class={cn('group/menu-item relative', rowHeightClass(false, size.variant), className)}
+	{...props}
+>
+	{@render children?.()}
+</li>

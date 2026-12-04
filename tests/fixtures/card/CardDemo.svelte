@@ -17,6 +17,7 @@
 		separated = false,
 		selected = -1,
 		image = false,
+		imageProp = false,
 		clickable = true,
 		nested = false,
 		onpick,
@@ -27,6 +28,8 @@
 		separated?: boolean;
 		selected?: number;
 		image?: boolean;
+		/** Passes the image through Card's `image` prop instead of a CardImage child. */
+		imageProp?: boolean;
 		clickable?: boolean;
 		/** Puts a card inside the first card. */
 		nested?: boolean;
@@ -40,6 +43,9 @@
 			label={title}
 			selected={selected === i}
 			onclick={clickable ? () => onpick?.(title) : undefined}
+			image={imageProp
+				? { src: 'data:image/gif;base64,R0lGODlhAQABAAAAACw=', alt: title }
+				: undefined}
 		>
 			{#if image}<CardImage src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt={title} />{/if}
 			<CardHeader>

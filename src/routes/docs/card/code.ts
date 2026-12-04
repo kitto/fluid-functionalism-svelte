@@ -65,11 +65,12 @@ export const outlinedCode = `<!-- One shared outlined frame, rows split by divid
 </div>`;
 
 export const separatedCode = `<!-- Separated inline tiles with a full-height image; the action
-     row drops below the text (primary, secondary, ghost). -->
+     row drops below the text (primary, secondary, ghost). The image
+     prop lays the card out in server-rendered HTML too; a CardImage
+     child works the same once the page hydrates. -->
 <div class="w-full max-w-[560px]">
   <CardGroup orientation="inline" separated>
-    <Card onclick={() => open(item)}>
-      <CardImage src={banner} />
+    <Card onclick={() => open(item)} image={{ src: banner }}>
       <CardHeader>
         <CardTitle>Fluid motion</CardTitle>
         <CardDescription>Spring-tuned transitions…</CardDescription>

@@ -98,6 +98,12 @@ export const cardProps: PropDef[] = [
 		type: '() => void',
 		description: 'Called when the dismiss button is pressed.',
 	},
+	{
+		name: 'image',
+		type: '{ src, alt?, class? }',
+		description:
+			'The full-bleed image, drawn by the card itself so server-rendered pages lay out right before hydration. Takes the same fields as CardImage; use one or the other.',
+	},
 ];
 
 export const partProps: PropDef[] = [
