@@ -245,3 +245,11 @@ Every place our public API differs from upstream, and why. One line each, groupe
 - `time` takes a string or a snippet, `actions` and `children` snippets, for ReactNode.
 - `style` merges with the entrance's `transform-origin`, which stays set; upstream's `style` prop replaces it.
 - `ref` is bindable (`bind:ref`), for forwardRef.
+
+## message-scroller
+
+- `useMessageScroller()` returns `atEnd` as a getter, so it stays live in Svelte.
+- The viewport is a plain `div`: motion/react's `layoutScroll` has no counterpart, and the adapter's `layoutPosition` already re-bases on scroll instead of animating it.
+- Rows count as history until the microtask after the scroller mounts, where upstream relies on React running child layout effects before the parent's.
+- `MessageScrollerButton` takes `onclick`, for `onClick`.
+- `ref` is bindable on every part (`bind:ref`), for forwardRef.
