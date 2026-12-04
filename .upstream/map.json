@@ -653,10 +653,17 @@
 			"sha": "6c7bfa59"
 		},
 		"registry/default/message-scroller.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/default/message-scroller/index.ts",
+				"registry/default/message-scroller/message-scroller-button.svelte",
+				"registry/default/message-scroller/message-scroller-content.svelte",
+				"registry/default/message-scroller/message-scroller-item.svelte",
+				"registry/default/message-scroller/message-scroller.svelte",
+				"registry/default/message-scroller/message-scroller.svelte.ts"
+			],
 			"item": "message-scroller",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/default/sidebar-core.tsx": {
 			"svelte": [],

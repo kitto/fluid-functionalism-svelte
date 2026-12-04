@@ -2569,6 +2569,55 @@
 			],
 			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/code-block. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#code-block.",
 			"categories": ["components"]
+		},
+		{
+			"name": "message-scroller",
+			"type": "registry:ui",
+			"title": "Message Scroller",
+			"description": "Scroll position for a chat transcript: follows a streamed reply while the reader is at the end, lets go on a manual scroll, glides a new user turn to the top of the view with the reply growing under it, and shows a button back to the latest message. Holds no messages and no chat state.",
+			"dependencies": ["motion", "@lucide/svelte"],
+			"registryDependencies": [
+				"utils",
+				"springs",
+				"icon-context",
+				"size-context",
+				"tokens",
+				"motion"
+			],
+			"files": [
+				{
+					"path": "registry/default/message-scroller/index.ts",
+					"type": "registry:ui",
+					"target": "message-scroller/index.ts"
+				},
+				{
+					"path": "registry/default/message-scroller/message-scroller-button.svelte",
+					"type": "registry:ui",
+					"target": "message-scroller/message-scroller-button.svelte"
+				},
+				{
+					"path": "registry/default/message-scroller/message-scroller-content.svelte",
+					"type": "registry:ui",
+					"target": "message-scroller/message-scroller-content.svelte"
+				},
+				{
+					"path": "registry/default/message-scroller/message-scroller-item.svelte",
+					"type": "registry:ui",
+					"target": "message-scroller/message-scroller-item.svelte"
+				},
+				{
+					"path": "registry/default/message-scroller/message-scroller.svelte",
+					"type": "registry:ui",
+					"target": "message-scroller/message-scroller.svelte"
+				},
+				{
+					"path": "registry/default/message-scroller/message-scroller.svelte.ts",
+					"type": "registry:ui",
+					"target": "message-scroller/message-scroller.svelte.ts"
+				}
+			],
+			"docs": "Docs & live demo: https://www.fluidfunctionalism.com/docs/input-message. Craft notes, the scroll and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#input-message.",
+			"categories": ["components"]
 		}
 	]
 }
