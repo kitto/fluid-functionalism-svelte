@@ -1,7 +1,7 @@
 <!-- Ported from mickadesign/fluid-functionalism app/components/sidebar-layout.tsx @ 6c7bfa59 (SidebarLayout) -->
 <script lang="ts">
-	// Svelte: the command menu, the right panel, the release marks and the "[" toast land in
-	// later steps of the site port. pageOrder holds the pages this site has (nav.ts).
+	// Svelte: the command menu and the release marks land in later steps of the site port.
+	// pageOrder holds the pages this site has (nav.ts).
 	import type { Snippet } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
@@ -15,8 +15,14 @@
 	import SiteSidebar from './site-sidebar.svelte';
 	import CloseSheetOnNavigate from './close-sheet-on-navigate.svelte';
 	import DesktopReopenTrigger from './desktop-reopen-trigger.svelte';
+	import SidebarShortcutToast from './sidebar-shortcut-toast.svelte';
+	import RightPanel from './right-panel.svelte';
+	import { provideRightRail } from '#lib/right-rail.svelte.js';
 
 	let { children, defaultOpen = true }: { children: Snippet; defaultOpen?: boolean } = $props();
+
+	// Svelte: RightRailProvider.
+	provideRightRail();
 
 	const pageOrder = [
 		'/',
@@ -102,10 +108,16 @@
 			aria-label="Open navigation"
 		/>
 		<DesktopReopenTrigger />
+		<SidebarShortcutToast />
 
 		<!-- Main content -->
 		<SidebarInset class="min-w-0">
 			{@render children()}
 		</SidebarInset>
+
+		<!-- Desktop right panel. -->
+		<div data-site-right-panel class="contents">
+			<RightPanel />
+		</div>
 	</SidebarProvider>
 {/if}

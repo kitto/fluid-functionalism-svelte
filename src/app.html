@@ -5,6 +5,31 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<!-- No favicon yet: an empty one stops the browser asking for /favicon.ico and logging a 404. -->
 		<link rel="icon" href="data:," />
+		<!-- Svelte: upstream's root layout reads the "Make them yours" cookies on the server and
+		     renders them on <html>. This site is prerendered, so this script does it before the
+		     first paint: theme, size, heading font and accent (lib/docs/site-settings.ts names
+		     the cookies). The radius and icon set follow once the page is up. -->
+		<script>
+			(function () {
+				try {
+					var c = {};
+					document.cookie.split('; ').forEach(function (p) {
+						var i = p.indexOf('=');
+						if (i > 0) c[p.slice(0, i)] = p.slice(i + 1);
+					});
+					var root = document.documentElement;
+					if (c.ff_theme === 'light' || c.ff_theme === 'dark') root.classList.add(c.ff_theme);
+					root.dataset.size = c.ff_size === 'compact' ? 'compact' : 'default';
+					if (c.ff_font === 'geist-serif') root.dataset.font = c.ff_font;
+					var custom = c.ff_accent_custom ? decodeURIComponent(c.ff_accent_custom) : '';
+					var presets = %ff.accentPresets%;
+					var accent = /^#[0-9a-fA-F]{6}$/.test(custom)
+						? custom
+						: presets[c.ff_accent] || presets.blue;
+					root.style.setProperty('--fluid-accent', accent);
+				} catch (e) {}
+			})();
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">
