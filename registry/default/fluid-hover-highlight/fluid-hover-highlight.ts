@@ -1,6 +1,6 @@
 // Ported from mickadesign/fluid-functionalism registry/default/fluid-hover-highlight.tsx @ 6c7bfa59
 // Svelte: the component is `fluid-hover-highlight.svelte`; this file keeps the types and the
-// pure helpers the unit test imports. `onFrame` is accepted but not called yet (see DIVERGENCES.md).
+// pure helpers the unit test imports.
 import type { Snippet } from 'svelte';
 import type { Transition } from 'motion';
 import { spring } from '#lib/springs.js';

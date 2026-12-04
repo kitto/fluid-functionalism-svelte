@@ -1,0 +1,6 @@
+// Ours: the With Images and Full Example demos' picture. Upstream shows its own site's social
+// card from its public folder; this site draws a landscape card in the clarity-blue mesh the
+// Card demos use, at the same 1200×600 shape, so the page needs no asset file.
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600"><defs><radialGradient id="a" cx="22%" cy="20%" r="75%"><stop offset="0%" stop-color="#6B97FF" stop-opacity="0.9"/><stop offset="100%" stop-color="#6B97FF" stop-opacity="0"/></radialGradient><radialGradient id="b" cx="84%" cy="88%" r="80%"><stop offset="0%" stop-color="#6B97FF" stop-opacity="0.75"/><stop offset="100%" stop-color="#6B97FF" stop-opacity="0"/></radialGradient></defs><rect width="1200" height="600" fill="#ffffff"/><rect width="1200" height="600" fill="#6B97FF" fill-opacity="0.2"/><rect width="1200" height="600" fill="url(#a)"/><rect width="1200" height="600" fill="url(#b)"/><rect x="96" y="250" width="520" height="56" rx="12" fill="#ffffff" fill-opacity="0.85"/><rect x="96" y="330" width="360" height="32" rx="10" fill="#ffffff" fill-opacity="0.6"/></svg>`;
+
+export const SAMPLE_IMAGE = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;

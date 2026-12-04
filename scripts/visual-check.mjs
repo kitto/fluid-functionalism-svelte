@@ -102,6 +102,7 @@ const PAGES = [
 	'/docs/dropdown',
 	'/docs/ask-user-questions',
 	'/docs/badge',
+	'/docs/banner',
 	'/docs/switch',
 	'/docs/slider',
 	'/docs/tooltip',
@@ -110,13 +111,19 @@ const PAGES = [
 	'/docs/checkbox',
 	'/docs/checkbox-group',
 	'/docs/code-block',
+	'/docs/context-menu',
 	'/docs/input',
+	'/docs/input-copy',
 	'/docs/input-group',
 	'/docs/radio-group',
 	'/docs/select',
 	'/docs/textarea',
 	'/docs/thinking-indicator',
 	'/docs/fluid-hover',
+	'/docs/table',
+	'/docs/accordion',
+	'/docs/chat-message',
+	'/docs/thinking-steps',
 ];
 
 // Upstream's sections this site leaves out for now, as "<path> <heading>".
@@ -126,11 +133,10 @@ const PENDING = [
 	'/docs/dropdown Playground',
 	'/docs/ask-user-questions Playground',
 	'/docs/card Playground',
-	// PENDING(sidebar)
-	'/docs/dialog With a sidebar',
+	'/docs/banner Playground',
+	'/docs/accordion Playground',
 	// PENDING(highlight): the site has no Shiki highlighter yet.
 	'/docs/code-block Highlighted',
-	'/docs/fluid-hover When to split a list',
 ];
 
 // Previews that keep moving on their own, so no two screenshots of one agree, on either site:
@@ -140,7 +146,17 @@ const LIVE = [
 	'/docs/fluid-hover Blink or glide',
 	'/docs/thinking-indicator Basic',
 	'/docs/carousel-dots Autoplay',
+	// Streamed steps that play while the preview is on screen.
+	'/docs/thinking-steps Streaming',
+	'/docs/thinking-steps Streaming Text',
+	'/docs/thinking-steps With Images',
+	'/docs/thinking-steps Full Example',
 ];
+
+// Previews that show a picture of this site's own in place of upstream's (upstream's sample
+// photo is not ours to ship). Their images are masked in both screenshots, on record too, so
+// everything around them is still compared.
+const OWN_ART = ['/docs/chat-message Attachments'];
 
 // ---------------------------------------------------------------------------
 // In-page sampler
@@ -819,7 +835,10 @@ if (opts.only !== 'traces') {
 			await st.scrollIntoViewIfNeeded();
 			await page.mouse.move(2, 2);
 			await page.waitForTimeout(300);
-			const png = await st.screenshot({ animations: 'disabled', caret: 'hide' });
+			const mask = OWN_ART.includes(`${path} ${key.replace(/ \d+$/, '')}`)
+				? [st.locator('img')]
+				: [];
+			const png = await st.screenshot({ animations: 'disabled', caret: 'hide', mask });
 			if (opts.record) {
 				writeFileSync(join(baseDir, file), png);
 				report(name, 'RECORD', file);
