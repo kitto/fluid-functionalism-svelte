@@ -29,12 +29,13 @@
 	const index = $derived(n - grid.gridStart);
 	const outside = $derived(day.outside);
 	// Outside days and a grid sliding out stay out of the hover scope.
-	// Svelte: read through `outside`, so a new `day` object for the same day (DayPicker
-	// rebuilds them when its props change) doesn't re-register the button: that
-	// remeasures, and the highlight blinks out for a frame.
+	// Svelte: read through `outside` and `n`, so a new `day` object for the same day (DayPicker
+	// rebuilds them when its props change) doesn't re-register the button: that remeasures,
+	// and the highlight blinks out for a frame. A button that now shows another date does
+	// re-register, as upstream's month change mounts new buttons.
 	useRegisterFluidHoverItem(
 		() => (!outside ? grid.registerItem : undefined),
-		() => index,
+		() => (void n, index),
 		() => ref,
 	);
 
