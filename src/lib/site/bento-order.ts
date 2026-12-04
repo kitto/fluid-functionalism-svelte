@@ -53,33 +53,34 @@ export const displayOrder: { slug: string; side?: 'right' }[] = [
  * Svelte: the order while some of upstream's tiles have no port. Upstream's order with those
  * tiles left out sends every wide card to the right (the dense flow backfills the gaps they
  * leave), so this keeps upstream's tiles, sides and sequence and regroups them into bands:
- * 4 larges and 4 mediums take 12 of the 16 smalls, and the other 4 make one full row and a
- * last row of 1 at xl (16 is even, so md has no half row). The grid uses displayOrder once
+ * 5 larges and 4 mediums take 14 of the 16 smalls, and the other 2 make the last row at xl
+ * (16 is even, so md has no half row). The grid uses displayOrder once
  * every tile in it has a preview; until then a tile that lands joins this list, and a test
  * keeps the two in step with the previews.
  */
 export const interimOrder: { slug: string; side?: 'right' }[] = [
 	{ slug: 'input-message' }, // medium left
 	{ slug: 'thinking-indicator' },
-	{ slug: 'card' }, // medium left
+	{ slug: 'color-picker', side: 'right' }, // large right
 	{ slug: 'switch' },
 	{ slug: 'select' },
+	{ slug: 'card' }, // medium left
 	{ slug: 'tooltip' },
-	{ slug: 'badge' },
 	{ slug: 'sidebar' }, // large left
+	{ slug: 'badge' },
 	{ slug: 'radio-group' },
-	{ slug: 'chat-message' },
 	{ slug: 'thinking-steps', side: 'right' }, // large right
+	{ slug: 'chat-message' },
 	{ slug: 'tabs' },
-	{ slug: 'checkbox-group' },
 	{ slug: 'ask-user-questions' }, // large left
+	{ slug: 'checkbox-group' },
 	{ slug: 'slider' },
-	{ slug: 'dropdown' },
 	{ slug: 'banner', side: 'right' }, // medium right
-	{ slug: 'input-copy' },
+	{ slug: 'dropdown' },
 	{ slug: 'accordion' }, // medium left
-	{ slug: 'input-group' },
+	{ slug: 'input-copy' },
 	{ slug: 'carousel-dots', side: 'right' }, // large right
+	{ slug: 'input-group' },
 	{ slug: 'button' },
 	{ slug: 'table' },
 	{ slug: 'dialog' },

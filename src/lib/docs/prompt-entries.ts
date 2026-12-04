@@ -240,6 +240,31 @@ export const PROMPT_ENTRIES: Record<string, PromptEntry> = {
 			'useBreadcrumbCollapse(() => ({ count })): returns { listRef, hidden }; attach listRef to BreadcrumbList ({@attach listRef}) and hide the middle steps while hidden > 0.',
 		],
 	},
+	'color-picker': {
+		usage: `<script lang="ts">
+  import { ColorPicker, ColorPickerPopover } from '$lib/components/ui/color-picker';
+
+  let color = $state('#6B97FF');
+</script>
+
+<!-- Inline panel, controlled -->
+<ColorPicker bind:value={color} />
+
+<!-- Popover with a trigger tile and label -->
+<ColorPickerPopover triggerLabel="Fill" defaultValue="#6B97FF" />`,
+		props: [
+			'value: string. Controlled color value in any supported format; bindable (bind:value).',
+			'defaultValue: string (default "#6B97FF"). Initial color when uncontrolled.',
+			'onValueChange: (value, parsed) => void. Fired on every change with the formatted string and a parsed color object.',
+			'format: "hex" | "rgb" | "hsl" | "oklch". Controlled format selection.',
+			'defaultFormat: "hex" | "rgb" | "hsl" | "oklch" (default "hex"). Initial format when uncontrolled.',
+			'swatches: (string | { color, label? })[]. Optional preset swatches; a label names the color in a tooltip and to screen readers. The strip is hidden when omitted.',
+			'hideEyedropper: boolean (default false). Force-hide the eyedropper button.',
+			'ColorPickerPopover triggerLabel: string. Optional label rendered next to the color tile.',
+			'ColorPickerPopover triggerShowValue: boolean (default true). Show the hex value next to the tile.',
+			'ColorPickerPopover triggerShowRemove: boolean (default false). Render an X button on the trigger; pairs with onTriggerRemove.',
+		],
+	},
 	banner: {
 		usage: `<script lang="ts">
   import {
