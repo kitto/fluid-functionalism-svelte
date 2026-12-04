@@ -44,7 +44,6 @@ const PENDING = [
 	['select: pick an item', 'select'],
 	['combobox: Escape', 'combobox'],
 	['command menu: run a command', 'command-menu'],
-	['color picker: Escape', 'color-picker'],
 	['tooltip: pointer leaves', 'compare-bases'],
 	['uncontrolled dialog: Escape', 'compare-bases'],
 	['checkbox square: two clicks', 'compare-bases'],
@@ -301,6 +300,15 @@ await run('dialog: Escape', () =>
 		path: '/docs/dialog',
 		open: () => page.locator('button', { hasText: 'Open dialog' }).first().click(),
 		popup: { selector: '[role="dialog"]' },
+		close: () => page.keyboard.press('Escape'),
+	}),
+);
+
+await run('color picker: Escape', () =>
+	closeCase({
+		path: '/docs/color-picker',
+		open: () => page.locator('button[aria-haspopup]').first().click(),
+		popup: { selector: '[role="menu"], [role="dialog"]' },
 		close: () => page.keyboard.press('Escape'),
 	}),
 );

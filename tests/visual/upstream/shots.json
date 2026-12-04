@@ -144,5 +144,13 @@
 		"Expand in place 0",
 		"Custom separator 0",
 		"Framework links 0"
+	],
+	"/docs/color-picker": [
+		"Default 0",
+		"Popover 0",
+		"With Swatches 0",
+		"OKLCH Format 0",
+		"Controlled 0",
+		"Removable Trigger 0"
 	]
 }

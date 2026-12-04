@@ -29,6 +29,7 @@ const PORTED = new Set([
 	'registry/base/dropdown/use-popup-exit.svelte.ts',
 	'registry/base/mobile-drawer/use-popup-exit.svelte.ts',
 	'registry/base/tooltip/use-popup-exit.svelte.ts',
+	'registry/default/color-picker/use-popup-exit.svelte.ts',
 ]);
 
 /** The hook file without its first line, which names the upstream file it came from. */
