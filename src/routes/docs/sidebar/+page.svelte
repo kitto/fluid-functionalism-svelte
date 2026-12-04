@@ -2,8 +2,8 @@
 <script lang="ts">
 	// Svelte: the code samples are Svelte. A collapsible group's rows sit in
 	// SidebarGroupContent, which is what folds (DIVERGENCES.md, sidebar).
-	// PENDING(sidebar-docs): the Playground, No icon rail version? and Functional and perfectly
-	// aligned sections wait for the playgrounds and the scripted demos.
+	// PENDING(sidebar-docs): the Playground and No icon rail version? sections wait for the
+	// playground and the scripted demo.
 	import { MediaQuery } from 'svelte/reactivity';
 	import {
 		SidebarProvider,
@@ -59,7 +59,7 @@
 	} from './example-data.js';
 	import { SettingsDialog } from '#lib/components/dialog-sidebar/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
-	import { nestingCode, actionsCode, settingsDialogCode } from './code.js';
+	import { nestingCode, actionsCode, settingsDialogCode, alignmentCode } from './code.js';
 	import {
 		SidebarWorkspaceHeader,
 		WorkspaceTile,
@@ -70,6 +70,7 @@
 	import WorkspaceMenuItems from '#lib/docs/workspace-menu-items.svelte';
 	import DemoCallout from './demo-callout.svelte';
 	import FooterCalloutStack from './footer-callout-stack.svelte';
+	import AlignmentPreview from './alignment-preview.svelte';
 
 	const SHELL_HEIGHT = 'h-[560px] md:h-[640px]';
 	const icons = useIcons();
@@ -646,6 +647,15 @@
 		<ComponentPreview code={settingsDialogCode}>
 			<Button variant="secondary" onclick={() => (settingsOpen = true)}>Open settings</Button>
 			<SettingsDialog open={settingsOpen} onOpenChange={(next) => (settingsOpen = next)} />
+		</ComponentPreview>
+	</DocSection>
+
+	<DocSection title="Functional and perfectly aligned">
+		<p class="text-site-body text-muted-foreground">
+			One rhythm everywhere: 24px icon buttons with 16px icons from header to footer.
+		</p>
+		<ComponentPreview code={alignmentCode} padding="none" minHeightClass={SHELL_HEIGHT}>
+			<AlignmentPreview />
 		</ComponentPreview>
 	</DocSection>
 

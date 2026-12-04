@@ -3,6 +3,8 @@
 // lines out of a .svelte file's script as text, strings included, and $lib in a sample
 // fails it.
 
+import { SIDEBAR_MENU_POPUP } from '#lib/sidebar-menu-grid.js';
+
 export const nestingCode = `<script lang="ts">
   let open = $state<string | null>('Agents');
 </script>
@@ -140,3 +142,51 @@ export const settingsDialogCode = `<script lang="ts">
     <div class="flex min-w-0 flex-1 flex-col"><!-- header + ScrollArea panel --></div>
   </SidebarProvider>
 </DialogContent>`;
+
+export const alignmentCode = `<!-- One rhythm everywhere: 24px icon buttons, gap-1, inside the
+     section's p-2 with pr-1.5 — so every trailing icon centre lands
+     26px in from the sidebar's inner edge, 28px to the next column.
+     Header buttons, row action clusters and footer buttons all share
+     the same axes; the guides trace the measured centres. -->
+
+<SidebarHeader>
+  <div class="flex items-center gap-1 pr-1.5">
+    <!-- -mr-1.5 puts the brand row's own chevron slot on the next 28px column -->
+    <div class="min-w-0 flex-1 -mr-1.5"><!-- brand row --></div>
+    <div class="flex items-center gap-1">
+      <Button variant="ghost" size="icon-compact" class="size-6 shrink-0" />
+      <Button variant="ghost" size="icon-compact" class="size-6 shrink-0" />
+      <Button variant="ghost" size="icon-compact" class="size-6 shrink-0" />
+    </div>
+  </div>
+</SidebarHeader>
+
+<!-- the label row's own cluster sits on the same trailing columns -->
+<SidebarGroup collapsible>
+  <SidebarGroupLabel>Threads</SidebarGroupLabel>
+  <SidebarGroupActions><!-- 3 SidebarGroupActions --></SidebarGroupActions>
+</SidebarGroup>
+
+<SidebarMenuItem>
+  <!-- the badge holds the rightmost slot; the cluster reveals to its left -->
+  <SidebarMenuButton {status}>{label}</SidebarMenuButton>
+  <SidebarMenuBadge>{badge}</SidebarMenuBadge>
+  <SidebarMenuActions showOnHover><!-- 3 actions --></SidebarMenuActions>
+</SidebarMenuItem>
+
+<SidebarFooter>
+  <div class="flex items-center gap-1 pr-1.5">
+    <div class="min-w-0 flex-1 -mr-1.5"><!-- user row --></div>
+    <div class="flex items-center gap-1">
+      <!-- icon buttons, as many as the row holds -->
+    </div>
+  </div>
+</SidebarFooter>
+
+<!-- The workspace and user menus hang off the same axes: SIDEBAR_MENU_POPUP
+     (from the sidebar-menu-grid lib) sizes the popup to the trigger +10px,
+     shifts it -ml-1 onto the row's edge, and grids the items so tiles and
+     labels land on the rows' 16px/32px axes. Interpolated live, so this
+     snippet can never drift from the shipped value:
+     "${SIDEBAR_MENU_POPUP}" -->
+<DropdownContent class={SIDEBAR_MENU_POPUP} align="start" sideOffset={4}>`;
