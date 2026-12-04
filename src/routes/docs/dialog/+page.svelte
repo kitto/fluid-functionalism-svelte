@@ -1,7 +1,6 @@
 <!-- Ported from mickadesign/fluid-functionalism app/docs/dialog/page.tsx @ 6c7bfa59 -->
 <script lang="ts">
-	// Svelte: the code samples are Svelte. PENDING(sidebar): the "With a sidebar" section needs
-	// the Sidebar component and the dialog-sidebar block.
+	// Svelte: the code samples are Svelte.
 	import { Button } from '#lib/components/ui/button/index.js';
 	import {
 		Dialog,
@@ -18,13 +17,16 @@
 	import DocPage from '#lib/docs/doc-page.svelte';
 	import DocSection from '#lib/docs/doc-section.svelte';
 	import { dialogProps, dialogSlotProps, dialogContentProps } from '#lib/docs/api/dialog.js';
-	import { basicCode, sizesCode } from './code.js';
+	import { SettingsDialog } from '#lib/components/dialog-sidebar/index.js';
+	import { basicCode, sizesCode, sidebarCode } from './code.js';
 
 	const sizes = [
 		{ size: 'sm', label: 'Small' },
 		{ size: 'lg', label: 'Large' },
 		{ size: 'xl', label: 'Extra large' },
 	] as const;
+
+	let settingsOpen = $state(false);
 </script>
 
 <svelte:head>
@@ -93,6 +95,17 @@
 					{@render sizeDemo(size, label)}
 				{/each}
 			</div>
+		</ComponentPreview>
+	</DocSection>
+
+	<DocSection title="With a sidebar">
+		<p class="text-site-body text-muted-foreground">
+			The <code>dialog-sidebar</code> block: an <code>xl</code> dialog, a Sidebar of sections, a
+			scrolling panel. Below <code>sm</code> a Select takes over.
+		</p>
+		<ComponentPreview code={sidebarCode}>
+			<Button variant="secondary" onclick={() => (settingsOpen = true)}>Open settings</Button>
+			<SettingsDialog open={settingsOpen} onOpenChange={(next) => (settingsOpen = next)} />
 		</ComponentPreview>
 	</DocSection>
 
