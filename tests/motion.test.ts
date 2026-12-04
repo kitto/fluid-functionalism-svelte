@@ -6,6 +6,7 @@ import { describe, expect, it, vi } from 'vitest';
 import MotionBox from './fixtures/MotionBox.svelte';
 import MotionExit from './fixtures/MotionExit.svelte';
 import MotionInitial from './fixtures/MotionInitial.svelte';
+import MotionKeys from './fixtures/MotionKeys.svelte';
 import MotionNoInitial from './fixtures/MotionNoInitial.svelte';
 import MotionReduced from './fixtures/MotionReduced.svelte';
 
@@ -46,6 +47,34 @@ describe.skipIf(isJSDOM)('motion adapter', () => {
 		await rerender({ x: 80, onAnimationComplete });
 		await wait(300);
 		expect(onAnimationComplete.mock.calls.length - settled).toBe(1);
+	});
+
+	it('reports live values to `onUpdate` while it runs, ending on the target', async () => {
+		const onUpdate = vi.fn<(latest: Record<string, number>) => void>();
+		const { rerender } = render(MotionBox, { x: 0, onUpdate });
+		await wait(300);
+		onUpdate.mockClear();
+		await rerender({ x: 40, onUpdate });
+		await wait(300);
+		const xs = onUpdate.mock.calls.map(([latest]) => latest.x);
+		// Frames in between, not only the end.
+		expect(xs.some((x) => x > 0 && x < 40)).toBe(true);
+		expect(onUpdate.mock.lastCall?.[0]).toEqual({ opacity: 1, x: 40 });
+		// Nothing after it settles.
+		const settled = onUpdate.mock.calls.length;
+		await wait(100);
+		expect(onUpdate.mock.calls.length).toBe(settled);
+	});
+
+	it('reports every key the element has animated, not only the running ones', async () => {
+		const onUpdate = vi.fn<(latest: Record<string, number>) => void>();
+		const { rerender } = render(MotionKeys, { onUpdate });
+		await wait(300);
+		onUpdate.mockClear();
+		// The fade moves opacity only; x still reports where the box stands.
+		await rerender({ fade: true, onUpdate });
+		await wait(300);
+		expect(onUpdate.mock.lastCall?.[0]).toEqual({ opacity: 0.5, x: 40 });
 	});
 
 	it('keeps a running animation when only `onAnimationComplete` changes', async () => {

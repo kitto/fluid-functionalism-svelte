@@ -2571,6 +2571,72 @@
 			"categories": ["components"]
 		},
 		{
+			"name": "table",
+			"type": "registry:ui",
+			"title": "Table",
+			"description": "Animated table with fluid hover row highlighting and fluid border transitions. Includes TableHeader, TableBody, TableRow, TableHead, and TableCell sub-components.",
+			"dependencies": ["motion"],
+			"registryDependencies": [
+				"utils",
+				"springs",
+				"font-weight",
+				"use-fluid-hover",
+				"size-context",
+				"tokens",
+				"shape-context",
+				"use-merge-split"
+			],
+			"files": [
+				{
+					"path": "registry/default/table/index.ts",
+					"type": "registry:ui",
+					"target": "table/index.ts"
+				},
+				{
+					"path": "registry/default/table/table-body.svelte",
+					"type": "registry:ui",
+					"target": "table/table-body.svelte"
+				},
+				{
+					"path": "registry/default/table/table-cell.svelte",
+					"type": "registry:ui",
+					"target": "table/table-cell.svelte"
+				},
+				{
+					"path": "registry/default/table/table-empty.svelte",
+					"type": "registry:ui",
+					"target": "table/table-empty.svelte"
+				},
+				{
+					"path": "registry/default/table/table-head.svelte",
+					"type": "registry:ui",
+					"target": "table/table-head.svelte"
+				},
+				{
+					"path": "registry/default/table/table-header.svelte",
+					"type": "registry:ui",
+					"target": "table/table-header.svelte"
+				},
+				{
+					"path": "registry/default/table/table-row.svelte",
+					"type": "registry:ui",
+					"target": "table/table-row.svelte"
+				},
+				{
+					"path": "registry/default/table/table.svelte",
+					"type": "registry:ui",
+					"target": "table/table.svelte"
+				},
+				{
+					"path": "registry/default/table/table.svelte.ts",
+					"type": "registry:ui",
+					"target": "table/table.svelte.ts"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/table. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#table.",
+			"categories": ["components"]
+		},
+		{
 			"name": "input-copy",
 			"type": "registry:ui",
 			"title": "Input Copy",
