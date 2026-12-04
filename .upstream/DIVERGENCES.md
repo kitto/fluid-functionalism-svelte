@@ -214,3 +214,7 @@ Every place our public API differs from upstream, and why. One line each, groupe
 ## context-menu
 
 - `ContextMenuTrigger`'s `render` is a snippet that spreads the props it receives on its element, for upstream's cloned ReactElement. The element's own `oncontextmenu` and `onkeydown` go on the `ContextMenuTrigger`, which runs them first, as upstream runs the render element's own.
+
+## input-copy
+
+- The icon variant's tooltip is the ported Base UI Tooltip, where upstream imports `registry/radix/tooltip` directly (the Radix flavor is not ported). Its props are the same, and the copy-state tooltip behaves the same: it opens after 500ms, says "Copied" when it was showing as the press began, and stays shut after the 2000ms window until the pointer comes back.

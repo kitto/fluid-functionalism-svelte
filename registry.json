@@ -2571,6 +2571,43 @@
 			"categories": ["components"]
 		},
 		{
+			"name": "input-copy",
+			"type": "registry:ui",
+			"title": "Input Copy",
+			"description": "Read-only input with a copy-to-clipboard button and animated check feedback. Supports optional label and shape context.",
+			"dependencies": ["motion", "@lucide/svelte"],
+			"registryDependencies": [
+				"utils",
+				"springs",
+				"font-weight",
+				"shape-context",
+				"icon-context",
+				"size-context",
+				"tooltip",
+				"tokens",
+				"motion"
+			],
+			"files": [
+				{
+					"path": "registry/default/input-copy/index.ts",
+					"type": "registry:ui",
+					"target": "input-copy/index.ts"
+				},
+				{
+					"path": "registry/default/input-copy/input-copy.svelte",
+					"type": "registry:ui",
+					"target": "input-copy/input-copy.svelte"
+				},
+				{
+					"path": "registry/default/input-copy/input-copy.ts",
+					"type": "registry:ui",
+					"target": "input-copy/input-copy.ts"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/input-copy. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#input-copy.",
+			"categories": ["components"]
+		},
+		{
 			"name": "context-menu",
 			"type": "registry:ui",
 			"title": "Context Menu",

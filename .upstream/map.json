@@ -510,10 +510,14 @@
 			"sha": "6c7bfa59"
 		},
 		"registry/default/input-copy.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/default/input-copy/index.ts",
+				"registry/default/input-copy/input-copy.svelte",
+				"registry/default/input-copy/input-copy.ts"
+			],
 			"item": "input-copy",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/default/input-group.tsx": {
 			"svelte": [

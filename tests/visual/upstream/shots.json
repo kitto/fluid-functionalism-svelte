@@ -92,5 +92,13 @@
 		"Confirmation 0",
 		"Confirmation with the AI SDK 0"
 	],
-	"/docs/context-menu": ["Usage 0", "Pick what opens it 0"]
+	"/docs/context-menu": ["Usage 0", "Pick what opens it 0"],
+	"/docs/input-copy": [
+		"Basic 0",
+		"With Label 0",
+		"Button Variant 0",
+		"Left Aligned 0",
+		"Disabled 0",
+		"Copy Callback 0"
+	]
 }

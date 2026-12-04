@@ -112,6 +112,7 @@ const PAGES = [
 	'/docs/code-block',
 	'/docs/context-menu',
 	'/docs/input',
+	'/docs/input-copy',
 	'/docs/input-group',
 	'/docs/radio-group',
 	'/docs/select',
