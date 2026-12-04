@@ -54,6 +54,7 @@
 		SidebarFooter,
 		SidebarGroup,
 		SidebarGroupLabel,
+		SidebarGroupContent,
 		SidebarGroupAction,
 		SidebarGroupActions,
 		SidebarMenu,
@@ -280,33 +281,35 @@
 								<More />
 							</SidebarGroupAction>
 						</SidebarGroupActions>
-						<SidebarMenu>
-							<!-- Badges keep the rightmost slot; the hover cluster slides in
-							     left of them. -->
-							{#each SIDEBAR_THREADS as thread, i (thread.label)}
-								{@const pinned = inView && !cursorInside && i === 1}
-								{@const Corner = icons['corner-down-right']}
-								{@const Link = icons.link}
-								<SidebarMenuItem>
-									<!-- "active" implies the row-active treatment — mapped to
-									     "unread" (same filled dot) so no page reads as
-									     selected here. -->
-									<SidebarMenuButton
-										status={thread.status === 'active' ? 'unread' : thread.status}
-										class={pinned ? 'bg-hover' : undefined}
-										style={pinned ? '--row-gutter: var(--row-gutter-hover)' : undefined}
-									>
-										{thread.label}
-									</SidebarMenuButton>
-									{#if thread.badge}<SidebarMenuBadge>{thread.badge}</SidebarMenuBadge>{/if}
-									<SidebarMenuActions showOnHover class={pinned ? 'opacity-100' : undefined}>
-										<SidebarMenuAction aria-label="Branch thread"><Corner /></SidebarMenuAction>
-										<SidebarMenuAction aria-label="Share thread"><Link /></SidebarMenuAction>
-										<SidebarMenuAction aria-label="More options"><MoreIcon /></SidebarMenuAction>
-									</SidebarMenuActions>
-								</SidebarMenuItem>
-							{/each}
-						</SidebarMenu>
+						<SidebarGroupContent>
+							<SidebarMenu>
+								<!-- Badges keep the rightmost slot; the hover cluster slides in
+								     left of them. -->
+								{#each SIDEBAR_THREADS as thread, i (thread.label)}
+									{@const pinned = inView && !cursorInside && i === 1}
+									{@const Corner = icons['corner-down-right']}
+									{@const Link = icons.link}
+									<SidebarMenuItem>
+										<!-- "active" implies the row-active treatment — mapped to
+										     "unread" (same filled dot) so no page reads as
+										     selected here. -->
+										<SidebarMenuButton
+											status={thread.status === 'active' ? 'unread' : thread.status}
+											class={pinned ? 'bg-hover' : undefined}
+											style={pinned ? '--row-gutter: var(--row-gutter-hover)' : undefined}
+										>
+											{thread.label}
+										</SidebarMenuButton>
+										{#if thread.badge}<SidebarMenuBadge>{thread.badge}</SidebarMenuBadge>{/if}
+										<SidebarMenuActions showOnHover class={pinned ? 'opacity-100' : undefined}>
+											<SidebarMenuAction aria-label="Branch thread"><Corner /></SidebarMenuAction>
+											<SidebarMenuAction aria-label="Share thread"><Link /></SidebarMenuAction>
+											<SidebarMenuAction aria-label="More options"><MoreIcon /></SidebarMenuAction>
+										</SidebarMenuActions>
+									</SidebarMenuItem>
+								{/each}
+							</SidebarMenu>
+						</SidebarGroupContent>
 					</SidebarGroup>
 				</SidebarContent>
 				<SidebarFooter>
