@@ -1,7 +1,9 @@
 <!-- Ported from mickadesign/fluid-functionalism lib/docs/DocPage.tsx @ 6c7bfa59 (DocPage) -->
 <script lang="ts">
-	// Svelte: the install block is a shadcn-svelte command with a copy button, where upstream
-	// copies an install prompt for a coding agent (the plan leaves Copy prompt out of version 1).
+	// Svelte: the install prompt is a SvelteKit brief with a shadcn-svelte command
+	// (install-prompt.ts), and it reads the site's address when it is copied: the site is
+	// prerendered for whatever host serves it. One flavor, so the note says so instead of
+	// pointing at a switch.
 	// The prev/next arrows have no tooltip until Tooltip is ported, and step through the pages
 	// this site has (nav.ts).
 	import type { Snippet } from 'svelte';
@@ -11,7 +13,8 @@
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { systemList } from './components.js';
 	import { navOrder } from './nav.js';
-	import InstallCommand from './install-command.svelte';
+	import CopyPromptButton from './copy-prompt-button.svelte';
+	import { DUAL_FLAVOR_SLUGS, buildInstallPrompt } from './install-prompt.js';
 
 	interface DocPageProps {
 		title: string;
@@ -119,7 +122,11 @@
 		{/if}
 	</div>
 	{#if slug && showInstall && installSlug}
-		<div class="flex flex-col gap-4">
+		<!-- Two columns: title with its note on the left, the copy button
+		     vertically centered on the right. The note wraps plainly (no
+		     balance) so its lines run up to the button instead of leaving a
+		     wide gap beside it on narrow screens. -->
+		<div class="flex items-center justify-between gap-4">
 			<div class="flex min-w-0 flex-col gap-2">
 				<h2
 					class="text-site-title text-foreground leading-none"
@@ -128,10 +135,16 @@
 					Installation
 				</h2>
 				<p class="text-site-body text-muted-foreground">
-					{installNote ?? 'Base UI flavor. Adds the component and the items it depends on.'}
+					{installNote ??
+						(typeof installSlug === 'string' && DUAL_FLAVOR_SLUGS.has(installSlug)
+							? 'Base UI flavor.'
+							: 'One prompt for your coding agent: install command, usage, props.')}
 				</p>
 			</div>
-			<InstallCommand slug={installSlug} />
+			<CopyPromptButton
+				prompt={() =>
+					buildInstallPrompt({ slug: slug!, installSlug, site: window.location.origin })}
+			/>
 		</div>
 	{/if}
 	{@render children()}
