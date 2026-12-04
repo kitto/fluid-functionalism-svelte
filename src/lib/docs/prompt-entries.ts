@@ -459,6 +459,38 @@ export const PROMPT_ENTRIES: Record<string, PromptEntry> = {
 			'onCopy: () => void. Called after a successful copy.',
 		],
 	},
+	'command-menu': {
+		usage: `<script lang="ts">
+  import {
+    CommandMenu, CommandMenuInput, CommandMenuList, CommandMenuEmpty,
+  } from '$lib/components/ui/command-menu';
+  import { Plus, Home } from '@lucide/svelte';
+
+  const items = [
+    { value: 'new-file', label: 'New file', icon: Plus, group: 'Actions' },
+    { value: 'home', label: 'Home', icon: Home, group: 'Go to' },
+  ];
+</script>
+
+<CommandMenu {items} onSelect={(item) => run(item)}>
+  <CommandMenuInput placeholder="Type a command or search…" />
+  <CommandMenuList>
+    <CommandMenuEmpty>No results.</CommandMenuEmpty>
+  </CommandMenuList>
+</CommandMenu>
+<!-- Wrap in CommandMenuDialog for the ⌘K modal shell. -->`,
+		props: [
+			'items: readonly CommandMenuItemData[] (required). The actions. A new array identity is safe: the highlight resets to the first row only when the row values themselves change, so an inline literal costs nothing.',
+			"onSelect: (item: CommandMenuItemData) => void. Runs when a row is picked, after the item's own onSelect.",
+			'filter: (item, query) => boolean (default defaultCommandMenuFilter). Default: every query word matches label, description, or keywords.',
+			'query / defaultQuery / onQueryChange. Controlled (or bind:query) or uncontrolled query (defaultQuery defaults to an empty string).',
+			'suggestions: readonly string[]. Values listed first under suggestionsLabel while nothing is typed; a suggested row leaves its own group so it is listed once.',
+			"suggestionsLabel: string (default 'Suggestions'). Heading of the suggestions section.",
+			'closeOnSelect: boolean (default true). Inside CommandMenuDialog: picking a row closes the dialog.',
+			"size: 'default' | 'compact'. Pins field and rows to one step of the size ladder; omitted, both follow the surrounding SizeProvider.",
+			'children: Snippet (required). CommandMenuInput, optional CommandMenuTabs/Filters, CommandMenuList, optional CommandMenuFooter.',
+		],
+	},
 	'context-menu': {
 		usage: `<script lang="ts">
   import { ContextMenu, ContextMenuTrigger, ContextMenuContent } from '$lib/components/ui/context-menu';

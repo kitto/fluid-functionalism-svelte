@@ -112,6 +112,7 @@ const PAGES = [
 	'/docs/checkbox',
 	'/docs/checkbox-group',
 	'/docs/code-block',
+	'/docs/command-menu',
 	'/docs/context-menu',
 	'/docs/input',
 	'/docs/input-copy',
@@ -137,6 +138,7 @@ const PENDING = [
 	'/docs/banner Playground',
 	'/docs/breadcrumb Playground',
 	'/docs/accordion Playground',
+	'/docs/command-menu Playground',
 	// PENDING(highlight): the site has no Shiki highlighter yet.
 	'/docs/code-block Highlighted',
 ];

@@ -2,8 +2,10 @@
 	// Ported from mickadesign/fluid-functionalism app/layout.tsx @ 6c7bfa59 (RootLayout's providers)
 	// Svelte: the site is prerendered, so the providers start at the first-visit defaults and
 	// SettingsRestore hands them the visitor's saved cookies once the page is up. app.html's
-	// head script paints the theme, size, heading font and accent before that. The command
-	// menu's platform, the hover mode and the release marks land with their parts.
+	// head script paints the theme, size, heading font and accent before that. There is no
+	// request to read the platform from, so no CommandMenuPlatform: key caps start as ⌘ and
+	// swap to Ctrl after hydration off a Mac. The hover mode and the release marks land with
+	// their parts.
 	import '../app.css';
 	import { MotionConfig } from '#lib/motion/index.js';
 	import { ShapeProvider } from '#lib/shape-context/index.js';
