@@ -1,6 +1,6 @@
 // Ported from mickadesign/fluid-functionalism app/components/bento-previews.tsx @ 6c7bfa59 (previewMap)
 // Svelte: one component per preview. The tiles of components this port doesn't have yet
-// (input-message, breadcrumb, calendar, color-picker, combobox, command-menu, date-picker,
+// (breadcrumb, calendar, color-picker, combobox, command-menu, date-picker,
 // data-table) join as those land.
 import type { Component } from 'svelte';
 import AccordionPreview from './accordion-preview.svelte';
@@ -15,6 +15,7 @@ import CheckboxPreview from './checkbox-preview.svelte';
 import DialogPreview from './dialog-preview.svelte';
 import DropdownPreview from './dropdown-preview.svelte';
 import InputCopyPreview from './input-copy-preview.svelte';
+import InputMessagePreview from './input-message-preview.svelte';
 import InputGroupPreview from './input-group-preview.svelte';
 import RadioGroupPreview from './radio-group-preview.svelte';
 import SelectPreview from './select-preview.svelte';
@@ -28,6 +29,7 @@ import ThinkingStepsPreview from './thinking-steps-preview.svelte';
 import TooltipPreview from './tooltip-preview.svelte';
 
 export const previewMap: Record<string, Component> = {
+	'input-message': InputMessagePreview,
 	banner: BannerPreview,
 	'chat-message': ChatMessagePreview,
 	sidebar: SidebarPreview,

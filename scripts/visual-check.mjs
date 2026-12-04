@@ -125,6 +125,7 @@ const PAGES = [
 	'/docs/accordion',
 	'/docs/chat-message',
 	'/docs/thinking-steps',
+	'/docs/input-message',
 ];
 
 // Upstream's sections this site leaves out for now, as "<path> <heading>".
@@ -137,6 +138,9 @@ const PENDING = [
 	'/docs/banner Playground',
 	'/docs/breadcrumb Playground',
 	'/docs/accordion Playground',
+	'/docs/input-message Playground',
+	// PENDING(queued-stack): the QueuedStack block is not ported yet.
+	'/docs/input-message Queued messages',
 	// PENDING(highlight): the site has no Shiki highlighter yet.
 	'/docs/code-block Highlighted',
 ];
@@ -158,7 +162,7 @@ const LIVE = [
 // Previews that show a picture of this site's own in place of upstream's (upstream's sample
 // photo is not ours to ship). Their images are masked in both screenshots, on record too, so
 // everything around them is still compared.
-const OWN_ART = ['/docs/chat-message Attachments'];
+const OWN_ART = ['/docs/chat-message Attachments', '/docs/input-message Attachments'];
 
 // ---------------------------------------------------------------------------
 // In-page sampler

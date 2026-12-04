@@ -53,32 +53,33 @@ export const displayOrder: { slug: string; side?: 'right' }[] = [
  * Svelte: the order while some of upstream's tiles have no port. Upstream's order with those
  * tiles left out sends every wide card to the right (the dense flow backfills the gaps they
  * leave), so this keeps upstream's tiles, sides and sequence and regroups them into bands:
- * 4 larges and 3 mediums take 11 of the 16 smalls, and the other 5 make one full row and a
- * last row of 2 at xl (16 is even, so md has no half row). The grid uses displayOrder once
+ * 4 larges and 4 mediums take 12 of the 16 smalls, and the other 4 make one full row and a
+ * last row of 1 at xl (16 is even, so md has no half row). The grid uses displayOrder once
  * every tile in it has a preview; until then a tile that lands joins this list, and a test
  * keeps the two in step with the previews.
  */
 export const interimOrder: { slug: string; side?: 'right' }[] = [
-	{ slug: 'card' }, // medium left
+	{ slug: 'input-message' }, // medium left
 	{ slug: 'thinking-indicator' },
+	{ slug: 'card' }, // medium left
 	{ slug: 'switch' },
 	{ slug: 'select' },
 	{ slug: 'tooltip' },
-	{ slug: 'sidebar' }, // large left
 	{ slug: 'badge' },
+	{ slug: 'sidebar' }, // large left
 	{ slug: 'radio-group' },
-	{ slug: 'thinking-steps', side: 'right' }, // large right
 	{ slug: 'chat-message' },
+	{ slug: 'thinking-steps', side: 'right' }, // large right
 	{ slug: 'tabs' },
-	{ slug: 'ask-user-questions' }, // large left
 	{ slug: 'checkbox-group' },
+	{ slug: 'ask-user-questions' }, // large left
 	{ slug: 'slider' },
-	{ slug: 'banner', side: 'right' }, // medium right
 	{ slug: 'dropdown' },
-	{ slug: 'accordion' }, // medium left
+	{ slug: 'banner', side: 'right' }, // medium right
 	{ slug: 'input-copy' },
-	{ slug: 'carousel-dots', side: 'right' }, // large right
+	{ slug: 'accordion' }, // medium left
 	{ slug: 'input-group' },
+	{ slug: 'carousel-dots', side: 'right' }, // large right
 	{ slug: 'button' },
 	{ slug: 'table' },
 	{ slug: 'dialog' },

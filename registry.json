@@ -3719,6 +3719,67 @@
 			],
 			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/breadcrumb. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#breadcrumb.",
 			"categories": ["components"]
+		},
+		{
+			"name": "input-message",
+			"type": "registry:ui",
+			"title": "Input Message",
+			"description": "Chat-style message composer with auto-resizing textarea, drag-and-drop file attachments (PNG / JPEG / PDF), flexible left/right action slots, and a built-in send button on a Surface-2 substrate. Ships with MessageScroller, the scroll position of the transcript above it.",
+			"dependencies": ["motion"],
+			"registryDependencies": [
+				"utils",
+				"springs",
+				"omit",
+				"font-weight",
+				"shape-context",
+				"size-context",
+				"icon-context",
+				"surface-context",
+				"surface-classes",
+				"file-thumbnail",
+				"message-scroller",
+				"use-fluid-hover",
+				"button",
+				"tooltip",
+				"tokens",
+				"type-scale",
+				"key-cap",
+				"motion"
+			],
+			"files": [
+				{
+					"path": "registry/default/input-message/file-preview-tile.svelte",
+					"type": "registry:ui",
+					"target": "input-message/file-preview-tile.svelte"
+				},
+				{
+					"path": "registry/default/input-message/index.ts",
+					"type": "registry:ui",
+					"target": "input-message/index.ts"
+				},
+				{
+					"path": "registry/default/input-message/input-message.svelte",
+					"type": "registry:ui",
+					"target": "input-message/input-message.svelte"
+				},
+				{
+					"path": "registry/default/input-message/input-message.svelte.ts",
+					"type": "registry:ui",
+					"target": "input-message/input-message.svelte.ts"
+				},
+				{
+					"path": "registry/default/input-message/queued-row.svelte",
+					"type": "registry:ui",
+					"target": "input-message/queued-row.svelte"
+				},
+				{
+					"path": "registry/default/input-message/suggestion-row.svelte",
+					"type": "registry:ui",
+					"target": "input-message/suggestion-row.svelte"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/input-message. Related block: queued-stack. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#input-message.",
+			"categories": ["components"]
 		}
 	]
 }

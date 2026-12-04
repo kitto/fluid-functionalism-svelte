@@ -9,6 +9,7 @@ import MotionInitial from './fixtures/MotionInitial.svelte';
 import MotionKeys from './fixtures/MotionKeys.svelte';
 import MotionNoInitial from './fixtures/MotionNoInitial.svelte';
 import MotionReduced from './fixtures/MotionReduced.svelte';
+import MotionReorder from './fixtures/MotionReorder.svelte';
 
 const isJSDOM = /jsdom/.test(navigator.userAgent);
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -184,6 +185,30 @@ describe.skipIf(isJSDOM)('motion adapter', () => {
 		await wait(200);
 		expect(screen.getByTestId('box').style.color).toBe('red');
 		expect(getComputedStyle(screen.getByTestId('box')).opacity).toBe('1');
+	});
+
+	it('reorders a dragged item past its neighbours and springs it back into its slot', async () => {
+		const orders: string[][] = [];
+		render(MotionReorder, { onReorder: (next: string[]) => orders.push(next) });
+		const c = screen.getByTestId('c');
+		await wait(20); // the pointerdown listener attaches in a microtask
+		const top = c.getBoundingClientRect().top + 15;
+		const init = { bubbles: true, pointerId: 1, pointerType: 'mouse', button: 0, clientX: 10 };
+		c.dispatchEvent(new PointerEvent('pointerdown', { ...init, clientY: top }));
+		for (let i = 1; i <= 16; i++) {
+			window.dispatchEvent(new PointerEvent('pointermove', { ...init, clientY: top - i * 5 }));
+			await wait(16);
+		}
+		expect(orders.at(-1)).toEqual(['c', 'a', 'b']);
+		// The dragged item stays under the pointer: 80px up from where it started.
+		expect(Math.round(c.getBoundingClientRect().top + 15)).toBe(Math.round(top - 80));
+		expect(c.style.zIndex).toBe('1');
+		window.dispatchEvent(new PointerEvent('pointerup', { ...init, clientY: top - 80 }));
+		await wait(800);
+		expect(c.getBoundingClientRect().top).toBe(
+			screen.getByTestId('a').getBoundingClientRect().top - 30,
+		);
+		expect(c.style.zIndex).toBe('');
 	});
 
 	it("writes `initial` numbers with motion's units before the animation starts", () => {

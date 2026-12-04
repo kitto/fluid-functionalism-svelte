@@ -90,7 +90,8 @@ Upstream uses `motion/react`. We use the same `motion` package (vanilla), the sa
 | `layout="position"`                       | `{@attach layoutPosition(() => ({ transition }))}`                           |
 | `AnimatePresence mode="popLayout"`        | `out:presence={{ exit, transition, pop: true }}`, in a positioned parent     |
 | `AnimatePresence initial={false}`         | `presenceGroup()`: `{@attach group.attach}` and `initial: group.initial(…)`  |
-| `layout` (size), `layoutId`, `Reorder`    | not in the adapter yet                                                       |
+| `Reorder.Group` / `Reorder.Item`          | `reorderGroup(() => ({ axis, values, onReorder }))`: `.attach`, `.item(…)`   |
+| `layout` (size), `layoutId`               | not in the adapter yet                                                       |
 
 As in motion/react, a new `animate` target animates only the values whose target changed; the
 others keep their running animation. Each value animates in its own call, and

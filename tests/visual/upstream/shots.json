@@ -144,5 +144,17 @@
 		"Expand in place 0",
 		"Custom separator 0",
 		"Framework links 0"
+	],
+	"/docs/input-message": [
+		"Playground 0",
+		"Basic 0",
+		"Suggestions 0",
+		"Attachments 0",
+		"Queued messages 0",
+		"Transcript 0",
+		"Left Slot Only 0",
+		"Right Slot Only 0",
+		"Send Handler 0",
+		"Disabled 0"
 	]
 }
