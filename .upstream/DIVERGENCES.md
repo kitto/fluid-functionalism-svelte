@@ -176,3 +176,7 @@ Every place our public API differs from upstream, and why. One line each, groupe
 ## code-block
 
 - `title` is a string or a snippet, and `children` a snippet, for upstream's ReactNode.
+
+## context-menu
+
+- `ContextMenuTrigger`'s `render` is a snippet that spreads the props it receives on its element, for upstream's cloned ReactElement. The element's own `oncontextmenu` and `onkeydown` go on the `ContextMenuTrigger`, which runs them first, as upstream runs the render element's own.
