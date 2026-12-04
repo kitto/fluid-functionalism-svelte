@@ -50,7 +50,9 @@ primitives instead of cloning the pinned ref. In this cloud container set
 - `scripts/generate-type-scale.mjs`, `scripts/generate-reveal.mjs`: upstream's generators for the
   marked blocks in `src/app.css`, `type-scale.ts` and `utils.ts`. Run them after editing their
   sources; `--check` is what the tests run.
-- `src/routes`: the docs site. Ours; never synced.
+- `src/routes`: the docs site. Not synced by the pipeline, but it matches upstream's site (Matt,
+  2026-12-04): `src/lib/site/` ports upstream's `app/components/` (sidebar, layout), `src/lib/docs/`
+  its `lib/docs/`, each file with its `Ported from` header.
 - `tests/`: upstream's component tests, ported. First line names the source file and sha.
 - `.upstream/map.json`: upstream path to Svelte path(s), sha and status. The sha and status come from the ports' `Ported from … @ <sha>` headers, so a port counts as ported only once its header names the pinned sha.
 - `.upstream/PORTING.md`: how to translate. `.upstream/DIVERGENCES.md`: every API difference.
