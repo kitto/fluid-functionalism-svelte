@@ -21,7 +21,7 @@
 	import DocPage from '#lib/docs/doc-page.svelte';
 	import DocSection from '#lib/docs/doc-section.svelte';
 	import { groupProps, cardProps, partProps, buttonProps } from '#lib/docs/api/card.js';
-	import { CARD_BANNER, CARD_THUMB } from './art.js';
+	import { useCardArt } from '#lib/docs/card-art.svelte.js';
 	import {
 		basicCode,
 		gridCode,
@@ -35,6 +35,7 @@
 	// Every example below composes the *same four feature cards* a different way —
 	// swap the media, borders, columns, and actions to see how far one API stretches.
 	const icons = useIcons();
+	const art = useCardArt();
 	const features = $derived([
 		{
 			icon: icons.circle,
@@ -102,7 +103,7 @@
 				<CardGroup columns={2} border="outlined" separated>
 					{#each features as f (f.title)}
 						<Card onclick={() => {}}>
-							<CardImage src={CARD_BANNER} />
+							<CardImage src={art.banner} />
 							<CardHeader>
 								<CardTitle>{f.title}</CardTitle>
 								<CardDescription>{f.description}</CardDescription>
@@ -125,7 +126,7 @@
 				<CardGroup orientation="inline" border="outlined">
 					{#each features as f (f.title)}
 						<Card onclick={() => {}}>
-							<CardMedia logo={CARD_THUMB} />
+							<CardMedia logo={art.thumb} />
 							<CardHeader>
 								<CardTitle>{f.title}</CardTitle>
 								<CardDescription>{f.description}</CardDescription>
@@ -147,7 +148,7 @@
 			<div class="w-full max-w-[560px]">
 				<CardGroup orientation="inline" separated>
 					{#each features as f (f.title)}
-						<Card onclick={() => {}} image={{ src: CARD_BANNER }}>
+						<Card onclick={() => {}} image={{ src: art.banner }}>
 							<CardHeader>
 								<CardTitle>{f.title}</CardTitle>
 								<CardDescription>{f.description}</CardDescription>
@@ -181,7 +182,7 @@
 						onDismiss={() => (dismissed = true)}
 						class="border border-border/60 overflow-hidden rounded-xl"
 					>
-						<CardImage src={CARD_BANNER} />
+						<CardImage src={art.banner} />
 						<CardHeader>
 							<CardTitle>Meet the new Card component</CardTitle>
 						</CardHeader>

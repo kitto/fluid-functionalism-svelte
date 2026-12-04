@@ -16,7 +16,7 @@
 	import { useShape } from '#lib/shape-context/index.js';
 	import { useIcons } from '#lib/icon-context/index.js';
 	import { surfaceClasses, surfaceHoverClasses } from '#lib/surface-classes.js';
-	import { CARD_BANNER as BANNER } from '../card/art.js';
+	import { CARD_BANNER as BANNER } from '#lib/docs/card-art.js';
 	import { AI_CALLOUT } from './example-data.js';
 
 	let { variant }: { variant: 'banner' | 'inline' } = $props();
