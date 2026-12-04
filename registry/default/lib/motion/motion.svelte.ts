@@ -162,6 +162,11 @@ export function motion(props: () => MotionProps): Attachment<HTMLElement | SVGEl
 		// position that snaps every frame re-targets around it).
 		const lastValues = new Map<string, string | undefined>();
 		let onComplete: (() => void) | undefined;
+		// The latest re-target that started animations. Only its completion calls
+		// `onAnimationComplete`: an earlier one whose keys were left running finishes on its own,
+		// but it no longer describes where the element is headed (a highlight's move landing
+		// mid-exit must not report the exit as done).
+		let generation = 0;
 		let onUpdate: MotionProps['onUpdate'];
 		// Every key this element has animated: motion/react's `onUpdate` gets all of the element's
 		// latest values, not only the ones the running animation moves (an exit that fades
@@ -249,6 +254,7 @@ export function motion(props: () => MotionProps): Attachment<HTMLElement | SVGEl
 				}
 				// A key whose target is unchanged keeps its running animation. A changed key's
 				// earlier animation stops, and the re-target it belonged to never completes.
+				const current = ++generation;
 				const started = animated.map((name) => {
 					running.get(name)?.stop();
 					const controls = animateValues(
@@ -262,7 +268,9 @@ export function motion(props: () => MotionProps): Attachment<HTMLElement | SVGEl
 					});
 					return controls;
 				});
-				void Promise.all(started).then(() => onComplete?.());
+				void Promise.all(started).then(() => {
+					if (current === generation) onComplete?.();
+				});
 				if (onUpdate) watch([...seen]);
 				else unwatch?.();
 			});

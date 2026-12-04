@@ -100,6 +100,22 @@ describe.skipIf(isJSDOM)('motion adapter', () => {
 		expect(box.style.transform).toBe('translateX(80px)');
 	});
 
+	it('completes only the latest target, not an earlier one left running', async () => {
+		const transition = { x: { duration: 0.1 }, opacity: { duration: 0.3 } };
+		const { rerender } = render(MotionBox, { x: 0, transition });
+		await wait(400);
+		const onAnimationComplete = vi.fn();
+		await rerender({ x: 40, transition, onAnimationComplete });
+		await wait(30);
+		// Only opacity changes, so x carries on and lands about 70ms later, mid-fade. Its
+		// target is superseded, so its landing must not report the fade as done.
+		await rerender({ x: 40, opacity: 0, transition, onAnimationComplete });
+		await wait(150);
+		expect(onAnimationComplete).not.toHaveBeenCalled();
+		await wait(300);
+		expect(onAnimationComplete).toHaveBeenCalledTimes(1);
+	});
+
 	it('keeps a running animation when only `onAnimationComplete` changes', async () => {
 		const { rerender } = render(MotionBox, { x: 0 });
 		await wait(300);
