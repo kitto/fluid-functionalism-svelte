@@ -104,3 +104,39 @@ export const actionsCode = `<!-- The section label carries actions of its own; t
     </SidebarMenu>
   </SidebarGroupContent>
 </SidebarGroup>`;
+
+export const settingsDialogCode = `<script lang="ts">
+  import { Button } from '$lib/components/ui/button';
+  import { SettingsDialog } from '$lib/components/dialog-sidebar';
+
+  let open = $state(false);
+</script>
+
+<Button variant="secondary" onclick={() => (open = true)}>Open settings</Button>
+<SettingsDialog {open} onOpenChange={(next) => (open = next)} />
+
+<!-- Inside the block — the same Sidebar, in a bounded frame: -->
+<DialogContent size="xl" class="flex h-[min(640px,calc(100dvh-4rem))] overflow-hidden p-0">
+  <SidebarProvider persist={false} shortcut={null} width="13rem" class="h-full min-h-0">
+    <Sidebar collapsible="none" class="hidden h-full sm:flex bg-[rgb(var(--overlay)/0.03)]">
+      <SidebarHeader class="px-4 pt-5 pb-2">
+        <DialogTitle>Settings</DialogTitle>
+      </SidebarHeader>
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupLabel>Workspace</SidebarGroupLabel>
+          <SidebarMenu focusRing={false}>
+            {#each sections as s (s.id)}
+              <SidebarMenuItem>
+                <SidebarMenuButton icon={s.icon} isActive={s.id === section} onclick={() => (section = s.id)}>
+                  {s.label}
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            {/each}
+          </SidebarMenu>
+        </SidebarGroup>
+      </SidebarContent>
+    </Sidebar>
+    <div class="flex min-w-0 flex-1 flex-col"><!-- header + ScrollArea panel --></div>
+  </SidebarProvider>
+</DialogContent>`;

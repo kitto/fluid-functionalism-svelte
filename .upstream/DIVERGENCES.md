@@ -195,3 +195,8 @@ Every place our public API differs from upstream, and why. One line each, groupe
 - `SidebarSearchField`'s `value` is bindable, as `SidebarInput`'s is.
 - `sidebar-app`'s page installs at `src/routes/sidebar/+page.svelte`, for upstream's `app/sidebar/page.tsx`. Its cookie note shows a SvelteKit server load.
 - `AppSidebar` wraps each section's rows in `SidebarGroupContent`, which is what a collapsible group folds here (see sidebar above), and its New row passes its text as `label` because a shortcut chip follows it.
+
+## dialog-sidebar
+
+- Installs at `components/dialog-sidebar/`, as upstream, with an `index.ts`; the section panels and `SettingRow` are files of their own (internal; not exported). Upstream keeps them in `settings-dialog.tsx`.
+- The panels' selects and the narrow-screen section select use `bind:value`, for upstream's `value` and `onValueChange`.

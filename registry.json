@@ -2945,6 +2945,74 @@
 			],
 			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/sidebar. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#sidebar-app.",
 			"categories": ["blocks"]
+		},
+		{
+			"name": "dialog-sidebar",
+			"type": "registry:block",
+			"title": "Settings Dialog (Sidebar in a Dialog)",
+			"description": "A settings dialog: the xl Dialog as a canvas, a non-collapsing Sidebar of sections down its left edge, and a scrolling panel of controls — switches, selects, and an input group. Below the sm breakpoint a Select takes over navigation.",
+			"registryDependencies": [
+				"utils",
+				"font-weight",
+				"icon-context",
+				"dialog",
+				"sidebar",
+				"scroll-area",
+				"button",
+				"switch",
+				"select",
+				"input-group",
+				"type-scale"
+			],
+			"files": [
+				{
+					"path": "registry/blocks/dialog-sidebar/appearance-panel.svelte",
+					"type": "registry:component",
+					"target": "dialog-sidebar/appearance-panel.svelte"
+				},
+				{
+					"path": "registry/blocks/dialog-sidebar/general-panel.svelte",
+					"type": "registry:component",
+					"target": "dialog-sidebar/general-panel.svelte"
+				},
+				{
+					"path": "registry/blocks/dialog-sidebar/index.ts",
+					"type": "registry:component",
+					"target": "dialog-sidebar/index.ts"
+				},
+				{
+					"path": "registry/blocks/dialog-sidebar/members-panel.svelte",
+					"type": "registry:component",
+					"target": "dialog-sidebar/members-panel.svelte"
+				},
+				{
+					"path": "registry/blocks/dialog-sidebar/notifications-panel.svelte",
+					"type": "registry:component",
+					"target": "dialog-sidebar/notifications-panel.svelte"
+				},
+				{
+					"path": "registry/blocks/dialog-sidebar/security-panel.svelte",
+					"type": "registry:component",
+					"target": "dialog-sidebar/security-panel.svelte"
+				},
+				{
+					"path": "registry/blocks/dialog-sidebar/setting-row.svelte",
+					"type": "registry:component",
+					"target": "dialog-sidebar/setting-row.svelte"
+				},
+				{
+					"path": "registry/blocks/dialog-sidebar/settings-dialog.svelte",
+					"type": "registry:component",
+					"target": "dialog-sidebar/settings-dialog.svelte"
+				},
+				{
+					"path": "registry/blocks/dialog-sidebar/settings-dialog.ts",
+					"type": "registry:component",
+					"target": "dialog-sidebar/settings-dialog.ts"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/dialog. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#dialog-sidebar.",
+			"categories": ["blocks"]
 		}
 	]
 }
