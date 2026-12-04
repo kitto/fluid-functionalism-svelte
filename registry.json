@@ -2637,6 +2637,64 @@
 			"categories": ["components"]
 		},
 		{
+			"name": "accordion-base",
+			"type": "registry:ui",
+			"title": "Accordion (Base UI)",
+			"description": "Collapsible accordion with animated height transitions, spring-animated chevron, and fluid hover in grouped mode. Base UI flavor.",
+			"dependencies": ["motion", "@mattpilott/base-ui-svelte", "@lucide/svelte"],
+			"registryDependencies": [
+				"utils",
+				"springs",
+				"omit",
+				"font-weight",
+				"shape-context",
+				"icon-context",
+				"use-fluid-hover",
+				"size-context",
+				"tokens",
+				"motion"
+			],
+			"files": [
+				{
+					"path": "registry/base/accordion/accordion-content.svelte",
+					"type": "registry:ui",
+					"target": "accordion/accordion-content.svelte"
+				},
+				{
+					"path": "registry/base/accordion/accordion-group.svelte",
+					"type": "registry:ui",
+					"target": "accordion/accordion-group.svelte"
+				},
+				{
+					"path": "registry/base/accordion/accordion-item.svelte",
+					"type": "registry:ui",
+					"target": "accordion/accordion-item.svelte"
+				},
+				{
+					"path": "registry/base/accordion/accordion-trigger.svelte",
+					"type": "registry:ui",
+					"target": "accordion/accordion-trigger.svelte"
+				},
+				{
+					"path": "registry/base/accordion/accordion.svelte",
+					"type": "registry:ui",
+					"target": "accordion/accordion.svelte"
+				},
+				{
+					"path": "registry/base/accordion/accordion.ts",
+					"type": "registry:ui",
+					"target": "accordion/accordion.ts"
+				},
+				{
+					"path": "registry/base/accordion/index.ts",
+					"type": "registry:ui",
+					"target": "accordion/index.ts"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/accordion. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#accordion.",
+			"categories": ["components"]
+		},
+		{
 			"name": "input-copy",
 			"type": "registry:ui",
 			"title": "Input Copy",

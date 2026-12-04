@@ -4,13 +4,17 @@
 	let {
 		show = true,
 		x = 0,
+		opacity = 1,
 		onAnimationComplete,
 		onUpdate,
+		transition = { type: 'spring', duration: 0.08, bounce: 0 },
 	}: {
 		show?: boolean;
 		x?: number;
+		opacity?: number;
 		onAnimationComplete?: () => void;
 		onUpdate?: (latest: Record<string, number>) => void;
+		transition?: Record<string, unknown>;
 	} = $props();
 </script>
 
@@ -19,8 +23,8 @@
 		data-testid="box"
 		{@attach motion(() => ({
 			initial: { opacity: 0, x: 0 },
-			animate: { opacity: 1, x },
-			transition: { type: 'spring', duration: 0.08, bounce: 0 },
+			animate: { opacity, x },
+			transition,
 			onAnimationComplete,
 			onUpdate,
 		}))}

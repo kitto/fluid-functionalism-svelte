@@ -227,3 +227,9 @@ Every place our public API differs from upstream, and why. One line each, groupe
 - `selectionMirrors` draw their backgrounds in a `display: contents` wrapper moved into each mirror element, for createPortal.
 - The rule positions the highlight reads are dropped when rows come, go or resize (a ResizeObserver and a MutationObserver), where upstream drops them on every new `children`. Svelte has no per-render `children` to compare.
 - `ref` is bindable on every part (`bind:ref`), for forwardRef.
+
+## accordion-base
+
+- `value` is bindable (`bind:value`) on `Accordion` and `AccordionGroup`. An unbound `value` is overridden locally on change, as `value` is in select-base; `value` with `onValueChange` still works.
+- `ref` is bindable on every part (`bind:ref`), for forwardRef.
+- An `AccordionGroup`'s hover rows come from each `AccordionItem` registering itself through context as it mounts, as upstream does with refs. Its `onFocus` / `onBlur` are `onfocusin` / `onfocusout`, Svelte's bubbling focus events.

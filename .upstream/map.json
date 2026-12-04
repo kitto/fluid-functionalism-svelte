@@ -2,10 +2,18 @@
 	"$comment": "Upstream registry file -> Svelte file(s). status: missing | ported (its headers name the pinned sha) | stale (its headers name an older sha) | unverified (no header names this file) | skipped (out of sync scope). sha is the upstream commit the port matches, read from its headers.",
 	"files": {
 		"registry/base/accordion.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/base/accordion/accordion-content.svelte",
+				"registry/base/accordion/accordion-group.svelte",
+				"registry/base/accordion/accordion-item.svelte",
+				"registry/base/accordion/accordion-trigger.svelte",
+				"registry/base/accordion/accordion.svelte",
+				"registry/base/accordion/accordion.ts",
+				"registry/base/accordion/index.ts"
+			],
 			"item": "accordion-base",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/base/button.tsx": {
 			"svelte": [
