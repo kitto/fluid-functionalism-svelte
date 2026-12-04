@@ -37,6 +37,13 @@ describe.skipIf(isJSDOM)('motion adapter', () => {
 		expect(screen.getByTestId('box').style.transform).toBe('rotateX(45deg)');
 	});
 
+	it('keeps the other transforms when one changes under reduced motion', async () => {
+		const { rerender } = render(MotionReduced, { rotateX: 0, x: 20 });
+		await rerender({ rotateX: 45, x: 20 });
+		await wait(40);
+		expect(screen.getByTestId('box').style.transform).toBe('translateX(20px) rotateX(45deg)');
+	});
+
 	it('calls `onAnimationComplete` only for animations that finish, not ones it interrupts', async () => {
 		const onAnimationComplete = vi.fn();
 		const { rerender } = render(MotionBox, { x: 0, onAnimationComplete });

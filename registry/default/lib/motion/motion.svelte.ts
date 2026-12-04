@@ -235,9 +235,21 @@ export function motion(props: () => MotionProps): Attachment<HTMLElement | SVGEl
 				}
 				const keys = Object.keys(changed);
 				if (!values || !keys.length) return;
+				// Reduced motion jumps transforms to their target. They share one `transform`, so all
+				// of the target's transforms are written together whenever one of them changes.
+				let animated = keys;
+				if (shouldReduceMotion()) {
+					animated = keys.filter((name) => !transformProps.has(name));
+					if (animated.length < keys.length) {
+						const transforms = Object.entries(values.values as Record<string, unknown>).filter(
+							([name]) => transformProps.has(name),
+						);
+						applyInstant(node, Object.fromEntries(transforms), 'last');
+					}
+				}
 				// A key whose target is unchanged keeps its running animation. A changed key's
 				// earlier animation stops, and the re-target it belonged to never completes.
-				const started = keys.map((name) => {
+				const started = animated.map((name) => {
 					running.get(name)?.stop();
 					const controls = animateValues(
 						node,
