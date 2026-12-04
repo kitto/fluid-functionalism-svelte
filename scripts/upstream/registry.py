@@ -14,7 +14,10 @@ up={i['name']:i for i in json.load(open(UP))['items']}
 DEPMAP={'lucide-react':'@lucide/svelte','@base-ui/react@^1.9.0':'@mattpilott/base-ui-svelte',
         # Icon packs: each library's Svelte 5 package.
         '@tabler/icons-react':'@tabler/icons-svelte-runes','@phosphor-icons/react':'phosphor-svelte',
-        '@hugeicons/react':'@hugeicons/svelte'}
+        '@hugeicons/react':'@hugeicons/svelte',
+        # DayPicker has no Svelte release: the `day-picker` item is our port of it, and brings
+        # DayPicker's own dependencies (date-fns, @date-fns/tz).
+        '@daypicker/react@~10.0.2':None}
 def block_files(name):
     """A block's port is one folder, registry/blocks/<name>/, installed at components/<name>/.
     Upstream groups several blocks' files under components/sidebar-app/; one folder per item
@@ -64,7 +67,7 @@ def translate(name, extra_deps=(), extra_reg=()):
     i=dict(up[name])
     if 'files' in i: i['files']=files_for(name)
     if 'dependencies' in i:
-        i['dependencies']=[DEPMAP.get(d,d) for d in i['dependencies']]
+        i['dependencies']=[DEPMAP.get(d,d) for d in i['dependencies'] if DEPMAP.get(d,d) is not None]
     if extra_reg:
         i['registryDependencies']=list(i.get('registryDependencies',[]))+list(extra_reg)
     # shadcn-svelte has no `registry:item`; a file-less CSS item installs as a theme.
@@ -78,6 +81,15 @@ items=[]
 for n in names:
     if n=='motion':
         items.append({'name':'motion','type':'registry:lib','title':'Motion adapter','description':'Svelte-only: drives the vanilla motion engine from attachments and out: transitions, standing in for motion/react. Same engine and spring tokens as upstream.','dependencies':['motion'],'files':[{'path':'registry/default/lib/motion/index.ts','type':'registry:lib','target':'motion/index.ts'},{'path':'registry/default/lib/motion/motion-config.svelte','type':'registry:lib','target':'motion/motion-config.svelte'},{'path':'registry/default/lib/motion/motion.svelte.ts','type':'registry:lib','target':'motion/motion.svelte.ts'}],'categories':['lib'],'registryDependencies':[]})
+        continue
+    if n=='day-picker':
+        folder=os.path.join(ROOT,'registry','default','lib','day-picker')
+        files=[]
+        for dirpath,_,names in sorted(os.walk(folder)):
+            for fn in sorted(names):
+                rel=os.path.relpath(os.path.join(dirpath,fn),ROOT)
+                files.append({'path':rel,'type':'registry:lib','target':'day-picker/'+os.path.relpath(os.path.join(dirpath,fn),folder)})
+        items.append({'name':'day-picker','type':'registry:lib','title':'DayPicker','description':'Svelte-only: a Svelte 5 port of DayPicker 10 (react-day-picker, MIT), which the Calendar is built on. DayPicker\'s date math, matchers, labels and formatters unchanged; its component and hooks in runes.','dependencies':['date-fns@^4.1.0','@date-fns/tz@^1.4.1'],'files':sorted(files,key=lambda f:f['path']),'categories':['lib'],'registryDependencies':[]})
         continue
     if n=='live':
         items.append({'name':'live','type':'registry:lib','title':'Live view','description':'Svelte-only helper: a hook result whose properties read the current value, so call sites keep upstream\'s shape.','files':[{'path':'registry/default/lib/live.ts','type':'registry:lib','target':'live.ts'}],'categories':['lib'],'registryDependencies':[]})

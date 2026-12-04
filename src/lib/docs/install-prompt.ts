@@ -46,6 +46,7 @@ export const FLUID_HOVER_SLUGS: ReadonlySet<string> = new Set([
 	'accordion',
 	'ask-user-questions',
 	'breadcrumb',
+	'calendar',
 	'card',
 	'carousel-dots',
 	'checkbox-group',
