@@ -4803,6 +4803,44 @@
 			],
 			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/input-message. Related block: queued-stack. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#input-message.",
 			"categories": ["components"]
+		},
+		{
+			"name": "queued-stack",
+			"type": "registry:block",
+			"title": "Queued message stack",
+			"description": "Sonner-style stack of queued composer messages: collapsed cards fan out on hover (tap on touch), drag to reorder, a gutter arrow counts the overflow, edit/remove per card, and a shared-layout morph into the sent message.",
+			"dependencies": ["motion", "@lucide/svelte"],
+			"registryDependencies": [
+				"springs",
+				"shape-context",
+				"size-context",
+				"icon-context",
+				"tooltip",
+				"file-thumbnail",
+				"input-message",
+				"type-scale",
+				"font-weight",
+				"motion"
+			],
+			"files": [
+				{
+					"path": "registry/blocks/queued-stack/index.ts",
+					"type": "registry:component",
+					"target": "queued-stack/index.ts"
+				},
+				{
+					"path": "registry/blocks/queued-stack/queued-stack.svelte",
+					"type": "registry:component",
+					"target": "queued-stack/queued-stack.svelte"
+				},
+				{
+					"path": "registry/blocks/queued-stack/queued-stack.svelte.ts",
+					"type": "registry:component",
+					"target": "queued-stack/queued-stack.svelte.ts"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/input-message. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#queued-stack.",
+			"categories": ["blocks"]
 		}
 	]
 }

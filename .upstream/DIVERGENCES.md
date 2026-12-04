@@ -93,6 +93,8 @@ Every place our public API differs from upstream, and why. One line each, groupe
 - `MotionConfig` (`motion/motion-config.svelte`) stands in for motion/react's. Its `reducedMotion` applies page-wide while it is mounted, not to its subtree: the adapter drives the vanilla engine from attachments, which have no React tree to scope to. The innermost mounted one wins. Only `reducedMotion` is taken.
 - `reorderGroup` stands in for `Reorder.Group` and `Reorder.Item`, for one axis (`x` or `y`; no `xy`, no axis detection). Items slide to new slots when the group's child list changes, not after every render, and auto-scroll near a scroll container's edge is not ported. The release spring is motion/react's `dragSnapToOrigin` inertia (stiffness 200, damping 40).
 - A `pop` exit asks the parent's `layoutPosition` siblings to measure again, since taking a child out of flow changes neither the parent's child list nor its size.
+- `animationControls()` stands in for `useAnimationControls()`: `{@attach controls.attach}` on the element, then `set` and `start`.
+- `layoutId(() => ({ id, transition }))` stands in for `layoutId`, for the one case upstream uses: an element that mounts while another with its id is still leaving (under an exit) starts in that element's box and morphs into its own with a transform; the leaving one follows the same box and keeps its exit's fade, and the entering one fades in over the first half, as motion/react's crossfade. The id is read at mount, so a later id only joins the group, and a member scales about its centre while it has one, as motion/react's projection draws it. `layoutCorrect` stands in for `layout` on a child that keeps its size while the parent morphs. Full `layout` (size) animation is not ported.
 
 ## ask-user-questions
 
@@ -332,3 +334,10 @@ Every place our public API differs from upstream, and why. One line each, groupe
 - `selected` is bindable (`bind:selected`). Without `onSelect` a pick writes it back; with `onSelect` the parent owns it, as upstream's controlled calendar.
 - `dayDetail` returns the detail's text (a string or number, or null for none), and `dayDetailContent`, a snippet that gets the text and the date, draws it, for the ReactNode upstream's function returns.
 - The month leaving on a month change is a copy of its last frame (inert and hidden from screen readers), where AnimatePresence keeps the old React element: Svelte re-renders the panel for the new month before the exit could run.
+
+## queued-stack
+
+- One `.tsx` becomes `queued-stack.svelte` and `queued-stack.svelte.ts` (constants, `useQueueCardHeight`, `collapsedStackHeight`, the props), re-exported from `index.ts`. `QueuedStackProps` is exported as a type.
+- `useQueueCardHeight()` returns a getter, read in an effect or the template so it follows the size step.
+- The Edit, Remove and Collapse buttons chain the Tooltip trigger's handlers after their own (Radix's Slot order), without `mergeProps`.
+- The queued→sent morph uses the motion adapter's `layoutId` (see motion).

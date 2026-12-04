@@ -59,6 +59,7 @@ export const FLUID_HOVER_SLUGS: ReadonlySet<string> = new Set([
 	'dropdown',
 	'input-group',
 	'input-message',
+	'queued-stack',
 	'radio-group',
 	'select',
 	'sidebar',
