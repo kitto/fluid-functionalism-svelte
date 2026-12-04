@@ -6,6 +6,7 @@ export const PORTED_DOCS: ReadonlySet<string> = new Set([
 	'ask-user-questions',
 	'badge',
 	'banner',
+	'breadcrumb',
 	'button',
 	'card',
 	'chat-message',

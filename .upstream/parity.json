@@ -11,5 +11,8 @@
 	},
 	"registry/base/thinking-steps.tsx": {
 		"default:children=\"Thinking\"": "children is a snippet, so the header renders \"Thinking\" when none is passed rather than defaulting the prop (DIVERGENCES.md, thinking-steps-base)."
+	},
+	"registry/default/breadcrumb.tsx": {
+		"default:enabled=true": "useBreadcrumbCollapse takes its options as a getter (PORTING.md, Hooks), so `enabled` defaults to true where the getter is read, not in a destructured parameter."
 	}
 }
