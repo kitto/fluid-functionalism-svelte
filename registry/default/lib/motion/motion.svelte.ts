@@ -132,6 +132,15 @@ function targetKey(target: ReturnType<typeof split>) {
 	}
 }
 
+// One key's target, to compare with the last one; undefined when it can't be serialized.
+function valueKey(value: unknown) {
+	try {
+		return JSON.stringify(value);
+	} catch {
+		return undefined;
+	}
+}
+
 function split(target: MotionTarget, fallback?: AnimationOptions) {
 	const { transition, ...values } = target;
 	return { values: values as DOMKeyframesDefinition, transition: transition ?? fallback };
@@ -143,9 +152,15 @@ function split(target: MotionTarget, fallback?: AnimationOptions) {
  */
 export function motion(props: () => MotionProps): Attachment<HTMLElement | SVGElement> {
 	return (node) => {
-		let controls: ReturnType<typeof animate> | undefined;
+		// Each key's running animation. Keys animate one call each, so re-targeting one key
+		// stops only that key's animation and leaves the others running.
+		const running = new Map<string, ReturnType<typeof animate>>();
 		let mounted = false;
 		let lastTarget: string | undefined;
+		// Each key's last target, so a re-target animates only the keys that changed and the
+		// others keep running, as motion/react does (an opacity fade carries on while a
+		// position that snaps every frame re-targets around it).
+		const lastValues = new Map<string, string | undefined>();
 		let onComplete: (() => void) | undefined;
 		let onUpdate: MotionProps['onUpdate'];
 		// Every key this element has animated: motion/react's `onUpdate` gets all of the element's
@@ -154,18 +169,18 @@ export function motion(props: () => MotionProps): Attachment<HTMLElement | SVGEl
 		const seen = new Set<string>();
 		// The running animation's per-frame read, while `onUpdate` is set.
 		let unwatch: (() => void) | undefined;
-		const watch = (keys: string[], running: ReturnType<typeof animate>) => {
+		const watch = (keys: string[]) => {
 			unwatch?.();
-			const read = () => onUpdate?.(readLatest(node, keys));
-			frame.postRender(read, true);
 			const stop = () => cancelFrame(read);
-			unwatch = stop;
-			void running.then(() => {
-				if (unwatch !== stop) return;
+			// The frame after the last animation settles reports where everything landed.
+			const read = () => {
+				onUpdate?.(readLatest(node, keys));
+				if (running.size || unwatch !== stop) return;
 				stop();
 				unwatch = undefined;
-				read();
-			});
+			};
+			frame.postRender(read, true);
+			unwatch = stop;
 		};
 
 		$effect(() => {
@@ -188,6 +203,14 @@ export function motion(props: () => MotionProps): Attachment<HTMLElement | SVGEl
 				const key = values ? targetKey(values) : undefined;
 				if (mounted && key !== undefined && key === lastTarget) return;
 				lastTarget = key;
+				let changed: Record<string, unknown> = {};
+				if (values) {
+					for (const [name, value] of Object.entries(values.values)) {
+						const json = valueKey(value);
+						if (json === undefined || lastValues.get(name) !== json) changed[name] = value;
+						lastValues.set(name, json);
+					}
+				}
 				if (!mounted) {
 					mounted = true;
 					if (initial === false) {
@@ -206,21 +229,37 @@ export function motion(props: () => MotionProps): Attachment<HTMLElement | SVGEl
 								if (key in from && !Array.isArray(to[key])) keyframes[key] = [from[key], to[key]];
 							}
 							values = { ...values, values: keyframes as DOMKeyframesDefinition };
+							changed = keyframes;
 						}
 					}
 				}
-				if (!values) return;
-				controls?.stop();
-				controls = animateValues(node, values.values, values.transition);
-				void controls.then(() => onComplete?.());
-				if (onUpdate) watch([...seen], controls);
+				const keys = Object.keys(changed);
+				if (!values || !keys.length) return;
+				// A key whose target is unchanged keeps its running animation. A changed key's
+				// earlier animation stops, and the re-target it belonged to never completes.
+				const started = keys.map((name) => {
+					running.get(name)?.stop();
+					const controls = animateValues(
+						node,
+						{ [name]: changed[name] } as DOMKeyframesDefinition,
+						values.transition,
+					);
+					running.set(name, controls);
+					void controls.then(() => {
+						if (running.get(name) === controls) running.delete(name);
+					});
+					return controls;
+				});
+				void Promise.all(started).then(() => onComplete?.());
+				if (onUpdate) watch([...seen]);
 				else unwatch?.();
 			});
 		});
 
 		return () => {
 			unwatch?.();
-			controls?.stop();
+			for (const controls of running.values()) controls.stop();
+			running.clear();
 		};
 	};
 }

@@ -77,6 +77,22 @@ describe.skipIf(isJSDOM)('motion adapter', () => {
 		expect(onUpdate.mock.lastCall?.[0]).toEqual({ opacity: 0.5, x: 40 });
 	});
 
+	// Ours: motion/react animates only the values whose target changed.
+	it('keeps one key running while another re-targets around it', async () => {
+		const transition = { opacity: { duration: 0.3 }, x: { duration: 0 } };
+		const { rerender } = render(MotionBox, { x: 0, transition });
+		// x moves every 30ms for 240ms, as a position that follows a layout shift does. A
+		// restart of the fade on each would still be running 300ms after the last one.
+		for (let x = 10; x <= 80; x += 10) {
+			await wait(30);
+			await rerender({ x, transition });
+		}
+		await wait(140);
+		const box = screen.getByTestId('box');
+		expect(getComputedStyle(box).opacity).toBe('1');
+		expect(box.style.transform).toBe('translateX(80px)');
+	});
+
 	it('keeps a running animation when only `onAnimationComplete` changes', async () => {
 		const { rerender } = render(MotionBox, { x: 0 });
 		await wait(300);

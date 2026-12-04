@@ -84,6 +84,10 @@ Upstream uses `motion/react`. We use the same `motion` package (vanilla), the sa
 | `AnimatePresence initial={false}`         | `presenceGroup()`: `{@attach group.attach}` and `initial: group.initial(…)`  |
 | `layout` (size), `layoutId`, `Reorder`    | not in the adapter yet                                                       |
 
+As in motion/react, a new `animate` target animates only the values whose target changed; the
+others keep their running animation. Each value animates in its own call, and
+`onAnimationComplete` fires once every value a re-target started has finished.
+
 Svelte transitions are local: `out:` plays when the element's own `{#if}` or `{#each}` row is
 removed, not when an outer block is. That matches AnimatePresence, which only animates its direct
 children.
