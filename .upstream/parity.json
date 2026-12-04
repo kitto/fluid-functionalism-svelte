@@ -5,5 +5,8 @@
 	},
 	"registry/default/sidebar-core.tsx": {
 		"export:resolveSlotTemplate": "No asChild: a Svelte component cannot read or clone its children, so there is no template to resolve (DIVERGENCES.md, sidebar)."
+	},
+	"registry/blocks/sidebar-app/page.tsx": {
+		"export:default": "The page is a SvelteKit +page.svelte, whose component is the route's default with no export statement (DIVERGENCES.md, sidebar-app)."
 	}
 }
