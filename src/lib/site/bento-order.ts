@@ -53,39 +53,41 @@ export const displayOrder: { slug: string; side?: 'right' }[] = [
  * Svelte: the order while some of upstream's tiles have no port. Upstream's order with those
  * tiles left out sends every wide card to the right (the dense flow backfills the gaps they
  * leave), so this keeps upstream's tiles, sides and sequence and regroups them into bands:
- * 5 larges and 4 mediums take 14 of the 18 smalls; of the other 4, 3 fill a row and 1 sits
- * alone in the last row at xl (18 is even, so md has no half row). The grid uses displayOrder once
+ * 6 larges and 5 mediums take 17 of the 18 smalls, and the last one sits alone in the last row
+ * at xl (18 is even, so md has no half row). The grid uses displayOrder once
  * every tile in it has a preview; until then a tile that lands joins this list, and a test
  * keeps the two in step with the previews.
  */
 export const interimOrder: { slug: string; side?: 'right' }[] = [
+	{ slug: 'input-message' }, // medium left
 	{ slug: 'thinking-indicator' },
 	{ slug: 'color-picker', side: 'right' }, // large right
 	{ slug: 'switch' },
-	{ slug: 'card' }, // medium left
-	{ slug: 'combobox' },
 	{ slug: 'select' },
+	{ slug: 'card' }, // medium left
 	{ slug: 'tooltip' },
-	{ slug: 'sidebar' }, // large left
+	{ slug: 'command-menu', side: 'right' }, // large right
 	{ slug: 'badge' },
 	{ slug: 'radio-group' },
-	{ slug: 'thinking-steps', side: 'right' }, // large right
+	{ slug: 'sidebar' }, // large left
+	{ slug: 'combobox' },
 	{ slug: 'chat-message' },
 	{ slug: 'tabs' },
-	{ slug: 'ask-user-questions' }, // large left
+	{ slug: 'thinking-steps', side: 'right' }, // large right
 	{ slug: 'checkbox-group' },
-	{ slug: 'slider' },
-	{ slug: 'banner', side: 'right' }, // medium right
+	{ slug: 'ask-user-questions' }, // large left
 	{ slug: 'dropdown' },
-	{ slug: 'accordion' }, // medium left
 	{ slug: 'input-copy' },
-	{ slug: 'carousel-dots', side: 'right' }, // large right
+	{ slug: 'banner', side: 'right' }, // medium right
 	{ slug: 'input-group' },
+	{ slug: 'accordion' }, // medium left
+	{ slug: 'slider' },
 	{ slug: 'button' },
-	{ slug: 'calendar', side: 'right' }, // medium right
-	{ slug: 'date-picker' },
+	{ slug: 'carousel-dots', side: 'right' }, // large right
 	{ slug: 'table' },
 	{ slug: 'dialog' },
+	{ slug: 'calendar', side: 'right' }, // medium right
+	{ slug: 'date-picker' },
 ];
 
 /** The order the grid draws: upstream's once it has every tile. */

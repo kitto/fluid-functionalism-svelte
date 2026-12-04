@@ -261,10 +261,14 @@
 			"sha": "6c7bfa59"
 		},
 		"registry/blocks/queued-stack.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/blocks/queued-stack/index.ts",
+				"registry/blocks/queued-stack/queued-stack.svelte",
+				"registry/blocks/queued-stack/queued-stack.svelte.ts"
+			],
 			"item": "queued-stack",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/blocks/sidebar-app/app-sidebar.tsx": {
 			"svelte": [
@@ -499,10 +503,26 @@
 			"sha": "6c7bfa59"
 		},
 		"registry/default/command-menu.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/default/command-menu/command-menu-dialog.svelte",
+				"registry/default/command-menu/command-menu-empty.svelte",
+				"registry/default/command-menu/command-menu-filters.svelte",
+				"registry/default/command-menu/command-menu-footer.svelte",
+				"registry/default/command-menu/command-menu-index.svelte",
+				"registry/default/command-menu/command-menu-input.svelte",
+				"registry/default/command-menu/command-menu-item.svelte",
+				"registry/default/command-menu/command-menu-list.svelte",
+				"registry/default/command-menu/command-menu-platform.svelte",
+				"registry/default/command-menu/command-menu-shortcut.svelte",
+				"registry/default/command-menu/command-menu-tabs-row.svelte",
+				"registry/default/command-menu/command-menu-tabs.svelte",
+				"registry/default/command-menu/command-menu.svelte",
+				"registry/default/command-menu/command-menu.svelte.ts",
+				"registry/default/command-menu/index.ts"
+			],
 			"item": "command-menu",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/default/confirmation.tsx": {
 			"svelte": [
@@ -657,10 +677,17 @@
 			"sha": "6c7bfa59"
 		},
 		"registry/default/input-message.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/default/input-message/file-preview-tile.svelte",
+				"registry/default/input-message/index.ts",
+				"registry/default/input-message/input-message.svelte",
+				"registry/default/input-message/input-message.svelte.ts",
+				"registry/default/input-message/queued-row.svelte",
+				"registry/default/input-message/suggestion-row.svelte"
+			],
 			"item": "input-message",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/default/input.tsx": {
 			"svelte": [

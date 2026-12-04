@@ -4,11 +4,15 @@ import { render, screen } from '@testing-library/svelte';
 import { flushSync } from 'svelte';
 import { describe, expect, it, vi } from 'vitest';
 import MotionBox from './fixtures/MotionBox.svelte';
+import MotionControls from './fixtures/MotionControls.svelte';
+import type { animationControls } from '#lib/motion/index.js';
 import MotionExit from './fixtures/MotionExit.svelte';
 import MotionInitial from './fixtures/MotionInitial.svelte';
 import MotionKeys from './fixtures/MotionKeys.svelte';
+import MotionLayoutId from './fixtures/MotionLayoutId.svelte';
 import MotionNoInitial from './fixtures/MotionNoInitial.svelte';
 import MotionReduced from './fixtures/MotionReduced.svelte';
+import MotionReorder from './fixtures/MotionReorder.svelte';
 
 const isJSDOM = /jsdom/.test(navigator.userAgent);
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -184,6 +188,80 @@ describe.skipIf(isJSDOM)('motion adapter', () => {
 		await wait(200);
 		expect(screen.getByTestId('box').style.color).toBe('red');
 		expect(getComputedStyle(screen.getByTestId('box')).opacity).toBe('1');
+	});
+
+	it('reorders a dragged item past its neighbours and springs it back into its slot', async () => {
+		const orders: string[][] = [];
+		render(MotionReorder, { onReorder: (next: string[]) => orders.push(next) });
+		const c = screen.getByTestId('c');
+		await wait(20); // the pointerdown listener attaches in a microtask
+		const top = c.getBoundingClientRect().top + 15;
+		const init = { bubbles: true, pointerId: 1, pointerType: 'mouse', button: 0, clientX: 10 };
+		c.dispatchEvent(new PointerEvent('pointerdown', { ...init, clientY: top }));
+		for (let i = 1; i <= 16; i++) {
+			window.dispatchEvent(new PointerEvent('pointermove', { ...init, clientY: top - i * 5 }));
+			await wait(16);
+		}
+		expect(orders.at(-1)).toEqual(['c', 'a', 'b']);
+		// The dragged item stays under the pointer: 80px up from where it started.
+		expect(Math.round(c.getBoundingClientRect().top + 15)).toBe(Math.round(top - 80));
+		expect(c.style.zIndex).toBe('1');
+		window.dispatchEvent(new PointerEvent('pointerup', { ...init, clientY: top - 80 }));
+		await wait(800);
+		expect(c.getBoundingClientRect().top).toBe(
+			screen.getByTestId('a').getBoundingClientRect().top - 30,
+		);
+		expect(c.style.zIndex).toBe('');
+	});
+
+	it('morphs an entering layoutId element out of the leaving one, which follows it', async () => {
+		const { rerender, container } = render(MotionLayoutId, { sent: false });
+		const card = screen.getByTestId('card');
+		const from = card.getBoundingClientRect();
+		await rerender({ sent: true });
+		await Promise.resolve();
+		const bubble = screen.getByTestId('bubble');
+		const start = bubble.getBoundingClientRect();
+		// The bubble starts in the card's box, near-transparent, and the card sits under it.
+		expect(start.left).toBeCloseTo(from.left, 0);
+		expect(start.top).toBeCloseTo(from.top, 0);
+		expect(start.width).toBeCloseTo(from.width, 0);
+		expect(Number(bubble.style.opacity)).toBeLessThan(0.5);
+		// Its text keeps its own size while the box is stretched.
+		expect(screen.getByTestId('text').getBoundingClientRect().width).toBeCloseTo(60, 0);
+		await new Promise(requestAnimationFrame);
+		await new Promise(requestAnimationFrame);
+		const mid = bubble.getBoundingClientRect();
+		const follower = card.getBoundingClientRect();
+		expect(follower.left).toBeCloseTo(mid.left, 0);
+		expect(follower.width).toBeCloseTo(mid.width, 0);
+		await wait(600);
+		expect(container.contains(card)).toBe(false);
+		const end = bubble.getBoundingClientRect();
+		expect([end.left, end.top, end.width, end.height]).toEqual([
+			from.left + 250,
+			from.top - 180,
+			100,
+			30,
+		]);
+		expect(bubble.style.transform).toBe('');
+		expect(bubble.style.opacity).toBe('');
+		expect(screen.getByTestId('text').style.transform).toBe('');
+	});
+
+	it('animates by hand from what `set` wrote to what `start` asks for', async () => {
+		let controls: ReturnType<typeof animationControls> | undefined;
+		render(MotionControls, { onReady: (ready: typeof controls) => (controls = ready) });
+		const box = screen.getByTestId('box');
+		controls!.set({ y: -7 });
+		expect(box.style.transform).toBe('translateY(-7px)');
+		const done = controls!.start({ y: 0, transition: { duration: 0.1 } });
+		await wait(30);
+		const y = new DOMMatrixReadOnly(getComputedStyle(box).transform).m42;
+		expect(y).toBeLessThan(0);
+		expect(y).toBeGreaterThan(-7);
+		await done;
+		expect(new DOMMatrixReadOnly(getComputedStyle(box).transform).m42).toBe(0);
 	});
 
 	it("writes `initial` numbers with motion's units before the animation starts", () => {

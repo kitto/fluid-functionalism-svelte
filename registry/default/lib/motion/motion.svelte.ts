@@ -12,20 +12,29 @@
 //   <AnimatePresence initial={false}> → const group = presenceGroup(); {@attach group.attach} on
 //     the element holding the children, and `initial: group.initial({...})` on each child
 //   <MotionConfig reducedMotion="user"> → <MotionConfig reducedMotion="user"> (motion-config.svelte)
+//   useAnimationControls() → animationControls(): {@attach controls.attach}, controls.set/start
+//   layoutId="x" → {@attach layoutId(() => ({ id: 'x', transition }))}; `layout` on a child that
+//     must keep its size while the parent morphs → {@attach layoutCorrect}
+//   <Reorder.Group values onReorder> + <Reorder.Item value> → reorderGroup(() => ({ values,
+//     onReorder })): {@attach reorder.attach} on the group, {@attach reorder.item(() => ({ value }))}
+//     on each item
 //
 // The same engine and the same spring tokens as upstream, so the curves match.
 import {
 	animate,
 	buildTransform,
 	cancelFrame,
+	circOut,
 	frame,
 	getValueAsType,
 	numberValueTypes,
 	transformProps,
 	type AnimationOptions,
 	type DOMKeyframesDefinition,
+	type ValueAnimationTransition,
 } from 'motion';
 import { untrack } from 'svelte';
+import { on } from 'svelte/events';
 import type { Attachment } from 'svelte/attachments';
 import { prefersReducedMotion } from 'svelte/motion';
 import type { TransitionConfig } from 'svelte/transition';
@@ -370,9 +379,9 @@ export function presence(
 	);
 	if (pop && node instanceof HTMLElement) {
 		popOut(node);
-		// Its siblings have moved into the place it left: tell their `layoutPosition`, which
-		// would otherwise see the move only once the element is gone.
-		node.parentElement?.dispatchEvent(new CustomEvent(POP_EVENT));
+		// Taking the element out of flow moves its siblings without touching the parent's child
+		// list or size, so tell their layout slides to measure again.
+		if (node.parentElement) relayout(node.parentElement);
 	}
 	const options = exitTransition ?? {};
 	const delay = typeof options.delay === 'number' ? options.delay : 0;
@@ -382,8 +391,18 @@ export function presence(
 	// t = 1 again. A free-running exit would carry on to its end there, leaving the element hidden
 	// and calling `onExitComplete` for an element that stayed. Putting it back also undoes `pop`.
 	// Reduced motion applies transforms at once, as animateValues does for every animation.
-	const controls = animateValues(node, values, options);
+	let controls = animateValues(node, values, options);
 	controls.pause();
+	// A newer element with the same layoutId took this one over: the morph moves and sizes it, so
+	// its exit keeps only what isn't a transform (its fade), as motion/react's follower does.
+	let followed = false;
+	const follow = () => {
+		if (followed || !layoutFollowers.has(node)) return;
+		followed = true;
+		controls.cancel();
+		controls = animate(node, withoutTransforms(values).rest, options);
+		controls.pause();
+	};
 	let settled = false;
 	let pending: number | undefined;
 	const restore = () => {
@@ -403,6 +422,7 @@ export function presence(
 				pending = undefined;
 			}
 			if (settled) return;
+			follow();
 			controls.time = (1 - t) * seconds;
 			if (t === 0) {
 				settled = true;
@@ -418,9 +438,6 @@ export function presence(
 		},
 	};
 }
-
-/** Sent to the parent of an element `pop` takes out of flow. */
-const POP_EVENT = 'motion:pop';
 
 /**
  * Pins an element where it is, out of flow, as motion's PopChild does for `popLayout`: its
@@ -484,7 +501,7 @@ export interface LayoutProps {
  * (a sibling enters or leaves, its parent resizes), it jumps there and slides in from where it
  * was, with a transform. Its size is never animated. Motion measures before and after every React
  * commit; here the parent's child list and size are observed, which is where an enter, exit or
- * reflow next to the element shows, and a sibling that `presence` pops out of flow. A move that neither touches the parent's children nor its size
+ * reflow next to the element shows. A move that neither touches the parent's children nor its size
  * (an ancestor's sibling changing) is not animated.
  */
 export function layoutPosition(
@@ -523,23 +540,37 @@ export function layoutPosition(
 
 		const mutations = new MutationObserver(check);
 		mutations.observe(parent, { childList: true });
-		// A sibling leaving with `pop` moves out of flow before it leaves the child list.
-		parent.addEventListener(POP_EVENT, check);
 		const resize = new ResizeObserver(check);
 		resize.observe(parent);
+		const unlisten = onRelayout(parent, check);
 		const win = node.ownerDocument.defaultView;
 		win?.addEventListener('scroll', rebase, { capture: true, passive: true });
 		win?.addEventListener('resize', rebase);
 
 		return () => {
+			unlisten();
 			mutations.disconnect();
-			parent.removeEventListener(POP_EVENT, check);
 			resize.disconnect();
 			win?.removeEventListener('scroll', rebase, { capture: true });
 			win?.removeEventListener('resize', rebase);
 			controls?.stop();
 		};
 	};
+}
+
+// Layout slides by parent, for a change no observer sees: a `pop` exit taking a child out of
+// flow restyles it without touching the parent's child list or size.
+const relayoutChecks = new WeakMap<Element, Set<() => void>>();
+
+function onRelayout(parent: Element, check: () => void) {
+	let checks = relayoutChecks.get(parent);
+	if (!checks) relayoutChecks.set(parent, (checks = new Set()));
+	checks.add(check);
+	return () => checks.delete(check);
+}
+
+function relayout(parent: Element) {
+	for (const check of relayoutChecks.get(parent) ?? []) check();
 }
 
 /** Replaces the translate part of the element's transform, keeping the rest. */
@@ -643,4 +674,489 @@ export function presenceList<K>(current: () => K | null): {
 /** `useReducedMotion` from motion/react, as a getter over Svelte's own media query. */
 export function useReducedMotion(): () => boolean {
 	return () => prefersReducedMotion.current;
+}
+
+export interface ReorderGroupProps<T> {
+	/** The direction items are dragged in, as `Reorder.Group`'s `axis`. */
+	axis?: 'x' | 'y';
+	/** The items in their current order. Each item's attachment names one of them. */
+	values: T[];
+	/** Called with the new order when a drag moves an item past a neighbour's centre. */
+	onReorder: (values: T[]) => void;
+}
+
+export interface ReorderItemProps<T> {
+	/** The entry of `values` this element draws. */
+	value: T;
+	/** The slide's transition when the item moves because the order changed (its `layout`). */
+	transition?: AnimationOptions;
+}
+
+/**
+ * `Reorder.Group` and `Reorder.Item` from motion/react. Attach `attach` to the group element and
+ * `item(() => ({ value, transition }))` to each item, an element of a keyed `{#each}` over
+ * `values`. Dragging an item past the centre of its neighbour calls `onReorder` with the two
+ * swapped; the dragged item stays under the pointer and springs back into its slot on release
+ * (motion/react's `dragSnapToOrigin`), and the others slide to their new places (`layout`).
+ *
+ *   const reorder = reorderGroup(() => ({ axis: 'y', values: items, onReorder }));
+ *   <ul {@attach reorder.attach}>
+ *     {#each items as item (item.id)}<li {@attach reorder.item(() => ({ value: item }))}>{/each}
+ *   </ul>
+ *
+ * Motion measures before and after every React commit; here the group's child list is observed,
+ * which is where a reorder, an enter or an exit shows. Auto-scroll near a scroll container's edge
+ * is not ported.
+ */
+export function reorderGroup<T>(props: () => ReorderGroupProps<T>): {
+	attach: Attachment<HTMLElement>;
+	item: (itemProps: () => ReorderItemProps<T>) => Attachment<HTMLElement>;
+} {
+	const items = new Map<HTMLElement, () => T>();
+	// Set by a reorder until the new order comes back, so one drag step reorders once.
+	let reordering = false;
+	$effect.pre(() => {
+		void props().values;
+		reordering = false;
+	});
+
+	/** The item's box along the axis, without the transform a drag or a slide puts on it. */
+	function layoutBox(node: HTMLElement, axis: 'x' | 'y') {
+		const rect = node.getBoundingClientRect();
+		const t = currentTranslate(node)[axis];
+		return axis === 'y'
+			? { min: rect.top - t, max: rect.bottom - t }
+			: { min: rect.left - t, max: rect.right - t };
+	}
+
+	// motion/react's checkReorder, for one axis.
+	function updateOrder(value: T, offset: number, velocity: number) {
+		if (reordering || !velocity) return;
+		const { axis = 'y', values, onReorder } = untrack(props);
+		const order = values.flatMap((v) => {
+			for (const [node, read] of items) {
+				if (read() === v) return [{ value: v, layout: layoutBox(node, axis) }];
+			}
+			return [];
+		});
+		const index = order.findIndex((entry) => entry.value === value);
+		if (index === -1) return;
+		const step = velocity > 0 ? 1 : -1;
+		const next = order[index + step];
+		if (!next) return;
+		const item = order[index].layout;
+		const center = (next.layout.min + next.layout.max) / 2;
+		if ((step === 1 && item.max + offset > center) || (step === -1 && item.min + offset < center)) {
+			const moved = [...order];
+			const [entry] = moved.splice(index, 1);
+			moved.splice(index + step, 0, entry);
+			reordering = true;
+			const newValues = [...values];
+			const measured = order.map((entry) => values.indexOf(entry.value));
+			moved.forEach((entry, i) => {
+				newValues[measured[i]] = entry.value;
+			});
+			onReorder(newValues);
+		}
+	}
+
+	return {
+		attach(node) {
+			// Browser scroll anchoring would move the page as items swap under a drag.
+			node.style.overflowAnchor = 'none';
+		},
+		item: (itemProps) => (node) => {
+			const parent = node.parentElement;
+			if (!parent) return;
+			const read = () => untrack(itemProps).value;
+			items.set(node, read);
+			const axis = () => untrack(props).axis ?? 'y';
+			let controls: ReturnType<typeof animate> | undefined;
+			let last = measureLayout(node);
+
+			// The drag in progress: where the pointer went down, the translate the item had then,
+			// and how far reorders have since moved its slot.
+			let drag:
+				| {
+						pointerId: number;
+						start: number;
+						base: number;
+						shift: number;
+						active: boolean;
+						lastPoint: number;
+						lastTime: number;
+						velocity: number;
+						offset: number;
+				  }
+				| undefined;
+
+			const place = (offset: number) => {
+				setTranslate(node, axis() === 'y' ? { x: 0, y: offset } : { x: offset, y: 0 });
+				// A dragged item paints over its neighbours, as motion/react raises it.
+				node.style.zIndex = offset ? '1' : '';
+			};
+
+			// `layout`: an item whose slot moved slides there from where it was drawn. The dragged
+			// item keeps its place under the pointer instead.
+			const check = () => {
+				if (!node.isConnected) return;
+				const next = measureLayout(node);
+				const d = { x: last.x - next.x, y: last.y - next.y };
+				last = next;
+				if (Math.abs(d.x) < 0.5 && Math.abs(d.y) < 0.5) return;
+				const a = axis();
+				if (drag?.active) {
+					drag.shift -= d[a];
+					drag.offset += d[a];
+					place(drag.offset);
+					return;
+				}
+				if (shouldReduceMotion()) return;
+				const current = currentTranslate(node);
+				const from = { x: d.x + current.x, y: d.y + current.y };
+				controls?.stop();
+				setTranslate(node, from);
+				const { transition } = untrack(itemProps);
+				controls = animate(node, { x: [from.x, 0], y: [from.y, 0] }, transition);
+			};
+			const mutations = new MutationObserver(check);
+			mutations.observe(parent, { childList: true });
+			const unlisten = onRelayout(parent, check);
+			const win = node.ownerDocument.defaultView ?? window;
+			const rebase = () => {
+				if (node.isConnected) last = measureLayout(node);
+			};
+			win.addEventListener('scroll', rebase, { capture: true, passive: true });
+			win.addEventListener('resize', rebase);
+
+			const point = (e: PointerEvent) => (axis() === 'y' ? e.pageY : e.pageX);
+			const move = (e: PointerEvent) => {
+				if (!drag || e.pointerId !== drag.pointerId) return;
+				const p = point(e);
+				// motion/react's pan starts once the pointer has travelled 3px.
+				if (!drag.active) {
+					if (Math.abs(p - drag.start) < 3) return;
+					drag.active = true;
+					controls?.stop();
+				}
+				const now = e.timeStamp;
+				const dt = now - drag.lastTime;
+				if (p !== drag.lastPoint && dt > 0) drag.velocity = ((p - drag.lastPoint) / dt) * 1000;
+				drag.lastPoint = p;
+				drag.lastTime = now;
+				drag.offset = drag.base + (p - drag.start) - drag.shift;
+				place(drag.offset);
+				if (p !== drag.start) updateOrder(read(), drag.offset, drag.velocity);
+			};
+			const end = (e: PointerEvent) => {
+				if (!drag || e.pointerId !== drag.pointerId) return;
+				const { active, offset, velocity } = drag;
+				drag = undefined;
+				stopListening();
+				if (!active) return;
+				// dragSnapToOrigin: motion/react's inertia with both bounds at 0, which springs
+				// home carrying the release velocity.
+				const a = axis();
+				controls?.stop();
+				controls = animate(
+					node,
+					{ [a]: [offset, 0] },
+					{
+						type: 'inertia',
+						velocity,
+						min: 0,
+						max: 0,
+						bounceStiffness: 200,
+						bounceDamping: 40,
+						timeConstant: 750,
+						restDelta: 1,
+						restSpeed: 10,
+					},
+				);
+				void controls.then(() => {
+					if (!drag) node.style.zIndex = '';
+				});
+			};
+			let stopListening = () => {};
+			// Svelte's `on`, so a child's declarative onpointerdown that stops propagation (a
+			// remove button) keeps the drag from starting, as in React.
+			const offDown = on(node, 'pointerdown', (e: PointerEvent) => {
+				if (e.button !== 0 || drag) return;
+				const p = point(e);
+				drag = {
+					pointerId: e.pointerId,
+					start: p,
+					base: currentTranslate(node)[axis()],
+					shift: 0,
+					active: false,
+					lastPoint: p,
+					lastTime: e.timeStamp,
+					velocity: 0,
+					offset: 0,
+				};
+				const offMove = on(win, 'pointermove', move);
+				const offUp = on(win, 'pointerup', end);
+				const offCancel = on(win, 'pointercancel', end);
+				stopListening = () => {
+					offMove();
+					offUp();
+					offCancel();
+				};
+			});
+			// motion/react leaves the cross axis to the browser while dragging one axis.
+			node.style.touchAction = axis() === 'y' ? 'pan-x' : 'pan-y';
+
+			return () => {
+				items.delete(node);
+				offDown();
+				stopListening();
+				unlisten();
+				mutations.disconnect();
+				win.removeEventListener('scroll', rebase, { capture: true });
+				win.removeEventListener('resize', rebase);
+				controls?.stop();
+			};
+		},
+	};
+}
+
+/**
+ * `useAnimationControls()` from motion/react: an element animated by hand. Attach `attach` to
+ * the element (`<motion.div animate={controls}>`), then `set` jumps it and `start` animates it.
+ */
+export function animationControls(): {
+	attach: Attachment<HTMLElement | SVGElement>;
+	set(values: Record<string, string | number>): void;
+	start(target: MotionTarget): Promise<void>;
+} {
+	const nodes = new Set<HTMLElement | SVGElement>();
+	const running = new Map<Element, ReturnType<typeof animate>>();
+	// The values `set` wrote, so `start` animates from them as motion/react does.
+	let from: Record<string, string | number> = {};
+	return {
+		attach(node) {
+			nodes.add(node);
+			return () => {
+				nodes.delete(node);
+				running.get(node)?.stop();
+				running.delete(node);
+			};
+		},
+		set(values) {
+			from = { ...from, ...values };
+			for (const node of nodes) {
+				running.get(node)?.stop();
+				applyInstant(node, values);
+			}
+		},
+		async start(target) {
+			const { values, transition } = split(target);
+			const keyframes: Record<string, unknown> = { ...values };
+			for (const [key, value] of Object.entries(values)) {
+				if (key in from && !Array.isArray(value)) keyframes[key] = [from[key], value];
+			}
+			from = {};
+			await Promise.all(
+				Array.from(nodes, (node) => {
+					running.get(node)?.stop();
+					const controls = animateValues(node, keyframes as DOMKeyframesDefinition, transition);
+					running.set(node, controls);
+					return controls;
+				}),
+			);
+		},
+	};
+}
+
+export interface LayoutIdProps {
+	/** motion/react's `layoutId`. Undefined takes the element out of its shared layout. */
+	id: string | undefined;
+	/** The transition of the morph, as the entering element's `transition`. */
+	transition?: AnimationOptions;
+}
+
+// Elements by layoutId, in mount order.
+const layoutMembers = new Map<string, Set<HTMLElement | SVGElement>>();
+// Leaving elements a newer member has taken over: their exit keeps its opacity, and the morph
+// moves and sizes them.
+const layoutFollowers = new WeakSet<Element>();
+// Children that keep their own size while an ancestor morphs (`layout` on a child, which
+// motion/react scale-corrects).
+const layoutCorrected = new Set<HTMLElement | SVGElement>();
+
+/**
+ * `layoutId` on a `motion.*` element: when an element mounts while another with the same id is
+ * still on the page (leaving, under an exit), it starts in the leaving element's box and morphs
+ * into its own with a transform, as motion/react's shared layout does. The leaving one follows
+ * the same box and keeps fading with its exit; the entering one fades in over the first half.
+ * The id is read when the element mounts, so a later id only joins the group. While it has an id,
+ * the element scales about its centre, as motion/react's projection draws it.
+ */
+export function layoutId(props: () => LayoutIdProps): Attachment<HTMLElement | SVGElement> {
+	return (node) => {
+		let current: string | undefined;
+		let first = true;
+		let stop: (() => void) | undefined;
+		// motion/react draws a layoutId element's transform through its projection, which puts the
+		// origin at the centre whatever the style says; the element's own origin comes back when it
+		// leaves the group.
+		let ownOrigin: string | undefined;
+		const restoreOrigin = () => {
+			if (ownOrigin === undefined) return;
+			node.style.transformOrigin = ownOrigin;
+			ownOrigin = undefined;
+		};
+		$effect(() => {
+			const { id, transition } = props();
+			untrack(() => {
+				const mounting = first;
+				first = false;
+				if (id === current) return;
+				if (current) layoutMembers.get(current)?.delete(node);
+				current = id;
+				if (!id) {
+					restoreOrigin();
+					return;
+				}
+				ownOrigin ??= node.style.transformOrigin;
+				node.style.transformOrigin = '50% 50% 0px';
+				let members = layoutMembers.get(id);
+				if (!members) layoutMembers.set(id, (members = new Set()));
+				const previous = [...members].filter((member) => member.isConnected).at(-1);
+				members.add(node);
+				if (mounting && previous && !shouldReduceMotion()) {
+					// The element's own `motion` attachment writes its first values in an effect after
+					// this one; start once this flush is done, before the frame paints.
+					const follow = previous;
+					let cancelled = false;
+					stop = () => (cancelled = true);
+					queueMicrotask(() => {
+						if (!cancelled && node.isConnected) stop = morph(follow, node, transition);
+					});
+				}
+			});
+		});
+		return () => {
+			stop?.();
+			restoreOrigin();
+			if (current) {
+				const members = layoutMembers.get(current);
+				members?.delete(node);
+				if (members?.size === 0) layoutMembers.delete(current);
+			}
+		};
+	};
+}
+
+/** `layout` on a child of a `layoutId` element: it keeps its size while the parent morphs. */
+export const layoutCorrect: Attachment<HTMLElement | SVGElement> = (node) => {
+	layoutCorrected.add(node);
+	return () => layoutCorrected.delete(node);
+};
+
+type Box = { x: number; y: number; width: number; height: number };
+
+/** The element's box without its own transform. */
+function untransformedBox(node: HTMLElement | SVGElement): Box {
+	const saved = node.style.transform;
+	node.style.transform = 'none';
+	const { left, top, width, height } = node.getBoundingClientRect();
+	node.style.transform = saved;
+	return { x: left, y: top, width, height };
+}
+
+/** The transform that draws `natural` (the element's untransformed box) as `box`. */
+function boxTransform(node: Element, natural: Box, box: Box) {
+	const win = node.ownerDocument.defaultView;
+	const [ox = 0, oy = 0] = (win?.getComputedStyle(node).transformOrigin ?? '')
+		.split(' ')
+		.map((part) => parseFloat(part) || 0);
+	const sx = natural.width ? box.width / natural.width : 1;
+	const sy = natural.height ? box.height / natural.height : 1;
+	const tx = box.x - natural.x - ox * (1 - sx);
+	const ty = box.y - natural.y - oy * (1 - sy);
+	return { transform: `translate(${tx}px, ${ty}px) scale(${sx}, ${sy})`, sx, sy };
+}
+
+const mixBox = (from: Box, to: Box, p: number): Box => ({
+	x: from.x + (to.x - from.x) * p,
+	y: from.y + (to.y - from.y) * p,
+	width: from.width + (to.width - from.width) * p,
+	height: from.height + (to.height - from.height) * p,
+});
+
+// motion/react's crossfade: the entering element fades in over the first half of the morph.
+const crossfadeIn = (p: number) => circOut(Math.min(1, Math.max(0, p / 0.5)));
+
+function morph(
+	follow: HTMLElement | SVGElement,
+	lead: HTMLElement | SVGElement,
+	transition: AnimationOptions | undefined,
+) {
+	const drawn = follow.getBoundingClientRect();
+	const from: Box = { x: drawn.left, y: drawn.top, width: drawn.width, height: drawn.height };
+	layoutFollowers.add(follow);
+	const saved = { transform: lead.style.transform, opacity: lead.style.opacity };
+	const corrected = [...layoutCorrected].filter((child) => lead.contains(child));
+	const correctedSaved = corrected.map((child) => child.style.transform);
+	let progress = 0;
+	let done = false;
+	// Written after Motion's render step each frame, so the follower's own running animations
+	// (its exit's scale, a slot it was heading to) don't move it off the shared box.
+	const render = () => {
+		// The entering element's own box and its corrected children's, measured every frame with
+		// no transforms on: a scroll or reflow while it morphs moves where it lands.
+		lead.style.transform = 'none';
+		for (const child of corrected) child.style.transform = 'none';
+		const leadBox = untransformedBox(lead);
+		const children = corrected.map((child) => child.getBoundingClientRect());
+		const box = mixBox(from, leadBox, progress);
+		const leading = boxTransform(lead, leadBox, box);
+		lead.style.transform = leading.transform;
+		lead.style.opacity = String(crossfadeIn(progress));
+		corrected.forEach((child, i) => {
+			// Keep the child at its own size and its offset from the parent's corner.
+			const own = children[i];
+			const local = {
+				x: own.left - leadBox.x,
+				y: own.top - leadBox.y,
+				width: own.width,
+				height: own.height,
+			};
+			const target = {
+				x: local.x / leading.sx,
+				y: local.y / leading.sy,
+				width: own.width / leading.sx,
+				height: own.height / leading.sy,
+			};
+			child.style.transform = boxTransform(child, local, target).transform;
+		});
+		if (follow.isConnected) {
+			follow.style.transform = boxTransform(follow, untransformedBox(follow), box).transform;
+		}
+	};
+	const finish = () => {
+		if (done) return;
+		done = true;
+		cancelFrame(render);
+		lead.style.transform = saved.transform;
+		lead.style.opacity = saved.opacity;
+		corrected.forEach((child, i) => (child.style.transform = correctedSaved[i]));
+	};
+	render();
+	frame.postRender(render, true);
+	const options: ValueAnimationTransition<number> = {
+		...(transition as ValueAnimationTransition<number> | undefined),
+		onUpdate: (latest) => (progress = latest),
+	};
+	const controls = animate(0, 1, options);
+	void controls.then(() => {
+		progress = 1;
+		render();
+		finish();
+	});
+	return () => {
+		controls.stop();
+		finish();
+	};
 }

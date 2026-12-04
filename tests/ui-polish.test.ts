@@ -14,12 +14,13 @@
  * Base UI flavor is ported.
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { fireEvent, render } from '@testing-library/svelte';
+import { fireEvent, render, waitFor } from '@testing-library/svelte';
 import { tick } from 'svelte';
 import { Button } from '#lib/components/ui/button/index.js';
 import { Slider } from '#lib/components/ui/slider/index.js';
 import { createRawSnippet } from 'svelte';
 import Empty from './fixtures/table/Empty.svelte';
+import FileRemove from './fixtures/input-message/FileRemove.svelte';
 import Frameworks from './fixtures/combobox/Frameworks.svelte';
 
 // jsdom does no layout: every box reports this height, so "the height the
@@ -33,6 +34,22 @@ class ResizeObserverStub {
 	disconnect() {}
 }
 globalThis.ResizeObserver ??= ResizeObserverStub as unknown as typeof ResizeObserver;
+// `hoverNone` flips the (hover: none) query for touch cases.
+let hoverNone = false;
+window.matchMedia = ((query: string) =>
+	({
+		matches: query.includes('hover: none') ? hoverNone : false,
+		media: query,
+		onchange: null,
+		addEventListener: () => {},
+		removeEventListener: () => {},
+		addListener: () => {},
+		removeListener: () => {},
+		dispatchEvent: () => false,
+	}) as MediaQueryList) as typeof window.matchMedia;
+afterEach(() => {
+	hoverNone = false;
+});
 
 const label = (text: string) => createRawSnippet(() => ({ render: () => `<span>${text}</span>` }));
 
@@ -190,10 +207,22 @@ describe("no results keeps the last results' height", () => {
 });
 
 describe('InputMessage file remove', () => {
-	// PENDING(input-message): registry/default/input-message is not ported yet.
-	// oxlint-disable-next-line vitest/no-disabled-tests
-	it.skip('takes no taps while hidden on hover devices', () => {});
-	// PENDING(input-message)
-	// oxlint-disable-next-line vitest/no-disabled-tests
-	it.skip('stays visible on touch, where there is no hover to reveal it', () => {});
+	async function attach() {
+		const view = render(FileRemove);
+		return waitFor(() => view.getByRole('button', { name: 'Remove notes.pdf' }));
+	}
+
+	it('takes no taps while hidden on hover devices', async () => {
+		const remove = await attach();
+		expect(remove.className).toContain('pointer-events-none');
+		expect(remove.className).toContain('opacity-0');
+		expect(remove.className).toContain('group-hover/tile:pointer-events-auto');
+	});
+
+	it('stays visible on touch, where there is no hover to reveal it', async () => {
+		hoverNone = true;
+		const remove = await attach();
+		await waitFor(() => expect(remove.className).toContain('opacity-100'));
+		expect(remove.className).not.toContain('pointer-events-none');
+	});
 });

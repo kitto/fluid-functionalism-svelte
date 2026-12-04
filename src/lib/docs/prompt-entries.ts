@@ -518,6 +518,38 @@ export const PROMPT_ENTRIES: Record<string, PromptEntry> = {
 			'onCopy: () => void. Called after a successful copy.',
 		],
 	},
+	'command-menu': {
+		usage: `<script lang="ts">
+  import {
+    CommandMenu, CommandMenuInput, CommandMenuList, CommandMenuEmpty,
+  } from '$lib/components/ui/command-menu';
+  import { Plus, Home } from '@lucide/svelte';
+
+  const items = [
+    { value: 'new-file', label: 'New file', icon: Plus, group: 'Actions' },
+    { value: 'home', label: 'Home', icon: Home, group: 'Go to' },
+  ];
+</script>
+
+<CommandMenu {items} onSelect={(item) => run(item)}>
+  <CommandMenuInput placeholder="Type a command or search…" />
+  <CommandMenuList>
+    <CommandMenuEmpty>No results.</CommandMenuEmpty>
+  </CommandMenuList>
+</CommandMenu>
+<!-- Wrap in CommandMenuDialog for the ⌘K modal shell. -->`,
+		props: [
+			'items: readonly CommandMenuItemData[] (required). The actions. A new array identity is safe: the highlight resets to the first row only when the row values themselves change, so an inline literal costs nothing.',
+			"onSelect: (item: CommandMenuItemData) => void. Runs when a row is picked, after the item's own onSelect.",
+			'filter: (item, query) => boolean (default defaultCommandMenuFilter). Default: every query word matches label, description, or keywords.',
+			'query / defaultQuery / onQueryChange. Controlled (or bind:query) or uncontrolled query (defaultQuery defaults to an empty string).',
+			'suggestions: readonly string[]. Values listed first under suggestionsLabel while nothing is typed; a suggested row leaves its own group so it is listed once.',
+			"suggestionsLabel: string (default 'Suggestions'). Heading of the suggestions section.",
+			'closeOnSelect: boolean (default true). Inside CommandMenuDialog: picking a row closes the dialog.',
+			"size: 'default' | 'compact'. Pins field and rows to one step of the size ladder; omitted, both follow the surrounding SizeProvider.",
+			'children: Snippet (required). CommandMenuInput, optional CommandMenuTabs/Filters, CommandMenuList, optional CommandMenuFooter.',
+		],
+	},
 	'context-menu': {
 		usage: `<script lang="ts">
   import { ContextMenu, ContextMenuTrigger, ContextMenuContent } from '$lib/components/ui/context-menu';
@@ -704,6 +736,32 @@ export const PROMPT_ENTRIES: Record<string, PromptEntry> = {
 			'icon: IconComponent. Leading icon inside the input.',
 			'error: string. Error message shown below the input.',
 			'disabled: boolean (default false). Disables the input.',
+		],
+	},
+	'input-message': {
+		usage: `<script lang="ts">
+  import { InputMessage } from '$lib/components/ui/input-message';
+
+  let value = $state('');
+</script>
+
+<div class="w-full max-w-xl">
+  <InputMessage bind:value onSend={(text) => console.log('send:', text)} />
+</div>`,
+		props: [
+			'value: string. Bindable (bind:value) textarea value.',
+			'onValueChange: (value: string) => void. Optional; called on every textarea change.',
+			'onSend: (value: string, files: File[]) => void. Fires on Enter (without Shift) or send click, skipped when empty.',
+			'placeholder: string (default "Ask me anything…"). Placeholder shown while the value is empty.',
+			'size: "default" | "compact" (default from SizeProvider). Step on the size ladder.',
+			'leftSlot / rightSlot: Snippet<[{ openFilePicker, files }]>. Content in the bottom action areas.',
+			'files / onFilesChange: File[] / (files: File[]) => void. Controlled attachments; enables drag-and-drop and the file picker.',
+			'status: "idle" | "streaming" | "submitted" | "ready" | "error". While busy (streaming, submitted), the send button becomes Stop (empty draft) or Queue (non-empty draft). The AI SDK Chat status passes straight through.',
+			'suggestions: string[]. Suggested prompts listed under the action bar while the draft is empty.',
+			'disabled: boolean (default false). Disables the textarea, send button, and drag-and-drop.',
+			'MessageScroller: autoScroll (default true), peek (default 16), viewportClassName, label. The transcript scroller; give it a height.',
+			'MessageScrollerItem.anchor: boolean (default false). Marks the start of a turn: the row glides to the top when it arrives.',
+			'MessageScrollerButton / useMessageScroller(): the button back to the latest message, and { atEnd, scrollToEnd } from anywhere inside.',
 		],
 	},
 	'radio-group': {

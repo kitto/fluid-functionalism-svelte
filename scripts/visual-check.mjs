@@ -113,6 +113,7 @@ const PAGES = [
 	'/docs/checkbox',
 	'/docs/checkbox-group',
 	'/docs/code-block',
+	'/docs/command-menu',
 	'/docs/context-menu',
 	'/docs/input',
 	'/docs/input-copy',
@@ -127,6 +128,7 @@ const PAGES = [
 	'/docs/accordion',
 	'/docs/chat-message',
 	'/docs/thinking-steps',
+	'/docs/input-message',
 	'/docs/calendar',
 	'/docs/date-picker',
 ];
@@ -142,8 +144,10 @@ const PENDING = [
 	'/docs/breadcrumb Playground',
 	'/docs/accordion Playground',
 	'/docs/combobox Playground',
+	'/docs/input-message Playground',
 	'/docs/calendar Playground',
 	'/docs/date-picker Playground',
+	'/docs/command-menu Playground',
 	// PENDING(highlight): the site has no Shiki highlighter yet.
 	'/docs/code-block Highlighted',
 ];
@@ -160,12 +164,14 @@ const LIVE = [
 	'/docs/thinking-steps Streaming Text',
 	'/docs/thinking-steps With Images',
 	'/docs/thinking-steps Full Example',
+	// A reply paused mid-think: its ThinkingIndicator cycles through its words.
+	'/docs/input-message Queued messages',
 ];
 
 // Previews that show a picture of this site's own in place of upstream's (upstream's sample
 // photo is not ours to ship). Their images are masked in both screenshots, on record too, so
 // everything around them is still compared.
-const OWN_ART = ['/docs/chat-message Attachments'];
+const OWN_ART = ['/docs/chat-message Attachments', '/docs/input-message Attachments'];
 
 // Pages whose previews draw today's month (calendars), so a recording matches only on the day
 // it was made: both sites prerender today at build time, and a faked clock would fail their
@@ -616,7 +622,16 @@ const TRACES = [
 		selector: '[data-slot="calendar-weeks"], [data-slot="calendar-weeks"] > [role="rowgroup"]',
 		on: 'pointerdown',
 		ms: 900,
-		before: settle,
+		// A month change there and back first: the first one on a fresh page also compiles
+		// and lays out code neither site runs again, and upstream's frames stall on it, so the
+		// recording's start depended on that, not on the slide.
+		before: async (st) => {
+			await settle(st);
+			await st.getByRole('button', { name: /next month/i }).click();
+			await page.waitForTimeout(900);
+			await st.getByRole('button', { name: /previous month/i }).click();
+			await page.waitForTimeout(900);
+		},
 		act: (st) => st.getByRole('button', { name: /next month/i }).click(),
 	},
 	{

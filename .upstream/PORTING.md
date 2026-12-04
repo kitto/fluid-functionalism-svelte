@@ -80,17 +80,20 @@ nothing: `bind:open={() => popupExit.rootOpen, () => {}}`. Otherwise a Tooltip h
 Upstream uses `motion/react`. We use the same `motion` package (vanilla), the same version, and
 `springs.ts` unchanged, through the adapter in `registry/default/lib/motion`:
 
-| motion/react                              | Svelte                                                                       |
-| ----------------------------------------- | ---------------------------------------------------------------------------- |
-| `<motion.div initial animate transition>` | `<div {@attach motion(() => ({ initial, animate, transition }))}>`           |
-| `exit` inside `AnimatePresence`           | `out:presence={{ exit, transition }}` on an element whose own block leaves   |
-| `AnimatePresence` + `key` change          | `presenceList(() => key)` and a keyed `{#each}` over its entries (see below) |
-| `useReducedMotion()`                      | `useReducedMotion()` from the adapter, a getter over `prefersReducedMotion`  |
-| `useMotionValue`, `useTransform`          | `motionValue`, `transformValue` from `motion`                                |
-| `layout="position"`                       | `{@attach layoutPosition(() => ({ transition }))}`                           |
-| `AnimatePresence mode="popLayout"`        | `out:presence={{ exit, transition, pop: true }}`, in a positioned parent     |
-| `AnimatePresence initial={false}`         | `presenceGroup()`: `{@attach group.attach}` and `initial: group.initial(…)`  |
-| `layout` (size), `layoutId`, `Reorder`    | not in the adapter yet                                                       |
+| motion/react                              | Svelte                                                                                           |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `<motion.div initial animate transition>` | `<div {@attach motion(() => ({ initial, animate, transition }))}>`                               |
+| `exit` inside `AnimatePresence`           | `out:presence={{ exit, transition }}` on an element whose own block leaves                       |
+| `AnimatePresence` + `key` change          | `presenceList(() => key)` and a keyed `{#each}` over its entries (see below)                     |
+| `useReducedMotion()`                      | `useReducedMotion()` from the adapter, a getter over `prefersReducedMotion`                      |
+| `useMotionValue`, `useTransform`          | `motionValue`, `transformValue` from `motion`                                                    |
+| `layout="position"`                       | `{@attach layoutPosition(() => ({ transition }))}`                                               |
+| `AnimatePresence mode="popLayout"`        | `out:presence={{ exit, transition, pop: true }}`, in a positioned parent                         |
+| `AnimatePresence initial={false}`         | `presenceGroup()`: `{@attach group.attach}` and `initial: group.initial(…)`                      |
+| `Reorder.Group` / `Reorder.Item`          | `reorderGroup(() => ({ axis, values, onReorder }))`: `.attach`, `.item(…)`                       |
+| `layoutId` (a shared-layout morph)        | `{@attach layoutId(() => ({ id, transition }))}`; `layout` on a child: `{@attach layoutCorrect}` |
+| `useAnimationControls()`                  | `animationControls()`: `{@attach controls.attach}`, `controls.set/start`                         |
+| `layout` (size)                           | not in the adapter yet                                                                           |
 
 As in motion/react, a new `animate` target animates only the values whose target changed; the
 others keep their running animation. Each value animates in its own call, and

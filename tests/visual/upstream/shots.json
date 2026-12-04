@@ -55,6 +55,17 @@
 	"/docs/checkbox": ["Basic 0", "With a description 0", "Invalid and disabled 0"],
 	"/docs/checkbox-group": ["Basic 0"],
 	"/docs/code-block": ["Basic 0", "Highlighted 0", "Output 0"],
+	"/docs/command-menu": [
+		"Playground 0",
+		"Basic 0",
+		"Descriptions, shortcuts, disabled rows 0",
+		"Suggestions 0",
+		"Tabs 0",
+		"Filters 0",
+		"Dialog and trigger shortcut 0",
+		"Footer hints 0",
+		"Custom rows 0"
+	],
 	"/docs/input": [
 		"Basic 0",
 		"With Field 0",
@@ -155,6 +166,18 @@
 		"Expand in place 0",
 		"Custom separator 0",
 		"Framework links 0"
+	],
+	"/docs/input-message": [
+		"Playground 0",
+		"Basic 0",
+		"Suggestions 0",
+		"Attachments 0",
+		"Queued messages 0",
+		"Transcript 0",
+		"Left Slot Only 0",
+		"Right Slot Only 0",
+		"Send Handler 0",
+		"Disabled 0"
 	],
 	"/docs/color-picker": [
 		"Default 0",
