@@ -110,6 +110,7 @@ const PAGES = [
 	'/docs/checkbox',
 	'/docs/checkbox-group',
 	'/docs/code-block',
+	'/docs/context-menu',
 	'/docs/input',
 	'/docs/input-group',
 	'/docs/radio-group',

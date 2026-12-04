@@ -91,5 +91,6 @@
 		"Custom icon 0",
 		"Confirmation 0",
 		"Confirmation with the AI SDK 0"
-	]
+	],
+	"/docs/context-menu": ["Usage 0", "Pick what opens it 0"]
 }
