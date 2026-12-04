@@ -188,3 +188,11 @@ Every place our public API differs from upstream, and why. One line each, groupe
 - `SidebarProvider`'s and `SidebarGroup`'s `open` are bindable (`bind:open`); `open` with `onOpenChange` still works. `SidebarInput`'s `value` is bindable.
 - `useSidebar()` returns a live view: read its fields where they are used, not destructured at the top of a script. `useShortcutKey()` returns a getter.
 - `useTriggerOpen(onToggle)` takes a getter and returns an attachment, where upstream returns a ref callback.
+
+## sidebar-workspace-header, sidebar-user-footer, sidebar-search-field, sidebar-inset-topbar, sidebar-app
+
+- Each block installs in a folder of its own, `components/<item>/`, imported through its `index.ts` (`#lib/components/sidebar-workspace-header/index.js`). Upstream installs all five under `components/sidebar-app/`, one file each.
+- `name` is a string or a snippet; `tile`, `avatar` and `menu` are snippets, for upstream's ReactNode props. `WorkspaceTile` takes `class` and string or snippet `children`.
+- `SidebarSearchField`'s `value` is bindable, as `SidebarInput`'s is.
+- `sidebar-app`'s page installs at `src/routes/sidebar/+page.svelte`, for upstream's `app/sidebar/page.tsx`. Its cookie note shows a SvelteKit server load.
+- `AppSidebar` wraps each section's rows in `SidebarGroupContent`, which is what a collapsible group folds here (see sidebar above), and its New row passes its text as `label` because a shortcut chip follows it.
