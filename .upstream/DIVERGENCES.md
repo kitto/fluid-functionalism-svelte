@@ -300,3 +300,26 @@ Every place our public API differs from upstream, and why. One line each, groupe
 - `createLabel` returns a string or a snippet, and `ComboboxEmpty` `allSelected` is a string or a snippet, for ReactNode.
 - A chip's slide to its new place is `layoutPosition` (motion's `layout="position"`), for upstream's `layout`: a chip never changes size. A leaving chip stops taking pointer events as its exit starts, where upstream's exit target sets `pointerEvents: "none"`.
 - `ref` is bindable (`bind:ref`) on every part, for forwardRef. `ComboboxInput` and `ComboboxChips` bind the text input, as upstream forwards their ref to it.
+
+## date-picker-base
+
+- `value`, `open`, `time` and `timeRange` are bindable (`bind:value`, `bind:open`, `bind:time`, `bind:timeRange`). An unbound value is overridden locally on change, as every bindable prop here; `onValueChange`, `onOpenChange`, `onTimeChange` and `onTimeRangeChange` still fire.
+- A time field shows when `time` or `defaultTime` (`timeRange` or `defaultTimeRange`) is anything but `undefined`, `null` included. Upstream checks whether the key is passed, which a Svelte component can't see.
+- `className` is `class`.
+- The core's `Popover` prop is a Svelte component: its `anchor` is a snippet that gets the trigger props to spread, and `anchorRef` and `liveRef` are getters, for React's element and ref objects.
+- The clock (`now`, for this year's labels, typed dates and past time slots) is read again on each open and on each press or focus inside the picker; upstream reads it on every render.
+- Its own copy of `use-popup-exit.svelte.ts`, as the dropdown's (tests/popup-exit-sync.node.test.ts keeps them identical).
+
+## day-picker (new item)
+
+- Svelte port of react-day-picker v10.0.2 (MIT, notice in `day-picker/index.ts`), standing in for upstream's `@daypicker/react` dependency, which is React-only. It ships as a `registry:lib` item that `calendar` depends on; its date math (`classes`, `helpers`, `utils`, `formatters`, `labels`) is copied unchanged and its tests are ported under `tests/day-picker/`.
+- `className` and `classNames` keep react-day-picker's names except the root's `class`; `style` and `styles` take CSS declaration strings, for CSSProperties.
+- `components` takes Svelte components and `footer` a string or a snippet, for ReactNodes. Day event handlers get DOM events.
+- DayPicker's own `animate` prop is not ported. Calendar, its only user here, keeps it off as upstream does and draws its own month transition.
+- Only the `en-US` locale ships; pass any other date-fns `Locale` in `locale`, as with react-day-picker's own.
+
+## calendar
+
+- `selected` is bindable (`bind:selected`). Without `onSelect` a pick writes it back; with `onSelect` the parent owns it, as upstream's controlled calendar.
+- `dayDetail` returns the detail's text (a string or number, or null for none), and `dayDetailContent`, a snippet that gets the text and the date, draws it, for the ReactNode upstream's function returns.
+- The month leaving on a month change is a copy of its last frame (inert and hidden from screen readers), where AnimatePresence keeps the old React element: Svelte re-renders the panel for the new month before the exit could run.

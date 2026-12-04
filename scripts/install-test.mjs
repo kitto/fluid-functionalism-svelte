@@ -136,7 +136,7 @@ function missingImports(name) {
 	for (const item of closure.values()) {
 		for (const file of item.files ?? []) {
 			for (const [, specifier] of file.content.matchAll(
-				/(?:\bfrom\s*|\bimport\s*\(?\s*)['"]([^'"./$#][^'"]*)['"]/g,
+				/(?:\bfrom\s*|\bimport\s*\(?\s*)['"]([^'"./$#\s][^'"\s]*)['"]/g,
 			)) {
 				const pkg = packageName(specifier);
 				if (!APP_PACKAGES.has(pkg) && !packages.has(pkg)) missing.add(specifier);
