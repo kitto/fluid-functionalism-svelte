@@ -128,6 +128,7 @@ const PAGES = [
 	'/docs/thinking-steps',
 	'/docs/input-message',
 	'/docs/calendar',
+	'/docs/date-picker',
 ];
 
 // Upstream's sections this site leaves out for now, as "<path> <heading>".
@@ -142,6 +143,7 @@ const PENDING = [
 	'/docs/accordion Playground',
 	'/docs/input-message Playground',
 	'/docs/calendar Playground',
+	'/docs/date-picker Playground',
 	// PENDING(queued-stack): the QueuedStack block is not ported yet.
 	'/docs/input-message Queued messages',
 	// PENDING(highlight): the site has no Shiki highlighter yet.
@@ -171,7 +173,7 @@ const OWN_ART = ['/docs/chat-message Attachments', '/docs/input-message Attachme
 // it was made: both sites prerender today at build time, and a faked clock would fail their
 // hydration. CI records and compares on one day; a local recording from another day reports
 // these previews as DATED instead of comparing them.
-const DATED = ['/docs/calendar'];
+const DATED = ['/docs/calendar', '/docs/date-picker'];
 const today = new Date().toISOString().slice(0, 10);
 
 // ---------------------------------------------------------------------------
@@ -636,6 +638,37 @@ const TRACES = [
 			await page.waitForTimeout(700);
 		},
 		act: (st) => moveTo(st.getByRole('button', { name: /\b20th\b/ }).first()),
+	},
+	{
+		name: 'date-picker: popover opens',
+		path: '/docs/date-picker',
+		section: 'Date',
+		selector: '[data-slot="date-picker-popup"]',
+		portaled: true,
+		on: 'pointerdown',
+		ms: 600,
+		before: settle,
+		act: (st) => st.locator('[data-slot="date-picker-trigger"]').click(),
+	},
+	{
+		name: 'date-picker: a pick holds, then closes',
+		path: '/docs/date-picker',
+		section: 'Date',
+		selector:
+			'[data-slot="date-picker-popup"], [data-slot="date-picker-popup"] [data-slot="fluid-hover-highlight"]',
+		portaled: true,
+		on: 'pointerdown',
+		ms: 900,
+		before: async (st) => {
+			await settle(st);
+			await st.locator('[data-slot="date-picker-trigger"]').click();
+			await page.waitForTimeout(700);
+		},
+		act: () =>
+			page
+				.locator('[data-slot="date-picker-popup"]')
+				.getByRole('button', { name: /\b20th\b/ })
+				.click(),
 	},
 ];
 

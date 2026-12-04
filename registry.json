@@ -4699,6 +4699,95 @@
 			"categories": ["components"]
 		},
 		{
+			"name": "date-picker-base",
+			"type": "registry:ui",
+			"title": "Date Picker",
+			"description": "Field or ghost trigger for a date, a range, or a date and a time: a calendar popover that opens on the selected day, optional range presets, and editable time fields with slot lists that show each duration. Base UI flavor.",
+			"dependencies": ["@mattpilott/base-ui-svelte", "motion", "@lucide/svelte"],
+			"registryDependencies": [
+				"calendar",
+				"utils",
+				"springs",
+				"font-weight",
+				"shape-context",
+				"size-context",
+				"surface-context",
+				"surface-classes",
+				"icon-context",
+				"elevated",
+				"popup",
+				"use-fluid-hover",
+				"scroll-area",
+				"tokens",
+				"type-scale",
+				"motion"
+			],
+			"files": [
+				{
+					"path": "registry/base/date-picker/date-picker-popover.svelte",
+					"type": "registry:ui",
+					"target": "date-picker/date-picker-popover.svelte"
+				},
+				{
+					"path": "registry/base/date-picker/date-picker.svelte",
+					"type": "registry:ui",
+					"target": "date-picker/date-picker.svelte"
+				},
+				{
+					"path": "registry/base/date-picker/index.ts",
+					"type": "registry:ui",
+					"target": "date-picker/index.ts"
+				},
+				{
+					"path": "registry/base/date-picker/use-popup-exit.svelte.ts",
+					"type": "registry:ui",
+					"target": "date-picker/use-popup-exit.svelte.ts"
+				},
+				{
+					"path": "registry/default/date-picker-core/date-picker-core.svelte",
+					"type": "registry:ui",
+					"target": "date-picker-core/date-picker-core.svelte"
+				},
+				{
+					"path": "registry/default/date-picker-core/date-picker-core.ts",
+					"type": "registry:ui",
+					"target": "date-picker-core/date-picker-core.ts"
+				},
+				{
+					"path": "registry/default/date-picker-core/date-picker-popup-frame.svelte",
+					"type": "registry:ui",
+					"target": "date-picker-core/date-picker-popup-frame.svelte"
+				},
+				{
+					"path": "registry/default/date-picker-core/index.ts",
+					"type": "registry:ui",
+					"target": "date-picker-core/index.ts"
+				},
+				{
+					"path": "registry/default/date-picker-core/preset-list.svelte",
+					"type": "registry:ui",
+					"target": "date-picker-core/preset-list.svelte"
+				},
+				{
+					"path": "registry/default/date-picker-core/preset-row.svelte",
+					"type": "registry:ui",
+					"target": "date-picker-core/preset-row.svelte"
+				},
+				{
+					"path": "registry/default/date-picker-core/time-field.svelte",
+					"type": "registry:ui",
+					"target": "date-picker-core/time-field.svelte"
+				},
+				{
+					"path": "registry/default/date-picker-core/time-row.svelte",
+					"type": "registry:ui",
+					"target": "date-picker-core/time-row.svelte"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/date-picker. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#date-picker.",
+			"categories": ["components"]
+		},
+		{
 			"name": "input-message",
 			"type": "registry:ui",
 			"title": "Input Message",
