@@ -1,24 +1,64 @@
 <script lang="ts">
+	// Ported from mickadesign/fluid-functionalism app/layout.tsx @ 6c7bfa59 (RootLayout's providers)
+	// Svelte: the site is prerendered, so the providers start at the first-visit defaults and
+	// SettingsRestore hands them the visitor's saved cookies once the page is up. app.html's
+	// head script paints the theme, size, heading font and accent before that. The command
+	// menu's platform, the hover mode and the release marks land with their parts.
 	import '../app.css';
 	import { MotionConfig } from '#lib/motion/index.js';
 	import { ShapeProvider } from '#lib/shape-context/index.js';
 	import { SizeProvider } from '#lib/size-context/index.js';
+	import ThemeProvider from '#lib/site/theme-provider.svelte';
+	import BaseProvider from '#lib/base-provider.svelte';
+	import IconPlaygroundProvider from '#lib/docs/icon-playground-provider.svelte';
+	import AccentProvider from '#lib/docs/accent-provider.svelte';
+	import AccentShortcut from '#lib/docs/accent-shortcut.svelte';
+	import HeadingFontProvider from '#lib/docs/heading-font-provider.svelte';
+	import HeadingFontShortcut from '#lib/docs/heading-font-shortcut.svelte';
+	import ShapeShortcut from '#lib/docs/shape-shortcut.svelte';
+	import SizeShortcut from '#lib/docs/size-shortcut.svelte';
+	import SizeAttribute from '#lib/docs/size-attribute.svelte';
+	import SettingsPersistence from '#lib/docs/settings-persistence.svelte';
+	import SettingsRestore from '#lib/docs/settings-restore.svelte';
+	import SettingsToast from '#lib/docs/settings-toast.svelte';
+	import { DEFAULT_HEADING_FONT, DEFAULT_SETTINGS } from '#lib/docs/site-settings.js';
+	import { setGitHubStars } from '#lib/site/github-stars.js';
 	import SidebarLayout from '#lib/site/sidebar-layout.svelte';
 
-	let { children } = $props();
+	let { children, data } = $props();
+
+	const settings = DEFAULT_SETTINGS;
+	setGitHubStars(() => data.stars);
 </script>
 
-<!-- As upstream's app/layout.tsx: reducedMotion="user" makes every motion
-     component honor the OS "reduce motion" setting: transform / scale /
-     position / layout animations are dropped, opacity and color fades are
-     kept. One switch for the whole system — see motion-guidelines.md. -->
+<!-- reducedMotion="user" makes every motion component honor the OS "reduce
+     motion" setting: transform / scale / position / layout animations are
+     dropped, opacity and color fades are kept. One switch for the whole
+     system — see motion-guidelines.md. -->
 <MotionConfig reducedMotion="user">
-	<!-- Upstream's first visit is sharp (DEFAULT_SETTINGS in lib/docs/site-settings.ts). -->
-	<ShapeProvider defaultShape="sharp">
-		<SizeProvider>
-			<SidebarLayout>
-				{@render children()}
-			</SidebarLayout>
+	<ShapeProvider defaultShape={settings.shape}>
+		<ShapeShortcut />
+		<SizeProvider defaultSize={settings.size}>
+			<SizeShortcut />
+			<SizeAttribute />
+			<ThemeProvider defaultTheme={settings.theme}>
+				<IconPlaygroundProvider defaultLibrary={settings.icons}>
+					<BaseProvider defaultBase={settings.base}>
+						<AccentProvider defaultPreset={settings.accent} defaultCustom={null}>
+							<AccentShortcut />
+							<HeadingFontProvider defaultFont={DEFAULT_HEADING_FONT}>
+								<HeadingFontShortcut />
+								<SettingsPersistence initial={settings} />
+								<SettingsRestore />
+								<SidebarLayout>
+									{@render children()}
+								</SidebarLayout>
+								<SettingsToast />
+							</HeadingFontProvider>
+						</AccentProvider>
+					</BaseProvider>
+				</IconPlaygroundProvider>
+			</ThemeProvider>
 		</SizeProvider>
 	</ShapeProvider>
 </MotionConfig>

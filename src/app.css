@@ -23,6 +23,22 @@
 	font-display: swap;
 }
 
+/* The optional serif for headings (right panel > Heading font, or F), as
+   upstream's app/layout.tsx loads it: Vercel's display serif, one Regular
+   cut, vendored from the geist package (OFL). Only visitors who pick it
+   download it. Svelte: an @font-face for next/font/local, with its fallback. */
+@font-face {
+	font-family: 'Geist Serif';
+	src: url('/fonts/GeistSerif-Regular.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+:root {
+	--font-geist-serif: 'Geist Serif', 'Times New Roman', Times, serif;
+}
+
 /* ============================================================================
    1. DESIGN TOKENS
    ----------------------------------------------------------------------------
