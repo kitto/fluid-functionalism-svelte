@@ -266,3 +266,9 @@ Every place our public API differs from upstream, and why. One line each, groupe
 - `meta` on ThinkingStepsHeader and ThinkingStep is a string, a number or a snippet, for upstream's ReactNode. `children` everywhere is a snippet.
 - `ThinkingStepsOpenContext` and `ThinkingStepsRunningContext` are one internal context (`setThinkingStepsContext` / `useThinkingSteps`), an object of getters. Neither is exported upstream.
 - An open panel waits for its first measured height before it animates, where upstream's first target is 0 for the commit before the measure lands. Both snap to the measured height on mount.
+
+## slider-base
+
+- `value` is bindable (`bind:value`), and `onChange` is optional. An unbound `value` is overridden locally on change, as `value` is in select-base; `value` with `onChange` still works.
+- `ref` is bindable (`bind:ref`), for forwardRef. On the default step it lands on the bordered row, as upstream's forwarded ref does.
+- `trackStyle` and `fillStyle` take a CSS declaration string, for CSSProperties.

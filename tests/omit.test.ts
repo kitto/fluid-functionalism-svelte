@@ -10,6 +10,7 @@
 import { describe, expect, it } from 'vitest';
 import { fireEvent, render } from '@testing-library/svelte';
 import { omit } from '#lib/omit.js';
+import { Slider } from '#lib/components/ui/slider/index.js';
 import OmitGroup from './fixtures/accordion/OmitGroup.svelte';
 import OmitStandalone from './fixtures/accordion/OmitStandalone.svelte';
 
@@ -65,9 +66,31 @@ describe('base Accordion (standalone)', () => {
 });
 
 describe('base Slider', () => {
-	// PENDING(slider): the Base UI slider is not ported yet.
-	// oxlint-disable-next-line vitest/no-disabled-tests
-	it.skip('passes HTML props through on both engines; compact-only props pick the compact one', () => {});
+	// Svelte: the Radix row of this file is not ported (Radix flavor out of scope).
+	it('passes HTML props through on both engines; compact-only props pick the compact one', () => {
+		const noop = () => {};
+		const comfortable = render(Slider, {
+			value: 40,
+			onChange: noop,
+			label: 'Volume',
+			'data-testid': 'slider',
+		});
+		const comfortableRoot = comfortable.getByTestId('slider');
+		const comfortableMarkup = comfortable.container.innerHTML;
+		comfortable.unmount();
+
+		// Presence, not truthiness: an explicit false still routes.
+		const compact = render(Slider, {
+			value: 40,
+			onChange: noop,
+			label: 'Volume',
+			showValue: false,
+			'data-testid': 'slider',
+		});
+		expect(compact.getByTestId('slider')).toBeTruthy();
+		expect(compact.container.innerHTML).not.toBe(comfortableMarkup);
+		expect(comfortableRoot.hasAttribute('showvalue')).toBe(false);
+	});
 });
 
 describe('base Tooltip', () => {

@@ -16,8 +16,17 @@
 import { describe, expect, it } from 'vitest';
 import { render } from '@testing-library/svelte';
 import { Button } from '#lib/components/ui/button/index.js';
+import { Slider } from '#lib/components/ui/slider/index.js';
 import { createRawSnippet } from 'svelte';
 import Empty from './fixtures/table/Empty.svelte';
+
+// jsdom has no ResizeObserver; the slider observes its track with one.
+class ResizeObserverStub {
+	observe() {}
+	unobserve() {}
+	disconnect() {}
+}
+globalThis.ResizeObserver ??= ResizeObserverStub as unknown as typeof ResizeObserver;
 
 const label = (text: string) => createRawSnippet(() => ({ render: () => `<span>${text}</span>` }));
 
@@ -38,16 +47,41 @@ describe.each([['base', Button]] as const)('%s Button loading', (_name, Button) 
 	});
 });
 
-describe('base Slider value width', () => {
-	// PENDING(slider): registry/base/slider is not ported yet.
-	// oxlint-disable-next-line vitest/no-disabled-tests
-	it.skip('reserves the negative min when it prints wider than max (compact engine)', () => {});
-	// PENDING(slider)
-	// oxlint-disable-next-line vitest/no-disabled-tests
-	it.skip('joins a range with an en dash, in the ghost and on screen', () => {});
-	// PENDING(slider)
-	// oxlint-disable-next-line vitest/no-disabled-tests
-	it.skip('sizes the comfortable value slot for the longer end', () => {});
+describe.each([['base', Slider]] as const)('%s Slider value width', (_name, Slider) => {
+	it('reserves the negative min when it prints wider than max (compact engine)', () => {
+		const { container } = render(Slider, {
+			size: 'compact',
+			value: 0,
+			onChange: () => {},
+			min: -100,
+			max: 50,
+		});
+		const ghosts = [...container.querySelectorAll('[aria-hidden="true"].invisible')].map(
+			(el) => el.textContent,
+		);
+		expect(ghosts).toContain('-100');
+		expect(ghosts).toContain('50');
+	});
+
+	it('joins a range with an en dash, in the ghost and on screen', () => {
+		const { container } = render(Slider, {
+			size: 'compact',
+			value: [10, 40],
+			onChange: () => {},
+			min: 0,
+			max: 100,
+		});
+		expect(container.textContent).toContain('10–40');
+		expect(container.textContent).not.toContain('—');
+	});
+
+	it('sizes the comfortable value slot for the longer end', () => {
+		const { container } = render(Slider, { value: 0, onChange: () => {}, min: -1000, max: 10 });
+		const slots = [...container.querySelectorAll<HTMLElement>("[style*='min-width']")].map(
+			(el) => el.style.minWidth,
+		);
+		expect(slots).toContain('5ch');
+	});
 });
 
 describe('TableEmpty', () => {

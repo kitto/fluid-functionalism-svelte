@@ -104,6 +104,7 @@ const PAGES = [
 	'/docs/badge',
 	'/docs/banner',
 	'/docs/switch',
+	'/docs/slider',
 	'/docs/tooltip',
 	'/docs/card',
 	'/docs/carousel-dots',
