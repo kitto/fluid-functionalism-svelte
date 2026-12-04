@@ -539,6 +539,36 @@ export const PROMPT_ENTRIES: Record<string, PromptEntry> = {
 			"ContextMenuContent: DropdownContent's props (checkedIndex, checkedIndices, collisionBoundary, class), side and align fixed; sideOffset defaults to 2.",
 		],
 	},
+	'date-picker': {
+		usage: `<script lang="ts">
+  import { DatePicker, type TimeRange } from '$lib/components/ui/date-picker';
+
+  let date = $state<Date | undefined>(new Date());
+  let time = $state<TimeRange | null>({ start: '11:00', end: '12:45' });
+</script>
+
+<DatePicker variant="ghost" bind:value={date} bind:timeRange={time} />`,
+		props: [
+			'mode: "single" | "range" (default "single"). One date, or a start and an end.',
+			'value / defaultValue: Date | DateRange. Bindable (bind:value). A range reaches onValueChange only once both ends are set.',
+			'onValueChange: (value) => void. Called on a pick, a complete range, or a clear.',
+			'variant: "outline" | "ghost" (default "outline"). A bordered field like Select, or inline text with a hover fill.',
+			'placeholder: string (default "Pick a date" / "Pick dates").',
+			'presets: { label, range }[]. Range mode: ranges listed beside the calendar.',
+			'time / defaultTime / onTimeChange: string | null. One "HH:mm" time on the same day; bind:time. The field shows when time or defaultTime is set (null for empty).',
+			'timeRange / defaultTimeRange / onTimeRangeChange: { start, end } | null. A start and an end with the duration shown; bind:timeRange.',
+			'step: number (default 15). Minutes between slots.',
+			'hourCycle: 12 | 24 (default from the locale).',
+			'locale: string. BCP 47 locale for labels and times.',
+			'numberOfMonths: 1 | 2 (default 1 single, 2 range). orientation: "auto" | "horizontal" | "vertical".',
+			'calendarProps: Partial<CalendarProps>. booked, available, disabled, cellSize, showWeekNumber, weekStartsOn, locale.',
+			'clearable: boolean (default true). Outline variant: clear button once a value is set.',
+			'open / defaultOpen / onOpenChange: the date popover (bind:open). disabled: boolean. size: "default" | "compact".',
+			"name: string. Submits the value with a native form (hidden input, ISO 8601 local: 2026-10-21, 2026-10-21T11:00, or two joined by / for a range or a time range). id: the date trigger's id, for <label for>. aria-label: names the group, read before the date. class: classes on the group.",
+		],
+		flavorNote:
+			'Installs date-picker and date-picker-core on the Base UI Popover, with calendar; import from $lib/components/ui/date-picker.',
+	},
 	dialog: {
 		usage: `<script lang="ts">
   import {

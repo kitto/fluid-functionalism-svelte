@@ -293,6 +293,15 @@ Every place our public API differs from upstream, and why. One line each, groupe
 - The eyedropper button and the named-swatch match wait for the first effect after mount, where upstream's `useSyncExternalStore` reads the client on a client-only first render too.
 - Its own copy of `use-popup-exit.svelte.ts`, as the dropdown's (tests/popup-exit-sync.node.test.ts keeps them identical).
 
+## date-picker-base
+
+- `value`, `open`, `time` and `timeRange` are bindable (`bind:value`, `bind:open`, `bind:time`, `bind:timeRange`). An unbound value is overridden locally on change, as every bindable prop here; `onValueChange`, `onOpenChange`, `onTimeChange` and `onTimeRangeChange` still fire.
+- A time field shows when `time` or `defaultTime` (`timeRange` or `defaultTimeRange`) is anything but `undefined`, `null` included. Upstream checks whether the key is passed, which a Svelte component can't see.
+- `className` is `class`.
+- The core's `Popover` prop is a Svelte component: its `anchor` is a snippet that gets the trigger props to spread, and `anchorRef` and `liveRef` are getters, for React's element and ref objects.
+- The clock (`now`, for this year's labels, typed dates and past time slots) is read again on each open and on each press or focus inside the picker; upstream reads it on every render.
+- Its own copy of `use-popup-exit.svelte.ts`, as the dropdown's (tests/popup-exit-sync.node.test.ts keeps them identical).
+
 ## day-picker (new item)
 
 - Svelte port of react-day-picker v10.0.2 (MIT, notice in `day-picker/index.ts`), standing in for upstream's `@daypicker/react` dependency, which is React-only. It ships as a `registry:lib` item that `calendar` depends on; its date math (`classes`, `helpers`, `utils`, `formatters`, `labels`) is copied unchanged and its tests are ported under `tests/day-picker/`.

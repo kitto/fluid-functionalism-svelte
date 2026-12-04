@@ -162,5 +162,13 @@
 		"Booked and unavailable 1",
 		"Cell size 0",
 		"Week numbers 0"
+	],
+	"/docs/date-picker": [
+		"Playground 0",
+		"Date 0",
+		"Range with presets 0",
+		"Date and time 0",
+		"Date and time 1",
+		"Booked days 0"
 	]
 }
