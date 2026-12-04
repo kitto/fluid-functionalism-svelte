@@ -48,7 +48,7 @@
 		"Grid: 2-D fluid hover 0",
 		"Outlined group 0",
 		"Separated tiles 0",
-		"Fully yours — compose anything 0",
+		"Fully yours \u2014 compose anything 0",
 		"Selected 0"
 	],
 	"/docs/carousel-dots": ["Static 0", "Autoplay 0"],
@@ -82,5 +82,14 @@
 		"3 axes 0",
 		"When to split a list 0",
 		"What it costs 0"
+	],
+	"/docs/thinking-steps": [
+		"Basic 0",
+		"Minimal 0",
+		"Streaming 0",
+		"Streaming Text 0",
+		"With Images 0",
+		"Full Example 0",
+		"Reasoning, tools and plans 0"
 	]
 }
