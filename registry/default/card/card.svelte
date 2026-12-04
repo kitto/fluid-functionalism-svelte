@@ -26,6 +26,7 @@
 		dismissOnHover = true,
 		onDismiss,
 		size,
+		image,
 		class: className,
 		children,
 		ref = $bindable(null),
@@ -109,7 +110,10 @@
 	// Svelte: a CardImage announces itself through the card's context, for upstream's scan
 	// of the children by type or displayName.
 	let images = $state.raw<(() => CardImageEntry)[]>([]);
-	const hasImage = $derived(images.length > 0);
+	// Svelte: the `image` prop is known before the card renders, so it lays out right in
+	// server-rendered HTML too (DIVERGENCES.md).
+	const hasImage = $derived(!!image || images.length > 0);
+	const leadingImage = $derived(image ?? images[0]?.());
 	const inlineImage = $derived(isInline && hasImage);
 	const clickable = $derived(!!href || !!onclick);
 	// Title weight follows the persistent selected state only — fluid hover
@@ -250,8 +254,10 @@
 		<!-- Svelte: the card draws the image itself, ahead of the column, and the CardImage
 		     inside draws nothing. Without an inline image the column is `contents`, so the
 		     parts lay out as the card's own children and never re-mount when it switches. -->
-		{#if inlineImage}
-			<CardImageElement {...images[0]()} orientation="inline" />
+		{#if inlineImage && leadingImage}
+			<CardImageElement {...leadingImage} orientation="inline" />
+		{:else if image}
+			<CardImageElement {...image} {orientation} />
 		{/if}
 		<div
 			class={inlineImage

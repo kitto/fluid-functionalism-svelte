@@ -144,6 +144,7 @@ Every place our public API differs from upstream, and why. One line each, groupe
 ## card
 
 - A `CardImage` tells its `Card` it is there through context as it initializes, where upstream scans the card's children first. In server-rendered HTML the card renders before its children, so it doesn't know about the image yet: an inline card's leading image, and the classes an image changes, arrive at hydration.
+- `Card` also takes an `image` prop (`{ src, alt?, class? }`, CardImage's fields), which upstream doesn't have. The card knows about it before it renders, so server-rendered HTML already has the image and the inline layout. Pass the image this way or as a `CardImage` child, not both.
 - Cards in a `CardGroup` claim their places as they initialize, where upstream counts the group's children first. In server-rendered HTML each card renders before the ones after it, so it counts as the last: the group's dividers, and the divider a selected card drops, arrive at hydration.
 - A card inside a wrapper element in a `CardGroup` gives its place back once it mounts, as upstream's `cloneElement` numbers only direct children. Upstream also counts the wrapper itself as a place; here only cards count, so the cards after a wrapper number one lower.
 
