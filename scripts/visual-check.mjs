@@ -116,6 +116,7 @@ const PAGES = [
 	'/docs/textarea',
 	'/docs/thinking-indicator',
 	'/docs/fluid-hover',
+	'/docs/table',
 ];
 
 // Upstream's sections this site leaves out for now, as "<path> <heading>".

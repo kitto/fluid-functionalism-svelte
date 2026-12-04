@@ -5,7 +5,13 @@
 		show = true,
 		x = 0,
 		onAnimationComplete,
-	}: { show?: boolean; x?: number; onAnimationComplete?: () => void } = $props();
+		onUpdate,
+	}: {
+		show?: boolean;
+		x?: number;
+		onAnimationComplete?: () => void;
+		onUpdate?: (latest: Record<string, number>) => void;
+	} = $props();
 </script>
 
 {#if show}
@@ -16,6 +22,7 @@
 			animate: { opacity: 1, x },
 			transition: { type: 'spring', duration: 0.08, bounce: 0 },
 			onAnimationComplete,
+			onUpdate,
 		}))}
 		out:presence={{ exit: { opacity: 0, transition: { duration: 0.06 } } }}
 	>

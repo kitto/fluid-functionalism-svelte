@@ -59,7 +59,7 @@ Every place our public API differs from upstream, and why. One line each, groupe
 
 ## fluid-hover-highlight
 
-- `onFrame` is accepted but not called yet. Only Table's dividers use it; it lands with Table.
+- `onFrame` reads the fill's live box from its computed style once per frame, after Motion's render step (the motion adapter's `onUpdate`), where motion/react hands `onUpdate` the values it computed. Opacity runs on the compositor, so it never passes through JavaScript here.
 - `class`, not `className`.
 
 ## use-fluid-hover
@@ -89,6 +89,7 @@ Every place our public API differs from upstream, and why. One line each, groupe
 
 - Svelte-only adapter over the vanilla `motion` engine, standing in for `motion/react`. No upstream file.
 - `presenceList` is the AnimatePresence stand-in for keyed swaps; see PORTING.md, "Motion".
+- `onUpdate` is called every frame while an animation runs, and once as it ends, with values read from the element's computed style (motion/react passes the values it computed).
 - `MotionConfig` (`motion/motion-config.svelte`) stands in for motion/react's. Its `reducedMotion` applies page-wide while it is mounted, not to its subtree: the adapter drives the vanilla engine from attachments, which have no React tree to scope to. The innermost mounted one wins. Only `reducedMotion` is taken.
 
 ## ask-user-questions
@@ -109,7 +110,7 @@ Every place our public API differs from upstream, and why. One line each, groupe
 ## use-fluid-hover-standard
 
 - The same signatures as use-fluid-hover above (getters in, a live object out, lowercase handlers), so a component imports either from the installed path. `handlers.onclick` is present and does nothing, as upstream's standard hook takes no click.
-- The standard highlight calls `onFrame` once per position, where the fluid one doesn't call it yet.
+- The standard highlight calls `onFrame` once per position, as upstream's does.
 
 ## icons-tabler, icons-phosphor, icons-hugeicons
 
@@ -176,3 +177,11 @@ Every place our public API differs from upstream, and why. One line each, groupe
 ## code-block
 
 - `title` is a string or a snippet, and `children` a snippet, for upstream's ReactNode.
+
+## table
+
+- `hoverMarker` is a snippet that takes the lit row's index (`Snippet<[index: number]>`), for the function upstream calls.
+- `TableEmpty`'s `title` and `description` take a string or a snippet, and `action` a snippet, for ReactNode.
+- `selectionMirrors` draw their backgrounds in a `display: contents` wrapper moved into each mirror element, for createPortal.
+- The rule positions the highlight reads are dropped when rows come, go or resize (a ResizeObserver and a MutationObserver), where upstream drops them on every new `children`. Svelte has no per-render `children` to compare.
+- `ref` is bindable on every part (`bind:ref`), for forwardRef.

@@ -671,10 +671,20 @@
 			"sha": null
 		},
 		"registry/default/table.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/default/table/index.ts",
+				"registry/default/table/table-body.svelte",
+				"registry/default/table/table-cell.svelte",
+				"registry/default/table/table-empty.svelte",
+				"registry/default/table/table-head.svelte",
+				"registry/default/table/table-header.svelte",
+				"registry/default/table/table-row.svelte",
+				"registry/default/table/table.svelte",
+				"registry/default/table/table.svelte.ts"
+			],
 			"item": "table",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/default/textarea.tsx": {
 			"svelte": [

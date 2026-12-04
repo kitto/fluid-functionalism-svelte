@@ -17,6 +17,8 @@
 import {
 	animate,
 	buildTransform,
+	cancelFrame,
+	frame,
 	getValueAsType,
 	numberValueTypes,
 	transformProps,
@@ -39,6 +41,29 @@ export interface MotionProps {
 	transition?: AnimationOptions;
 	/** Called when an animation started by a change of `animate` finishes. */
 	onAnimationComplete?: () => void;
+	/**
+	 * Called every frame while an animation runs, and once as it ends, with the live value of
+	 * each animated key. Read from the computed style after Motion's render step, because a
+	 * value Motion hands to the compositor (opacity) never passes through JavaScript.
+	 */
+	onUpdate?: (latest: Record<string, number>) => void;
+}
+
+/** The live value of each key, as the element shows it now. */
+function readLatest(node: Element, keys: string[]) {
+	const style = getComputedStyle(node);
+	const latest: Record<string, number> = {};
+	let matrix: DOMMatrixReadOnly | undefined;
+	for (const key of keys) {
+		if (key === 'x' || key === 'y') {
+			matrix ??= new DOMMatrixReadOnly(style.transform === 'none' ? undefined : style.transform);
+			latest[key] = key === 'x' ? matrix.m41 : matrix.m42;
+		} else if (!transformProps.has(key) && !isOrigin(key)) {
+			const value = Number.parseFloat(style.getPropertyValue(cssName(key)));
+			if (!Number.isNaN(value)) latest[key] = value;
+		}
+	}
+	return latest;
 }
 
 /**
@@ -122,10 +147,33 @@ export function motion(props: () => MotionProps): Attachment<HTMLElement | SVGEl
 		let mounted = false;
 		let lastTarget: string | undefined;
 		let onComplete: (() => void) | undefined;
+		let onUpdate: MotionProps['onUpdate'];
+		// The running animation's per-frame read, while `onUpdate` is set.
+		let unwatch: (() => void) | undefined;
+		const watch = (keys: string[], running: ReturnType<typeof animate>) => {
+			unwatch?.();
+			const read = () => onUpdate?.(readLatest(node, keys));
+			frame.postRender(read, true);
+			const stop = () => cancelFrame(read);
+			unwatch = stop;
+			void running.then(() => {
+				if (unwatch !== stop) return;
+				stop();
+				unwatch = undefined;
+				read();
+			});
+		};
 
 		$effect(() => {
-			const { initial, animate: target, transition, onAnimationComplete } = props();
+			const {
+				initial,
+				animate: target,
+				transition,
+				onAnimationComplete,
+				onUpdate: update,
+			} = props();
 			onComplete = onAnimationComplete;
+			onUpdate = update;
 			untrack(() => {
 				let values = target ? split(target, transition) : undefined;
 				// Svelte: the effect re-runs when anything `props` reads changes, such as a new
@@ -159,10 +207,15 @@ export function motion(props: () => MotionProps): Attachment<HTMLElement | SVGEl
 				controls?.stop();
 				controls = animateValues(node, values.values, values.transition);
 				void controls.then(() => onComplete?.());
+				if (onUpdate) watch(Object.keys(values.values), controls);
+				else unwatch?.();
 			});
 		});
 
-		return () => controls?.stop();
+		return () => {
+			unwatch?.();
+			controls?.stop();
+		};
 	};
 }
 
