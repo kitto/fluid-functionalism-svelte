@@ -144,6 +144,7 @@ Every place our public API differs from upstream, and why. One line each, groupe
 ## card
 
 - A `CardImage` tells its `Card` it is there through context as it initializes, where upstream scans the card's children first. In server-rendered HTML the card renders before its children, so it doesn't know about the image yet: an inline card's leading image, and the classes an image changes, arrive at hydration.
+- `Card` also takes an `image` prop (`{ src, alt?, class? }`, CardImage's fields), which upstream doesn't have. The card knows about it before it renders, so server-rendered HTML already has the image and the inline layout. Pass the image this way or as a `CardImage` child, not both.
 - Cards in a `CardGroup` claim their places as they initialize, where upstream counts the group's children first. In server-rendered HTML each card renders before the ones after it, so it counts as the last: the group's dividers, and the divider a selected card drops, arrive at hydration.
 - A card inside a wrapper element in a `CardGroup` gives its place back once it mounts, as upstream's `cloneElement` numbers only direct children. Upstream also counts the wrapper itself as a place; here only cards count, so the cards after a wrapper number one lower.
 
@@ -176,6 +177,39 @@ Every place our public API differs from upstream, and why. One line each, groupe
 ## code-block
 
 - `title` is a string or a snippet, and `children` a snippet, for upstream's ReactNode.
+
+## sidebar-base, sidebar-core, sidebar-menu
+
+- No `asChild` on `SidebarGroupLabel`, `SidebarGroupAction`, `SidebarMenuButton`, `SidebarMenuSubButton` or `SidebarMenuAction`. `render` is a tag name (`render="a"` with the link's attributes on the part) or a snippet that spreads the props it receives onto its element and renders their `children` inside. `resolveSlotTemplate` is not exported; `SlotElement` takes `render`, `defaultTag`, `elementRef` (an attachment), `props` and `children`.
+- A collapsible `SidebarGroup` folds its `SidebarGroupContent`, which draws upstream's measured-height wrapper around itself (Matt, 2026-12-04). Upstream folds everything after the label. Rows outside a `SidebarGroupContent` stay visible when the group closes. In server-rendered HTML a closed group renders folded (`h-0`).
+- `SidebarGroupLabel`, `SidebarMenuButton` and `SidebarMenuSubButton` take a `label` prop for the leading text that truncates (and, on menu rows, holds its width across the active weight); `children` then render after it as flex siblings. Without `label`, children that render text alone are the label, read from the DOM once they mount, so in server-rendered HTML that text renders unclipped and at the resting weight until hydration. Children that render an element render as upstream's label-less content. Upstream splits leading text from elements among its children, so text followed by an element (`Agents <Chevron />`) needs `label` here.
+- The header hover scope wraps the label only. Header actions report their own hover to the group, which reveals the label's chevron as upstream's shared wrapper does.
+- `SidebarGroupAction`, `SidebarMenuAction`, `SidebarMenuActions` and `SidebarMenuBadge` register with their group or row through context as they mount, where upstream counts children. In server-rendered HTML the label's padding and a row's trailing gutter arrive at hydration.
+- `SidebarProvider`'s and `SidebarGroup`'s `open` are bindable (`bind:open`); `open` with `onOpenChange` still works. `SidebarInput`'s `value` is bindable.
+- `useSidebar()` returns a live view: read its fields where they are used, not destructured at the top of a script. `useShortcutKey()` returns a getter.
+- `useTriggerOpen(onToggle)` takes a getter and returns an attachment, where upstream returns a ref callback.
+
+## sidebar-workspace-header, sidebar-user-footer, sidebar-search-field, sidebar-inset-topbar, sidebar-app
+
+- Each block installs in a folder of its own, `components/<item>/`, imported through its `index.ts` (`#lib/components/sidebar-workspace-header/index.js`). Upstream installs all five under `components/sidebar-app/`, one file each.
+- `name` is a string or a snippet; `tile`, `avatar` and `menu` are snippets, for upstream's ReactNode props. `WorkspaceTile` takes `class` and string or snippet `children`.
+- `SidebarSearchField`'s `value` is bindable, as `SidebarInput`'s is.
+- `sidebar-app`'s page installs at `src/routes/sidebar/+page.svelte`, for upstream's `app/sidebar/page.tsx`. Its cookie note shows a SvelteKit server load.
+- `AppSidebar` wraps each section's rows in `SidebarGroupContent`, which is what a collapsible group folds here (see sidebar above), and its New row passes its text as `label` because a shortcut chip follows it.
+
+## dialog-sidebar
+
+- Installs at `components/dialog-sidebar/`, as upstream, with an `index.ts`; the section panels and `SettingRow` are files of their own (internal; not exported). Upstream keeps them in `settings-dialog.tsx`.
+- The panels' selects and the narrow-screen section select use `bind:value`, for upstream's `value` and `onValueChange`.
+
+## banner
+
+- A `BannerDescription` tells its `Banner` it is there through context as it initializes, where upstream scans the banner's children first. In server-rendered HTML the banner renders before its children, so `data-described` (and the action layout it switches) arrives at hydration.
+- `style` is a string: the banner's own declarations (`--banner-tone`, `--banner-fill`, the fixed variant's fill) lead it and the caller's `style` follows, so the caller's wins, as upstream's spread of a style object does.
+
+## confirmation
+
+- `title` and `description` are a string or a snippet, for upstream's ReactNode.
 
 ## context-menu
 

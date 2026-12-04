@@ -51,7 +51,16 @@ for it in json.load(open(UP))['items']:
             files[p]={'svelte':[], 'item':it['name'], 'status':'skipped', 'note':'Radix flavor is not ported'}
             continue
         cands=[]
-        if os.path.isdir(f'{ROOT}/{stem}'):
+        block=f'{ROOT}/registry/blocks/{it["name"]}'
+        if it.get('type')=='registry:block' and os.path.isdir(block):
+            # A block's port is its item's folder (see registry.py); a file belongs to the
+            # upstream file its header names.
+            for fn in sorted(os.listdir(block)):
+                if fn.endswith('.test.ts'): continue
+                rel=os.path.relpath(os.path.join(block,fn),ROOT)
+                if any(path==p for path,_ in HEADER.findall(open(f'{ROOT}/{rel}',encoding='utf-8').read()[:600])):
+                    cands.append(rel)
+        elif os.path.isdir(f'{ROOT}/{stem}'):
             cands=sorted(os.path.relpath(os.path.join(dp,fn),ROOT) for dp,_,fns in os.walk(f'{ROOT}/{stem}') for fn in fns if not fn.endswith('.test.ts'))
         else:
             for ext in ('.ts','.svelte.ts','.svelte'):
