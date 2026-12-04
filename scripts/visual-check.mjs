@@ -146,8 +146,6 @@ const PENDING = [
 	'/docs/calendar Playground',
 	'/docs/date-picker Playground',
 	'/docs/command-menu Playground',
-	// PENDING(queued-stack): the QueuedStack block is not ported yet.
-	'/docs/input-message Queued messages',
 	// PENDING(highlight): the site has no Shiki highlighter yet.
 	'/docs/code-block Highlighted',
 ];
@@ -164,6 +162,8 @@ const LIVE = [
 	'/docs/thinking-steps Streaming Text',
 	'/docs/thinking-steps With Images',
 	'/docs/thinking-steps Full Example',
+	// A reply paused mid-think: its ThinkingIndicator cycles through its words.
+	'/docs/input-message Queued messages',
 ];
 
 // Previews that show a picture of this site's own in place of upstream's (upstream's sample
