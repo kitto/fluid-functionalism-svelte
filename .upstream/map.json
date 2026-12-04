@@ -370,10 +370,32 @@
 			"sha": "6c7bfa59"
 		},
 		"registry/default/calendar.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/default/calendar/calendar-month.svelte",
+				"registry/default/calendar/calendar-months.svelte",
+				"registry/default/calendar/calendar-root.svelte",
+				"registry/default/calendar/calendar.svelte",
+				"registry/default/calendar/calendar.ts",
+				"registry/default/calendar/caption-text.svelte",
+				"registry/default/calendar/day-button.svelte",
+				"registry/default/calendar/day.svelte",
+				"registry/default/calendar/index.ts",
+				"registry/default/calendar/month-caption.svelte",
+				"registry/default/calendar/month-grid.svelte",
+				"registry/default/calendar/nav-button.svelte",
+				"registry/default/calendar/nav-group.svelte",
+				"registry/default/calendar/nav-slot.svelte",
+				"registry/default/calendar/week-number-header.svelte",
+				"registry/default/calendar/week-number.svelte",
+				"registry/default/calendar/week.svelte",
+				"registry/default/calendar/weekday-cell.svelte",
+				"registry/default/calendar/weekday.svelte",
+				"registry/default/calendar/weekdays.svelte",
+				"registry/default/calendar/weeks.svelte"
+			],
 			"item": "calendar",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/default/card.tsx": {
 			"svelte": [

@@ -8,6 +8,7 @@ export const PORTED_DOCS: ReadonlySet<string> = new Set([
 	'banner',
 	'breadcrumb',
 	'button',
+	'calendar',
 	'card',
 	'chat-message',
 	'carousel-dots',

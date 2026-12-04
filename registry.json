@@ -4017,6 +4017,686 @@
 			},
 			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/color-picker. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#color-picker.",
 			"categories": ["components"]
+		},
+		{
+			"name": "day-picker",
+			"type": "registry:lib",
+			"title": "DayPicker",
+			"description": "Svelte-only: a Svelte 5 port of DayPicker 10 (react-day-picker, MIT), which the Calendar is built on. DayPicker's date math, matchers, labels and formatters unchanged; its component and hooks in runes.",
+			"dependencies": ["date-fns@^4.1.0", "@date-fns/tz@^1.4.1"],
+			"files": [
+				{
+					"path": "registry/default/lib/day-picker/DayPicker.svelte",
+					"type": "registry:lib",
+					"target": "day-picker/DayPicker.svelte"
+				},
+				{
+					"path": "registry/default/lib/day-picker/UI.ts",
+					"type": "registry:lib",
+					"target": "day-picker/UI.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/classes/CalendarDay.ts",
+					"type": "registry:lib",
+					"target": "day-picker/classes/CalendarDay.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/classes/CalendarMonth.ts",
+					"type": "registry:lib",
+					"target": "day-picker/classes/CalendarMonth.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/classes/CalendarWeek.ts",
+					"type": "registry:lib",
+					"target": "day-picker/classes/CalendarWeek.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/classes/DateLib.ts",
+					"type": "registry:lib",
+					"target": "day-picker/classes/DateLib.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/classes/index.ts",
+					"type": "registry:lib",
+					"target": "day-picker/classes/index.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/components/CaptionLabel.svelte",
+					"type": "registry:lib",
+					"target": "day-picker/components/CaptionLabel.svelte"
+				},
+				{
+					"path": "registry/default/lib/day-picker/components/Chevron.svelte",
+					"type": "registry:lib",
+					"target": "day-picker/components/Chevron.svelte"
+				},
+				{
+					"path": "registry/default/lib/day-picker/components/Day.svelte",
+					"type": "registry:lib",
+					"target": "day-picker/components/Day.svelte"
+				},
+				{
+					"path": "registry/default/lib/day-picker/components/DayButton.svelte",
+					"type": "registry:lib",
+					"target": "day-picker/components/DayButton.svelte"
+				},
+				{
+					"path": "registry/default/lib/day-picker/components/Dropdown.svelte",
+					"type": "registry:lib",
+					"target": "day-picker/components/Dropdown.svelte"
+				},
+				{
+					"path": "registry/default/lib/day-picker/components/DropdownNav.svelte",
+					"type": "registry:lib",
+					"target": "day-picker/components/DropdownNav.svelte"
+				},
+				{
+					"path": "registry/default/lib/day-picker/components/Footer.svelte",
+					"type": "registry:lib",
+					"target": "day-picker/components/Footer.svelte"
+				},
+				{
+					"path": "registry/default/lib/day-picker/components/Month.svelte",
+					"type": "registry:lib",
+					"target": "day-picker/components/Month.svelte"
+				},
+				{
+					"path": "registry/default/lib/day-picker/components/MonthCaption.svelte",
+					"type": "registry:lib",
+					"target": "day-picker/components/MonthCaption.svelte"
+				},
+				{
+					"path": "registry/default/lib/day-picker/components/MonthGrid.svelte",
+					"type": "registry:lib",
+					"target": "day-picker/components/MonthGrid.svelte"
+				},
+				{
+					"path": "registry/default/lib/day-picker/components/Months.svelte",
+					"type": "registry:lib",
+					"target": "day-picker/components/Months.svelte"
+				},
+				{
+					"path": "registry/default/lib/day-picker/components/MonthsDropdown.svelte",
+					"type": "registry:lib",
+					"target": "day-picker/components/MonthsDropdown.svelte"
+				},
+				{
+					"path": "registry/default/lib/day-picker/components/Nav.svelte",
+					"type": "registry:lib",
+					"target": "day-picker/components/Nav.svelte"
+				},
+				{
+					"path": "registry/default/lib/day-picker/components/NextMonthButton.svelte",
+					"type": "registry:lib",
+					"target": "day-picker/components/NextMonthButton.svelte"
+				},
+				{
+					"path": "registry/default/lib/day-picker/components/Option.svelte",
+					"type": "registry:lib",
+					"target": "day-picker/components/Option.svelte"
+				},
+				{
+					"path": "registry/default/lib/day-picker/components/PreviousMonthButton.svelte",
+					"type": "registry:lib",
+					"target": "day-picker/components/PreviousMonthButton.svelte"
+				},
+				{
+					"path": "registry/default/lib/day-picker/components/Root.svelte",
+					"type": "registry:lib",
+					"target": "day-picker/components/Root.svelte"
+				},
+				{
+					"path": "registry/default/lib/day-picker/components/Select.svelte",
+					"type": "registry:lib",
+					"target": "day-picker/components/Select.svelte"
+				},
+				{
+					"path": "registry/default/lib/day-picker/components/Week.svelte",
+					"type": "registry:lib",
+					"target": "day-picker/components/Week.svelte"
+				},
+				{
+					"path": "registry/default/lib/day-picker/components/WeekNumber.svelte",
+					"type": "registry:lib",
+					"target": "day-picker/components/WeekNumber.svelte"
+				},
+				{
+					"path": "registry/default/lib/day-picker/components/WeekNumberHeader.svelte",
+					"type": "registry:lib",
+					"target": "day-picker/components/WeekNumberHeader.svelte"
+				},
+				{
+					"path": "registry/default/lib/day-picker/components/Weekday.svelte",
+					"type": "registry:lib",
+					"target": "day-picker/components/Weekday.svelte"
+				},
+				{
+					"path": "registry/default/lib/day-picker/components/Weekdays.svelte",
+					"type": "registry:lib",
+					"target": "day-picker/components/Weekdays.svelte"
+				},
+				{
+					"path": "registry/default/lib/day-picker/components/Weeks.svelte",
+					"type": "registry:lib",
+					"target": "day-picker/components/Weeks.svelte"
+				},
+				{
+					"path": "registry/default/lib/day-picker/components/YearsDropdown.svelte",
+					"type": "registry:lib",
+					"target": "day-picker/components/YearsDropdown.svelte"
+				},
+				{
+					"path": "registry/default/lib/day-picker/components/custom-components.ts",
+					"type": "registry:lib",
+					"target": "day-picker/components/custom-components.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/components/props.ts",
+					"type": "registry:lib",
+					"target": "day-picker/components/props.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/formatters/formatCaption.ts",
+					"type": "registry:lib",
+					"target": "day-picker/formatters/formatCaption.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/formatters/formatDay.ts",
+					"type": "registry:lib",
+					"target": "day-picker/formatters/formatDay.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/formatters/formatMonthDropdown.ts",
+					"type": "registry:lib",
+					"target": "day-picker/formatters/formatMonthDropdown.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/formatters/formatWeekNumber.ts",
+					"type": "registry:lib",
+					"target": "day-picker/formatters/formatWeekNumber.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/formatters/formatWeekNumberHeader.ts",
+					"type": "registry:lib",
+					"target": "day-picker/formatters/formatWeekNumberHeader.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/formatters/formatWeekdayName.ts",
+					"type": "registry:lib",
+					"target": "day-picker/formatters/formatWeekdayName.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/formatters/formatYearDropdown.ts",
+					"type": "registry:lib",
+					"target": "day-picker/formatters/formatYearDropdown.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/formatters/index.ts",
+					"type": "registry:lib",
+					"target": "day-picker/formatters/index.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/helpers/calculateFocusTarget.ts",
+					"type": "registry:lib",
+					"target": "day-picker/helpers/calculateFocusTarget.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/helpers/createGetModifiers.ts",
+					"type": "registry:lib",
+					"target": "day-picker/helpers/createGetModifiers.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/helpers/endOfBroadcastWeek.ts",
+					"type": "registry:lib",
+					"target": "day-picker/helpers/endOfBroadcastWeek.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/helpers/getBroadcastWeeksInMonth.ts",
+					"type": "registry:lib",
+					"target": "day-picker/helpers/getBroadcastWeeksInMonth.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/helpers/getClassNamesForModifiers.ts",
+					"type": "registry:lib",
+					"target": "day-picker/helpers/getClassNamesForModifiers.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/helpers/getComponents.ts",
+					"type": "registry:lib",
+					"target": "day-picker/helpers/getComponents.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/helpers/getDataAttributes.ts",
+					"type": "registry:lib",
+					"target": "day-picker/helpers/getDataAttributes.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/helpers/getDates.ts",
+					"type": "registry:lib",
+					"target": "day-picker/helpers/getDates.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/helpers/getDays.ts",
+					"type": "registry:lib",
+					"target": "day-picker/helpers/getDays.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/helpers/getDefaultClassNames.ts",
+					"type": "registry:lib",
+					"target": "day-picker/helpers/getDefaultClassNames.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/helpers/getDisplayMonths.ts",
+					"type": "registry:lib",
+					"target": "day-picker/helpers/getDisplayMonths.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/helpers/getFocusableDate.ts",
+					"type": "registry:lib",
+					"target": "day-picker/helpers/getFocusableDate.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/helpers/getFormatters.ts",
+					"type": "registry:lib",
+					"target": "day-picker/helpers/getFormatters.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/helpers/getInitialMonth.ts",
+					"type": "registry:lib",
+					"target": "day-picker/helpers/getInitialMonth.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/helpers/getLabels.ts",
+					"type": "registry:lib",
+					"target": "day-picker/helpers/getLabels.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/helpers/getMonthOptions.ts",
+					"type": "registry:lib",
+					"target": "day-picker/helpers/getMonthOptions.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/helpers/getMonths.ts",
+					"type": "registry:lib",
+					"target": "day-picker/helpers/getMonths.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/helpers/getNavMonth.ts",
+					"type": "registry:lib",
+					"target": "day-picker/helpers/getNavMonth.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/helpers/getNextFocus.ts",
+					"type": "registry:lib",
+					"target": "day-picker/helpers/getNextFocus.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/helpers/getNextMonth.ts",
+					"type": "registry:lib",
+					"target": "day-picker/helpers/getNextMonth.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/helpers/getPreviousMonth.ts",
+					"type": "registry:lib",
+					"target": "day-picker/helpers/getPreviousMonth.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/helpers/getStyleForModifiers.ts",
+					"type": "registry:lib",
+					"target": "day-picker/helpers/getStyleForModifiers.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/helpers/getWeekdays.ts",
+					"type": "registry:lib",
+					"target": "day-picker/helpers/getWeekdays.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/helpers/getWeeks.ts",
+					"type": "registry:lib",
+					"target": "day-picker/helpers/getWeeks.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/helpers/getYearOptions.ts",
+					"type": "registry:lib",
+					"target": "day-picker/helpers/getYearOptions.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/helpers/index.ts",
+					"type": "registry:lib",
+					"target": "day-picker/helpers/index.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/helpers/startOfBroadcastWeek.ts",
+					"type": "registry:lib",
+					"target": "day-picker/helpers/startOfBroadcastWeek.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/helpers/useControlledValue.svelte.ts",
+					"type": "registry:lib",
+					"target": "day-picker/helpers/useControlledValue.svelte.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/index.ts",
+					"type": "registry:lib",
+					"target": "day-picker/index.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/labels/index.ts",
+					"type": "registry:lib",
+					"target": "day-picker/labels/index.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/labels/labelDayButton.ts",
+					"type": "registry:lib",
+					"target": "day-picker/labels/labelDayButton.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/labels/labelGrid.ts",
+					"type": "registry:lib",
+					"target": "day-picker/labels/labelGrid.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/labels/labelGridcell.ts",
+					"type": "registry:lib",
+					"target": "day-picker/labels/labelGridcell.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/labels/labelMonthDropdown.ts",
+					"type": "registry:lib",
+					"target": "day-picker/labels/labelMonthDropdown.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/labels/labelNav.ts",
+					"type": "registry:lib",
+					"target": "day-picker/labels/labelNav.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/labels/labelNext.ts",
+					"type": "registry:lib",
+					"target": "day-picker/labels/labelNext.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/labels/labelPrevious.ts",
+					"type": "registry:lib",
+					"target": "day-picker/labels/labelPrevious.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/labels/labelWeekNumber.ts",
+					"type": "registry:lib",
+					"target": "day-picker/labels/labelWeekNumber.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/labels/labelWeekNumberHeader.ts",
+					"type": "registry:lib",
+					"target": "day-picker/labels/labelWeekNumberHeader.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/labels/labelWeekday.ts",
+					"type": "registry:lib",
+					"target": "day-picker/labels/labelWeekday.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/labels/labelYearDropdown.ts",
+					"type": "registry:lib",
+					"target": "day-picker/labels/labelYearDropdown.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/locale/en-US.ts",
+					"type": "registry:lib",
+					"target": "day-picker/locale/en-US.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/noonDateLib.ts",
+					"type": "registry:lib",
+					"target": "day-picker/noonDateLib.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/selection/useMulti.svelte.ts",
+					"type": "registry:lib",
+					"target": "day-picker/selection/useMulti.svelte.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/selection/useRange.svelte.ts",
+					"type": "registry:lib",
+					"target": "day-picker/selection/useRange.svelte.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/selection/useSingle.svelte.ts",
+					"type": "registry:lib",
+					"target": "day-picker/selection/useSingle.svelte.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/types/index.ts",
+					"type": "registry:lib",
+					"target": "day-picker/types/index.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/types/props.ts",
+					"type": "registry:lib",
+					"target": "day-picker/types/props.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/types/selection.ts",
+					"type": "registry:lib",
+					"target": "day-picker/types/selection.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/types/shared.ts",
+					"type": "registry:lib",
+					"target": "day-picker/types/shared.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/useCalendar.svelte.ts",
+					"type": "registry:lib",
+					"target": "day-picker/useCalendar.svelte.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/useDayPicker.ts",
+					"type": "registry:lib",
+					"target": "day-picker/useDayPicker.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/useFocus.svelte.ts",
+					"type": "registry:lib",
+					"target": "day-picker/useFocus.svelte.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/useSelection.svelte.ts",
+					"type": "registry:lib",
+					"target": "day-picker/useSelection.svelte.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/utils/addToRange.ts",
+					"type": "registry:lib",
+					"target": "day-picker/utils/addToRange.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/utils/convertMatchersToTimeZone.ts",
+					"type": "registry:lib",
+					"target": "day-picker/utils/convertMatchersToTimeZone.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/utils/dateMatchModifiers.ts",
+					"type": "registry:lib",
+					"target": "day-picker/utils/dateMatchModifiers.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/utils/index.ts",
+					"type": "registry:lib",
+					"target": "day-picker/utils/index.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/utils/rangeContainsDayOfWeek.ts",
+					"type": "registry:lib",
+					"target": "day-picker/utils/rangeContainsDayOfWeek.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/utils/rangeContainsModifiers.ts",
+					"type": "registry:lib",
+					"target": "day-picker/utils/rangeContainsModifiers.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/utils/rangeIncludesDate.ts",
+					"type": "registry:lib",
+					"target": "day-picker/utils/rangeIncludesDate.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/utils/rangeOverlaps.ts",
+					"type": "registry:lib",
+					"target": "day-picker/utils/rangeOverlaps.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/utils/toTimeZone.ts",
+					"type": "registry:lib",
+					"target": "day-picker/utils/toTimeZone.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/utils/typeguards.ts",
+					"type": "registry:lib",
+					"target": "day-picker/utils/typeguards.ts"
+				},
+				{
+					"path": "registry/default/lib/day-picker/withOverrides.ts",
+					"type": "registry:lib",
+					"target": "day-picker/withOverrides.ts"
+				}
+			],
+			"categories": ["lib"],
+			"registryDependencies": []
+		},
+		{
+			"name": "calendar",
+			"type": "registry:ui",
+			"title": "Calendar",
+			"description": "Month grid on DayPicker v10 for a single day or a range: one fluid hover highlight across one or two months that follows keyboard focus, a range band that previews the end under the pointer, booked (struck through) and unavailable days, ISO week numbers, a cellSize prop and fill mode, and a direction-aware month slide.",
+			"dependencies": ["motion", "@lucide/svelte"],
+			"registryDependencies": [
+				"utils",
+				"omit",
+				"springs",
+				"font-weight",
+				"shape-context",
+				"size-context",
+				"icon-context",
+				"popup",
+				"use-keyboard-nav-gate",
+				"use-fluid-hover",
+				"button",
+				"tooltip",
+				"tokens",
+				"type-scale",
+				"day-picker",
+				"motion"
+			],
+			"files": [
+				{
+					"path": "registry/default/calendar/calendar-month.svelte",
+					"type": "registry:ui",
+					"target": "calendar/calendar-month.svelte"
+				},
+				{
+					"path": "registry/default/calendar/calendar-months.svelte",
+					"type": "registry:ui",
+					"target": "calendar/calendar-months.svelte"
+				},
+				{
+					"path": "registry/default/calendar/calendar-root.svelte",
+					"type": "registry:ui",
+					"target": "calendar/calendar-root.svelte"
+				},
+				{
+					"path": "registry/default/calendar/calendar.svelte",
+					"type": "registry:ui",
+					"target": "calendar/calendar.svelte"
+				},
+				{
+					"path": "registry/default/calendar/calendar.ts",
+					"type": "registry:ui",
+					"target": "calendar/calendar.ts"
+				},
+				{
+					"path": "registry/default/calendar/caption-text.svelte",
+					"type": "registry:ui",
+					"target": "calendar/caption-text.svelte"
+				},
+				{
+					"path": "registry/default/calendar/day-button.svelte",
+					"type": "registry:ui",
+					"target": "calendar/day-button.svelte"
+				},
+				{
+					"path": "registry/default/calendar/day.svelte",
+					"type": "registry:ui",
+					"target": "calendar/day.svelte"
+				},
+				{
+					"path": "registry/default/calendar/index.ts",
+					"type": "registry:ui",
+					"target": "calendar/index.ts"
+				},
+				{
+					"path": "registry/default/calendar/month-caption.svelte",
+					"type": "registry:ui",
+					"target": "calendar/month-caption.svelte"
+				},
+				{
+					"path": "registry/default/calendar/month-grid.svelte",
+					"type": "registry:ui",
+					"target": "calendar/month-grid.svelte"
+				},
+				{
+					"path": "registry/default/calendar/nav-button.svelte",
+					"type": "registry:ui",
+					"target": "calendar/nav-button.svelte"
+				},
+				{
+					"path": "registry/default/calendar/nav-group.svelte",
+					"type": "registry:ui",
+					"target": "calendar/nav-group.svelte"
+				},
+				{
+					"path": "registry/default/calendar/nav-slot.svelte",
+					"type": "registry:ui",
+					"target": "calendar/nav-slot.svelte"
+				},
+				{
+					"path": "registry/default/calendar/week-number-header.svelte",
+					"type": "registry:ui",
+					"target": "calendar/week-number-header.svelte"
+				},
+				{
+					"path": "registry/default/calendar/week-number.svelte",
+					"type": "registry:ui",
+					"target": "calendar/week-number.svelte"
+				},
+				{
+					"path": "registry/default/calendar/week.svelte",
+					"type": "registry:ui",
+					"target": "calendar/week.svelte"
+				},
+				{
+					"path": "registry/default/calendar/weekday-cell.svelte",
+					"type": "registry:ui",
+					"target": "calendar/weekday-cell.svelte"
+				},
+				{
+					"path": "registry/default/calendar/weekday.svelte",
+					"type": "registry:ui",
+					"target": "calendar/weekday.svelte"
+				},
+				{
+					"path": "registry/default/calendar/weekdays.svelte",
+					"type": "registry:ui",
+					"target": "calendar/weekdays.svelte"
+				},
+				{
+					"path": "registry/default/calendar/weeks.svelte",
+					"type": "registry:ui",
+					"target": "calendar/weeks.svelte"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/calendar. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#calendar.",
+			"categories": ["components"]
 		}
 	]
 }

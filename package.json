@@ -28,10 +28,12 @@
 		"visual": "node scripts/visual-check.mjs"
 	},
 	"dependencies": {
+		"@date-fns/tz": "1.5.0",
 		"@lucide/svelte": "0.564.0",
 		"@mattpilott/base-ui-svelte": "file:.primitives",
 		"class-variance-authority": "0.7.1",
 		"clsx": "2.1.1",
+		"date-fns": "4.4.0",
 		"motion": "14.1.0",
 		"pdfjs-dist": "5.7.284",
 		"tailwind-merge": "3.4.0"
