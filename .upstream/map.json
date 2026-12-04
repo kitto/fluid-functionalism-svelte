@@ -301,10 +301,20 @@
 			"sha": "6c7bfa59"
 		},
 		"registry/default/banner.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/default/banner/banner-action.svelte",
+				"registry/default/banner/banner-actions.svelte",
+				"registry/default/banner/banner-description.svelte",
+				"registry/default/banner/banner-motion.svelte",
+				"registry/default/banner/banner-title.svelte",
+				"registry/default/banner/banner.svelte",
+				"registry/default/banner/banner.svelte.ts",
+				"registry/default/banner/index.ts",
+				"registry/default/banner/status-glyph.svelte"
+			],
 			"item": "banner",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/default/breadcrumb.tsx": {
 			"svelte": [],
@@ -382,10 +392,14 @@
 			"sha": null
 		},
 		"registry/default/confirmation.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/default/confirmation/confirmation.svelte",
+				"registry/default/confirmation/confirmation.ts",
+				"registry/default/confirmation/index.ts"
+			],
 			"item": "confirmation",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/default/context-menu.tsx": {
 			"svelte": [],
