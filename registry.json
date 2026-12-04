@@ -2671,6 +2671,915 @@
 			},
 			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/thinking-steps. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#thinking-steps.",
 			"categories": ["components"]
+		},
+		{
+			"name": "mobile-drawer-base",
+			"type": "registry:ui",
+			"title": "Mobile Drawer",
+			"description": "Slide-in navigation drawer with scrim, focus trap, and scroll lock. Base UI flavor.",
+			"dependencies": ["@mattpilott/base-ui-svelte", "motion"],
+			"registryDependencies": [
+				"springs",
+				"omit",
+				"surface-context",
+				"surface-classes",
+				"tokens",
+				"motion"
+			],
+			"files": [
+				{
+					"path": "registry/base/mobile-drawer/index.ts",
+					"type": "registry:ui",
+					"target": "mobile-drawer/index.ts"
+				},
+				{
+					"path": "registry/base/mobile-drawer/mobile-drawer.svelte",
+					"type": "registry:ui",
+					"target": "mobile-drawer/mobile-drawer.svelte"
+				},
+				{
+					"path": "registry/base/mobile-drawer/mobile-drawer.ts",
+					"type": "registry:ui",
+					"target": "mobile-drawer/mobile-drawer.ts"
+				},
+				{
+					"path": "registry/base/mobile-drawer/use-popup-exit.svelte.ts",
+					"type": "registry:ui",
+					"target": "mobile-drawer/use-popup-exit.svelte.ts"
+				}
+			],
+			"docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+			"categories": ["components"]
+		},
+		{
+			"name": "message-scroller",
+			"type": "registry:ui",
+			"title": "Message Scroller",
+			"description": "Scroll position for a chat transcript: follows a streamed reply while the reader is at the end, lets go on a manual scroll, glides a new user turn to the top of the view with the reply growing under it, and shows a button back to the latest message. Holds no messages and no chat state.",
+			"dependencies": ["motion", "@lucide/svelte"],
+			"registryDependencies": [
+				"utils",
+				"springs",
+				"icon-context",
+				"size-context",
+				"tokens",
+				"motion"
+			],
+			"files": [
+				{
+					"path": "registry/default/message-scroller/index.ts",
+					"type": "registry:ui",
+					"target": "message-scroller/index.ts"
+				},
+				{
+					"path": "registry/default/message-scroller/message-scroller-button.svelte",
+					"type": "registry:ui",
+					"target": "message-scroller/message-scroller-button.svelte"
+				},
+				{
+					"path": "registry/default/message-scroller/message-scroller-content.svelte",
+					"type": "registry:ui",
+					"target": "message-scroller/message-scroller-content.svelte"
+				},
+				{
+					"path": "registry/default/message-scroller/message-scroller-item.svelte",
+					"type": "registry:ui",
+					"target": "message-scroller/message-scroller-item.svelte"
+				},
+				{
+					"path": "registry/default/message-scroller/message-scroller.svelte",
+					"type": "registry:ui",
+					"target": "message-scroller/message-scroller.svelte"
+				},
+				{
+					"path": "registry/default/message-scroller/message-scroller.svelte.ts",
+					"type": "registry:ui",
+					"target": "message-scroller/message-scroller.svelte.ts"
+				}
+			],
+			"docs": "Docs & live demo: https://www.fluidfunctionalism.com/docs/input-message. Craft notes, the scroll and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#input-message.",
+			"categories": ["components"]
+		},
+		{
+			"name": "file-thumbnail",
+			"type": "registry:ui",
+			"title": "File Thumbnail",
+			"description": "Read-only square preview of a File. Images render via object-cover; PDFs render their first page via pdfjs; a spinner shows while either resolves. Adapts its corner radius to the global shape setting. The pdf.js worker loads from jsDelivr by default; setPdfWorkerSrc() points it at a self-hosted copy for strict CSPs.",
+			"dependencies": ["pdfjs-dist"],
+			"registryDependencies": ["utils", "shape-context"],
+			"files": [
+				{
+					"path": "registry/default/file-thumbnail/file-thumbnail.svelte",
+					"type": "registry:ui",
+					"target": "file-thumbnail/file-thumbnail.svelte"
+				},
+				{
+					"path": "registry/default/file-thumbnail/file-thumbnail.ts",
+					"type": "registry:ui",
+					"target": "file-thumbnail/file-thumbnail.ts"
+				},
+				{
+					"path": "registry/default/file-thumbnail/index.ts",
+					"type": "registry:ui",
+					"target": "file-thumbnail/index.ts"
+				}
+			],
+			"docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+			"categories": ["components"]
+		},
+		{
+			"name": "chat-message",
+			"type": "registry:ui",
+			"title": "Chat Message",
+			"description": "A single chat transcript entry with baked-in entrance and layout motion. Right-aligned accent bubble for the user, left-aligned muted bubble for the assistant, with optional file attachments. Adapts to the global shape setting.",
+			"dependencies": ["motion"],
+			"registryDependencies": [
+				"utils",
+				"springs",
+				"shape-context",
+				"use-touch-primary",
+				"file-thumbnail",
+				"size-context",
+				"type-scale",
+				"motion"
+			],
+			"files": [
+				{
+					"path": "registry/default/chat-message/chat-message.svelte",
+					"type": "registry:ui",
+					"target": "chat-message/chat-message.svelte"
+				},
+				{
+					"path": "registry/default/chat-message/chat-message.ts",
+					"type": "registry:ui",
+					"target": "chat-message/chat-message.ts"
+				},
+				{
+					"path": "registry/default/chat-message/index.ts",
+					"type": "registry:ui",
+					"target": "chat-message/index.ts"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/chat-message. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#chat-message.",
+			"categories": ["components"]
+		},
+		{
+			"name": "table",
+			"type": "registry:ui",
+			"title": "Table",
+			"description": "Animated table with fluid hover row highlighting and fluid border transitions. Includes TableHeader, TableBody, TableRow, TableHead, and TableCell sub-components.",
+			"dependencies": ["motion"],
+			"registryDependencies": [
+				"utils",
+				"springs",
+				"font-weight",
+				"use-fluid-hover",
+				"size-context",
+				"tokens",
+				"shape-context",
+				"use-merge-split"
+			],
+			"files": [
+				{
+					"path": "registry/default/table/index.ts",
+					"type": "registry:ui",
+					"target": "table/index.ts"
+				},
+				{
+					"path": "registry/default/table/table-body.svelte",
+					"type": "registry:ui",
+					"target": "table/table-body.svelte"
+				},
+				{
+					"path": "registry/default/table/table-cell.svelte",
+					"type": "registry:ui",
+					"target": "table/table-cell.svelte"
+				},
+				{
+					"path": "registry/default/table/table-empty.svelte",
+					"type": "registry:ui",
+					"target": "table/table-empty.svelte"
+				},
+				{
+					"path": "registry/default/table/table-head.svelte",
+					"type": "registry:ui",
+					"target": "table/table-head.svelte"
+				},
+				{
+					"path": "registry/default/table/table-header.svelte",
+					"type": "registry:ui",
+					"target": "table/table-header.svelte"
+				},
+				{
+					"path": "registry/default/table/table-row.svelte",
+					"type": "registry:ui",
+					"target": "table/table-row.svelte"
+				},
+				{
+					"path": "registry/default/table/table.svelte",
+					"type": "registry:ui",
+					"target": "table/table.svelte"
+				},
+				{
+					"path": "registry/default/table/table.svelte.ts",
+					"type": "registry:ui",
+					"target": "table/table.svelte.ts"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/table. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#table.",
+			"categories": ["components"]
+		},
+		{
+			"name": "accordion-base",
+			"type": "registry:ui",
+			"title": "Accordion (Base UI)",
+			"description": "Collapsible accordion with animated height transitions, spring-animated chevron, and fluid hover in grouped mode. Base UI flavor.",
+			"dependencies": ["motion", "@mattpilott/base-ui-svelte", "@lucide/svelte"],
+			"registryDependencies": [
+				"utils",
+				"springs",
+				"omit",
+				"font-weight",
+				"shape-context",
+				"icon-context",
+				"use-fluid-hover",
+				"size-context",
+				"tokens",
+				"motion"
+			],
+			"files": [
+				{
+					"path": "registry/base/accordion/accordion-content.svelte",
+					"type": "registry:ui",
+					"target": "accordion/accordion-content.svelte"
+				},
+				{
+					"path": "registry/base/accordion/accordion-group.svelte",
+					"type": "registry:ui",
+					"target": "accordion/accordion-group.svelte"
+				},
+				{
+					"path": "registry/base/accordion/accordion-item.svelte",
+					"type": "registry:ui",
+					"target": "accordion/accordion-item.svelte"
+				},
+				{
+					"path": "registry/base/accordion/accordion-trigger.svelte",
+					"type": "registry:ui",
+					"target": "accordion/accordion-trigger.svelte"
+				},
+				{
+					"path": "registry/base/accordion/accordion.svelte",
+					"type": "registry:ui",
+					"target": "accordion/accordion.svelte"
+				},
+				{
+					"path": "registry/base/accordion/accordion.ts",
+					"type": "registry:ui",
+					"target": "accordion/accordion.ts"
+				},
+				{
+					"path": "registry/base/accordion/index.ts",
+					"type": "registry:ui",
+					"target": "accordion/index.ts"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/accordion. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#accordion.",
+			"categories": ["components"]
+		},
+		{
+			"name": "input-copy",
+			"type": "registry:ui",
+			"title": "Input Copy",
+			"description": "Read-only input with a copy-to-clipboard button and animated check feedback. Supports optional label and shape context.",
+			"dependencies": ["motion", "@lucide/svelte"],
+			"registryDependencies": [
+				"utils",
+				"springs",
+				"font-weight",
+				"shape-context",
+				"icon-context",
+				"size-context",
+				"tooltip",
+				"tokens",
+				"motion"
+			],
+			"files": [
+				{
+					"path": "registry/default/input-copy/index.ts",
+					"type": "registry:ui",
+					"target": "input-copy/index.ts"
+				},
+				{
+					"path": "registry/default/input-copy/input-copy.svelte",
+					"type": "registry:ui",
+					"target": "input-copy/input-copy.svelte"
+				},
+				{
+					"path": "registry/default/input-copy/input-copy.ts",
+					"type": "registry:ui",
+					"target": "input-copy/input-copy.ts"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/input-copy. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#input-copy.",
+			"categories": ["components"]
+		},
+		{
+			"name": "context-menu",
+			"type": "registry:ui",
+			"title": "Context Menu",
+			"description": "The Dropdown opened where you right-click: a zero-size trigger placed at the pointer, so the items are the Dropdown's own (MenuItem, submenus, search, labels, separators) with its fluid hover, keys and motion. A filter picks which elements open it, text fields keep the browser's menu, Shift + F10 or the Menu key opens it from the keyboard, and focus returns where it was on close.",
+			"dependencies": [],
+			"registryDependencies": ["utils", "dropdown", "size-context"],
+			"files": [
+				{
+					"path": "registry/default/context-menu/context-menu-content.svelte",
+					"type": "registry:ui",
+					"target": "context-menu/context-menu-content.svelte"
+				},
+				{
+					"path": "registry/default/context-menu/context-menu-trigger.svelte",
+					"type": "registry:ui",
+					"target": "context-menu/context-menu-trigger.svelte"
+				},
+				{
+					"path": "registry/default/context-menu/context-menu.svelte",
+					"type": "registry:ui",
+					"target": "context-menu/context-menu.svelte"
+				},
+				{
+					"path": "registry/default/context-menu/context-menu.svelte.ts",
+					"type": "registry:ui",
+					"target": "context-menu/context-menu.svelte.ts"
+				},
+				{
+					"path": "registry/default/context-menu/index.ts",
+					"type": "registry:ui",
+					"target": "context-menu/index.ts"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/context-menu.",
+			"categories": ["components"]
+		},
+		{
+			"name": "banner",
+			"type": "registry:ui",
+			"title": "Banner",
+			"description": "Status message built from parts (Banner, BannerTitle, BannerDescription, BannerActions, BannerAction): 5 statuses (filled glyphs for info, success, warning and error; the icon set's outline info icon for default), low or high contrast, primary, secondary and ghost actions (the library Button) that trail a one-line banner (primary at the edge) and drop under a description (primary first), a dismiss that collapses its height, and a fixed variant that sticks full-bleed to the top of the page.",
+			"dependencies": ["motion"],
+			"registryDependencies": [
+				"utils",
+				"springs",
+				"font-weight",
+				"shape-context",
+				"size-context",
+				"icon-context",
+				"button",
+				"tokens",
+				"motion"
+			],
+			"cssVars": {
+				"light": {
+					"info": "#3B82F6",
+					"success": "#22C55E",
+					"warning": "#F59E0B"
+				},
+				"dark": {
+					"info": "#93C5FD",
+					"success": "#86EFAC",
+					"warning": "#FCD34D"
+				}
+			},
+			"files": [
+				{
+					"path": "registry/default/banner/banner-action.svelte",
+					"type": "registry:ui",
+					"target": "banner/banner-action.svelte"
+				},
+				{
+					"path": "registry/default/banner/banner-actions.svelte",
+					"type": "registry:ui",
+					"target": "banner/banner-actions.svelte"
+				},
+				{
+					"path": "registry/default/banner/banner-description.svelte",
+					"type": "registry:ui",
+					"target": "banner/banner-description.svelte"
+				},
+				{
+					"path": "registry/default/banner/banner-motion.svelte",
+					"type": "registry:ui",
+					"target": "banner/banner-motion.svelte"
+				},
+				{
+					"path": "registry/default/banner/banner-title.svelte",
+					"type": "registry:ui",
+					"target": "banner/banner-title.svelte"
+				},
+				{
+					"path": "registry/default/banner/banner.svelte",
+					"type": "registry:ui",
+					"target": "banner/banner.svelte"
+				},
+				{
+					"path": "registry/default/banner/banner.svelte.ts",
+					"type": "registry:ui",
+					"target": "banner/banner.svelte.ts"
+				},
+				{
+					"path": "registry/default/banner/index.ts",
+					"type": "registry:ui",
+					"target": "banner/index.ts"
+				},
+				{
+					"path": "registry/default/banner/status-glyph.svelte",
+					"type": "registry:ui",
+					"target": "banner/status-glyph.svelte"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/banner. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#banner.",
+			"categories": ["components"]
+		},
+		{
+			"name": "confirmation",
+			"type": "registry:ui",
+			"title": "Confirmation",
+			"description": "A yes or no question asked before something runs, such as an agent's tool call. Built on the Banner: its neutral fill, grid and actions, with Deny and Approve giving way to the answer in the same slot.",
+			"dependencies": ["motion", "@lucide/svelte"],
+			"registryDependencies": [
+				"utils",
+				"springs",
+				"size-context",
+				"icon-context",
+				"banner",
+				"button",
+				"type-scale",
+				"tokens",
+				"motion"
+			],
+			"files": [
+				{
+					"path": "registry/default/confirmation/confirmation.svelte",
+					"type": "registry:ui",
+					"target": "confirmation/confirmation.svelte"
+				},
+				{
+					"path": "registry/default/confirmation/confirmation.ts",
+					"type": "registry:ui",
+					"target": "confirmation/confirmation.ts"
+				},
+				{
+					"path": "registry/default/confirmation/index.ts",
+					"type": "registry:ui",
+					"target": "confirmation/index.ts"
+				}
+			],
+			"docs": "Docs & live demo: https://www.fluidfunctionalism.com/docs/banner. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#banner.",
+			"categories": ["components"]
+		},
+		{
+			"name": "sidebar-base",
+			"type": "registry:ui",
+			"title": "Sidebar",
+			"description": "Refined, composable app sidebar with offcanvas collapse, floating and inset variants, a mobile drawer, cookie-persisted state, keyboard shortcut, and fluid-hover menus with traveling selection, hover, and focus indicators. Base UI flavor.",
+			"dependencies": [
+				"@mattpilott/base-ui-svelte",
+				"motion",
+				"@lucide/svelte",
+				"class-variance-authority"
+			],
+			"registryDependencies": [
+				"utils",
+				"springs",
+				"omit",
+				"font-weight",
+				"shape-context",
+				"size-context",
+				"surface-context",
+				"surface-classes",
+				"icon-context",
+				"use-fluid-hover",
+				"tooltip",
+				"scroll-area",
+				"button",
+				"tokens",
+				"type-scale",
+				"motion"
+			],
+			"files": [
+				{
+					"path": "registry/base/sidebar/index.ts",
+					"type": "registry:ui",
+					"target": "sidebar/index.ts"
+				},
+				{
+					"path": "registry/base/sidebar/sidebar-content.svelte",
+					"type": "registry:ui",
+					"target": "sidebar/sidebar-content.svelte"
+				},
+				{
+					"path": "registry/base/sidebar/sidebar-sheet.svelte",
+					"type": "registry:ui",
+					"target": "sidebar/sidebar-sheet.svelte"
+				},
+				{
+					"path": "registry/base/sidebar/sidebar.svelte",
+					"type": "registry:ui",
+					"target": "sidebar/sidebar.svelte"
+				},
+				{
+					"path": "registry/base/sidebar/sidebar.ts",
+					"type": "registry:ui",
+					"target": "sidebar/sidebar.ts"
+				},
+				{
+					"path": "registry/default/sidebar-core/index.ts",
+					"type": "registry:ui",
+					"target": "sidebar-core/index.ts"
+				},
+				{
+					"path": "registry/default/sidebar-core/sidebar-core.svelte.ts",
+					"type": "registry:ui",
+					"target": "sidebar-core/sidebar-core.svelte.ts"
+				},
+				{
+					"path": "registry/default/sidebar-core/sidebar-footer.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-core/sidebar-footer.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-core/sidebar-group-action.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-core/sidebar-group-action.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-core/sidebar-group-actions.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-core/sidebar-group-actions.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-core/sidebar-group-content.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-core/sidebar-group-content.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-core/sidebar-group-label.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-core/sidebar-group-label.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-core/sidebar-group.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-core/sidebar-group.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-core/sidebar-header.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-core/sidebar-header.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-core/sidebar-input.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-core/sidebar-input.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-core/sidebar-inset.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-core/sidebar-inset.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-core/sidebar-provider.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-core/sidebar-provider.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-core/sidebar-rail.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-core/sidebar-rail.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-core/sidebar-separator.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-core/sidebar-separator.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-core/sidebar-shell.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-core/sidebar-shell.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-core/sidebar-trigger.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-core/sidebar-trigger.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-core/slot-element.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-core/slot-element.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-core/use-shortcut-key.svelte.ts",
+					"type": "registry:ui",
+					"target": "sidebar-core/use-shortcut-key.svelte.ts"
+				},
+				{
+					"path": "registry/default/sidebar-menu/index.ts",
+					"type": "registry:ui",
+					"target": "sidebar-menu/index.ts"
+				},
+				{
+					"path": "registry/default/sidebar-menu/menu-row-label.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-menu/menu-row-label.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-menu/sidebar-menu-action.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-menu/sidebar-menu-action.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-menu/sidebar-menu-actions.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-menu/sidebar-menu-actions.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-menu/sidebar-menu-badge.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-menu/sidebar-menu-badge.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-menu/sidebar-menu-button.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-menu/sidebar-menu-button.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-menu/sidebar-menu-item.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-menu/sidebar-menu-item.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-menu/sidebar-menu-skeleton.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-menu/sidebar-menu-skeleton.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-menu/sidebar-menu-sub-button.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-menu/sidebar-menu-sub-button.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-menu/sidebar-menu-sub-item.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-menu/sidebar-menu-sub-item.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-menu/sidebar-menu-sub.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-menu/sidebar-menu-sub.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-menu/sidebar-menu.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-menu/sidebar-menu.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-menu/sidebar-menu.svelte.ts",
+					"type": "registry:ui",
+					"target": "sidebar-menu/sidebar-menu.svelte.ts"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/sidebar. Related blocks: sidebar-app, sidebar-workspace-header, sidebar-user-footer. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#sidebar.",
+			"categories": ["components"]
+		},
+		{
+			"name": "sidebar-workspace-header",
+			"type": "registry:block",
+			"title": "Sidebar Workspace Header",
+			"description": "Workspace brand row for a sidebar header: 20px tile on the rows' leading axis, name pinned to the 32px text axis, trigger cross-fading into the tile's slot while the collapsed rail peeks, and a trigger-width switcher menu on the shared sidebar grid.",
+			"registryDependencies": [
+				"utils",
+				"shape-context",
+				"size-context",
+				"icon-context",
+				"font-weight",
+				"sidebar-menu-grid",
+				"sidebar",
+				"dropdown",
+				"type-scale"
+			],
+			"files": [
+				{
+					"path": "registry/blocks/sidebar-workspace-header/index.ts",
+					"type": "registry:component",
+					"target": "sidebar-workspace-header/index.ts"
+				},
+				{
+					"path": "registry/blocks/sidebar-workspace-header/sidebar-workspace-header.svelte",
+					"type": "registry:component",
+					"target": "sidebar-workspace-header/sidebar-workspace-header.svelte"
+				},
+				{
+					"path": "registry/blocks/sidebar-workspace-header/sidebar-workspace-header.ts",
+					"type": "registry:component",
+					"target": "sidebar-workspace-header/sidebar-workspace-header.ts"
+				},
+				{
+					"path": "registry/blocks/sidebar-workspace-header/workspace-tile.svelte",
+					"type": "registry:component",
+					"target": "sidebar-workspace-header/workspace-tile.svelte"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/sidebar. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#sidebar.",
+			"categories": ["blocks"]
+		},
+		{
+			"name": "sidebar-user-footer",
+			"type": "registry:block",
+			"title": "Sidebar User Footer",
+			"description": "Footer identity row: a 20px avatar centred on the rows' leading icon axis, chevron on the trailing action axis, and an upward user menu on the shared sidebar grid so its rows align with the trigger exactly.",
+			"registryDependencies": [
+				"utils",
+				"size-context",
+				"icon-context",
+				"sidebar-menu-grid",
+				"sidebar",
+				"dropdown",
+				"type-scale"
+			],
+			"files": [
+				{
+					"path": "registry/blocks/sidebar-user-footer/index.ts",
+					"type": "registry:component",
+					"target": "sidebar-user-footer/index.ts"
+				},
+				{
+					"path": "registry/blocks/sidebar-user-footer/sidebar-user-footer.svelte",
+					"type": "registry:component",
+					"target": "sidebar-user-footer/sidebar-user-footer.svelte"
+				},
+				{
+					"path": "registry/blocks/sidebar-user-footer/sidebar-user-footer.ts",
+					"type": "registry:component",
+					"target": "sidebar-user-footer/sidebar-user-footer.ts"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/sidebar. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#sidebar.",
+			"categories": ["blocks"]
+		},
+		{
+			"name": "sidebar-search-field",
+			"type": "registry:block",
+			"title": "Sidebar Search Field",
+			"description": "Header search on the menu rows' rhythm: leading icon on the rows' 16px axis, text on the 32px axis, and a hover-revealed keystroke chip at the trailing edge.",
+			"registryDependencies": ["size-context", "icon-context", "sidebar", "type-scale", "key-cap"],
+			"files": [
+				{
+					"path": "registry/blocks/sidebar-search-field/index.ts",
+					"type": "registry:component",
+					"target": "sidebar-search-field/index.ts"
+				},
+				{
+					"path": "registry/blocks/sidebar-search-field/sidebar-search-field.svelte",
+					"type": "registry:component",
+					"target": "sidebar-search-field/sidebar-search-field.svelte"
+				},
+				{
+					"path": "registry/blocks/sidebar-search-field/sidebar-search-field.ts",
+					"type": "registry:component",
+					"target": "sidebar-search-field/sidebar-search-field.ts"
+				}
+			]
+		},
+		{
+			"name": "sidebar-inset-topbar",
+			"type": "registry:block",
+			"title": "Sidebar Inset Topbar",
+			"description": "The main region's topbar: h-12 with the trigger that hides while the rail peeks and fades back in at its settled spot after a pin.",
+			"registryDependencies": ["utils", "sidebar"],
+			"files": [
+				{
+					"path": "registry/blocks/sidebar-inset-topbar/index.ts",
+					"type": "registry:component",
+					"target": "sidebar-inset-topbar/index.ts"
+				},
+				{
+					"path": "registry/blocks/sidebar-inset-topbar/sidebar-inset-topbar.svelte",
+					"type": "registry:component",
+					"target": "sidebar-inset-topbar/sidebar-inset-topbar.svelte"
+				}
+			]
+		},
+		{
+			"name": "sidebar-app",
+			"type": "registry:block",
+			"title": "App Sidebar",
+			"description": "A complete app shell: workspace header with the peek cross-fade, search on the menu rows' rhythm with a hover-revealed shortcut chip, collapsible sections with label actions and badges, a user footer, and an inset topbar whose trigger fades back in at its settled position after a pin.",
+			"registryDependencies": [
+				"utils",
+				"icon-context",
+				"size-context",
+				"sidebar",
+				"tooltip",
+				"dropdown",
+				"sidebar-workspace-header",
+				"sidebar-user-footer",
+				"sidebar-search-field",
+				"sidebar-inset-topbar",
+				"type-scale",
+				"key-cap"
+			],
+			"files": [
+				{
+					"path": "registry/blocks/sidebar-app/+page.svelte",
+					"type": "registry:page",
+					"target": "sidebar/+page.svelte"
+				},
+				{
+					"path": "registry/blocks/sidebar-app/app-sidebar.svelte",
+					"type": "registry:component",
+					"target": "sidebar-app/app-sidebar.svelte"
+				},
+				{
+					"path": "registry/blocks/sidebar-app/index.ts",
+					"type": "registry:component",
+					"target": "sidebar-app/index.ts"
+				},
+				{
+					"path": "registry/blocks/sidebar-app/nav-data.ts",
+					"type": "registry:component",
+					"target": "sidebar-app/nav-data.ts"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/sidebar. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#sidebar-app.",
+			"categories": ["blocks"]
+		},
+		{
+			"name": "dialog-sidebar",
+			"type": "registry:block",
+			"title": "Settings Dialog (Sidebar in a Dialog)",
+			"description": "A settings dialog: the xl Dialog as a canvas, a non-collapsing Sidebar of sections down its left edge, and a scrolling panel of controls — switches, selects, and an input group. Below the sm breakpoint a Select takes over navigation.",
+			"registryDependencies": [
+				"utils",
+				"font-weight",
+				"icon-context",
+				"dialog",
+				"sidebar",
+				"scroll-area",
+				"button",
+				"switch",
+				"select",
+				"input-group",
+				"type-scale"
+			],
+			"files": [
+				{
+					"path": "registry/blocks/dialog-sidebar/appearance-panel.svelte",
+					"type": "registry:component",
+					"target": "dialog-sidebar/appearance-panel.svelte"
+				},
+				{
+					"path": "registry/blocks/dialog-sidebar/general-panel.svelte",
+					"type": "registry:component",
+					"target": "dialog-sidebar/general-panel.svelte"
+				},
+				{
+					"path": "registry/blocks/dialog-sidebar/index.ts",
+					"type": "registry:component",
+					"target": "dialog-sidebar/index.ts"
+				},
+				{
+					"path": "registry/blocks/dialog-sidebar/members-panel.svelte",
+					"type": "registry:component",
+					"target": "dialog-sidebar/members-panel.svelte"
+				},
+				{
+					"path": "registry/blocks/dialog-sidebar/notifications-panel.svelte",
+					"type": "registry:component",
+					"target": "dialog-sidebar/notifications-panel.svelte"
+				},
+				{
+					"path": "registry/blocks/dialog-sidebar/security-panel.svelte",
+					"type": "registry:component",
+					"target": "dialog-sidebar/security-panel.svelte"
+				},
+				{
+					"path": "registry/blocks/dialog-sidebar/setting-row.svelte",
+					"type": "registry:component",
+					"target": "dialog-sidebar/setting-row.svelte"
+				},
+				{
+					"path": "registry/blocks/dialog-sidebar/settings-dialog.svelte",
+					"type": "registry:component",
+					"target": "dialog-sidebar/settings-dialog.svelte"
+				},
+				{
+					"path": "registry/blocks/dialog-sidebar/settings-dialog.ts",
+					"type": "registry:component",
+					"target": "dialog-sidebar/settings-dialog.ts"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/dialog. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#dialog-sidebar.",
+			"categories": ["blocks"]
 		}
 	]
 }

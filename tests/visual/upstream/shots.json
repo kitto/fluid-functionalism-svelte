@@ -48,7 +48,7 @@
 		"Grid: 2-D fluid hover 0",
 		"Outlined group 0",
 		"Separated tiles 0",
-		"Fully yours \u2014 compose anything 0",
+		"Fully yours — compose anything 0",
 		"Selected 0"
 	],
 	"/docs/carousel-dots": ["Static 0", "Autoplay 0"],
@@ -83,6 +83,33 @@
 		"When to split a list 0",
 		"What it costs 0"
 	],
+	"/docs/banner": [
+		"Playground 0",
+		"Statuses 0",
+		"Actions 0",
+		"Fixed 0",
+		"Custom icon 0",
+		"Confirmation 0",
+		"Confirmation with the AI SDK 0"
+	],
+	"/docs/context-menu": ["Usage 0", "Pick what opens it 0"],
+	"/docs/input-copy": [
+		"Basic 0",
+		"With Label 0",
+		"Button Variant 0",
+		"Left Aligned 0",
+		"Disabled 0",
+		"Copy Callback 0"
+	],
+	"/docs/table": ["Basic 0", "Empty 0"],
+	"/docs/accordion": [
+		"Playground 0",
+		"Standalone 0",
+		"Single Expand 0",
+		"Multi Expand 0",
+		"Row highlight 0"
+	],
+	"/docs/chat-message": ["Conversation 0", "Roles 0", "Attachments 0"],
 	"/docs/thinking-steps": [
 		"Basic 0",
 		"Minimal 0",

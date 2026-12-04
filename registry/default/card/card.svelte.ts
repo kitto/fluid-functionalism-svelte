@@ -166,6 +166,10 @@ export interface CardProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onclick
 	 *  tightens type and padding. Omitted, it follows the surrounding
 	 *  SizeProvider. */
 	size?: SizeVariant;
+	/** Svelte: the card's full-bleed image, drawn by the card itself so server-rendered HTML
+	 *  already has it (an inline card's leading image, a stacked card's top banner). Takes
+	 *  the same fields as CardImage; use one or the other. */
+	image?: CardImageProps;
 	ref?: HTMLDivElement | null;
 	children?: Snippet;
 }

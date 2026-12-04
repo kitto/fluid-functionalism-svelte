@@ -6,6 +6,7 @@ import { describe, expect, it, vi } from 'vitest';
 import MotionBox from './fixtures/MotionBox.svelte';
 import MotionExit from './fixtures/MotionExit.svelte';
 import MotionInitial from './fixtures/MotionInitial.svelte';
+import MotionKeys from './fixtures/MotionKeys.svelte';
 import MotionNoInitial from './fixtures/MotionNoInitial.svelte';
 import MotionReduced from './fixtures/MotionReduced.svelte';
 
@@ -36,6 +37,13 @@ describe.skipIf(isJSDOM)('motion adapter', () => {
 		expect(screen.getByTestId('box').style.transform).toBe('rotateX(45deg)');
 	});
 
+	it('keeps the other transforms when one changes under reduced motion', async () => {
+		const { rerender } = render(MotionReduced, { rotateX: 0, x: 20 });
+		await rerender({ rotateX: 45, x: 20 });
+		await wait(40);
+		expect(screen.getByTestId('box').style.transform).toBe('translateX(20px) rotateX(45deg)');
+	});
+
 	it('calls `onAnimationComplete` only for animations that finish, not ones it interrupts', async () => {
 		const onAnimationComplete = vi.fn();
 		const { rerender } = render(MotionBox, { x: 0, onAnimationComplete });
@@ -46,6 +54,66 @@ describe.skipIf(isJSDOM)('motion adapter', () => {
 		await rerender({ x: 80, onAnimationComplete });
 		await wait(300);
 		expect(onAnimationComplete.mock.calls.length - settled).toBe(1);
+	});
+
+	it('reports live values to `onUpdate` while it runs, ending on the target', async () => {
+		const onUpdate = vi.fn<(latest: Record<string, number>) => void>();
+		const { rerender } = render(MotionBox, { x: 0, onUpdate });
+		await wait(300);
+		onUpdate.mockClear();
+		await rerender({ x: 40, onUpdate });
+		await wait(300);
+		const xs = onUpdate.mock.calls.map(([latest]) => latest.x);
+		// Frames in between, not only the end.
+		expect(xs.some((x) => x > 0 && x < 40)).toBe(true);
+		expect(onUpdate.mock.lastCall?.[0]).toEqual({ opacity: 1, x: 40 });
+		// Nothing after it settles.
+		const settled = onUpdate.mock.calls.length;
+		await wait(100);
+		expect(onUpdate.mock.calls.length).toBe(settled);
+	});
+
+	it('reports every key the element has animated, not only the running ones', async () => {
+		const onUpdate = vi.fn<(latest: Record<string, number>) => void>();
+		const { rerender } = render(MotionKeys, { onUpdate });
+		await wait(300);
+		onUpdate.mockClear();
+		// The fade moves opacity only; x still reports where the box stands.
+		await rerender({ fade: true, onUpdate });
+		await wait(300);
+		expect(onUpdate.mock.lastCall?.[0]).toEqual({ opacity: 0.5, x: 40 });
+	});
+
+	// Ours: motion/react animates only the values whose target changed.
+	it('keeps one key running while another re-targets around it', async () => {
+		const transition = { opacity: { duration: 0.3 }, x: { duration: 0 } };
+		const { rerender } = render(MotionBox, { x: 0, transition });
+		// x moves every 30ms for 240ms, as a position that follows a layout shift does. A
+		// restart of the fade on each would still be running 300ms after the last one.
+		for (let x = 10; x <= 80; x += 10) {
+			await wait(30);
+			await rerender({ x, transition });
+		}
+		await wait(140);
+		const box = screen.getByTestId('box');
+		expect(getComputedStyle(box).opacity).toBe('1');
+		expect(box.style.transform).toBe('translateX(80px)');
+	});
+
+	it('completes only the latest target, not an earlier one left running', async () => {
+		const transition = { x: { duration: 0.1 }, opacity: { duration: 0.3 } };
+		const { rerender } = render(MotionBox, { x: 0, transition });
+		await wait(400);
+		const onAnimationComplete = vi.fn();
+		await rerender({ x: 40, transition, onAnimationComplete });
+		await wait(30);
+		// Only opacity changes, so x carries on and lands about 70ms later, mid-fade. Its
+		// target is superseded, so its landing must not report the fade as done.
+		await rerender({ x: 40, opacity: 0, transition, onAnimationComplete });
+		await wait(150);
+		expect(onAnimationComplete).not.toHaveBeenCalled();
+		await wait(300);
+		expect(onAnimationComplete).toHaveBeenCalledTimes(1);
 	});
 
 	it('keeps a running animation when only `onAnimationComplete` changes', async () => {

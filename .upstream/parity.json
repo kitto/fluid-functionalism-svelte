@@ -3,6 +3,12 @@
 	"registry/base/button.tsx": {
 		"default:asChild=false": "No asChild: a Svelte component cannot read or clone its children (DIVERGENCES.md, Button)."
 	},
+	"registry/default/sidebar-core.tsx": {
+		"export:resolveSlotTemplate": "No asChild: a Svelte component cannot read or clone its children, so there is no template to resolve (DIVERGENCES.md, sidebar)."
+	},
+	"registry/blocks/sidebar-app/page.tsx": {
+		"export:default": "The page is a SvelteKit +page.svelte, whose component is the route's default with no export statement (DIVERGENCES.md, sidebar-app)."
+	},
 	"registry/base/thinking-steps.tsx": {
 		"default:children=\"Thinking\"": "children is a snippet, so the header renders \"Thinking\" when none is passed rather than defaulting the prop (DIVERGENCES.md, thinking-steps-base)."
 	}

@@ -59,7 +59,7 @@ Every place our public API differs from upstream, and why. One line each, groupe
 
 ## fluid-hover-highlight
 
-- `onFrame` is accepted but not called yet. Only Table's dividers use it; it lands with Table.
+- `onFrame` reads the fill's live box from its computed style once per frame, after Motion's render step (the motion adapter's `onUpdate`), where motion/react hands `onUpdate` the values it computed. Opacity runs on the compositor, so it never passes through JavaScript here.
 - `class`, not `className`.
 
 ## use-fluid-hover
@@ -89,6 +89,7 @@ Every place our public API differs from upstream, and why. One line each, groupe
 
 - Svelte-only adapter over the vanilla `motion` engine, standing in for `motion/react`. No upstream file.
 - `presenceList` is the AnimatePresence stand-in for keyed swaps; see PORTING.md, "Motion".
+- `onUpdate` is called every frame while an animation runs, and once as it ends, with every key the element has animated, read from its computed style (motion/react passes the values it computed).
 - `MotionConfig` (`motion/motion-config.svelte`) stands in for motion/react's. Its `reducedMotion` applies page-wide while it is mounted, not to its subtree: the adapter drives the vanilla engine from attachments, which have no React tree to scope to. The innermost mounted one wins. Only `reducedMotion` is taken.
 
 ## ask-user-questions
@@ -109,7 +110,7 @@ Every place our public API differs from upstream, and why. One line each, groupe
 ## use-fluid-hover-standard
 
 - The same signatures as use-fluid-hover above (getters in, a live object out, lowercase handlers), so a component imports either from the installed path. `handlers.onclick` is present and does nothing, as upstream's standard hook takes no click.
-- The standard highlight calls `onFrame` once per position, where the fluid one doesn't call it yet.
+- The standard highlight calls `onFrame` once per position, as upstream's does.
 
 ## icons-tabler, icons-phosphor, icons-hugeicons
 
@@ -144,6 +145,7 @@ Every place our public API differs from upstream, and why. One line each, groupe
 ## card
 
 - A `CardImage` tells its `Card` it is there through context as it initializes, where upstream scans the card's children first. In server-rendered HTML the card renders before its children, so it doesn't know about the image yet: an inline card's leading image, and the classes an image changes, arrive at hydration.
+- `Card` also takes an `image` prop (`{ src, alt?, class? }`, CardImage's fields), which upstream doesn't have. The card knows about it before it renders, so server-rendered HTML already has the image and the inline layout. Pass the image this way or as a `CardImage` child, not both.
 - Cards in a `CardGroup` claim their places as they initialize, where upstream counts the group's children first. In server-rendered HTML each card renders before the ones after it, so it counts as the last: the group's dividers, and the divider a selected card drops, arrive at hydration.
 - A card inside a wrapper element in a `CardGroup` gives its place back once it mounts, as upstream's `cloneElement` numbers only direct children. Upstream also counts the wrapper itself as a place; here only cards count, so the cards after a wrapper number one lower.
 
@@ -176,6 +178,86 @@ Every place our public API differs from upstream, and why. One line each, groupe
 ## code-block
 
 - `title` is a string or a snippet, and `children` a snippet, for upstream's ReactNode.
+
+## sidebar-base, sidebar-core, sidebar-menu
+
+- No `asChild` on `SidebarGroupLabel`, `SidebarGroupAction`, `SidebarMenuButton`, `SidebarMenuSubButton` or `SidebarMenuAction`. `render` is a tag name (`render="a"` with the link's attributes on the part) or a snippet that spreads the props it receives onto its element and renders their `children` inside. `resolveSlotTemplate` is not exported; `SlotElement` takes `render`, `defaultTag`, `elementRef` (an attachment), `props` and `children`.
+- A collapsible `SidebarGroup` folds its `SidebarGroupContent`, which draws upstream's measured-height wrapper around itself (Matt, 2026-12-04). Upstream folds everything after the label. Rows outside a `SidebarGroupContent` stay visible when the group closes. In server-rendered HTML a closed group renders folded (`h-0`).
+- `SidebarGroupLabel`, `SidebarMenuButton` and `SidebarMenuSubButton` take a `label` prop for the leading text that truncates (and, on menu rows, holds its width across the active weight); `children` then render after it as flex siblings. Without `label`, children that render text alone are the label, read from the DOM once they mount, so in server-rendered HTML that text renders unclipped and at the resting weight until hydration. Children that render an element render as upstream's label-less content. Upstream splits leading text from elements among its children, so text followed by an element (`Agents <Chevron />`) needs `label` here.
+- The header hover scope wraps the label only. Header actions report their own hover to the group, which reveals the label's chevron as upstream's shared wrapper does.
+- `SidebarGroupAction`, `SidebarMenuAction`, `SidebarMenuActions` and `SidebarMenuBadge` register with their group or row through context as they mount, where upstream counts children. In server-rendered HTML the label's padding and a row's trailing gutter arrive at hydration.
+- `SidebarProvider`'s and `SidebarGroup`'s `open` are bindable (`bind:open`); `open` with `onOpenChange` still works. `SidebarInput`'s `value` is bindable.
+- `useSidebar()` returns a live view: read its fields where they are used, not destructured at the top of a script. `useShortcutKey()` returns a getter.
+- `useTriggerOpen(onToggle)` takes a getter and returns an attachment, where upstream returns a ref callback.
+
+## sidebar-workspace-header, sidebar-user-footer, sidebar-search-field, sidebar-inset-topbar, sidebar-app
+
+- Each block installs in a folder of its own, `components/<item>/`, imported through its `index.ts` (`#lib/components/sidebar-workspace-header/index.js`). Upstream installs all five under `components/sidebar-app/`, one file each.
+- `name` is a string or a snippet; `tile`, `avatar` and `menu` are snippets, for upstream's ReactNode props. `WorkspaceTile` takes `class` and string or snippet `children`.
+- `SidebarSearchField`'s `value` is bindable, as `SidebarInput`'s is.
+- `sidebar-app`'s page installs at `src/routes/sidebar/+page.svelte`, for upstream's `app/sidebar/page.tsx`. Its cookie note shows a SvelteKit server load.
+- `AppSidebar` wraps each section's rows in `SidebarGroupContent`, which is what a collapsible group folds here (see sidebar above), and its New row passes its text as `label` because a shortcut chip follows it.
+
+## dialog-sidebar
+
+- Installs at `components/dialog-sidebar/`, as upstream, with an `index.ts`; the section panels and `SettingRow` are files of their own (internal; not exported). Upstream keeps them in `settings-dialog.tsx`.
+- The panels' selects and the narrow-screen section select use `bind:value`, for upstream's `value` and `onValueChange`.
+
+## banner
+
+- A `BannerDescription` tells its `Banner` it is there through context as it initializes, where upstream scans the banner's children first. In server-rendered HTML the banner renders before its children, so `data-described` (and the action layout it switches) arrives at hydration.
+- `style` is a string: the banner's own declarations (`--banner-tone`, `--banner-fill`, the fixed variant's fill) lead it and the caller's `style` follows, so the caller's wins, as upstream's spread of a style object does.
+
+## confirmation
+
+- `title` and `description` are a string or a snippet, for upstream's ReactNode.
+
+## context-menu
+
+- `ContextMenuTrigger`'s `render` is a snippet that spreads the props it receives on its element, for upstream's cloned ReactElement. The element's own `oncontextmenu` and `onkeydown` go on the `ContextMenuTrigger`, which runs them first, as upstream runs the render element's own.
+
+## input-copy
+
+- The icon variant's tooltip is the ported Base UI Tooltip, where upstream imports `registry/radix/tooltip` directly (the Radix flavor is not ported). Its props are the same, and the copy-state tooltip behaves the same: it opens after 500ms, says "Copied" when it was showing as the press began, and stays shut after the 2000ms window until the pointer comes back.
+
+## table
+
+- `hoverMarker` is a snippet that takes the lit row's index (`Snippet<[index: number]>`), for the function upstream calls.
+- `TableEmpty`'s `title` and `description` take a string or a snippet, and `action` a snippet, for ReactNode.
+- `selectionMirrors` draw their backgrounds in a `display: contents` wrapper moved into each mirror element, for createPortal.
+- The rule positions the highlight reads are dropped when rows come, go or resize (a ResizeObserver and a MutationObserver), where upstream drops them on every new `children`. Svelte has no per-render `children` to compare.
+- `ref` is bindable on every part (`bind:ref`), for forwardRef.
+
+## accordion-base
+
+- `value` is bindable (`bind:value`) on `Accordion` and `AccordionGroup`. An unbound `value` is overridden locally on change, as `value` is in select-base; `value` with `onValueChange` still works.
+- `ref` is bindable on every part (`bind:ref`), for forwardRef.
+- An `AccordionGroup`'s hover rows come from each `AccordionItem` registering itself through context as it mounts, as upstream does with refs. Its `onFocus` / `onBlur` are `onfocusin` / `onfocusout`, Svelte's bubbling focus events.
+
+## file-thumbnail
+
+- The object URL is taken in an effect, for useSyncExternalStore: the first render has none, as upstream's.
+- `class`, not `className`.
+
+## chat-message
+
+- `initial`, `animate` and `transition` are props, for the HTMLMotionProps upstream spreads onto its `motion.div`. AnimatePresence's `initial={false}` has no Svelte counterpart, so a message already there when the transcript first renders takes `initial={false}` itself. Other motion props (`exit`, `layout`, `whileHover`, …) are not taken.
+- `time` takes a string or a snippet, `actions` and `children` snippets, for ReactNode.
+- `style` merges with the entrance's `transform-origin`, which stays set; upstream's `style` prop replaces it.
+- `ref` is bindable (`bind:ref`), for forwardRef.
+
+## message-scroller
+
+- `useMessageScroller()` returns `atEnd` as a getter, so it stays live in Svelte.
+- The viewport is a plain `div`: motion/react's `layoutScroll` has no counterpart, and the adapter's `layoutPosition` already re-bases on scroll instead of animating it.
+- Rows count as history until the microtask after the scroller mounts, where upstream relies on React running child layout effects before the parent's.
+- `MessageScrollerButton` takes `onclick`, for `onClick`.
+- `ref` is bindable on every part (`bind:ref`), for forwardRef.
+
+## mobile-drawer-base
+
+- `children` is a snippet, and `triggerRef` a `{ current }` box (Base UI's `finalFocus` takes one), for a React ref.
+- Its own copy of `use-popup-exit.svelte.ts`, as the dialog's (tests/popup-exit-sync.node.test.ts keeps them identical).
 
 ## thinking-steps-base
 
