@@ -53,20 +53,22 @@ export const displayOrder: { slug: string; side?: 'right' }[] = [
  * Svelte: the order while some of upstream's tiles have no port. Upstream's order with those
  * tiles left out sends every wide card to the right (the dense flow backfills the gaps they
  * leave), so this keeps upstream's tiles, sides and sequence and regroups them into bands:
- * 4 larges and 3 mediums take 11 of the 17 smalls, and the other 6 make two full rows at xl
- * (17 is odd, so at md the last small spans the half row). The grid uses displayOrder once
+ * 5 larges and 3 mediums take 13 of the 17 smalls; of the other 4, 3 fill a row and 1 sits
+ * alone in the last row at xl (17 is odd, so at md the last small spans the half row). The
+ * grid uses displayOrder once
  * every tile in it has a preview; until then a tile that lands joins this list, and a test
  * keeps the two in step with the previews.
  */
 export const interimOrder: { slug: string; side?: 'right' }[] = [
-	{ slug: 'card' }, // medium left
 	{ slug: 'thinking-indicator' },
+	{ slug: 'color-picker', side: 'right' }, // large right
 	{ slug: 'switch' },
+	{ slug: 'card' }, // medium left
 	{ slug: 'combobox' },
 	{ slug: 'select' },
 	{ slug: 'tooltip' },
-	{ slug: 'badge' },
 	{ slug: 'sidebar' }, // large left
+	{ slug: 'badge' },
 	{ slug: 'radio-group' },
 	{ slug: 'thinking-steps', side: 'right' }, // large right
 	{ slug: 'chat-message' },

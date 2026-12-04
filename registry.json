@@ -3721,6 +3721,304 @@
 			"categories": ["components"]
 		},
 		{
+			"name": "color-picker",
+			"type": "registry:ui",
+			"title": "Color Picker",
+			"description": "Color picker with HEX, RGB, HSL, and OKLCH formats, alpha channel, optional swatches, and a popover trigger. Built on Base UI's Popover, Menu, and NumberField primitives with native EyeDropper support.",
+			"dependencies": ["@mattpilott/base-ui-svelte", "motion"],
+			"registryDependencies": [
+				"utils",
+				"springs",
+				"font-weight",
+				"shape-context",
+				"surface-context",
+				"surface-classes",
+				"icon-context",
+				"use-fluid-hover",
+				"elevated",
+				"popup",
+				"slider",
+				"size-context",
+				"tooltip",
+				"tokens",
+				"type-scale",
+				"motion"
+			],
+			"files": [
+				{
+					"path": "registry/default/color-picker/alpha-input.svelte",
+					"type": "registry:ui",
+					"target": "color-picker/alpha-input.svelte"
+				},
+				{
+					"path": "registry/default/color-picker/alpha-slider.svelte",
+					"type": "registry:ui",
+					"target": "color-picker/alpha-slider.svelte"
+				},
+				{
+					"path": "registry/default/color-picker/channel-tooltip.svelte",
+					"type": "registry:ui",
+					"target": "color-picker/channel-tooltip.svelte"
+				},
+				{
+					"path": "registry/default/color-picker/color-input.svelte",
+					"type": "registry:ui",
+					"target": "color-picker/color-input.svelte"
+				},
+				{
+					"path": "registry/default/color-picker/color-inputs-row.svelte",
+					"type": "registry:ui",
+					"target": "color-picker/color-inputs-row.svelte"
+				},
+				{
+					"path": "registry/default/color-picker/color-picker-popover.svelte",
+					"type": "registry:ui",
+					"target": "color-picker/color-picker-popover.svelte"
+				},
+				{
+					"path": "registry/default/color-picker/color-picker-portal-container.svelte",
+					"type": "registry:ui",
+					"target": "color-picker/color-picker-portal-container.svelte"
+				},
+				{
+					"path": "registry/default/color-picker/color-picker.svelte",
+					"type": "registry:ui",
+					"target": "color-picker/color-picker.svelte"
+				},
+				{
+					"path": "registry/default/color-picker/color-picker.svelte.ts",
+					"type": "registry:ui",
+					"target": "color-picker/color-picker.svelte.ts"
+				},
+				{
+					"path": "registry/default/color-picker/color-swatch.svelte",
+					"type": "registry:ui",
+					"target": "color-picker/color-swatch.svelte"
+				},
+				{
+					"path": "registry/default/color-picker/color-tile.svelte",
+					"type": "registry:ui",
+					"target": "color-picker/color-tile.svelte"
+				},
+				{
+					"path": "registry/default/color-picker/eye-dropper-button.svelte",
+					"type": "registry:ui",
+					"target": "color-picker/eye-dropper-button.svelte"
+				},
+				{
+					"path": "registry/default/color-picker/format-dropdown.svelte",
+					"type": "registry:ui",
+					"target": "color-picker/format-dropdown.svelte"
+				},
+				{
+					"path": "registry/default/color-picker/format-item.svelte",
+					"type": "registry:ui",
+					"target": "color-picker/format-item.svelte"
+				},
+				{
+					"path": "registry/default/color-picker/hue-slider.svelte",
+					"type": "registry:ui",
+					"target": "color-picker/hue-slider.svelte"
+				},
+				{
+					"path": "registry/default/color-picker/index.ts",
+					"type": "registry:ui",
+					"target": "color-picker/index.ts"
+				},
+				{
+					"path": "registry/default/color-picker/saturation-square.svelte",
+					"type": "registry:ui",
+					"target": "color-picker/saturation-square.svelte"
+				},
+				{
+					"path": "registry/default/color-picker/scrub-color-input.svelte",
+					"type": "registry:ui",
+					"target": "color-picker/scrub-color-input.svelte"
+				},
+				{
+					"path": "registry/default/color-picker/swatch-cell.svelte",
+					"type": "registry:ui",
+					"target": "color-picker/swatch-cell.svelte"
+				},
+				{
+					"path": "registry/default/color-picker/swatch-strip.svelte",
+					"type": "registry:ui",
+					"target": "color-picker/swatch-strip.svelte"
+				},
+				{
+					"path": "registry/default/color-picker/text-color-input.svelte",
+					"type": "registry:ui",
+					"target": "color-picker/text-color-input.svelte"
+				},
+				{
+					"path": "registry/default/color-picker/use-popup-exit.svelte.ts",
+					"type": "registry:ui",
+					"target": "color-picker/use-popup-exit.svelte.ts"
+				}
+			],
+			"cssVars": {
+				"light": {
+					"checker-a": "#bbbbbb",
+					"checker-b": "#ffffff"
+				},
+				"dark": {
+					"checker-a": "#1f1f1f",
+					"checker-b": "#2a2a2a"
+				}
+			},
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/color-picker. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#color-picker.",
+			"categories": ["components"]
+		},
+		{
+			"name": "color-picker",
+			"type": "registry:ui",
+			"title": "Color Picker",
+			"description": "Color picker with HEX, RGB, HSL, and OKLCH formats, alpha channel, optional swatches, and a popover trigger. Built on Base UI's Popover, Menu, and NumberField primitives with native EyeDropper support.",
+			"dependencies": ["@mattpilott/base-ui-svelte", "motion"],
+			"registryDependencies": [
+				"utils",
+				"springs",
+				"font-weight",
+				"shape-context",
+				"surface-context",
+				"surface-classes",
+				"icon-context",
+				"use-fluid-hover",
+				"elevated",
+				"popup",
+				"slider",
+				"size-context",
+				"tooltip",
+				"tokens",
+				"type-scale",
+				"motion"
+			],
+			"files": [
+				{
+					"path": "registry/default/color-picker/alpha-input.svelte",
+					"type": "registry:ui",
+					"target": "color-picker/alpha-input.svelte"
+				},
+				{
+					"path": "registry/default/color-picker/alpha-slider.svelte",
+					"type": "registry:ui",
+					"target": "color-picker/alpha-slider.svelte"
+				},
+				{
+					"path": "registry/default/color-picker/channel-tooltip.svelte",
+					"type": "registry:ui",
+					"target": "color-picker/channel-tooltip.svelte"
+				},
+				{
+					"path": "registry/default/color-picker/color-input.svelte",
+					"type": "registry:ui",
+					"target": "color-picker/color-input.svelte"
+				},
+				{
+					"path": "registry/default/color-picker/color-inputs-row.svelte",
+					"type": "registry:ui",
+					"target": "color-picker/color-inputs-row.svelte"
+				},
+				{
+					"path": "registry/default/color-picker/color-picker-popover.svelte",
+					"type": "registry:ui",
+					"target": "color-picker/color-picker-popover.svelte"
+				},
+				{
+					"path": "registry/default/color-picker/color-picker-portal-container.svelte",
+					"type": "registry:ui",
+					"target": "color-picker/color-picker-portal-container.svelte"
+				},
+				{
+					"path": "registry/default/color-picker/color-picker.svelte",
+					"type": "registry:ui",
+					"target": "color-picker/color-picker.svelte"
+				},
+				{
+					"path": "registry/default/color-picker/color-picker.svelte.ts",
+					"type": "registry:ui",
+					"target": "color-picker/color-picker.svelte.ts"
+				},
+				{
+					"path": "registry/default/color-picker/color-swatch.svelte",
+					"type": "registry:ui",
+					"target": "color-picker/color-swatch.svelte"
+				},
+				{
+					"path": "registry/default/color-picker/color-tile.svelte",
+					"type": "registry:ui",
+					"target": "color-picker/color-tile.svelte"
+				},
+				{
+					"path": "registry/default/color-picker/eye-dropper-button.svelte",
+					"type": "registry:ui",
+					"target": "color-picker/eye-dropper-button.svelte"
+				},
+				{
+					"path": "registry/default/color-picker/format-dropdown.svelte",
+					"type": "registry:ui",
+					"target": "color-picker/format-dropdown.svelte"
+				},
+				{
+					"path": "registry/default/color-picker/format-item.svelte",
+					"type": "registry:ui",
+					"target": "color-picker/format-item.svelte"
+				},
+				{
+					"path": "registry/default/color-picker/hue-slider.svelte",
+					"type": "registry:ui",
+					"target": "color-picker/hue-slider.svelte"
+				},
+				{
+					"path": "registry/default/color-picker/index.ts",
+					"type": "registry:ui",
+					"target": "color-picker/index.ts"
+				},
+				{
+					"path": "registry/default/color-picker/saturation-square.svelte",
+					"type": "registry:ui",
+					"target": "color-picker/saturation-square.svelte"
+				},
+				{
+					"path": "registry/default/color-picker/scrub-color-input.svelte",
+					"type": "registry:ui",
+					"target": "color-picker/scrub-color-input.svelte"
+				},
+				{
+					"path": "registry/default/color-picker/swatch-cell.svelte",
+					"type": "registry:ui",
+					"target": "color-picker/swatch-cell.svelte"
+				},
+				{
+					"path": "registry/default/color-picker/swatch-strip.svelte",
+					"type": "registry:ui",
+					"target": "color-picker/swatch-strip.svelte"
+				},
+				{
+					"path": "registry/default/color-picker/text-color-input.svelte",
+					"type": "registry:ui",
+					"target": "color-picker/text-color-input.svelte"
+				},
+				{
+					"path": "registry/default/color-picker/use-popup-exit.svelte.ts",
+					"type": "registry:ui",
+					"target": "color-picker/use-popup-exit.svelte.ts"
+				}
+			],
+			"cssVars": {
+				"light": {
+					"checker-a": "#bbbbbb",
+					"checker-b": "#ffffff"
+				},
+				"dark": {
+					"checker-a": "#1f1f1f",
+					"checker-b": "#2a2a2a"
+				}
+			},
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/color-picker. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#color-picker.",
+			"categories": ["components"]
+		},
+		{
 			"name": "combobox-base",
 			"type": "registry:ui",
 			"title": "Combobox",
