@@ -83,5 +83,12 @@
 		"When to split a list 0",
 		"What it costs 0"
 	],
-	"/docs/table": ["Basic 0", "Empty 0"]
+	"/docs/table": ["Basic 0", "Empty 0"],
+	"/docs/accordion": [
+		"Playground 0",
+		"Standalone 0",
+		"Single Expand 0",
+		"Multi Expand 0",
+		"Row highlight 0"
+	]
 }

@@ -27,6 +27,7 @@ export const PORTED_DOCS: ReadonlySet<string> = new Set([
 	'tooltip',
 	'tabs',
 	'table',
+	'accordion',
 ]);
 
 export const navSystems = systemNavList.filter((entry) => PORTED_DOCS.has(entry.slug));

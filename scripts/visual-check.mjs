@@ -117,6 +117,7 @@ const PAGES = [
 	'/docs/thinking-indicator',
 	'/docs/fluid-hover',
 	'/docs/table',
+	'/docs/accordion',
 ];
 
 // Upstream's sections this site leaves out for now, as "<path> <heading>".
@@ -126,6 +127,7 @@ const PENDING = [
 	'/docs/dropdown Playground',
 	'/docs/ask-user-questions Playground',
 	'/docs/card Playground',
+	'/docs/accordion Playground',
 	// PENDING(sidebar)
 	'/docs/dialog With a sidebar',
 	// PENDING(highlight): the site has no Shiki highlighter yet.

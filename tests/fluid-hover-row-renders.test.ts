@@ -5,6 +5,7 @@ import { flushSync } from 'svelte';
 import type { UseFluidHoverReturn } from '#lib/hooks/use-fluid-hover.svelte.js';
 import SelectList from './fixtures/fluid-hover/SelectList.svelte';
 import TableRows from './fixtures/table/Rows.svelte';
+import AccordionGroupFixture from './fixtures/accordion/Group.svelte';
 
 // Springs don't run in jsdom: the motion attachment animates nothing and hands its onUpdate
 // to the test, which calls it the way a running animation would.
@@ -214,9 +215,53 @@ describe('Table', () => {
 });
 
 describe('AccordionGroup', () => {
-	// PENDING(accordion): registry/base/accordion is not ported yet. The radix flavor is not ported.
-	// oxlint-disable-next-line vitest/no-disabled-tests
-	it.skip("keeps its items still while a panel's height springs (base)", () => {
-		void shift;
+	// Svelte: the radix flavor is not ported. An item's "render" is any write inside it (an
+	// attribute, a child or text), logged by a MutationObserver per item.
+	it("keeps its items still while a panel's height springs (base)", () => {
+		const { container } = render(AccordionGroupFixture);
+		flushFrames();
+		expect(onUpdates.length).toBeGreaterThan(0);
+
+		const log = useRenderLog();
+		const items = [...container.querySelectorAll<HTMLElement>('[data-item]')];
+		const observer = new MutationObserver((records) => {
+			for (const record of records) {
+				const item = items.find((el) => el.contains(record.target));
+				if (item) log.onRender(item.dataset.item!);
+			}
+		});
+		items.forEach((el) =>
+			observer.observe(el, {
+				attributes: true,
+				childList: true,
+				characterData: true,
+				subtree: true,
+			}),
+		);
+		const rendered = () => {
+			for (const record of observer.takeRecords()) {
+				const item = items.find((el) => el.contains(record.target));
+				if (item) log.onRender(item.dataset.item!);
+			}
+			return log.rendered();
+		};
+
+		// Three frames of a spring: the layout moves each time, and each
+		// frame's onUpdate makes the group re-measure every row.
+		observer.takeRecords();
+		log.reset();
+		for (let frame = 1; frame <= 3; frame++) {
+			shift = frame * 7;
+			flushSync(() => onUpdates.at(-1)!({}));
+			flushFrames();
+		}
+		expect(rendered()).toEqual([]);
+
+		// Hover still reaches the triggers, and only the one it lands on.
+		const trigger = container.querySelectorAll('button')[2];
+		fireEvent.mouseMove(trigger);
+		flushFrames();
+		expect(rendered()).toEqual(['item-c']);
+		observer.disconnect();
 	});
 });
