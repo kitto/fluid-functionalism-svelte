@@ -177,3 +177,14 @@ Every place our public API differs from upstream, and why. One line each, groupe
 ## code-block
 
 - `title` is a string or a snippet, and `children` a snippet, for upstream's ReactNode.
+
+## sidebar-base, sidebar-core, sidebar-menu
+
+- No `asChild` on `SidebarGroupLabel`, `SidebarGroupAction`, `SidebarMenuButton`, `SidebarMenuSubButton` or `SidebarMenuAction`. `render` is a tag name (`render="a"` with the link's attributes on the part) or a snippet that spreads the props it receives onto its element and renders their `children` inside. `resolveSlotTemplate` is not exported; `SlotElement` takes `render`, `defaultTag`, `elementRef` (an attachment), `props` and `children`.
+- A collapsible `SidebarGroup` folds its `SidebarGroupContent`, which draws upstream's measured-height wrapper around itself (Matt, 2026-12-04). Upstream folds everything after the label. Rows outside a `SidebarGroupContent` stay visible when the group closes. In server-rendered HTML a closed group renders folded (`h-0`).
+- `SidebarGroupLabel`, `SidebarMenuButton` and `SidebarMenuSubButton` take a `label` prop for the leading text that truncates (and, on menu rows, holds its width across the active weight); `children` then render after it as flex siblings. Without `label`, children that render text alone are the label, read from the DOM once they mount, so in server-rendered HTML that text renders unclipped and at the resting weight until hydration. Children that render an element render as upstream's label-less content. Upstream splits leading text from elements among its children, so text followed by an element (`Agents <Chevron />`) needs `label` here.
+- The header hover scope wraps the label only. Header actions report their own hover to the group, which reveals the label's chevron as upstream's shared wrapper does.
+- `SidebarGroupAction`, `SidebarMenuAction`, `SidebarMenuActions` and `SidebarMenuBadge` register with their group or row through context as they mount, where upstream counts children. In server-rendered HTML the label's padding and a row's trailing gutter arrive at hydration.
+- `SidebarProvider`'s and `SidebarGroup`'s `open` are bindable (`bind:open`); `open` with `onOpenChange` still works. `SidebarInput`'s `value` is bindable.
+- `useSidebar()` returns a live view: read its fields where they are used, not destructured at the top of a script. `useShortcutKey()` returns a getter.
+- `useTriggerOpen(onToggle)` takes a getter and returns an attachment, where upstream returns a ref callback.

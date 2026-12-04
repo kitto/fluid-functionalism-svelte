@@ -132,10 +132,16 @@
 			"sha": "6c7bfa59"
 		},
 		"registry/base/sidebar.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/base/sidebar/index.ts",
+				"registry/base/sidebar/sidebar-content.svelte",
+				"registry/base/sidebar/sidebar-sheet.svelte",
+				"registry/base/sidebar/sidebar.svelte",
+				"registry/base/sidebar/sidebar.ts"
+			],
 			"item": "sidebar-base",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/base/slider.tsx": {
 			"svelte": [],
@@ -659,16 +665,49 @@
 			"sha": null
 		},
 		"registry/default/sidebar-core.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/default/sidebar-core/index.ts",
+				"registry/default/sidebar-core/sidebar-core.svelte.ts",
+				"registry/default/sidebar-core/sidebar-footer.svelte",
+				"registry/default/sidebar-core/sidebar-group-action.svelte",
+				"registry/default/sidebar-core/sidebar-group-actions.svelte",
+				"registry/default/sidebar-core/sidebar-group-content.svelte",
+				"registry/default/sidebar-core/sidebar-group-label.svelte",
+				"registry/default/sidebar-core/sidebar-group.svelte",
+				"registry/default/sidebar-core/sidebar-header.svelte",
+				"registry/default/sidebar-core/sidebar-input.svelte",
+				"registry/default/sidebar-core/sidebar-inset.svelte",
+				"registry/default/sidebar-core/sidebar-provider.svelte",
+				"registry/default/sidebar-core/sidebar-rail.svelte",
+				"registry/default/sidebar-core/sidebar-separator.svelte",
+				"registry/default/sidebar-core/sidebar-shell.svelte",
+				"registry/default/sidebar-core/sidebar-trigger.svelte",
+				"registry/default/sidebar-core/slot-element.svelte",
+				"registry/default/sidebar-core/use-shortcut-key.svelte.ts"
+			],
 			"item": "sidebar",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/default/sidebar-menu.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/default/sidebar-menu/index.ts",
+				"registry/default/sidebar-menu/menu-row-label.svelte",
+				"registry/default/sidebar-menu/sidebar-menu-action.svelte",
+				"registry/default/sidebar-menu/sidebar-menu-actions.svelte",
+				"registry/default/sidebar-menu/sidebar-menu-badge.svelte",
+				"registry/default/sidebar-menu/sidebar-menu-button.svelte",
+				"registry/default/sidebar-menu/sidebar-menu-item.svelte",
+				"registry/default/sidebar-menu/sidebar-menu-skeleton.svelte",
+				"registry/default/sidebar-menu/sidebar-menu-sub-button.svelte",
+				"registry/default/sidebar-menu/sidebar-menu-sub-item.svelte",
+				"registry/default/sidebar-menu/sidebar-menu-sub.svelte",
+				"registry/default/sidebar-menu/sidebar-menu.svelte",
+				"registry/default/sidebar-menu/sidebar-menu.svelte.ts"
+			],
 			"item": "sidebar",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/default/table.tsx": {
 			"svelte": [],

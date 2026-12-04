@@ -2569,6 +2569,220 @@
 			],
 			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/code-block. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#code-block.",
 			"categories": ["components"]
+		},
+		{
+			"name": "sidebar-base",
+			"type": "registry:ui",
+			"title": "Sidebar",
+			"description": "Refined, composable app sidebar with offcanvas collapse, floating and inset variants, a mobile drawer, cookie-persisted state, keyboard shortcut, and fluid-hover menus with traveling selection, hover, and focus indicators. Base UI flavor.",
+			"dependencies": [
+				"@mattpilott/base-ui-svelte",
+				"motion",
+				"@lucide/svelte",
+				"class-variance-authority"
+			],
+			"registryDependencies": [
+				"utils",
+				"springs",
+				"omit",
+				"font-weight",
+				"shape-context",
+				"size-context",
+				"surface-context",
+				"surface-classes",
+				"icon-context",
+				"use-fluid-hover",
+				"tooltip",
+				"scroll-area",
+				"button",
+				"tokens",
+				"type-scale",
+				"motion"
+			],
+			"files": [
+				{
+					"path": "registry/base/sidebar/index.ts",
+					"type": "registry:ui",
+					"target": "sidebar/index.ts"
+				},
+				{
+					"path": "registry/base/sidebar/sidebar-content.svelte",
+					"type": "registry:ui",
+					"target": "sidebar/sidebar-content.svelte"
+				},
+				{
+					"path": "registry/base/sidebar/sidebar-sheet.svelte",
+					"type": "registry:ui",
+					"target": "sidebar/sidebar-sheet.svelte"
+				},
+				{
+					"path": "registry/base/sidebar/sidebar.svelte",
+					"type": "registry:ui",
+					"target": "sidebar/sidebar.svelte"
+				},
+				{
+					"path": "registry/base/sidebar/sidebar.ts",
+					"type": "registry:ui",
+					"target": "sidebar/sidebar.ts"
+				},
+				{
+					"path": "registry/default/sidebar-core/index.ts",
+					"type": "registry:ui",
+					"target": "sidebar-core/index.ts"
+				},
+				{
+					"path": "registry/default/sidebar-core/sidebar-core.svelte.ts",
+					"type": "registry:ui",
+					"target": "sidebar-core/sidebar-core.svelte.ts"
+				},
+				{
+					"path": "registry/default/sidebar-core/sidebar-footer.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-core/sidebar-footer.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-core/sidebar-group-action.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-core/sidebar-group-action.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-core/sidebar-group-actions.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-core/sidebar-group-actions.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-core/sidebar-group-content.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-core/sidebar-group-content.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-core/sidebar-group-label.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-core/sidebar-group-label.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-core/sidebar-group.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-core/sidebar-group.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-core/sidebar-header.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-core/sidebar-header.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-core/sidebar-input.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-core/sidebar-input.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-core/sidebar-inset.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-core/sidebar-inset.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-core/sidebar-provider.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-core/sidebar-provider.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-core/sidebar-rail.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-core/sidebar-rail.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-core/sidebar-separator.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-core/sidebar-separator.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-core/sidebar-shell.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-core/sidebar-shell.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-core/sidebar-trigger.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-core/sidebar-trigger.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-core/slot-element.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-core/slot-element.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-core/use-shortcut-key.svelte.ts",
+					"type": "registry:ui",
+					"target": "sidebar-core/use-shortcut-key.svelte.ts"
+				},
+				{
+					"path": "registry/default/sidebar-menu/index.ts",
+					"type": "registry:ui",
+					"target": "sidebar-menu/index.ts"
+				},
+				{
+					"path": "registry/default/sidebar-menu/menu-row-label.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-menu/menu-row-label.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-menu/sidebar-menu-action.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-menu/sidebar-menu-action.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-menu/sidebar-menu-actions.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-menu/sidebar-menu-actions.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-menu/sidebar-menu-badge.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-menu/sidebar-menu-badge.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-menu/sidebar-menu-button.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-menu/sidebar-menu-button.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-menu/sidebar-menu-item.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-menu/sidebar-menu-item.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-menu/sidebar-menu-skeleton.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-menu/sidebar-menu-skeleton.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-menu/sidebar-menu-sub-button.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-menu/sidebar-menu-sub-button.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-menu/sidebar-menu-sub-item.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-menu/sidebar-menu-sub-item.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-menu/sidebar-menu-sub.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-menu/sidebar-menu-sub.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-menu/sidebar-menu.svelte",
+					"type": "registry:ui",
+					"target": "sidebar-menu/sidebar-menu.svelte"
+				},
+				{
+					"path": "registry/default/sidebar-menu/sidebar-menu.svelte.ts",
+					"type": "registry:ui",
+					"target": "sidebar-menu/sidebar-menu.svelte.ts"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/sidebar. Related blocks: sidebar-app, sidebar-workspace-header, sidebar-user-footer. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#sidebar.",
+			"categories": ["components"]
 		}
 	]
 }
