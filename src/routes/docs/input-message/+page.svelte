@@ -1,9 +1,9 @@
 <!-- Ported from mickadesign/fluid-functionalism app/docs/input-message/page.tsx @ 6c7bfa59 -->
 <script lang="ts">
 	// Svelte: the code samples are Svelte, and the With the AI SDK sample uses @ai-sdk/svelte's
-	// Chat. The Attachments demo shows our own picture and receipt (art.ts), not upstream's
-	// photo and PDF. The Playground section waits for the playgrounds (not in version 1), and
-	// the Queued messages section for QueuedStack.
+	// Chat. The Attachments and Queued messages demos show our own picture and PDFs (art.ts),
+	// not upstream's photo and PDFs. The Playground section waits for the playgrounds (not in
+	// version 1).
 	import { InputMessage } from '#lib/components/ui/input-message/index.js';
 	import { ChatMessage } from '#lib/components/ui/chat-message/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
@@ -22,6 +22,7 @@
 		scrollerProps,
 	} from '#lib/docs/api/input-message.js';
 	import TranscriptDemo from './transcript-demo.svelte';
+	import QueuedChatDemo from './queued-chat-demo.svelte';
 	import { SAMPLE_IMAGE, receiptPdf } from './art.js';
 	import { SUGGESTIONS } from './suggestions.js';
 	import {
@@ -30,6 +31,7 @@
 		basicCode,
 		disabledCode,
 		leftOnlyCode,
+		queuedCode,
 		rightOnlyCode,
 		sendHandlerCode,
 		suggestionsCode,
@@ -164,8 +166,9 @@
 		</ComponentPreview>
 	</DocSection>
 
-	<!-- PENDING(queued-stack): the Queued messages section (QueuedChatDemo) waits for the
-	     QueuedStack block. -->
+	<DocSection title="Queued messages">
+		<QueuedChatDemo code={queuedCode} />
+	</DocSection>
 
 	<DocSection title="Transcript">
 		<p class="text-site-body text-muted-foreground mb-3">
