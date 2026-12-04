@@ -103,6 +103,7 @@ const PAGES = [
 	'/docs/ask-user-questions',
 	'/docs/badge',
 	'/docs/switch',
+	'/docs/slider',
 	'/docs/tooltip',
 	'/docs/card',
 	'/docs/carousel-dots',

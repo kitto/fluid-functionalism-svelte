@@ -138,10 +138,18 @@
 			"sha": null
 		},
 		"registry/base/slider.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/base/slider/comfortable-slider.svelte",
+				"registry/base/slider/compact-slider.svelte",
+				"registry/base/slider/index.ts",
+				"registry/base/slider/slider.svelte",
+				"registry/base/slider/slider.ts",
+				"registry/base/slider/tooltip-value.svelte",
+				"registry/base/slider/value-display.svelte"
+			],
 			"item": "slider-base",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/base/switch.tsx": {
 			"svelte": [

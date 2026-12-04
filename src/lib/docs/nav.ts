@@ -22,6 +22,7 @@ export const PORTED_DOCS: ReadonlySet<string> = new Set([
 	'select',
 	'scrollbars',
 	'switch',
+	'slider',
 	'textarea',
 	'thinking-indicator',
 	'tooltip',

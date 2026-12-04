@@ -82,5 +82,18 @@
 		"3 axes 0",
 		"When to split a list 0",
 		"What it costs 0"
+	],
+	"/docs/slider": [
+		"Compact 0",
+		"Range 0",
+		"Steps 0",
+		"Non-uniform Steps 0",
+		"Value Display 0",
+		"Format 0",
+		"Disabled 0",
+		"Default 0",
+		"Default — Scrubber 0",
+		"Default — Format 0",
+		"Default — Disabled 0"
 	]
 }

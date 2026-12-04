@@ -2569,6 +2569,63 @@
 			],
 			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/code-block. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#code-block.",
 			"categories": ["components"]
+		},
+		{
+			"name": "slider-base",
+			"type": "registry:ui",
+			"title": "Slider (Base UI)",
+			"description": "Animated slider with spring-snapped thumb, step dots, range mode, and click-to-edit value display. Base UI flavor.",
+			"dependencies": ["motion", "@mattpilott/base-ui-svelte"],
+			"registryDependencies": [
+				"utils",
+				"springs",
+				"omit",
+				"font-weight",
+				"shape-context",
+				"size-context",
+				"tokens",
+				"type-scale",
+				"motion"
+			],
+			"files": [
+				{
+					"path": "registry/base/slider/comfortable-slider.svelte",
+					"type": "registry:ui",
+					"target": "slider/comfortable-slider.svelte"
+				},
+				{
+					"path": "registry/base/slider/compact-slider.svelte",
+					"type": "registry:ui",
+					"target": "slider/compact-slider.svelte"
+				},
+				{
+					"path": "registry/base/slider/index.ts",
+					"type": "registry:ui",
+					"target": "slider/index.ts"
+				},
+				{
+					"path": "registry/base/slider/slider.svelte",
+					"type": "registry:ui",
+					"target": "slider/slider.svelte"
+				},
+				{
+					"path": "registry/base/slider/slider.ts",
+					"type": "registry:ui",
+					"target": "slider/slider.ts"
+				},
+				{
+					"path": "registry/base/slider/tooltip-value.svelte",
+					"type": "registry:ui",
+					"target": "slider/tooltip-value.svelte"
+				},
+				{
+					"path": "registry/base/slider/value-display.svelte",
+					"type": "registry:ui",
+					"target": "slider/value-display.svelte"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/slider. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#slider.",
+			"categories": ["components"]
 		}
 	]
 }

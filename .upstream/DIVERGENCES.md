@@ -176,3 +176,9 @@ Every place our public API differs from upstream, and why. One line each, groupe
 ## code-block
 
 - `title` is a string or a snippet, and `children` a snippet, for upstream's ReactNode.
+
+## slider-base
+
+- `value` is bindable (`bind:value`), and `onChange` is optional. An unbound `value` is overridden locally on change, as `value` is in select-base; `value` with `onChange` still works.
+- `ref` is bindable (`bind:ref`), for forwardRef. On the default step it lands on the bordered row, as upstream's forwarded ref does.
+- `trackStyle` and `fillStyle` take a CSS declaration string, for CSSProperties.
