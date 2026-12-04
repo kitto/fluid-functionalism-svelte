@@ -106,6 +106,7 @@ const PAGES = [
 	'/docs/switch',
 	'/docs/slider',
 	'/docs/breadcrumb',
+	'/docs/color-picker',
 	'/docs/tooltip',
 	'/docs/card',
 	'/docs/carousel-dots',
