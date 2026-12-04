@@ -15,7 +15,8 @@ import type { FluidHoverActiveStore } from '#lib/hooks/use-fluid-hover.svelte.js
 // ── Context ──────────────────────────────────────────────
 
 export interface TableContextValue {
-	registerItem: (index: number, element: HTMLElement | null) => void;
+	// Svelte: `owner` is the leaving element on unregistration (see use-fluid-hover).
+	registerItem: (index: number, element: HTMLElement | null, owner?: HTMLElement) => void;
 	/** Read per row, so a highlight change re-renders only the rows whose
 	 *  borders or text change, not the whole table. */
 	activeStore: FluidHoverActiveStore;
@@ -23,7 +24,7 @@ export interface TableContextValue {
 	 *  aside so a merged selection reads as one block. */
 	readonly selected: ReadonlySet<number>;
 	/** Header cells with a hoverIndex join their own fluid hover scope. */
-	registerHead: (index: number, element: HTMLElement | null) => void;
+	registerHead: (index: number, element: HTMLElement | null, owner?: HTMLElement) => void;
 }
 
 // Svelte: a context key and get/set helpers in place of createContext.

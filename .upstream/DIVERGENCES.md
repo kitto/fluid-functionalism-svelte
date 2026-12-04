@@ -89,7 +89,7 @@ Every place our public API differs from upstream, and why. One line each, groupe
 
 - Svelte-only adapter over the vanilla `motion` engine, standing in for `motion/react`. No upstream file.
 - `presenceList` is the AnimatePresence stand-in for keyed swaps; see PORTING.md, "Motion".
-- `onUpdate` is called every frame while an animation runs, and once as it ends, with values read from the element's computed style (motion/react passes the values it computed).
+- `onUpdate` is called every frame while an animation runs, and once as it ends, with every key the element has animated, read from its computed style (motion/react passes the values it computed).
 - `MotionConfig` (`motion/motion-config.svelte`) stands in for motion/react's. Its `reducedMotion` applies page-wide while it is mounted, not to its subtree: the adapter drives the vanilla engine from attachments, which have no React tree to scope to. The innermost mounted one wins. Only `reducedMotion` is taken.
 
 ## ask-user-questions

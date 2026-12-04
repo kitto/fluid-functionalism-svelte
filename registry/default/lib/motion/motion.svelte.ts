@@ -43,7 +43,7 @@ export interface MotionProps {
 	onAnimationComplete?: () => void;
 	/**
 	 * Called every frame while an animation runs, and once as it ends, with the live value of
-	 * each animated key. Read from the computed style after Motion's render step, because a
+	 * every key the element has animated. Read from the computed style after Motion's render step, because a
 	 * value Motion hands to the compositor (opacity) never passes through JavaScript.
 	 */
 	onUpdate?: (latest: Record<string, number>) => void;
@@ -148,6 +148,10 @@ export function motion(props: () => MotionProps): Attachment<HTMLElement | SVGEl
 		let lastTarget: string | undefined;
 		let onComplete: (() => void) | undefined;
 		let onUpdate: MotionProps['onUpdate'];
+		// Every key this element has animated: motion/react's `onUpdate` gets all of the element's
+		// latest values, not only the ones the running animation moves (an exit that fades
+		// still reports where the element stands).
+		const seen = new Set<string>();
 		// The running animation's per-frame read, while `onUpdate` is set.
 		let unwatch: (() => void) | undefined;
 		const watch = (keys: string[], running: ReturnType<typeof animate>) => {
@@ -176,6 +180,8 @@ export function motion(props: () => MotionProps): Attachment<HTMLElement | SVGEl
 			onUpdate = update;
 			untrack(() => {
 				let values = target ? split(target, transition) : undefined;
+				if (initial) for (const key of Object.keys(split(initial).values)) seen.add(key);
+				if (values) for (const key of Object.keys(values.values)) seen.add(key);
 				// Svelte: the effect re-runs when anything `props` reads changes, such as a new
 				// `onAnimationComplete`. Like motion/react, which animates only the values that
 				// changed, an unchanged target leaves the running animation alone.
@@ -207,7 +213,7 @@ export function motion(props: () => MotionProps): Attachment<HTMLElement | SVGEl
 				controls?.stop();
 				controls = animateValues(node, values.values, values.transition);
 				void controls.then(() => onComplete?.());
-				if (onUpdate) watch(Object.keys(values.values), controls);
+				if (onUpdate) watch([...seen], controls);
 				else unwatch?.();
 			});
 		});

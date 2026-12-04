@@ -253,12 +253,12 @@
 	});
 
 	setTableContext({
-		registerItem: (index, element) => hover.registerItem(index, element),
+		registerItem: hover.registerItem,
 		activeStore: hover.activeStore,
 		get selected() {
 			return selected;
 		},
-		registerHead: (index, element) => headHover.registerItem(index, element),
+		registerHead: headHover.registerItem,
 	});
 
 	// In a snap the rows were just measured, before paint (above),
