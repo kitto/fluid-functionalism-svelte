@@ -113,6 +113,7 @@ const PAGES = [
 	'/docs/checkbox',
 	'/docs/checkbox-group',
 	'/docs/code-block',
+	'/docs/command-menu',
 	'/docs/context-menu',
 	'/docs/input',
 	'/docs/input-copy',
@@ -126,6 +127,7 @@ const PAGES = [
 	'/docs/accordion',
 	'/docs/chat-message',
 	'/docs/thinking-steps',
+	'/docs/input-message',
 	'/docs/calendar',
 	'/docs/date-picker',
 ];
@@ -140,8 +142,12 @@ const PENDING = [
 	'/docs/banner Playground',
 	'/docs/breadcrumb Playground',
 	'/docs/accordion Playground',
+	'/docs/input-message Playground',
 	'/docs/calendar Playground',
 	'/docs/date-picker Playground',
+	'/docs/command-menu Playground',
+	// PENDING(queued-stack): the QueuedStack block is not ported yet.
+	'/docs/input-message Queued messages',
 	// PENDING(highlight): the site has no Shiki highlighter yet.
 	'/docs/code-block Highlighted',
 ];
@@ -163,7 +169,7 @@ const LIVE = [
 // Previews that show a picture of this site's own in place of upstream's (upstream's sample
 // photo is not ours to ship). Their images are masked in both screenshots, on record too, so
 // everything around them is still compared.
-const OWN_ART = ['/docs/chat-message Attachments'];
+const OWN_ART = ['/docs/chat-message Attachments', '/docs/input-message Attachments'];
 
 // Pages whose previews draw today's month (calendars), so a recording matches only on the day
 // it was made: both sites prerender today at build time, and a faked clock would fail their

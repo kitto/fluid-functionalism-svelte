@@ -91,6 +91,8 @@ Every place our public API differs from upstream, and why. One line each, groupe
 - `presenceList` is the AnimatePresence stand-in for keyed swaps; see PORTING.md, "Motion".
 - `onUpdate` is called every frame while an animation runs, and once as it ends, with every key the element has animated, read from its computed style (motion/react passes the values it computed).
 - `MotionConfig` (`motion/motion-config.svelte`) stands in for motion/react's. Its `reducedMotion` applies page-wide while it is mounted, not to its subtree: the adapter drives the vanilla engine from attachments, which have no React tree to scope to. The innermost mounted one wins. Only `reducedMotion` is taken.
+- `reorderGroup` stands in for `Reorder.Group` and `Reorder.Item`, for one axis (`x` or `y`; no `xy`, no axis detection). Items slide to new slots when the group's child list changes, not after every render, and auto-scroll near a scroll container's edge is not ported. The release spring is motion/react's `dragSnapToOrigin` inertia (stiffness 200, damping 40).
+- A `pop` exit asks the parent's `layoutPosition` siblings to measure again, since taking a child out of flow changes neither the parent's child list nor its size.
 
 ## ask-user-questions
 
@@ -254,7 +256,15 @@ Every place our public API differs from upstream, and why. One line each, groupe
 - `MessageScrollerButton` takes `onclick`, for `onClick`.
 - `ref` is bindable on every part (`bind:ref`), for forwardRef.
 
-## mobile-drawer-base
+## input-message
+
+- `value` is bindable (`bind:value`), and `onValueChange` is optional. An unbound `value` is overridden locally on change, as `value` is in select-base; `value` with `onValueChange` still works.
+- `leftSlot` and `rightSlot` are snippets that receive `{ openFilePicker, files }`, for upstream's node or render function.
+- `textareaProps` takes Svelte's attribute names: `class` (merged with the field's classes, as upstream merges `className`), and `onfocus`/`onblur` (composed with the internal handlers).
+- `ref` is bindable (`bind:ref`), for forwardRef. `style` is a string; the state edge's `box-shadow` goes before it, so a consumer's `box-shadow` still wins, as upstream spreads `style` after it.
+- AnimatePresence's `initial={false}` is the adapter's `presenceGroup`: regions there when the composer mounts, and tiles and rows there when their region mounts, skip their entrance.
+- The send glyph's `mode="wait"` swap is kept by hand, as in input-copy: the glyph on screen plays its exit before the next one enters.
+- Alt+↑/↓ on a queued row refocuses the row after it moves: Svelte's keyed `{#each}` moves that row's own node, which blurs it, where React moves its neighbour.
 
 - `children` is a snippet, and `triggerRef` a `{ current }` box (Base UI's `finalFocus` takes one), for a React ref.
 - Its own copy of `use-popup-exit.svelte.ts`, as the dialog's (tests/popup-exit-sync.node.test.ts keeps them identical).
@@ -292,6 +302,13 @@ Every place our public API differs from upstream, and why. One line each, groupe
 - `ColorPickerPortalContainer` takes the element as `value`, read through a getter, so a container bound after the provider mounts reaches the format menu.
 - The eyedropper button and the named-swatch match wait for the first effect after mount, where upstream's `useSyncExternalStore` reads the client on a client-only first render too.
 - Its own copy of `use-popup-exit.svelte.ts`, as the dropdown's (tests/popup-exit-sync.node.test.ts keeps them identical).
+
+## command-menu
+
+- `CommandMenuList`'s `renderItem` is a snippet that takes the item and its index (`{#snippet renderItem(item, index)}`), for upstream's render function.
+- `CommandMenuDialog`'s `shortcutScope` is a getter for the element (`shortcutScope={() => scope}`), for upstream's ref.
+- `CommandMenu`'s `query` is also bindable (`bind:query`), as other controlled values are (PORTING.md).
+- `useIsMac()` returns a getter (`$derived.by(useIsMac())`). There is no store snapshot that tells hydration from a client render, so every reader draws `CommandMenuPlatform`'s guess (⌘ without one) until the first effect after it mounts, then the platform; effects run before the browser paints, so a client-only render never shows the guess.
 
 ## date-picker-base
 
