@@ -1,5 +1,5 @@
 // Ported from gpbl/react-day-picker packages/react-day-picker/src/helpers/getDays.ts @ v10.0.2 (MIT, see index.ts)
-import type { CalendarDay, CalendarMonth } from "../classes/index.js";
+import type { CalendarDay, CalendarMonth } from '../classes/index.js';
 
 /**
  * Returns all the days belonging to the calendar by merging the days in the
@@ -10,11 +10,11 @@ import type { CalendarDay, CalendarMonth } from "../classes/index.js";
  *   calendar.
  */
 export function getDays(calendarMonths: CalendarMonth[]) {
-  const initialDays: CalendarDay[] = [];
-  return calendarMonths.reduce((days, month) => {
-    const weekDays: CalendarDay[] = month.weeks.reduce((weekDays, week) => {
-      return weekDays.concat(week.days.slice());
-    }, initialDays.slice());
-    return days.concat(weekDays.slice());
-  }, initialDays.slice());
+	const initialDays: CalendarDay[] = [];
+	return calendarMonths.reduce((days, month) => {
+		const weekDays: CalendarDay[] = month.weeks.reduce((weekDays, week) => {
+			return weekDays.concat(week.days.slice());
+		}, initialDays.slice());
+		return days.concat(weekDays.slice());
+	}, initialDays.slice());
 }

@@ -1,5 +1,5 @@
 // Ported from gpbl/react-day-picker packages/react-day-picker/src/utils/rangeContainsDayOfWeek.ts @ v10.0.2 (MIT, see index.ts)
-import { type DateLib, defaultDateLib } from "../classes/DateLib.js";
+import { type DateLib, defaultDateLib } from '../classes/DateLib.js';
 
 /**
  * Checks if a date range contains one or more specified days of the week.
@@ -14,21 +14,21 @@ import { type DateLib, defaultDateLib } from "../classes/DateLib.js";
  * @group Utilities
  */
 export function rangeContainsDayOfWeek(
-  range: { from: Date; to: Date },
-  dayOfWeek: number | number[],
-  dateLib: DateLib = defaultDateLib,
+	range: { from: Date; to: Date },
+	dayOfWeek: number | number[],
+	dateLib: DateLib = defaultDateLib,
 ) {
-  const dayOfWeekArr = !Array.isArray(dayOfWeek) ? [dayOfWeek] : dayOfWeek;
-  let date = range.from;
-  const totalDays = dateLib.differenceInCalendarDays(range.to, range.from);
+	const dayOfWeekArr = !Array.isArray(dayOfWeek) ? [dayOfWeek] : dayOfWeek;
+	let date = range.from;
+	const totalDays = dateLib.differenceInCalendarDays(range.to, range.from);
 
-  // iterate at maximum one week or the total days if the range is shorter than one week
-  const totalDaysLimit = Math.min(totalDays, 6);
-  for (let i = 0; i <= totalDaysLimit; i++) {
-    if (dayOfWeekArr.includes(date.getDay())) {
-      return true;
-    }
-    date = dateLib.addDays(date, 1);
-  }
-  return false;
+	// iterate at maximum one week or the total days if the range is shorter than one week
+	const totalDaysLimit = Math.min(totalDays, 6);
+	for (let i = 0; i <= totalDaysLimit; i++) {
+		if (dayOfWeekArr.includes(date.getDay())) {
+			return true;
+		}
+		date = dateLib.addDays(date, 1);
+	}
+	return false;
 }

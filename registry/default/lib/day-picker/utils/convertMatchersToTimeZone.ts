@@ -1,76 +1,67 @@
 // Ported from gpbl/react-day-picker packages/react-day-picker/src/utils/convertMatchersToTimeZone.ts @ v10.0.2 (MIT, see index.ts)
-import { TZDate } from "@date-fns/tz";
-import type { Matcher } from "../types/index.js";
-import { toTimeZone } from "./toTimeZone.js";
-import {
-  isDateAfterType,
-  isDateBeforeType,
-  isDateInterval,
-  isDateRange,
-} from "./typeguards.js";
+import { TZDate } from '@date-fns/tz';
+import type { Matcher } from '../types/index.js';
+import { toTimeZone } from './toTimeZone.js';
+import { isDateAfterType, isDateBeforeType, isDateInterval, isDateRange } from './typeguards.js';
 
 function toZoneNoon(date: Date, timeZone: string, noonSafe?: boolean) {
-  if (!noonSafe) return toTimeZone(date, timeZone);
-  const zoned = toTimeZone(date, timeZone);
-  const noonZoned = new TZDate(
-    zoned.getFullYear(),
-    zoned.getMonth(),
-    zoned.getDate(),
-    12,
-    0,
-    0,
-    timeZone,
-  );
-  return new Date(noonZoned.getTime());
+	if (!noonSafe) return toTimeZone(date, timeZone);
+	const zoned = toTimeZone(date, timeZone);
+	const noonZoned = new TZDate(
+		zoned.getFullYear(),
+		zoned.getMonth(),
+		zoned.getDate(),
+		12,
+		0,
+		0,
+		timeZone,
+	);
+	return new Date(noonZoned.getTime());
 }
 
-function convertMatcher(
-  matcher: Matcher,
-  timeZone: string,
-  noonSafe?: boolean,
-): Matcher {
-  if (typeof matcher === "boolean" || typeof matcher === "function") {
-    return matcher;
-  }
+function convertMatcher(matcher: Matcher, timeZone: string, noonSafe?: boolean): Matcher {
+	if (typeof matcher === 'boolean' || typeof matcher === 'function') {
+		return matcher;
+	}
 
-  if (matcher instanceof Date) {
-    return toZoneNoon(matcher, timeZone, noonSafe);
-  }
+	if (matcher instanceof Date) {
+		return toZoneNoon(matcher, timeZone, noonSafe);
+	}
 
-  if (Array.isArray(matcher)) {
-    return matcher.map((value) =>
-      value instanceof Date ? toZoneNoon(value, timeZone, noonSafe) : value,
-    );
-  }
+	if (Array.isArray(matcher)) {
+		return matcher.map((value) =>
+			value instanceof Date ? toZoneNoon(value, timeZone, noonSafe) : value,
+		);
+	}
 
-  if (isDateRange(matcher)) {
-    return {
-      ...matcher,
-      from: matcher.from ? toTimeZone(matcher.from, timeZone) : matcher.from,
-      to: matcher.to ? toTimeZone(matcher.to, timeZone) : matcher.to,
-    };
-  }
+	if (isDateRange(matcher)) {
+		return {
+			...matcher,
+			from: matcher.from ? toTimeZone(matcher.from, timeZone) : matcher.from,
+			to: matcher.to ? toTimeZone(matcher.to, timeZone) : matcher.to,
+		};
+	}
 
-  if (isDateInterval(matcher)) {
-    return {
-      before: toZoneNoon(matcher.before, timeZone, noonSafe),
-      after: toZoneNoon(matcher.after, timeZone, noonSafe),
-    };
-  }
+	if (isDateInterval(matcher)) {
+		return {
+			before: toZoneNoon(matcher.before, timeZone, noonSafe),
+			after: toZoneNoon(matcher.after, timeZone, noonSafe),
+		};
+	}
 
-  if (isDateAfterType(matcher)) {
-    return {
-      after: toZoneNoon(matcher.after, timeZone, noonSafe),
-    };
-  }
+	if (isDateAfterType(matcher)) {
+		return {
+			after: toZoneNoon(matcher.after, timeZone, noonSafe),
+		};
+	}
 
-  if (isDateBeforeType(matcher)) {
-    return {
-      before: toZoneNoon(matcher.before, timeZone, noonSafe),
-    };
-  }
+	if (isDateBeforeType(matcher)) {
+		return {
+			before: toZoneNoon(matcher.before, timeZone, noonSafe),
+		};
+	}
 
-  return matcher;
+	return matcher;
 }
 
 /**
@@ -82,19 +73,17 @@ function convertMatcher(
  * @group Utilities
  */
 export function convertMatchersToTimeZone(
-  matchers: Matcher | Matcher[] | undefined,
-  timeZone: string,
-  noonSafe?: boolean,
+	matchers: Matcher | Matcher[] | undefined,
+	timeZone: string,
+	noonSafe?: boolean,
 ): Matcher | Matcher[] | undefined {
-  if (!matchers) {
-    return matchers;
-  }
+	if (!matchers) {
+		return matchers;
+	}
 
-  if (Array.isArray(matchers)) {
-    return matchers.map((matcher) =>
-      convertMatcher(matcher, timeZone, noonSafe),
-    );
-  }
+	if (Array.isArray(matchers)) {
+		return matchers.map((matcher) => convertMatcher(matcher, timeZone, noonSafe));
+	}
 
-  return convertMatcher(matchers, timeZone, noonSafe);
+	return convertMatcher(matchers, timeZone, noonSafe);
 }

@@ -10,5 +10,5 @@
  * @see https://daypicker.dev/docs/translation#aria-labels
  */
 export function labelPrevious(_month: Date | undefined) {
-  return "Go to the Previous Month";
+	return 'Go to the Previous Month';
 }

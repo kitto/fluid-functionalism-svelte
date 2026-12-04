@@ -10,5 +10,6 @@ export {
 	type CalendarRangeProps,
 	type CalendarOrientation,
 	type CalendarDayDetail,
+	type CalendarDayDetailContent,
 } from './calendar.js';
 export type { DateRange, Matcher } from '#lib/day-picker/index.js';

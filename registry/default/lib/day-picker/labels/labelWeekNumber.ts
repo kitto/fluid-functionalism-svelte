@@ -1,5 +1,5 @@
 // Ported from gpbl/react-day-picker packages/react-day-picker/src/labels/labelWeekNumber.ts @ v10.0.2 (MIT, see index.ts)
-import type { DateLibOptions } from "../classes/DateLib.js";
+import type { DateLibOptions } from '../classes/DateLib.js';
 
 /**
  * Generates the ARIA label for the week number cell (the first cell in a row).
@@ -11,9 +11,6 @@ import type { DateLibOptions } from "../classes/DateLib.js";
  * @group Labels
  * @see https://daypicker.dev/docs/translation#aria-labels
  */
-export function labelWeekNumber(
-  weekNumber: number,
-  _options?: DateLibOptions,
-): string {
-  return `Week ${weekNumber}`;
+export function labelWeekNumber(weekNumber: number, _options?: DateLibOptions): string {
+	return `Week ${weekNumber}`;
 }

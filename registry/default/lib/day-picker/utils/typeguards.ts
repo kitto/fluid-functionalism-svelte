@@ -1,12 +1,6 @@
 // Ported from gpbl/react-day-picker packages/react-day-picker/src/utils/typeguards.ts @ v10.0.2 (MIT, see index.ts)
-import type { DateLib } from "../classes/DateLib.js";
-import type {
-  DateAfter,
-  DateBefore,
-  DateInterval,
-  DateRange,
-  DayOfWeek,
-} from "../types/index.js";
+import type { DateLib } from '../classes/DateLib.js';
+import type { DateAfter, DateBefore, DateInterval, DateRange, DayOfWeek } from '../types/index.js';
 
 /**
  * Checks if the given value is of type {@link DateInterval}.
@@ -16,12 +10,9 @@ import type {
  * @group Utilities
  */
 export function isDateInterval(matcher: unknown): matcher is DateInterval {
-  return Boolean(
-    matcher &&
-      typeof matcher === "object" &&
-      "before" in matcher &&
-      "after" in matcher,
-  );
+	return Boolean(
+		matcher && typeof matcher === 'object' && 'before' in matcher && 'after' in matcher,
+	);
 }
 
 /**
@@ -32,7 +23,7 @@ export function isDateInterval(matcher: unknown): matcher is DateInterval {
  * @group Utilities
  */
 export function isDateRange(value: unknown): value is DateRange {
-  return Boolean(value && typeof value === "object" && "from" in value);
+	return Boolean(value && typeof value === 'object' && 'from' in value);
 }
 
 /**
@@ -43,7 +34,7 @@ export function isDateRange(value: unknown): value is DateRange {
  * @group Utilities
  */
 export function isDateAfterType(value: unknown): value is DateAfter {
-  return Boolean(value && typeof value === "object" && "after" in value);
+	return Boolean(value && typeof value === 'object' && 'after' in value);
 }
 
 /**
@@ -54,7 +45,7 @@ export function isDateAfterType(value: unknown): value is DateAfter {
  * @group Utilities
  */
 export function isDateBeforeType(value: unknown): value is DateBefore {
-  return Boolean(value && typeof value === "object" && "before" in value);
+	return Boolean(value && typeof value === 'object' && 'before' in value);
 }
 
 /**
@@ -65,7 +56,7 @@ export function isDateBeforeType(value: unknown): value is DateBefore {
  * @group Utilities
  */
 export function isDayOfWeekType(value: unknown): value is DayOfWeek {
-  return Boolean(value && typeof value === "object" && "dayOfWeek" in value);
+	return Boolean(value && typeof value === 'object' && 'dayOfWeek' in value);
 }
 
 /**
@@ -76,9 +67,6 @@ export function isDayOfWeekType(value: unknown): value is DayOfWeek {
  * @param dateLib - The date utility library instance.
  * @returns `true` if the value is an array of valid dates, otherwise `false`.
  */
-export function isDatesArray(
-  value: unknown,
-  dateLib: DateLib,
-): value is Date[] {
-  return Array.isArray(value) && value.every(dateLib.isDate);
+export function isDatesArray(value: unknown, dateLib: DateLib): value is Date[] {
+	return Array.isArray(value) && value.every(dateLib.isDate);
 }

@@ -1,6 +1,6 @@
 // Ported from gpbl/react-day-picker packages/react-day-picker/src/helpers/getNextMonth.ts @ v10.0.2 (MIT, see index.ts)
-import type { DateLib } from "../classes/DateLib.js";
-import type { DayPickerProps } from "../types/index.js";
+import type { DateLib } from '../classes/DateLib.js';
+import type { DayPickerProps } from '../types/index.js';
 
 /**
  * Returns the next month the user can navigate to, based on the given options.
@@ -20,34 +20,28 @@ import type { DayPickerProps } from "../types/index.js";
  * @returns The next month, or `undefined` if navigation is not possible.
  */
 export function getNextMonth(
-  firstDisplayedMonth: Date,
-  calendarEndMonth: Date | undefined,
-  options: Pick<
-    DayPickerProps,
-    "numberOfMonths" | "pagedNavigation" | "disableNavigation"
-  >,
-  dateLib: DateLib,
+	firstDisplayedMonth: Date,
+	calendarEndMonth: Date | undefined,
+	options: Pick<DayPickerProps, 'numberOfMonths' | 'pagedNavigation' | 'disableNavigation'>,
+	dateLib: DateLib,
 ): Date | undefined {
-  if (options.disableNavigation) {
-    return undefined;
-  }
-  const { pagedNavigation, numberOfMonths = 1 } = options;
-  const { startOfMonth, addMonths, differenceInCalendarMonths } = dateLib;
-  const offset = pagedNavigation ? numberOfMonths : 1;
-  const month = startOfMonth(firstDisplayedMonth);
+	if (options.disableNavigation) {
+		return undefined;
+	}
+	const { pagedNavigation, numberOfMonths = 1 } = options;
+	const { startOfMonth, addMonths, differenceInCalendarMonths } = dateLib;
+	const offset = pagedNavigation ? numberOfMonths : 1;
+	const month = startOfMonth(firstDisplayedMonth);
 
-  if (!calendarEndMonth) {
-    return addMonths(month, offset);
-  }
+	if (!calendarEndMonth) {
+		return addMonths(month, offset);
+	}
 
-  const monthsDiff = differenceInCalendarMonths(
-    calendarEndMonth,
-    firstDisplayedMonth,
-  );
+	const monthsDiff = differenceInCalendarMonths(calendarEndMonth, firstDisplayedMonth);
 
-  if (monthsDiff < numberOfMonths) {
-    return undefined;
-  }
+	if (monthsDiff < numberOfMonths) {
+		return undefined;
+	}
 
-  return addMonths(month, offset);
+	return addMonths(month, offset);
 }

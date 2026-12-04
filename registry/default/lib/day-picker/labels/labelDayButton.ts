@@ -1,6 +1,6 @@
 // Ported from gpbl/react-day-picker packages/react-day-picker/src/labels/labelDayButton.ts @ v10.0.2 (MIT, see index.ts)
-import { DateLib, type DateLibOptions } from "../classes/DateLib.js";
-import type { Modifiers } from "../types/index.js";
+import { DateLib, type DateLibOptions } from '../classes/DateLib.js';
+import type { Modifiers } from '../types/index.js';
 
 /**
  * Generates the ARIA label for a day button.
@@ -18,13 +18,13 @@ import type { Modifiers } from "../types/index.js";
  * @see https://daypicker.dev/docs/translation#aria-labels
  */
 export function labelDayButton(
-  date: Date,
-  modifiers: Modifiers,
-  options?: DateLibOptions,
-  dateLib?: DateLib,
+	date: Date,
+	modifiers: Modifiers,
+	options?: DateLibOptions,
+	dateLib?: DateLib,
 ) {
-  let label = (dateLib ?? new DateLib(options)).format(date, "PPPP");
-  if (modifiers.today) label = `Today, ${label}`;
-  if (modifiers.selected) label = `${label}, selected`;
-  return label;
+	let label = (dateLib ?? new DateLib(options)).format(date, 'PPPP');
+	if (modifiers.today) label = `Today, ${label}`;
+	if (modifiers.selected) label = `${label}, selected`;
+	return label;
 }

@@ -1,43 +1,43 @@
 // Ported from gpbl/react-day-picker packages/react-day-picker/src/labels/labelDayButton.test.ts @ v10.0.2
-import { describe, expect, test } from "vitest";
-import { es } from "../locale/es.js";
+import { describe, expect, test } from 'vitest';
+import { es } from '../locale/es.js';
 
-import type { Modifiers } from "../../../registry/default/lib/day-picker/types/index.js";
+import type { Modifiers } from '../../../registry/default/lib/day-picker/types/index.js';
 
-import { labelDayButton } from "../../../registry/default/lib/day-picker/labels/labelDayButton.js";
+import { labelDayButton } from '../../../registry/default/lib/day-picker/labels/labelDayButton.js';
 
 const day = new Date(2022, 10, 21);
 const dayModifiers: Modifiers = {
-  disabled: false,
-  focusable: false,
-  focused: false,
-  hidden: false,
-  outside: false,
-  range_end: false,
-  range_middle: false,
-  range_start: false,
-  selected: false,
-  today: false,
+	disabled: false,
+	focusable: false,
+	focused: false,
+	hidden: false,
+	outside: false,
+	range_end: false,
+	range_middle: false,
+	range_start: false,
+	selected: false,
+	today: false,
 };
 
-describe("when the day is selected", () => {
-  test("return the label", () => {
-    expect(labelDayButton(day, { ...dayModifiers, selected: true })).toEqual(
-      "Monday, November 21st, 2022, selected",
-    );
-  });
+describe('when the day is selected', () => {
+	test('return the label', () => {
+		expect(labelDayButton(day, { ...dayModifiers, selected: true })).toEqual(
+			'Monday, November 21st, 2022, selected',
+		);
+	});
 });
 
-describe("when the day is today", () => {
-  test("return the label", () => {
-    expect(labelDayButton(day, { ...dayModifiers, today: true })).toEqual(
-      "Today, Monday, November 21st, 2022",
-    );
-  });
+describe('when the day is today', () => {
+	test('return the label', () => {
+		expect(labelDayButton(day, { ...dayModifiers, today: true })).toEqual(
+			'Today, Monday, November 21st, 2022',
+		);
+	});
 });
 
-test("should return the localized label", () => {
-  expect(labelDayButton(day, dayModifiers, { locale: es })).toEqual(
-    "lunes, 21 de noviembre de 2022",
-  );
+test('should return the localized label', () => {
+	expect(labelDayButton(day, dayModifiers, { locale: es })).toEqual(
+		'lunes, 21 de noviembre de 2022',
+	);
 });

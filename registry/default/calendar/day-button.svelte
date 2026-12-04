@@ -42,9 +42,7 @@
 					(!!cal.range?.to && !cal.picking && dayNumber(cal.range.to) === n),
 	);
 	const isPreviewEnd = $derived(
-		cal.picking &&
-			grid.previewEnd === n &&
-			!(cal.range?.from && dayNumber(cal.range.from) === n),
+		cal.picking && grid.previewEnd === n && !(cal.range?.from && dayNumber(cal.range.from) === n),
 	);
 	const inMiddle = $derived(!!band && n > band.from && n < band.to);
 	const booked = $derived(!!modifiers.booked);
@@ -126,7 +124,10 @@
 			)}
 			style={`font-variation-settings: ${fontWeights.normal}`}
 		>
-			{#if typeof detail === 'function'}{@render detail()}{:else}{detail}{/if}
+			{#if cal.dayDetailContent && detail}{@render cal.dayDetailContent(
+					detail,
+					day.date,
+				)}{:else}{detail}{/if}
 		</span>
 	{/if}
 	<!-- With a detail under it, today is marked by its weight alone. -->

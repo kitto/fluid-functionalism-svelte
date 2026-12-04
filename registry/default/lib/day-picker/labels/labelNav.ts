@@ -8,5 +8,5 @@
  * @see https://daypicker.dev/docs/translation#aria-labels
  */
 export function labelNav(): string {
-  return "";
+	return '';
 }

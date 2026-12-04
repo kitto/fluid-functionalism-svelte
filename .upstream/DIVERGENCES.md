@@ -282,3 +282,17 @@ Every place our public API differs from upstream, and why. One line each, groupe
 - `separator` is a string, a snippet or `null`, for a ReactNode.
 - `useBreadcrumbCollapse(() => options)` takes its options as a getter and returns `{ listRef, hidden }`: `listRef` is an attachment for `BreadcrumbList` (`{@attach listRef}`) and `hidden` is a live value. Upstream returns a ref object and a number.
 - `ref` is bindable (`bind:ref`) on every part, for forwardRef.
+
+## day-picker (new item)
+
+- Svelte port of react-day-picker v10.0.2 (MIT, notice in `day-picker/index.ts`), standing in for upstream's `@daypicker/react` dependency, which is React-only. It ships as a `registry:lib` item that `calendar` depends on; its date math (`classes`, `helpers`, `utils`, `formatters`, `labels`) is copied unchanged and its tests are ported under `tests/day-picker/`.
+- `className` and `classNames` keep react-day-picker's names except the root's `class`; `style` and `styles` take CSS declaration strings, for CSSProperties.
+- `components` takes Svelte components and `footer` a string or a snippet, for ReactNodes. Day event handlers get DOM events.
+- DayPicker's own `animate` prop is not ported. Calendar, its only user here, keeps it off as upstream does and draws its own month transition.
+- Only the `en-US` locale ships; pass any other date-fns `Locale` in `locale`, as with react-day-picker's own.
+
+## calendar
+
+- `selected` is bindable (`bind:selected`). Without `onSelect` a pick writes it back; with `onSelect` the parent owns it, as upstream's controlled calendar.
+- `dayDetail` returns the detail's text (a string or number, or null for none), and `dayDetailContent`, a snippet that gets the text and the date, draws it, for the ReactNode upstream's function returns.
+- The month leaving on a month change is a copy of its last frame (inert and hidden from screen readers), where AnimatePresence keeps the old React element: Svelte re-renders the panel for the new month before the exit could run.

@@ -1,32 +1,27 @@
 // Ported from gpbl/react-day-picker packages/react-day-picker/src/useFocus.ts @ v10.0.2 (MIT, see index.ts)
 // Svelte: the arguments are getters and the result is a live object.
-import { untrack } from "svelte";
-import type { CalendarDay, DateLib } from "./classes/index.js";
-import { calculateFocusTarget } from "./helpers/calculateFocusTarget.js";
-import { getNextFocus } from "./helpers/getNextFocus.js";
-import type {
-  DayPickerProps,
-  Modifiers,
-  MoveFocusBy,
-  MoveFocusDir,
-} from "./types/index.js";
-import type { Calendar } from "./useCalendar.svelte.js";
+import { untrack } from 'svelte';
+import type { CalendarDay, DateLib } from './classes/index.js';
+import { calculateFocusTarget } from './helpers/calculateFocusTarget.js';
+import { getNextFocus } from './helpers/getNextFocus.js';
+import type { DayPickerProps, Modifiers, MoveFocusBy, MoveFocusDir } from './types/index.js';
+import type { Calendar } from './useCalendar.svelte.js';
 
 export type UseFocus = {
-  /** The date that is currently focused. */
-  focused: CalendarDay | undefined;
+	/** The date that is currently focused. */
+	focused: CalendarDay | undefined;
 
-  /** Check if the given day is the focus target when entering the calendar. */
-  isFocusTarget: (day: CalendarDay) => boolean;
+	/** Check if the given day is the focus target when entering the calendar. */
+	isFocusTarget: (day: CalendarDay) => boolean;
 
-  /** Focus the given day. */
-  setFocused: (day: CalendarDay | undefined) => void;
+	/** Focus the given day. */
+	setFocused: (day: CalendarDay | undefined) => void;
 
-  /** Blur the focused day. */
-  blur: () => void;
+	/** Blur the focused day. */
+	blur: () => void;
 
-  /** Move the current focus to the next day according to the given direction. */
-  moveFocus: (moveBy: MoveFocusBy, moveDir: MoveFocusDir) => void;
+	/** Move the current focus to the next day according to the given direction. */
+	moveFocus: (moveBy: MoveFocusBy, moveDir: MoveFocusDir) => void;
 };
 
 /**
@@ -44,81 +39,72 @@ export type UseFocus = {
  *   focused day.
  */
 export function useFocus<T extends DayPickerProps>(
-  props: () => T,
-  calendar: Calendar,
-  getModifiers: () => (day: CalendarDay) => Modifiers,
-  isSelected: () => (date: Date) => boolean,
-  dateLib: () => DateLib,
+	props: () => T,
+	calendar: Calendar,
+	getModifiers: () => (day: CalendarDay) => Modifiers,
+	isSelected: () => (date: Date) => boolean,
+	dateLib: () => DateLib,
 ): UseFocus {
-  let lastFocused = $state.raw<CalendarDay | undefined>();
+	let lastFocused = $state.raw<CalendarDay | undefined>();
 
-  const focusTarget = $derived(
-    calculateFocusTarget(
-      calendar.days,
-      getModifiers(),
-      isSelected() || (() => false),
-      lastFocused,
-    ),
-  );
-  let focusedDay = $state.raw<CalendarDay | undefined>(
-    untrack(() => (props().autoFocus ? focusTarget : undefined)),
-  );
+	const focusTarget = $derived(
+		calculateFocusTarget(calendar.days, getModifiers(), isSelected() || (() => false), lastFocused),
+	);
+	let focusedDay = $state.raw<CalendarDay | undefined>(
+		untrack(() => (props().autoFocus ? focusTarget : undefined)),
+	);
 
-  $effect(() => {
-    if (!focusedDay || !focusTarget) return;
+	$effect(() => {
+		if (!focusedDay || !focusTarget) return;
 
-    const isFocusedDayDisplayed = calendar.days.some((day) =>
-      day.isEqualTo(focusedDay!),
-    );
-    if (!isFocusedDayDisplayed) {
-      focusedDay = focusTarget;
-    }
-  });
+		const isFocusedDayDisplayed = calendar.days.some((day) => day.isEqualTo(focusedDay!));
+		if (!isFocusedDayDisplayed) {
+			focusedDay = focusTarget;
+		}
+	});
 
-  const blur = () => {
-    lastFocused = focusedDay;
-    focusedDay = undefined;
-  };
+	const blur = () => {
+		lastFocused = focusedDay;
+		focusedDay = undefined;
+	};
 
-  const moveFocus = (moveBy: MoveFocusBy, moveDir: MoveFocusDir) => {
-    if (!focusedDay) return;
-    const nextFocus = getNextFocus(
-      moveBy,
-      moveDir,
-      focusedDay,
-      calendar.navStart,
-      calendar.navEnd,
-      props(),
-      dateLib(),
-    );
-    if (!nextFocus) return;
+	const moveFocus = (moveBy: MoveFocusBy, moveDir: MoveFocusDir) => {
+		if (!focusedDay) return;
+		const nextFocus = getNextFocus(
+			moveBy,
+			moveDir,
+			focusedDay,
+			calendar.navStart,
+			calendar.navEnd,
+			props(),
+			dateLib(),
+		);
+		if (!nextFocus) return;
 
-    if (props().disableNavigation) {
-      const isNextInCalendar = calendar.days.some((day) =>
-        day.isEqualTo(nextFocus),
-      );
-      if (!isNextInCalendar) {
-        return;
-      }
-    }
+		if (props().disableNavigation) {
+			const isNextInCalendar = calendar.days.some((day) => day.isEqualTo(nextFocus));
+			if (!isNextInCalendar) {
+				return;
+			}
+		}
 
-    calendar.goToDay(nextFocus);
-    focusedDay = nextFocus;
-  };
+		calendar.goToDay(nextFocus);
+		focusedDay = nextFocus;
+	};
 
-  const isFocusTarget = (day: CalendarDay) => {
-    return Boolean(focusTarget?.isEqualTo(day));
-  };
+	const isFocusTarget = (day: CalendarDay) => {
+		return Boolean(focusTarget?.isEqualTo(day));
+	};
 
-  return {
-    isFocusTarget,
-    setFocused: (day) => {
-      focusedDay = day;
-    },
-    get focused() {
-      return focusedDay;
-    },
-    blur,
-    moveFocus,
-  };
+	return {
+		isFocusTarget,
+		setFocused: (day) => {
+			focusedDay = day;
+		},
+		get focused() {
+			return focusedDay;
+		},
+		blur,
+		moveFocus,
+	};
 }

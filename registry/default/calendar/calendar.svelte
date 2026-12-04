@@ -66,6 +66,7 @@
 		orientation = 'auto',
 		cellSize: cellSizeProp,
 		dayDetail,
+		dayDetailContent,
 		fill = false,
 		showOutsideDays: showOutsideDaysProp,
 		size,
@@ -218,6 +219,9 @@
 		},
 		get dayDetail() {
 			return dayDetail;
+		},
+		get dayDetailContent() {
+			return dayDetailContent;
 		},
 	});
 

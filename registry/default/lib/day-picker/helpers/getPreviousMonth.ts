@@ -1,6 +1,6 @@
 // Ported from gpbl/react-day-picker packages/react-day-picker/src/helpers/getPreviousMonth.ts @ v10.0.2 (MIT, see index.ts)
-import type { DateLib } from "../classes/DateLib.js";
-import type { DayPickerProps } from "../types/index.js";
+import type { DateLib } from '../classes/DateLib.js';
+import type { DayPickerProps } from '../types/index.js';
 
 /**
  * Returns the previous month the user can navigate to, based on the given
@@ -21,29 +21,26 @@ import type { DayPickerProps } from "../types/index.js";
  * @returns The previous month, or `undefined` if navigation is not possible.
  */
 export function getPreviousMonth(
-  firstDisplayedMonth: Date,
-  calendarStartMonth: Date | undefined,
-  options: Pick<
-    DayPickerProps,
-    "numberOfMonths" | "pagedNavigation" | "disableNavigation"
-  >,
-  dateLib: DateLib,
+	firstDisplayedMonth: Date,
+	calendarStartMonth: Date | undefined,
+	options: Pick<DayPickerProps, 'numberOfMonths' | 'pagedNavigation' | 'disableNavigation'>,
+	dateLib: DateLib,
 ): Date | undefined {
-  if (options.disableNavigation) {
-    return undefined;
-  }
-  const { pagedNavigation, numberOfMonths } = options;
-  const { startOfMonth, addMonths, differenceInCalendarMonths } = dateLib;
-  const offset = pagedNavigation ? (numberOfMonths ?? 1) : 1;
-  const month = startOfMonth(firstDisplayedMonth);
-  if (!calendarStartMonth) {
-    return addMonths(month, -offset);
-  }
-  const monthsDiff = differenceInCalendarMonths(month, calendarStartMonth);
+	if (options.disableNavigation) {
+		return undefined;
+	}
+	const { pagedNavigation, numberOfMonths } = options;
+	const { startOfMonth, addMonths, differenceInCalendarMonths } = dateLib;
+	const offset = pagedNavigation ? (numberOfMonths ?? 1) : 1;
+	const month = startOfMonth(firstDisplayedMonth);
+	if (!calendarStartMonth) {
+		return addMonths(month, -offset);
+	}
+	const monthsDiff = differenceInCalendarMonths(month, calendarStartMonth);
 
-  if (monthsDiff <= 0) {
-    return undefined;
-  }
+	if (monthsDiff <= 0) {
+		return undefined;
+	}
 
-  return addMonths(month, -offset);
+	return addMonths(month, -offset);
 }

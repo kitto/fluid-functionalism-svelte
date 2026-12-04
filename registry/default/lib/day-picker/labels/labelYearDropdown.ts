@@ -1,5 +1,5 @@
 // Ported from gpbl/react-day-picker packages/react-day-picker/src/labels/labelYearDropdown.ts @ v10.0.2 (MIT, see index.ts)
-import type { DateLibOptions } from "../classes/DateLib.js";
+import type { DateLibOptions } from '../classes/DateLib.js';
 
 /**
  * Generates the ARIA label for the years dropdown.
@@ -11,5 +11,5 @@ import type { DateLibOptions } from "../classes/DateLib.js";
  * @see https://daypicker.dev/docs/translation#aria-labels
  */
 export function labelYearDropdown(_options?: DateLibOptions) {
-  return "Choose the Year";
+	return 'Choose the Year';
 }

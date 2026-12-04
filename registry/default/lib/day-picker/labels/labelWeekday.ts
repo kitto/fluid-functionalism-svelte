@@ -1,5 +1,5 @@
 // Ported from gpbl/react-day-picker packages/react-day-picker/src/labels/labelWeekday.ts @ v10.0.2 (MIT, see index.ts)
-import { DateLib, type DateLibOptions } from "../classes/DateLib.js";
+import { DateLib, type DateLibOptions } from '../classes/DateLib.js';
 
 /**
  * Generates the ARIA label for a weekday column header.
@@ -12,10 +12,6 @@ import { DateLib, type DateLibOptions } from "../classes/DateLib.js";
  * @group Labels
  * @see https://daypicker.dev/docs/translation#aria-labels
  */
-export function labelWeekday(
-  date: Date,
-  options?: DateLibOptions,
-  dateLib?: DateLib,
-): string {
-  return (dateLib ?? new DateLib(options)).format(date, "cccc");
+export function labelWeekday(date: Date, options?: DateLibOptions, dateLib?: DateLib): string {
+	return (dateLib ?? new DateLib(options)).format(date, 'cccc');
 }

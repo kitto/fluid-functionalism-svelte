@@ -1,6 +1,6 @@
 // Ported from gpbl/react-day-picker packages/react-day-picker/src/utils/rangeIncludesDate.ts @ v10.0.2 (MIT, see index.ts)
-import { defaultDateLib } from "../classes/index.js";
-import type { DateRange } from "../types/index.js";
+import { defaultDateLib } from '../classes/index.js';
+import type { DateRange } from '../types/index.js';
 
 /**
  * Checks if a given date is within a specified date range.
@@ -14,28 +14,28 @@ import type { DateRange } from "../types/index.js";
  * @group Utilities
  */
 export function rangeIncludesDate(
-  range: DateRange,
-  date: Date,
-  excludeEnds = false,
-  dateLib = defaultDateLib,
+	range: DateRange,
+	date: Date,
+	excludeEnds = false,
+	dateLib = defaultDateLib,
 ): boolean {
-  let { from, to } = range;
-  const { differenceInCalendarDays, isSameDay } = dateLib;
-  if (from && to) {
-    const isRangeInverted = differenceInCalendarDays(to, from) < 0;
-    if (isRangeInverted) {
-      [from, to] = [to, from];
-    }
-    const isInRange =
-      differenceInCalendarDays(date, from) >= (excludeEnds ? 1 : 0) &&
-      differenceInCalendarDays(to, date) >= (excludeEnds ? 1 : 0);
-    return isInRange;
-  }
-  if (!excludeEnds && to) {
-    return isSameDay(to, date);
-  }
-  if (!excludeEnds && from) {
-    return isSameDay(from, date);
-  }
-  return false;
+	let { from, to } = range;
+	const { differenceInCalendarDays, isSameDay } = dateLib;
+	if (from && to) {
+		const isRangeInverted = differenceInCalendarDays(to, from) < 0;
+		if (isRangeInverted) {
+			[from, to] = [to, from];
+		}
+		const isInRange =
+			differenceInCalendarDays(date, from) >= (excludeEnds ? 1 : 0) &&
+			differenceInCalendarDays(to, date) >= (excludeEnds ? 1 : 0);
+		return isInRange;
+	}
+	if (!excludeEnds && to) {
+		return isSameDay(to, date);
+	}
+	if (!excludeEnds && from) {
+		return isSameDay(from, date);
+	}
+	return false;
 }

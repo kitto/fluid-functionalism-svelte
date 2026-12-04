@@ -1,22 +1,22 @@
 // Ported from gpbl/react-day-picker packages/react-day-picker/src/useDayPicker.ts @ v10.0.2 (MIT, see index.ts)
 // Svelte: the context is a live object (each property reads the DayPicker's current value),
 // set by DayPicker.svelte with `setDayPickerContext`.
-import { getContext, setContext } from "svelte";
-import type { CalendarDay } from "./classes/CalendarDay.js";
-import type { CalendarMonth } from "./classes/CalendarMonth.js";
-import type { DayPickerProps } from "./types/props.js";
-import type { SelectedValue, SelectHandler } from "./types/selection.js";
+import { getContext, setContext } from 'svelte';
+import type { CalendarDay } from './classes/CalendarDay.js';
+import type { CalendarMonth } from './classes/CalendarMonth.js';
+import type { DayPickerProps } from './types/props.js';
+import type { SelectedValue, SelectHandler } from './types/selection.js';
 import type {
-  ClassNames,
-  CustomComponents,
-  Formatters,
-  Labels,
-  Mode,
-  Modifiers,
-  Styles,
-} from "./types/shared.js";
+	ClassNames,
+	CustomComponents,
+	Formatters,
+	Labels,
+	Mode,
+	Modifiers,
+	Styles,
+} from './types/shared.js';
 
-const DAY_PICKER_CONTEXT = Symbol("DayPickerContext");
+const DAY_PICKER_CONTEXT = Symbol('DayPickerContext');
 
 /**
  * Represents the context for the DayPicker component, providing various
@@ -27,50 +27,50 @@ const DAY_PICKER_CONTEXT = Symbol("DayPickerContext");
  *   returned by the hook.
  */
 export type DayPickerContext<
-  T extends { mode?: Mode | undefined; required?: boolean | undefined },
+	T extends { mode?: Mode | undefined; required?: boolean | undefined },
 > = {
-  /** The months displayed in the calendar. */
-  months: CalendarMonth[];
-  /** The next month to display. */
-  nextMonth: Date | undefined;
-  /** The previous month to display. */
-  previousMonth: Date | undefined;
-  /** Navigate to the specified month. Will fire the `onMonthChange` callback. */
-  goToMonth: (month: Date) => void;
-  /** Returns the modifiers for the given day. */
-  getModifiers: (day: CalendarDay) => Modifiers;
-  /** The selected date(s). */
-  selected: SelectedValue<T> | undefined;
-  /** Set a selection. */
-  select: SelectHandler<T> | undefined;
-  /** Whether the given date is selected. */
-  isSelected: ((date: Date) => boolean) | undefined;
-  /** The components used internally by DayPicker. */
-  components: CustomComponents;
-  /** The class names for the UI elements. */
-  classNames: ClassNames;
-  /** The styles for the UI elements. */
-  styles: Partial<Styles> | undefined;
-  /** The labels used in the user interface. */
-  labels: Labels;
-  /** The formatters used to format the UI elements. */
-  formatters: Formatters;
-  /**
-   * The props as passed to the DayPicker component.
-   *
-   * @since 9.3.0
-   */
-  dayPickerProps: DayPickerProps;
+	/** The months displayed in the calendar. */
+	months: CalendarMonth[];
+	/** The next month to display. */
+	nextMonth: Date | undefined;
+	/** The previous month to display. */
+	previousMonth: Date | undefined;
+	/** Navigate to the specified month. Will fire the `onMonthChange` callback. */
+	goToMonth: (month: Date) => void;
+	/** Returns the modifiers for the given day. */
+	getModifiers: (day: CalendarDay) => Modifiers;
+	/** The selected date(s). */
+	selected: SelectedValue<T> | undefined;
+	/** Set a selection. */
+	select: SelectHandler<T> | undefined;
+	/** Whether the given date is selected. */
+	isSelected: ((date: Date) => boolean) | undefined;
+	/** The components used internally by DayPicker. */
+	components: CustomComponents;
+	/** The class names for the UI elements. */
+	classNames: ClassNames;
+	/** The styles for the UI elements. */
+	styles: Partial<Styles> | undefined;
+	/** The labels used in the user interface. */
+	labels: Labels;
+	/** The formatters used to format the UI elements. */
+	formatters: Formatters;
+	/**
+	 * The props as passed to the DayPicker component.
+	 *
+	 * @since 9.3.0
+	 */
+	dayPickerProps: DayPickerProps;
 };
 
 /** Svelte: provides the context to the parts a DayPicker renders. */
 export function setDayPickerContext(
-  context: DayPickerContext<{
-    mode?: Mode | undefined;
-    required?: boolean | undefined;
-  }>,
+	context: DayPickerContext<{
+		mode?: Mode | undefined;
+		required?: boolean | undefined;
+	}>,
 ) {
-  setContext(DAY_PICKER_CONTEXT, context);
+	setContext(DAY_PICKER_CONTEXT, context);
 }
 
 /**
@@ -86,13 +86,11 @@ export function setDayPickerContext(
  * @see https://daypicker.dev/guides/custom-components
  */
 export function useDayPicker<
-  T extends { mode?: Mode | undefined; required?: boolean | undefined },
+	T extends { mode?: Mode | undefined; required?: boolean | undefined },
 >(): DayPickerContext<T> {
-  const context = getContext<DayPickerContext<T> | undefined>(
-    DAY_PICKER_CONTEXT,
-  );
-  if (context === undefined) {
-    throw new Error("useDayPicker() must be used within a custom component.");
-  }
-  return context;
+	const context = getContext<DayPickerContext<T> | undefined>(DAY_PICKER_CONTEXT);
+	if (context === undefined) {
+		throw new Error('useDayPicker() must be used within a custom component.');
+	}
+	return context;
 }

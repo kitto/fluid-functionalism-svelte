@@ -2,7 +2,12 @@
 // Svelte: the parts are one `.svelte` file each; this file keeps the pure helpers, the constants
 // and the contexts they share.
 import { getContext, setContext, type Snippet } from 'svelte';
-import { dateMatchModifiers, type DateRange, type DayPickerProps, type Matcher } from '#lib/day-picker/index.js';
+import {
+	dateMatchModifiers,
+	type DateRange,
+	type DayPickerProps,
+	type Matcher,
+} from '#lib/day-picker/index.js';
 import { spring } from '#lib/springs.js';
 import type { SizeVariant } from '#lib/size-context/index.js';
 import type { UseFluidHoverReturn } from '#lib/hooks/use-fluid-hover.svelte.js';
@@ -103,6 +108,8 @@ export interface CalendarContextValue {
 	navHidden: boolean;
 	/** Extra content under each day's number (a price, a count). */
 	dayDetail?: CalendarDayDetail;
+	/** Svelte: draws the detail, for upstream's ReactNode. */
+	dayDetailContent?: CalendarDayDetailContent;
 }
 
 const CalendarContext = Symbol('CalendarContext');
@@ -308,9 +315,11 @@ export function oneUpCaptionFade(stride: number, noNav: boolean) {
  * Extra content under a day's number. Svelte: a string, or a snippet that takes the date, for
  * upstream's function returning a ReactNode; return null (or an empty string) for none.
  */
-export type CalendarDayDetail = (
-	date: Date,
-) => string | number | Snippet | null | undefined | false;
+/** Svelte: the text under a day's number, or null for none. To style it, pass `dayDetailContent`. */
+export type CalendarDayDetail = (date: Date) => string | number | null | undefined | false;
+
+/** Svelte: draws a day's detail (the text `dayDetail` returned) in place of the plain text. */
+export type CalendarDayDetailContent = Snippet<[detail: string | number, date: Date]>;
 
 type PassThrough = Omit<
 	DayPickerProps,
@@ -352,6 +361,11 @@ export interface CalendarBaseProps extends PassThrough {
 	 * a mutated map) needs a new function to show up.
 	 */
 	dayDetail?: CalendarDayDetail;
+	/**
+	 * Svelte: draws the detail `dayDetail` returned, for a styled node (upstream's
+	 * function returns a ReactNode). Takes the detail and the date.
+	 */
+	dayDetailContent?: CalendarDayDetailContent;
 	/** Stretch the columns to the container's width; `cellSize` then caps
 	 *  the row height. */
 	fill?: boolean;

@@ -1,7 +1,7 @@
 // Ported from gpbl/react-day-picker packages/react-day-picker/src/helpers/getMonthOptions.ts @ v10.0.2 (MIT, see index.ts)
-import type { DateLib } from "../classes/DateLib.js";
-import type { DropdownOption } from "../components/props.js";
-import type { Formatters } from "../types/index.js";
+import type { DateLib } from '../classes/DateLib.js';
+import type { DropdownOption } from '../components/props.js';
+import type { Formatters } from '../types/index.js';
 
 /**
  * Returns the months to show in the dropdown.
@@ -19,34 +19,28 @@ import type { Formatters } from "../types/index.js";
  *   if no months are available.
  */
 export function getMonthOptions(
-  displayMonth: Date,
-  navStart: Date | undefined,
-  navEnd: Date | undefined,
-  formatters: Pick<Formatters, "formatMonthDropdown">,
-  dateLib: DateLib,
+	displayMonth: Date,
+	navStart: Date | undefined,
+	navEnd: Date | undefined,
+	formatters: Pick<Formatters, 'formatMonthDropdown'>,
+	dateLib: DateLib,
 ): DropdownOption[] | undefined {
-  const {
-    startOfMonth,
-    startOfYear,
-    endOfYear,
-    eachMonthOfInterval,
-    getMonth,
-  } = dateLib;
+	const { startOfMonth, startOfYear, endOfYear, eachMonthOfInterval, getMonth } = dateLib;
 
-  const months = eachMonthOfInterval({
-    start: startOfYear(displayMonth),
-    end: endOfYear(displayMonth),
-  });
+	const months = eachMonthOfInterval({
+		start: startOfYear(displayMonth),
+		end: endOfYear(displayMonth),
+	});
 
-  const options = months.map((month) => {
-    const label = formatters.formatMonthDropdown(month, dateLib);
-    const value = getMonth(month);
-    const disabled =
-      (navStart && month < startOfMonth(navStart)) ||
-      (navEnd && month > startOfMonth(navEnd)) ||
-      false;
-    return { value, label, disabled };
-  });
+	const options = months.map((month) => {
+		const label = formatters.formatMonthDropdown(month, dateLib);
+		const value = getMonth(month);
+		const disabled =
+			(navStart && month < startOfMonth(navStart)) ||
+			(navEnd && month > startOfMonth(navEnd)) ||
+			false;
+		return { value, label, disabled };
+	});
 
-  return options;
+	return options;
 }

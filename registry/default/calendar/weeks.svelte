@@ -126,8 +126,14 @@
 		const entry: Leaving = { key: monthTime, el: copy, controls };
 		leaving.push(entry);
 		void controls.then(() => {
-			copy.remove();
-			leaving = leaving.filter((l) => l !== entry);
+			// AnimatePresence drops the exited panel in a React commit two frames after its exit
+			// settles; the copy stays (at its exit pose) for the same two frames.
+			requestAnimationFrame(() =>
+				requestAnimationFrame(() => {
+					copy.remove();
+					leaving = leaving.filter((l) => l !== entry);
+				}),
+			);
 		});
 	}
 
@@ -155,7 +161,11 @@
 			entering?.stop();
 			leave(prev);
 			const enter = variants.enter(grid.direction);
-			const start = from ?? { opacity: enter.opacity, x: 'x' in enter ? enter.x : 0, y: 'y' in enter ? enter.y : 0 };
+			const start = from ?? {
+				opacity: enter.opacity,
+				x: 'x' in enter ? enter.x : 0,
+				y: 'y' in enter ? enter.y : 0,
+			};
 			const { transition, ...center } = variants.center;
 			if (!panel) return;
 			const el = panel;
@@ -212,7 +222,9 @@
 					></span>
 				{/if}
 				{#each firstWeek as day (day.isoDate)}
-					<WeekdayCell label={dayPicker.labels.labelWeekday(day.date, day.dateLib.options, day.dateLib)}>
+					<WeekdayCell
+						label={dayPicker.labels.labelWeekday(day.date, day.dateLib.options, day.dateLib)}
+					>
 						{dayPicker.formatters.formatWeekdayName(day.date, day.dateLib.options, day.dateLib)}
 					</WeekdayCell>
 				{/each}

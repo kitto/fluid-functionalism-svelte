@@ -1,10 +1,6 @@
 // Ported from gpbl/react-day-picker packages/react-day-picker/src/helpers/getFocusableDate.ts @ v10.0.2 (MIT, see index.ts)
-import type { DateLib } from "../classes/DateLib.js";
-import type {
-  DayPickerProps,
-  MoveFocusBy,
-  MoveFocusDir,
-} from "../types/index.js";
+import type { DateLib } from '../classes/DateLib.js';
+import type { DayPickerProps, MoveFocusBy, MoveFocusDir } from '../types/index.js';
 
 /**
  * Calculates the next date that should be focused in the calendar.
@@ -23,53 +19,49 @@ import type {
  * @returns The next focusable date.
  */
 export function getFocusableDate(
-  moveBy: MoveFocusBy,
-  moveDir: MoveFocusDir,
-  refDate: Date,
-  navStart: Date | undefined,
-  navEnd: Date | undefined,
-  props: Pick<DayPickerProps, "ISOWeek" | "broadcastCalendar">,
-  dateLib: DateLib,
+	moveBy: MoveFocusBy,
+	moveDir: MoveFocusDir,
+	refDate: Date,
+	navStart: Date | undefined,
+	navEnd: Date | undefined,
+	props: Pick<DayPickerProps, 'ISOWeek' | 'broadcastCalendar'>,
+	dateLib: DateLib,
 ): Date {
-  const { ISOWeek, broadcastCalendar } = props;
-  const {
-    addDays,
-    addMonths,
-    addWeeks,
-    addYears,
-    endOfBroadcastWeek,
-    endOfISOWeek,
-    endOfWeek,
-    max,
-    min,
-    startOfBroadcastWeek,
-    startOfISOWeek,
-    startOfWeek,
-  } = dateLib;
-  const moveFns = {
-    day: addDays,
-    week: addWeeks,
-    month: addMonths,
-    year: addYears,
-    startOfWeek: (date: Date) =>
-      broadcastCalendar
-        ? startOfBroadcastWeek(date, dateLib)
-        : ISOWeek
-          ? startOfISOWeek(date)
-          : startOfWeek(date),
-    endOfWeek: (date: Date) =>
-      broadcastCalendar
-        ? endOfBroadcastWeek(date)
-        : ISOWeek
-          ? endOfISOWeek(date)
-          : endOfWeek(date),
-  };
+	const { ISOWeek, broadcastCalendar } = props;
+	const {
+		addDays,
+		addMonths,
+		addWeeks,
+		addYears,
+		endOfBroadcastWeek,
+		endOfISOWeek,
+		endOfWeek,
+		max,
+		min,
+		startOfBroadcastWeek,
+		startOfISOWeek,
+		startOfWeek,
+	} = dateLib;
+	const moveFns = {
+		day: addDays,
+		week: addWeeks,
+		month: addMonths,
+		year: addYears,
+		startOfWeek: (date: Date) =>
+			broadcastCalendar
+				? startOfBroadcastWeek(date, dateLib)
+				: ISOWeek
+					? startOfISOWeek(date)
+					: startOfWeek(date),
+		endOfWeek: (date: Date) =>
+			broadcastCalendar ? endOfBroadcastWeek(date) : ISOWeek ? endOfISOWeek(date) : endOfWeek(date),
+	};
 
-  let focusableDate = moveFns[moveBy](refDate, moveDir === "after" ? 1 : -1);
-  if (moveDir === "before" && navStart) {
-    focusableDate = max([navStart, focusableDate]);
-  } else if (moveDir === "after" && navEnd) {
-    focusableDate = min([navEnd, focusableDate]);
-  }
-  return focusableDate;
+	let focusableDate = moveFns[moveBy](refDate, moveDir === 'after' ? 1 : -1);
+	if (moveDir === 'before' && navStart) {
+		focusableDate = max([navStart, focusableDate]);
+	} else if (moveDir === 'after' && navEnd) {
+		focusableDate = min([navEnd, focusableDate]);
+	}
+	return focusableDate;
 }

@@ -1,5 +1,5 @@
 // Ported from gpbl/react-day-picker packages/react-day-picker/src/formatters/formatDay.ts @ v10.0.2 (MIT, see index.ts)
-import { DateLib, type DateLibOptions } from "../classes/DateLib.js";
+import { DateLib, type DateLibOptions } from '../classes/DateLib.js';
 
 /**
  * Formats the day date shown in the day cell.
@@ -13,10 +13,6 @@ import { DateLib, type DateLibOptions } from "../classes/DateLib.js";
  * @group Formatters
  * @see https://daypicker.dev/docs/translation#custom-formatters
  */
-export function formatDay(
-  date: Date,
-  options?: DateLibOptions,
-  dateLib?: DateLib,
-) {
-  return (dateLib ?? new DateLib(options)).format(date, "d");
+export function formatDay(date: Date, options?: DateLibOptions, dateLib?: DateLib) {
+	return (dateLib ?? new DateLib(options)).format(date, 'd');
 }

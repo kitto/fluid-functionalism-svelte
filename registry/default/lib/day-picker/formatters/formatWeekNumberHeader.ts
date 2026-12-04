@@ -8,5 +8,5 @@
  * @see https://daypicker.dev/docs/translation#custom-formatters
  */
 export function formatWeekNumberHeader() {
-  return ``;
+	return ``;
 }

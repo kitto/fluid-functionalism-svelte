@@ -1,5 +1,5 @@
 // Ported from gpbl/react-day-picker packages/react-day-picker/src/helpers/startOfBroadcastWeek.ts @ v10.0.2 (MIT, see index.ts)
-import type { DateLib } from "../classes/index.js";
+import type { DateLib } from '../classes/index.js';
 
 /**
  * Returns the start date of the week in the broadcast calendar.
@@ -14,14 +14,14 @@ import type { DateLib } from "../classes/index.js";
  * @returns The start date of the broadcast week.
  */
 export function startOfBroadcastWeek(date: Date, dateLib: DateLib): Date {
-  const firstOfMonth = dateLib.startOfMonth(date);
-  const dayOfWeek = firstOfMonth.getDay();
+	const firstOfMonth = dateLib.startOfMonth(date);
+	const dayOfWeek = firstOfMonth.getDay();
 
-  if (dayOfWeek === 1) {
-    return firstOfMonth;
-  } else if (dayOfWeek === 0) {
-    return dateLib.addDays(firstOfMonth, -1 * 6);
-  } else {
-    return dateLib.addDays(firstOfMonth, -1 * (dayOfWeek - 1));
-  }
+	if (dayOfWeek === 1) {
+		return firstOfMonth;
+	} else if (dayOfWeek === 0) {
+		return dateLib.addDays(firstOfMonth, -1 * 6);
+	} else {
+		return dateLib.addDays(firstOfMonth, -1 * (dayOfWeek - 1));
+	}
 }

@@ -1,7 +1,7 @@
 // Ported from gpbl/react-day-picker packages/react-day-picker/src/utils/rangeOverlaps.ts @ v10.0.2 (MIT, see index.ts)
-import { defaultDateLib } from "../classes/index.js";
+import { defaultDateLib } from '../classes/index.js';
 
-import { rangeIncludesDate } from "./rangeIncludesDate.js";
+import { rangeIncludesDate } from './rangeIncludesDate.js';
 
 /**
  * Determines if two date ranges overlap.
@@ -14,14 +14,14 @@ import { rangeIncludesDate } from "./rangeIncludesDate.js";
  * @group Utilities
  */
 export function rangeOverlaps(
-  rangeLeft: { from: Date; to: Date },
-  rangeRight: { from: Date; to: Date },
-  dateLib = defaultDateLib,
+	rangeLeft: { from: Date; to: Date },
+	rangeRight: { from: Date; to: Date },
+	dateLib = defaultDateLib,
 ): boolean {
-  return (
-    rangeIncludesDate(rangeLeft, rangeRight.from, false, dateLib) ||
-    rangeIncludesDate(rangeLeft, rangeRight.to, false, dateLib) ||
-    rangeIncludesDate(rangeRight, rangeLeft.from, false, dateLib) ||
-    rangeIncludesDate(rangeRight, rangeLeft.to, false, dateLib)
-  );
+	return (
+		rangeIncludesDate(rangeLeft, rangeRight.from, false, dateLib) ||
+		rangeIncludesDate(rangeLeft, rangeRight.to, false, dateLib) ||
+		rangeIncludesDate(rangeRight, rangeLeft.from, false, dateLib) ||
+		rangeIncludesDate(rangeRight, rangeLeft.to, false, dateLib)
+	);
 }

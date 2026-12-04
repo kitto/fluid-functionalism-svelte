@@ -26,16 +26,16 @@
 // LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 // OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 // SOFTWARE.
-export { TZDate } from "@date-fns/tz";
-export * from "./classes/index.js";
-export * from "./components/custom-components.js";
-export { default as DayPicker } from "./DayPicker.svelte";
+export { TZDate } from '@date-fns/tz';
+export * from './classes/index.js';
+export * from './components/custom-components.js';
+export { default as DayPicker } from './DayPicker.svelte';
 
-export * from "./formatters/index.js";
-export * from "./helpers/index.js";
-export * from "./labels/index.js";
-export * from "./types/index.js";
-export * from "./UI.js";
+export * from './formatters/index.js';
+export * from './helpers/index.js';
+export * from './labels/index.js';
+export * from './types/index.js';
+export * from './UI.js';
 
-export * from "./useDayPicker.js";
-export * from "./utils/index.js";
+export * from './useDayPicker.js';
+export * from './utils/index.js';

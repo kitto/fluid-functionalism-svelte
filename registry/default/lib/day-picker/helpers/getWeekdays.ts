@@ -1,5 +1,5 @@
 // Ported from gpbl/react-day-picker packages/react-day-picker/src/helpers/getWeekdays.ts @ v10.0.2 (MIT, see index.ts)
-import type { DateLib } from "../classes/DateLib.js";
+import type { DateLib } from '../classes/DateLib.js';
 
 /**
  * Generates a series of 7 days, starting from the beginning of the week, to use
@@ -12,23 +12,23 @@ import type { DateLib } from "../classes/DateLib.js";
  * @returns An array of 7 dates representing the weekdays.
  */
 export function getWeekdays(
-  dateLib: DateLib,
-  ISOWeek?: boolean | undefined,
-  broadcastCalendar?: boolean | undefined,
-  today?: Date,
+	dateLib: DateLib,
+	ISOWeek?: boolean | undefined,
+	broadcastCalendar?: boolean | undefined,
+	today?: Date,
 ): Date[] {
-  const referenceToday = today ?? dateLib.today();
+	const referenceToday = today ?? dateLib.today();
 
-  const start = broadcastCalendar
-    ? dateLib.startOfBroadcastWeek(referenceToday, dateLib)
-    : ISOWeek
-      ? dateLib.startOfISOWeek(referenceToday)
-      : dateLib.startOfWeek(referenceToday);
+	const start = broadcastCalendar
+		? dateLib.startOfBroadcastWeek(referenceToday, dateLib)
+		: ISOWeek
+			? dateLib.startOfISOWeek(referenceToday)
+			: dateLib.startOfWeek(referenceToday);
 
-  const days: Date[] = [];
-  for (let i = 0; i < 7; i++) {
-    const day = dateLib.addDays(start, i);
-    days.push(day);
-  }
-  return days;
+	const days: Date[] = [];
+	for (let i = 0; i < 7; i++) {
+		const day = dateLib.addDays(start, i);
+		days.push(day);
+	}
+	return days;
 }

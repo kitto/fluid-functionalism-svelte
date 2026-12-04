@@ -1,6 +1,6 @@
 // Ported from gpbl/react-day-picker packages/react-day-picker/src/labels/labelGridcell.ts @ v10.0.2 (MIT, see index.ts)
-import { DateLib, type DateLibOptions } from "../classes/DateLib.js";
-import type { Modifiers } from "../types/index.js";
+import { DateLib, type DateLibOptions } from '../classes/DateLib.js';
+import type { Modifiers } from '../types/index.js';
 
 /**
  * Generates the label for a day grid cell when the calendar is not interactive.
@@ -14,14 +14,14 @@ import type { Modifiers } from "../types/index.js";
  * @see https://daypicker.dev/docs/translation#aria-labels
  */
 export function labelGridcell(
-  date: Date,
-  modifiers?: Modifiers,
-  options?: DateLibOptions,
-  dateLib?: DateLib,
+	date: Date,
+	modifiers?: Modifiers,
+	options?: DateLibOptions,
+	dateLib?: DateLib,
 ) {
-  let label = (dateLib ?? new DateLib(options)).format(date, "PPPP");
-  if (modifiers?.today) {
-    label = `Today, ${label}`;
-  }
-  return label;
+	let label = (dateLib ?? new DateLib(options)).format(date, 'PPPP');
+	if (modifiers?.today) {
+		label = `Today, ${label}`;
+	}
+	return label;
 }

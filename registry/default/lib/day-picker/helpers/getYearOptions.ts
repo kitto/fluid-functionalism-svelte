@@ -1,7 +1,7 @@
 // Ported from gpbl/react-day-picker packages/react-day-picker/src/helpers/getYearOptions.ts @ v10.0.2 (MIT, see index.ts)
-import type { DateLib } from "../classes/DateLib.js";
-import type { DropdownOption } from "../components/props.js";
-import type { Formatters } from "../types/index.js";
+import type { DateLib } from '../classes/DateLib.js';
+import type { DropdownOption } from '../components/props.js';
+import type { Formatters } from '../types/index.js';
 
 /**
  * Returns the years to display in the dropdown.
@@ -18,27 +18,27 @@ import type { Formatters } from "../types/index.js";
  *   if `navStart` or `navEnd` is not provided.
  */
 export function getYearOptions(
-  navStart: Date | undefined,
-  navEnd: Date | undefined,
-  formatters: Pick<Formatters, "formatYearDropdown">,
-  dateLib: DateLib,
-  reverse: boolean = false,
+	navStart: Date | undefined,
+	navEnd: Date | undefined,
+	formatters: Pick<Formatters, 'formatYearDropdown'>,
+	dateLib: DateLib,
+	reverse: boolean = false,
 ): DropdownOption[] | undefined {
-  if (!navStart) return undefined;
-  if (!navEnd) return undefined;
-  const { startOfYear, endOfYear, eachYearOfInterval, getYear } = dateLib;
-  const firstNavYear = startOfYear(navStart);
-  const lastNavYear = endOfYear(navEnd);
-  const years = eachYearOfInterval({ start: firstNavYear, end: lastNavYear });
+	if (!navStart) return undefined;
+	if (!navEnd) return undefined;
+	const { startOfYear, endOfYear, eachYearOfInterval, getYear } = dateLib;
+	const firstNavYear = startOfYear(navStart);
+	const lastNavYear = endOfYear(navEnd);
+	const years = eachYearOfInterval({ start: firstNavYear, end: lastNavYear });
 
-  if (reverse) years.reverse();
+	if (reverse) years.reverse();
 
-  return years.map((year) => {
-    const label = formatters.formatYearDropdown(year, dateLib);
-    return {
-      value: getYear(year),
-      label,
-      disabled: false,
-    };
-  });
+	return years.map((year) => {
+		const label = formatters.formatYearDropdown(year, dateLib);
+		return {
+			value: getYear(year),
+			label,
+			disabled: false,
+		};
+	});
 }

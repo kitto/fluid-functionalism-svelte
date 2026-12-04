@@ -1,5 +1,5 @@
 // Ported from gpbl/react-day-picker packages/react-day-picker/src/helpers/getWeeks.ts @ v10.0.2 (MIT, see index.ts)
-import type { CalendarMonth, CalendarWeek } from "../classes/index.js";
+import type { CalendarMonth, CalendarWeek } from '../classes/index.js';
 
 /**
  * Returns an array of calendar weeks from an array of calendar months.
@@ -8,8 +8,8 @@ import type { CalendarMonth, CalendarWeek } from "../classes/index.js";
  * @returns An array of calendar weeks.
  */
 export function getWeeks(months: CalendarMonth[]) {
-  const initialWeeks: CalendarWeek[] = [];
-  return months.reduce((weeks, month) => {
-    return weeks.concat(month.weeks.slice());
-  }, initialWeeks.slice());
+	const initialWeeks: CalendarWeek[] = [];
+	return months.reduce((weeks, month) => {
+		return weeks.concat(month.weeks.slice());
+	}, initialWeeks.slice());
 }

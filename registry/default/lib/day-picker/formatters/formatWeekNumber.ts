@@ -1,5 +1,5 @@
 // Ported from gpbl/react-day-picker packages/react-day-picker/src/formatters/formatWeekNumber.ts @ v10.0.2 (MIT, see index.ts)
-import { defaultDateLib } from "../classes/DateLib.js";
+import { defaultDateLib } from '../classes/DateLib.js';
 
 /**
  * Formats the week number.
@@ -13,8 +13,8 @@ import { defaultDateLib } from "../classes/DateLib.js";
  * @see https://daypicker.dev/docs/translation#custom-formatters
  */
 export function formatWeekNumber(weekNumber: number, dateLib = defaultDateLib) {
-  if (weekNumber < 10) {
-    return dateLib.formatNumber(`0${weekNumber.toLocaleString()}`);
-  }
-  return dateLib.formatNumber(`${weekNumber.toLocaleString()}`);
+	if (weekNumber < 10) {
+		return dateLib.formatNumber(`0${weekNumber.toLocaleString()}`);
+	}
+	return dateLib.formatNumber(`${weekNumber.toLocaleString()}`);
 }

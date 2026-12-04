@@ -1,9 +1,12 @@
 // Ported from gpbl/react-day-picker packages/react-day-picker/src/helpers/createGetModifiers.test.ts @ v10.0.2
-import { describe, expect, test } from "vitest";
-import { CalendarDay, defaultDateLib } from "../../../registry/default/lib/day-picker/classes/index.js";
-import { DayFlag } from "../../../registry/default/lib/day-picker/UI.js";
+import { describe, expect, test } from 'vitest';
+import {
+	CalendarDay,
+	defaultDateLib,
+} from '../../../registry/default/lib/day-picker/classes/index.js';
+import { DayFlag } from '../../../registry/default/lib/day-picker/UI.js';
 
-import { createGetModifiers } from "../../../registry/default/lib/day-picker/helpers/createGetModifiers.js";
+import { createGetModifiers } from '../../../registry/default/lib/day-picker/helpers/createGetModifiers.js';
 
 const dateLib = defaultDateLib;
 
@@ -28,136 +31,124 @@ const day7 = new CalendarDay(date7, displayedMonth);
 const days: CalendarDay[] = [day1, day2, day3, day4, day5, day6, day7];
 
 const props = {
-  disabled: [date2],
-  hidden: [date3],
-  modifiers: {
-    custom: [date4],
-    selected: [date6],
-  },
-  selected: date7,
-  showOutsideDays: true,
-  today: date5,
-  timeZone: "UTC",
+	disabled: [date2],
+	hidden: [date3],
+	modifiers: {
+		custom: [date4],
+		selected: [date6],
+	},
+	selected: date7,
+	showOutsideDays: true,
+	today: date5,
+	timeZone: 'UTC',
 };
 
-describe("createGetModifiers", () => {
-  describe("default props", () => {
-    const getModifiers = createGetModifiers(
-      days,
-      props,
-      undefined,
-      undefined,
-      dateLib,
-    );
+describe('createGetModifiers', () => {
+	describe('default props', () => {
+		const getModifiers = createGetModifiers(days, props, undefined, undefined, dateLib);
 
-    test("return the modifiers for a given day", () => {
-      const modifiers = getModifiers(day2);
+		test('return the modifiers for a given day', () => {
+			const modifiers = getModifiers(day2);
 
-      expect(modifiers[DayFlag.focused]).toBe(false);
-      expect(modifiers[DayFlag.disabled]).toBe(true);
-      expect(modifiers[DayFlag.hidden]).toBe(false);
-      expect(modifiers[DayFlag.outside]).toBe(false);
-      expect(modifiers[DayFlag.today]).toBe(false);
-      expect(modifiers.custom).toBe(false);
-    });
+			expect(modifiers[DayFlag.focused]).toBe(false);
+			expect(modifiers[DayFlag.disabled]).toBe(true);
+			expect(modifiers[DayFlag.hidden]).toBe(false);
+			expect(modifiers[DayFlag.outside]).toBe(false);
+			expect(modifiers[DayFlag.today]).toBe(false);
+			expect(modifiers.custom).toBe(false);
+		});
 
-    test("return the custom modifiers for a given day", () => {
-      const modifiers = getModifiers(day4);
-      expect(modifiers.custom).toBe(true);
-    });
+		test('return the custom modifiers for a given day', () => {
+			const modifiers = getModifiers(day4);
+			expect(modifiers.custom).toBe(true);
+		});
 
-    test("return the custom `selected` modifier for a given day", () => {
-      const modifiers = getModifiers(day6);
-      expect(modifiers.selected).toBe(true);
-    });
+		test('return the custom `selected` modifier for a given day', () => {
+			const modifiers = getModifiers(day6);
+			expect(modifiers.selected).toBe(true);
+		});
 
-    test("return the today modifier for a given day", () => {
-      const modifiers = getModifiers(day5);
+		test('return the today modifier for a given day', () => {
+			const modifiers = getModifiers(day5);
 
-      expect(modifiers[DayFlag.today]).toBe(true);
-      expect(modifiers[DayFlag.focused]).toBe(false);
-      expect(modifiers[DayFlag.disabled]).toBe(false);
-      expect(modifiers[DayFlag.outside]).toBe(false);
-      expect(modifiers[DayFlag.hidden]).toBe(false);
-    });
+			expect(modifiers[DayFlag.today]).toBe(true);
+			expect(modifiers[DayFlag.focused]).toBe(false);
+			expect(modifiers[DayFlag.disabled]).toBe(false);
+			expect(modifiers[DayFlag.outside]).toBe(false);
+			expect(modifiers[DayFlag.hidden]).toBe(false);
+		});
 
-    test("return the hidden modifier for a given day", () => {
-      const modifiers = getModifiers(day3);
+		test('return the hidden modifier for a given day', () => {
+			const modifiers = getModifiers(day3);
 
-      expect(modifiers[DayFlag.hidden]).toBe(true);
-      expect(modifiers[DayFlag.focused]).toBe(false);
-      expect(modifiers[DayFlag.disabled]).toBe(false);
-      expect(modifiers[DayFlag.outside]).toBe(false);
-      expect(modifiers[DayFlag.today]).toBe(false);
-    });
+			expect(modifiers[DayFlag.hidden]).toBe(true);
+			expect(modifiers[DayFlag.focused]).toBe(false);
+			expect(modifiers[DayFlag.disabled]).toBe(false);
+			expect(modifiers[DayFlag.outside]).toBe(false);
+			expect(modifiers[DayFlag.today]).toBe(false);
+		});
 
-    test("return the modifiers for a given day before the displayed month", () => {
-      const modifiers = getModifiers(day1);
+		test('return the modifiers for a given day before the displayed month', () => {
+			const modifiers = getModifiers(day1);
 
-      expect(modifiers[DayFlag.focused]).toBe(false);
-      expect(modifiers[DayFlag.disabled]).toBe(false);
-      expect(modifiers[DayFlag.hidden]).toBe(false);
-      expect(modifiers[DayFlag.outside]).toBe(true);
-      expect(modifiers[DayFlag.today]).toBe(false);
-      expect(modifiers.selected).toBe(false);
-    });
+			expect(modifiers[DayFlag.focused]).toBe(false);
+			expect(modifiers[DayFlag.disabled]).toBe(false);
+			expect(modifiers[DayFlag.hidden]).toBe(false);
+			expect(modifiers[DayFlag.outside]).toBe(true);
+			expect(modifiers[DayFlag.today]).toBe(false);
+			expect(modifiers.selected).toBe(false);
+		});
 
-    test("return the modifiers for a given day after the displayed month", () => {
-      const modifiers = getModifiers(day7);
+		test('return the modifiers for a given day after the displayed month', () => {
+			const modifiers = getModifiers(day7);
 
-      expect(modifiers[DayFlag.focused]).toBe(false);
-      expect(modifiers[DayFlag.disabled]).toBe(false);
-      expect(modifiers[DayFlag.hidden]).toBe(false);
-      expect(modifiers[DayFlag.outside]).toBe(true);
-      expect(modifiers[DayFlag.today]).toBe(false);
-      expect(modifiers.selected).toBe(false);
-    });
-  });
+			expect(modifiers[DayFlag.focused]).toBe(false);
+			expect(modifiers[DayFlag.disabled]).toBe(false);
+			expect(modifiers[DayFlag.hidden]).toBe(false);
+			expect(modifiers[DayFlag.outside]).toBe(true);
+			expect(modifiers[DayFlag.today]).toBe(false);
+			expect(modifiers.selected).toBe(false);
+		});
+	});
 
-  describe("with startMonth and endMonth props", () => {
-    const startMonth = new Date(displayedMonth);
-    startMonth.setDate(30);
-    const endMonth = new Date(displayedMonth);
-    endMonth.setDate(1);
+	describe('with startMonth and endMonth props', () => {
+		const startMonth = new Date(displayedMonth);
+		startMonth.setDate(30);
+		const endMonth = new Date(displayedMonth);
+		endMonth.setDate(1);
 
-    const getModifiers = createGetModifiers(
-      days,
-      props,
-      startMonth,
-      endMonth,
-      dateLib,
-    );
-    test("return the modifiers for a given day", () => {
-      const modifiers = getModifiers(day2);
+		const getModifiers = createGetModifiers(days, props, startMonth, endMonth, dateLib);
+		test('return the modifiers for a given day', () => {
+			const modifiers = getModifiers(day2);
 
-      expect(modifiers[DayFlag.focused]).toBe(false);
-      expect(modifiers[DayFlag.disabled]).toBe(true);
-      expect(modifiers[DayFlag.hidden]).toBe(false);
-      expect(modifiers[DayFlag.outside]).toBe(false);
-      expect(modifiers[DayFlag.today]).toBe(false);
-      expect(modifiers.custom).toBe(false);
-    });
+			expect(modifiers[DayFlag.focused]).toBe(false);
+			expect(modifiers[DayFlag.disabled]).toBe(true);
+			expect(modifiers[DayFlag.hidden]).toBe(false);
+			expect(modifiers[DayFlag.outside]).toBe(false);
+			expect(modifiers[DayFlag.today]).toBe(false);
+			expect(modifiers.custom).toBe(false);
+		});
 
-    test("return the modifiers for a given day before the displayed month", () => {
-      const modifiers = getModifiers(day1);
+		test('return the modifiers for a given day before the displayed month', () => {
+			const modifiers = getModifiers(day1);
 
-      expect(modifiers[DayFlag.focused]).toBe(false);
-      expect(modifiers[DayFlag.disabled]).toBe(false);
-      expect(modifiers[DayFlag.hidden]).toBe(true);
-      expect(modifiers[DayFlag.outside]).toBe(true);
-      expect(modifiers[DayFlag.today]).toBe(false);
-      expect(modifiers.selected).toBe(false);
-    });
+			expect(modifiers[DayFlag.focused]).toBe(false);
+			expect(modifiers[DayFlag.disabled]).toBe(false);
+			expect(modifiers[DayFlag.hidden]).toBe(true);
+			expect(modifiers[DayFlag.outside]).toBe(true);
+			expect(modifiers[DayFlag.today]).toBe(false);
+			expect(modifiers.selected).toBe(false);
+		});
 
-    test("return the modifiers for a given day after the displayed month", () => {
-      const modifiers = getModifiers(day7);
+		test('return the modifiers for a given day after the displayed month', () => {
+			const modifiers = getModifiers(day7);
 
-      expect(modifiers[DayFlag.focused]).toBe(false);
-      expect(modifiers[DayFlag.disabled]).toBe(false);
-      expect(modifiers[DayFlag.hidden]).toBe(true);
-      expect(modifiers[DayFlag.outside]).toBe(true);
-      expect(modifiers[DayFlag.today]).toBe(false);
-      expect(modifiers.selected).toBe(false);
-    });
-  });
+			expect(modifiers[DayFlag.focused]).toBe(false);
+			expect(modifiers[DayFlag.disabled]).toBe(false);
+			expect(modifiers[DayFlag.hidden]).toBe(true);
+			expect(modifiers[DayFlag.outside]).toBe(true);
+			expect(modifiers[DayFlag.today]).toBe(false);
+			expect(modifiers.selected).toBe(false);
+		});
+	});
 });

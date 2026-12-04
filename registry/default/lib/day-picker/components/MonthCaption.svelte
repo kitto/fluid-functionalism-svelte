@@ -2,7 +2,12 @@
 <script lang="ts">
 	import type { MonthCaptionProps } from './props.js';
 
-	let { calendarMonth: _calendarMonth, displayIndex: _displayIndex, children, ...rest }: MonthCaptionProps = $props();
+	let {
+		calendarMonth: _calendarMonth,
+		displayIndex: _displayIndex,
+		children,
+		...rest
+	}: MonthCaptionProps = $props();
 </script>
 
 <div {...rest}>{@render children?.()}</div>

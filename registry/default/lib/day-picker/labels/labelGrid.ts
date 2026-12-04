@@ -1,5 +1,5 @@
 // Ported from gpbl/react-day-picker packages/react-day-picker/src/labels/labelGrid.ts @ v10.0.2 (MIT, see index.ts)
-import { DateLib, type DateLibOptions } from "../classes/DateLib.js";
+import { DateLib, type DateLibOptions } from '../classes/DateLib.js';
 
 /**
  * Generates the ARIA label for the month grid, which is announced when entering
@@ -13,11 +13,7 @@ import { DateLib, type DateLibOptions } from "../classes/DateLib.js";
  * @group Labels
  * @see https://daypicker.dev/docs/translation#aria-labels
  */
-export function labelGrid(
-  date: Date,
-  options?: DateLibOptions,
-  dateLib?: DateLib,
-) {
-  const lib = dateLib ?? new DateLib(options);
-  return lib.formatMonthYear(date);
+export function labelGrid(date: Date, options?: DateLibOptions, dateLib?: DateLib) {
+	const lib = dateLib ?? new DateLib(options);
+	return lib.formatMonthYear(date);
 }

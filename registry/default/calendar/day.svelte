@@ -34,9 +34,7 @@
 	const weeks = $derived(month?.calendarMonth.weeks);
 	const gridFirst = $derived(weeks?.[0]?.days[0] ? dayNumber(weeks[0].days[0].date) : n);
 	const lastWeek = $derived(weeks?.[weeks.length - 1]?.days);
-	const gridLast = $derived(
-		lastWeek?.length ? dayNumber(lastWeek[lastWeek.length - 1].date) : n,
-	);
+	const gridLast = $derived(lastWeek?.length ? dayNumber(lastWeek[lastWeek.length - 1].date) : n);
 	// The column, read off the grid itself: every week row starts on the
 	// week's first day (outside days included, hidden or not), whatever
 	// weekStartsOn, locale or ISO numbering decided that day is.

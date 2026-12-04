@@ -1,11 +1,6 @@
 // Ported from gpbl/react-day-picker packages/react-day-picker/src/helpers/getStyleForModifiers.ts @ v10.0.2 (MIT, see index.ts)
-import type {
-  CSSProperties,
-  Modifiers,
-  ModifiersStyles,
-  Styles,
-} from "../types/index.js";
-import { UI } from "../UI.js";
+import type { CSSProperties, Modifiers, ModifiersStyles, Styles } from '../types/index.js';
+import { UI } from '../UI.js';
 
 /**
  * Returns the computed style for a day based on its modifiers.
@@ -19,16 +14,16 @@ import { UI } from "../UI.js";
  * @returns The computed style for the day.
  */
 export function getStyleForModifiers(
-  dayModifiers: Modifiers,
-  styles: Partial<Styles> = {},
-  modifiersStyles: Partial<ModifiersStyles> = {},
+	dayModifiers: Modifiers,
+	styles: Partial<Styles> = {},
+	modifiersStyles: Partial<ModifiersStyles> = {},
 ): CSSProperties {
-  // Svelte: styles are declaration strings, merged by joining them (the later wins).
-  const style: (CSSProperties | undefined)[] = [styles?.[UI.Day]];
-  Object.entries(dayModifiers)
-    .filter(([, active]) => active === true)
-    .forEach(([modifier]) => {
-      style.push(modifiersStyles?.[modifier]);
-    });
-  return style.filter(Boolean).join("; ");
+	// Svelte: styles are declaration strings, merged by joining them (the later wins).
+	const style: (CSSProperties | undefined)[] = [styles?.[UI.Day]];
+	Object.entries(dayModifiers)
+		.filter(([, active]) => active === true)
+		.forEach(([modifier]) => {
+			style.push(modifiersStyles?.[modifier]);
+		});
+	return style.filter(Boolean).join('; ');
 }

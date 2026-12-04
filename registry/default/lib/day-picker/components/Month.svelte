@@ -2,7 +2,12 @@
 <script lang="ts">
 	import type { MonthProps } from './props.js';
 
-	let { calendarMonth: _calendarMonth, displayIndex: _displayIndex, children, ...rest }: MonthProps = $props();
+	let {
+		calendarMonth: _calendarMonth,
+		displayIndex: _displayIndex,
+		children,
+		...rest
+	}: MonthProps = $props();
 </script>
 
 <div {...rest}>{@render children?.()}</div>

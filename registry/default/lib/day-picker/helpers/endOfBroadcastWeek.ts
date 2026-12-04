@@ -1,8 +1,8 @@
 // Ported from gpbl/react-day-picker packages/react-day-picker/src/helpers/endOfBroadcastWeek.ts @ v10.0.2 (MIT, see index.ts)
-import type { DateLib } from "../classes/index.js";
+import type { DateLib } from '../classes/index.js';
 
-import { getBroadcastWeeksInMonth } from "./getBroadcastWeeksInMonth.js";
-import { startOfBroadcastWeek } from "./startOfBroadcastWeek.js";
+import { getBroadcastWeeksInMonth } from './getBroadcastWeeksInMonth.js';
+import { startOfBroadcastWeek } from './startOfBroadcastWeek.js';
 
 /**
  * Returns the end date of the week in the broadcast calendar.
@@ -16,8 +16,8 @@ import { startOfBroadcastWeek } from "./startOfBroadcastWeek.js";
  * @returns The end date of the broadcast week.
  */
 export function endOfBroadcastWeek(date: Date, dateLib: DateLib): Date {
-  const startDate = startOfBroadcastWeek(date, dateLib);
-  const numberOfWeeks = getBroadcastWeeksInMonth(date, dateLib);
-  const endDate = dateLib.addDays(startDate, numberOfWeeks * 7 - 1);
-  return endDate;
+	const startDate = startOfBroadcastWeek(date, dateLib);
+	const numberOfWeeks = getBroadcastWeeksInMonth(date, dateLib);
+	const endDate = dateLib.addDays(startDate, numberOfWeeks * 7 - 1);
+	return endDate;
 }

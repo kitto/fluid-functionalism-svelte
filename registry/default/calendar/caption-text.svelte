@@ -7,12 +7,7 @@
 	import { typeClass } from '#lib/size-context/index.js';
 	import { cn } from '#lib/utils.js';
 	import { useDayPicker } from '#lib/day-picker/index.js';
-	import {
-		shownElsewhere,
-		slideVariants,
-		useCalendarContext,
-		useGridContext,
-	} from './calendar.js';
+	import { shownElsewhere, slideVariants, useCalendarContext, useGridContext } from './calendar.js';
 	import type { MotionTarget } from '#lib/motion/index.js';
 
 	let {

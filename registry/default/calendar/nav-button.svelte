@@ -12,9 +12,7 @@
 	const dayPicker = useDayPicker();
 	const icons = useIcons();
 	const Chevron = $derived(icons['chevron-right']);
-	const target = $derived(
-		direction === 'previous' ? dayPicker.previousMonth : dayPicker.nextMonth,
-	);
+	const target = $derived(direction === 'previous' ? dayPicker.previousMonth : dayPicker.nextMonth);
 	const label = $derived(
 		direction === 'previous'
 			? dayPicker.labels.labelPrevious(dayPicker.previousMonth)
@@ -52,11 +50,7 @@
 			<Chevron
 				size={16}
 				class={cn(
-					stacked
-						? direction === 'previous'
-							? '-rotate-90'
-							: 'rotate-90'
-						: flip && 'rotate-180',
+					stacked ? (direction === 'previous' ? '-rotate-90' : 'rotate-90') : flip && 'rotate-180',
 				)}
 			/>
 		</Button>

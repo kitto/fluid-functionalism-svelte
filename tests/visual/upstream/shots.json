@@ -144,5 +144,15 @@
 		"Expand in place 0",
 		"Custom separator 0",
 		"Framework links 0"
+	],
+	"/docs/calendar": [
+		"Playground 0",
+		"Single 0",
+		"Range 0",
+		"Stacked months 0",
+		"Booked and unavailable 0",
+		"Booked and unavailable 1",
+		"Cell size 0",
+		"Week numbers 0"
 	]
 }

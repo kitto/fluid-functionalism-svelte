@@ -4,11 +4,7 @@
 	// Months: the one fluid hover scope across every month on screen
 	// ---------------------------------------------------------------------------
 	import { untrack } from 'svelte';
-	import {
-		rangeContainsModifiers,
-		useDayPicker,
-		type MonthsProps,
-	} from '#lib/day-picker/index.js';
+	import { rangeContainsModifiers, useDayPicker, type MonthsProps } from '#lib/day-picker/index.js';
 	import { FluidHoverHighlight } from '#lib/components/ui/fluid-hover-highlight/index.js';
 	import { useFluidHover, type ItemRect } from '#lib/hooks/use-fluid-hover.svelte.js';
 	import { useKeyboardNavGate } from '#lib/hooks/use-keyboard-nav-gate.svelte.js';
@@ -108,7 +104,8 @@
 		const fromScript = autoFocusPending;
 		autoFocusPending = false;
 		const ring =
-			keyboardNavRef.current || (!fromScript && (e.target as HTMLElement).matches(':focus-visible'));
+			keyboardNavRef.current ||
+			(!fromScript && (e.target as HTMLElement).matches(':focus-visible'));
 		focusedIndex = ring ? idx : null;
 	};
 
@@ -172,7 +169,10 @@
 			// layout pixels: the container's own ratio undoes a scaled ancestor.
 			const box = container.getBoundingClientRect().width;
 			const scale = box ? container.offsetWidth / box : 1;
-			container.style.setProperty('--calendar-col', `${cell.getBoundingClientRect().width * scale}px`);
+			container.style.setProperty(
+				'--calendar-col',
+				`${cell.getBoundingClientRect().width * scale}px`,
+			);
 		};
 		measure();
 		if (typeof ResizeObserver === 'undefined') return;
@@ -412,11 +412,7 @@
 			'z-[3] bg-transparent',
 			cellRadius,
 			'before:pointer-events-none before:absolute before:inset-px before:border before:border-background before:transition-opacity before:duration-80',
-			cal.pill
-				? 'before:rounded-full'
-				: cal.sharp
-					? 'before:rounded-none'
-					: 'before:rounded-[7px]',
+			cal.pill ? 'before:rounded-full' : cal.sharp ? 'before:rounded-none' : 'before:rounded-[7px]',
 			!(litFilled || previewGlides)
 				? 'before:opacity-0'
 				: pressed
@@ -460,7 +456,6 @@
 	{/if}
 {/snippet}
 
-<!-- svelte-ignore a11y_no_static_element_interactions -->
 <div
 	bind:this={containerRef}
 	data-slot="calendar-months"

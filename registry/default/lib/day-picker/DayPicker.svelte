@@ -141,16 +141,21 @@
 	const classNames = $derived({ ...getDefaultClassNames(), ...initialProps.classNames });
 
 	const defaultToday = $derived(initialProps.today ? undefined : dateLib.today());
-	const dp = withOverrides<DayPickerProps>(() => initialProps, () =>
-		defaultToday && !timeZoneOverrides.today
-			? { ...timeZoneOverrides, today: defaultToday }
-			: timeZoneOverrides,
+	const dp = withOverrides<DayPickerProps>(
+		() => initialProps,
+		() =>
+			defaultToday && !timeZoneOverrides.today
+				? { ...timeZoneOverrides, today: defaultToday }
+				: timeZoneOverrides,
 	);
 
 	const numberOfMonths = $derived(dp.numberOfMonths ?? 1);
 	const styles = $derived(dp.styles);
 
-	const calendar = useCalendar(() => dp, () => dateLib);
+	const calendar = useCalendar(
+		() => dp,
+		() => dateLib,
+	);
 
 	const getModifiers = $derived(
 		createGetModifiers(calendar.days, dp, calendar.navStart, calendar.navEnd, dateLib),
@@ -172,9 +177,7 @@
 		() => dateLib,
 	);
 
-	const weekdays = $derived(
-		getWeekdays(dateLib, dp.ISOWeek, dp.broadcastCalendar, dp.today),
-	);
+	const weekdays = $derived(getWeekdays(dateLib, dp.ISOWeek, dp.broadcastCalendar, dp.today));
 
 	const isInteractive = $derived(dp.mode !== undefined || dp.onDayClick !== undefined);
 
@@ -263,9 +266,7 @@
 
 	const className = $derived([classNames[UI.Root], dp.class].filter(Boolean).join(' '));
 	// Svelte: styles are declaration strings, merged by joining them (the later wins).
-	const style = $derived(
-		[styles?.[UI.Root], dp.style].filter(Boolean).join('; ') || undefined,
-	);
+	const style = $derived([styles?.[UI.Root], dp.style].filter(Boolean).join('; ') || undefined);
 
 	const dataAttributes = $derived(getDataAttributes(dp));
 
@@ -335,9 +336,7 @@
 		if (isDateRange(selectedValue)) {
 			// add range modifiers
 			const { from, to } = selectedValue;
-			modifiers[SelectionState.range_start] = Boolean(
-				from && to && dateLib.isSameDay(date, from),
-			);
+			modifiers[SelectionState.range_start] = Boolean(from && to && dateLib.isSameDay(date, from));
 			modifiers[SelectionState.range_end] = Boolean(from && to && dateLib.isSameDay(date, to));
 			modifiers[SelectionState.range_middle] = rangeIncludesDate(
 				selectedValue,
@@ -365,20 +364,18 @@
 	/>
 {/snippet}
 
-{#snippet monthControl(month: Date, monthOffset: number, captionLayout: DayPickerProps["captionLayout"])}
+{#snippet monthControl(
+	month: Date,
+	monthOffset: number,
+	captionLayout: DayPickerProps['captionLayout'],
+)}
 	{#if captionLayout === 'dropdown' || captionLayout === 'dropdown-months'}
 		<components.MonthsDropdown
 			class={classNames[UI.MonthsDropdown]}
 			aria-label={labels.labelMonthDropdown()}
 			disabled={Boolean(dp.disableNavigation)}
 			onchange={handleMonthChange(month, monthOffset)}
-			options={getMonthOptions(
-				month,
-				calendar.navStart,
-				calendar.navEnd,
-				formatters,
-				dateLib,
-			)}
+			options={getMonthOptions(month, calendar.navStart, calendar.navEnd, formatters, dateLib)}
 			style={getDropdownStyle(UI.MonthsDropdown)}
 			value={dateLib.getMonth(month)}
 		/>
@@ -386,7 +383,11 @@
 		<span>{formatters.formatMonthDropdown(month, dateLib)}</span>
 	{/if}
 {/snippet}
-{#snippet yearControl(month: Date, monthOffset: number, captionLayout: DayPickerProps["captionLayout"])}
+{#snippet yearControl(
+	month: Date,
+	monthOffset: number,
+	captionLayout: DayPickerProps['captionLayout'],
+)}
 	{#if captionLayout === 'dropdown' || captionLayout === 'dropdown-years'}
 		<components.YearsDropdown
 			class={classNames[UI.YearsDropdown]}
@@ -411,7 +412,7 @@
 <components.Root
 	class={className}
 	{style}
-	dir={dp.dir as "ltr" | "rtl" | "auto" | undefined}
+	dir={dp.dir as 'ltr' | 'rtl' | 'auto' | undefined}
 	id={dp.id}
 	lang={dp.lang ?? locale.code}
 	{...{ nonce: dp.nonce }}
@@ -565,8 +566,7 @@
 											classNames,
 											dp.modifiersClassNames,
 										).join(' ')}
-										style={getStyleForModifiers(modifiers, styles, dp.modifiersStyles) ||
-											undefined}
+										style={getStyleForModifiers(modifiers, styles, dp.modifiersStyles) || undefined}
 										role="gridcell"
 										aria-selected={modifiers.selected || undefined}
 										aria-label={!isInteractive && !modifiers.hidden
@@ -591,7 +591,12 @@
 												disabled={(!modifiers.focused && modifiers.disabled) || undefined}
 												aria-disabled={(modifiers.focused && modifiers.disabled) || undefined}
 												tabindex={focus.isFocusTarget(day) ? 0 : -1}
-												aria-label={labels.labelDayButton(date, modifiers, dateLib.options, dateLib)}
+												aria-label={labels.labelDayButton(
+													date,
+													modifiers,
+													dateLib.options,
+													dateLib,
+												)}
 												onclick={handleDayClick(day, modifiers)}
 												onblur={handleDayBlur(day, modifiers)}
 												onfocus={handleDayFocus(day, modifiers)}

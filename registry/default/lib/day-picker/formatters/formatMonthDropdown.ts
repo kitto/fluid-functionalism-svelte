@@ -1,5 +1,5 @@
 // Ported from gpbl/react-day-picker packages/react-day-picker/src/formatters/formatMonthDropdown.ts @ v10.0.2 (MIT, see index.ts)
-import { type DateLib, defaultDateLib } from "../classes/DateLib.js";
+import { type DateLib, defaultDateLib } from '../classes/DateLib.js';
 
 /**
  * Formats the month for the dropdown option label.
@@ -12,9 +12,6 @@ import { type DateLib, defaultDateLib } from "../classes/DateLib.js";
  * @group Formatters
  * @see https://daypicker.dev/docs/translation#custom-formatters
  */
-export function formatMonthDropdown(
-  month: Date,
-  dateLib: DateLib = defaultDateLib,
-): string {
-  return dateLib.format(month, "LLLL");
+export function formatMonthDropdown(month: Date, dateLib: DateLib = defaultDateLib): string {
+	return dateLib.format(month, 'LLLL');
 }

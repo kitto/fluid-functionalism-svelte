@@ -1,13 +1,13 @@
 // Ported from gpbl/react-day-picker packages/react-day-picker/src/helpers/calculateFocusTarget.ts @ v10.0.2 (MIT, see index.ts)
-import type { CalendarDay } from "../classes/index.js";
-import type { Modifiers } from "../types/index.js";
-import { DayFlag } from "../UI.js";
+import type { CalendarDay } from '../classes/index.js';
+import type { Modifiers } from '../types/index.js';
+import { DayFlag } from '../UI.js';
 
 enum FocusTargetPriority {
-  Today = 0,
-  Selected,
-  LastFocused,
-  FocusedModifier,
+	Today = 0,
+	Selected,
+	LastFocused,
+	FocusedModifier,
 }
 
 /**
@@ -20,11 +20,7 @@ enum FocusTargetPriority {
  * @returns `true` if the day is focusable, otherwise `false`.
  */
 function isFocusableDay(modifiers: Modifiers) {
-  return (
-    !modifiers[DayFlag.disabled] &&
-    !modifiers[DayFlag.hidden] &&
-    !modifiers[DayFlag.outside]
-  );
+	return !modifiers[DayFlag.disabled] && !modifiers[DayFlag.hidden] && !modifiers[DayFlag.outside];
 }
 
 /**
@@ -42,49 +38,43 @@ function isFocusableDay(modifiers: Modifiers) {
  *   focusable day is found.
  */
 export function calculateFocusTarget(
-  days: CalendarDay[],
-  getModifiers: (day: CalendarDay) => Modifiers,
-  isSelected: (date: Date) => boolean,
-  lastFocused: CalendarDay | undefined,
+	days: CalendarDay[],
+	getModifiers: (day: CalendarDay) => Modifiers,
+	isSelected: (date: Date) => boolean,
+	lastFocused: CalendarDay | undefined,
 ): CalendarDay | undefined {
-  let focusTarget: CalendarDay | undefined;
+	let focusTarget: CalendarDay | undefined;
 
-  let foundFocusTargetPriority: FocusTargetPriority | -1 = -1;
-  for (const day of days) {
-    const modifiers = getModifiers(day);
+	let foundFocusTargetPriority: FocusTargetPriority | -1 = -1;
+	for (const day of days) {
+		const modifiers = getModifiers(day);
 
-    if (isFocusableDay(modifiers)) {
-      if (
-        modifiers[DayFlag.focused] &&
-        foundFocusTargetPriority < FocusTargetPriority.FocusedModifier
-      ) {
-        focusTarget = day;
-        foundFocusTargetPriority = FocusTargetPriority.FocusedModifier;
-      } else if (
-        lastFocused?.isEqualTo(day) &&
-        foundFocusTargetPriority < FocusTargetPriority.LastFocused
-      ) {
-        focusTarget = day;
-        foundFocusTargetPriority = FocusTargetPriority.LastFocused;
-      } else if (
-        isSelected(day.date) &&
-        foundFocusTargetPriority < FocusTargetPriority.Selected
-      ) {
-        focusTarget = day;
-        foundFocusTargetPriority = FocusTargetPriority.Selected;
-      } else if (
-        modifiers[DayFlag.today] &&
-        foundFocusTargetPriority < FocusTargetPriority.Today
-      ) {
-        focusTarget = day;
-        foundFocusTargetPriority = FocusTargetPriority.Today;
-      }
-    }
-  }
+		if (isFocusableDay(modifiers)) {
+			if (
+				modifiers[DayFlag.focused] &&
+				foundFocusTargetPriority < FocusTargetPriority.FocusedModifier
+			) {
+				focusTarget = day;
+				foundFocusTargetPriority = FocusTargetPriority.FocusedModifier;
+			} else if (
+				lastFocused?.isEqualTo(day) &&
+				foundFocusTargetPriority < FocusTargetPriority.LastFocused
+			) {
+				focusTarget = day;
+				foundFocusTargetPriority = FocusTargetPriority.LastFocused;
+			} else if (isSelected(day.date) && foundFocusTargetPriority < FocusTargetPriority.Selected) {
+				focusTarget = day;
+				foundFocusTargetPriority = FocusTargetPriority.Selected;
+			} else if (modifiers[DayFlag.today] && foundFocusTargetPriority < FocusTargetPriority.Today) {
+				focusTarget = day;
+				foundFocusTargetPriority = FocusTargetPriority.Today;
+			}
+		}
+	}
 
-  if (!focusTarget) {
-    // Return the first day that is focusable
-    focusTarget = days.find((day) => isFocusableDay(getModifiers(day)));
-  }
-  return focusTarget;
+	if (!focusTarget) {
+		// Return the first day that is focusable
+		focusTarget = days.find((day) => isFocusableDay(getModifiers(day)));
+	}
+	return focusTarget;
 }

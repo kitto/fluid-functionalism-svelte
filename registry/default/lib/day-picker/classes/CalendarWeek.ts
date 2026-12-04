@@ -1,5 +1,5 @@
 // Ported from gpbl/react-day-picker packages/react-day-picker/src/classes/CalendarWeek.ts @ v10.0.2 (MIT, see index.ts)
-import type { CalendarDay } from "./CalendarDay.js";
+import type { CalendarDay } from './CalendarDay.js';
 
 /**
  * Represents a week in a calendar month.
@@ -7,14 +7,14 @@ import type { CalendarDay } from "./CalendarDay.js";
  * A `CalendarWeek` contains the days within the week and the week number.
  */
 export class CalendarWeek {
-  constructor(weekNumber: number, days: CalendarDay[]) {
-    this.days = days;
-    this.weekNumber = weekNumber;
-  }
+	constructor(weekNumber: number, days: CalendarDay[]) {
+		this.days = days;
+		this.weekNumber = weekNumber;
+	}
 
-  /** The number of the week within the year. */
-  weekNumber: number;
+	/** The number of the week within the year. */
+	weekNumber: number;
 
-  /** The days that belong to this week. */
-  days: CalendarDay[];
+	/** The days that belong to this week. */
+	days: CalendarDay[];
 }

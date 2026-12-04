@@ -1,5 +1,5 @@
 // Ported from gpbl/react-day-picker packages/react-day-picker/src/helpers/getBroadcastWeeksInMonth.ts @ v10.0.2 (MIT, see index.ts)
-import type { DateLib } from "../classes/index.js";
+import type { DateLib } from '../classes/index.js';
 
 const FIVE_WEEKS = 5;
 const FOUR_WEEKS = 4;
@@ -17,23 +17,17 @@ const FOUR_WEEKS = 4;
  * @returns The number of weeks in the broadcast calendar (4 or 5).
  */
 export function getBroadcastWeeksInMonth(month: Date, dateLib: DateLib): 4 | 5 {
-  // Get the first day of the month
-  const firstDayOfMonth = dateLib.startOfMonth(month);
+	// Get the first day of the month
+	const firstDayOfMonth = dateLib.startOfMonth(month);
 
-  // Get the day of the week for the first day of the month (1-7, where 1 is Monday)
-  const firstDayOfWeek =
-    firstDayOfMonth.getDay() > 0 ? firstDayOfMonth.getDay() : 7;
+	// Get the day of the week for the first day of the month (1-7, where 1 is Monday)
+	const firstDayOfWeek = firstDayOfMonth.getDay() > 0 ? firstDayOfMonth.getDay() : 7;
 
-  const broadcastStartDate = dateLib.addDays(month, -firstDayOfWeek + 1);
+	const broadcastStartDate = dateLib.addDays(month, -firstDayOfWeek + 1);
 
-  const lastDateOfLastWeek = dateLib.addDays(
-    broadcastStartDate,
-    FIVE_WEEKS * 7 - 1,
-  );
-  const numberOfWeeks =
-    dateLib.getMonth(month) === dateLib.getMonth(lastDateOfLastWeek)
-      ? FIVE_WEEKS
-      : FOUR_WEEKS;
+	const lastDateOfLastWeek = dateLib.addDays(broadcastStartDate, FIVE_WEEKS * 7 - 1);
+	const numberOfWeeks =
+		dateLib.getMonth(month) === dateLib.getMonth(lastDateOfLastWeek) ? FIVE_WEEKS : FOUR_WEEKS;
 
-  return numberOfWeeks;
+	return numberOfWeeks;
 }

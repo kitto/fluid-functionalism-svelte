@@ -125,6 +125,7 @@ const PAGES = [
 	'/docs/accordion',
 	'/docs/chat-message',
 	'/docs/thinking-steps',
+	'/docs/calendar',
 ];
 
 // Upstream's sections this site leaves out for now, as "<path> <heading>".
@@ -137,6 +138,7 @@ const PENDING = [
 	'/docs/banner Playground',
 	'/docs/breadcrumb Playground',
 	'/docs/accordion Playground',
+	'/docs/calendar Playground',
 	// PENDING(highlight): the site has no Shiki highlighter yet.
 	'/docs/code-block Highlighted',
 ];
@@ -159,6 +161,13 @@ const LIVE = [
 // photo is not ours to ship). Their images are masked in both screenshots, on record too, so
 // everything around them is still compared.
 const OWN_ART = ['/docs/chat-message Attachments'];
+
+// Pages whose previews draw today's month (calendars), so a recording matches only on the day
+// it was made: both sites prerender today at build time, and a faked clock would fail their
+// hydration. CI records and compares on one day; a local recording from another day reports
+// these previews as DATED instead of comparing them.
+const DATED = ['/docs/calendar'];
+const today = new Date().toISOString().slice(0, 10);
 
 // ---------------------------------------------------------------------------
 // In-page sampler
@@ -581,6 +590,48 @@ const TRACES = [
 		},
 		act: () => page.getByRole('option', { name: 'Banana' }).click(),
 	},
+	{
+		name: 'calendar: highlight glides to another day',
+		path: '/docs/calendar',
+		section: 'Single',
+		selector: '[data-slot="fluid-hover-highlight"]',
+		on: 'pointermove',
+		ms: 600,
+		before: async (st) => {
+			await settle(st);
+			await moveTo(st.getByRole('button', { name: /\b10th\b/ }));
+			await page.waitForTimeout(700);
+		},
+		act: (st) => moveTo(st.getByRole('button', { name: /\b19th\b/ })),
+	},
+	{
+		name: 'calendar: next month slides in',
+		path: '/docs/calendar',
+		section: 'Single',
+		selector: '[data-slot="calendar-weeks"], [data-slot="calendar-weeks"] > [role="rowgroup"]',
+		on: 'pointerdown',
+		ms: 900,
+		before: settle,
+		act: (st) => st.getByRole('button', { name: /next month/i }).click(),
+	},
+	{
+		name: 'calendar: range band follows the pointer',
+		path: '/docs/calendar',
+		section: 'Range',
+		selector: '[data-slot="calendar-range-band"], [data-slot="fluid-hover-highlight"]',
+		on: 'pointermove',
+		ms: 700,
+		before: async (st) => {
+			await settle(st);
+			await st
+				.getByRole('button', { name: /\b10th\b/ })
+				.first()
+				.click();
+			await moveTo(st.getByRole('button', { name: /\b12th\b/ }).first());
+			await page.waitForTimeout(700);
+		},
+		act: (st) => moveTo(st.getByRole('button', { name: /\b20th\b/ }).first()),
+	},
 ];
 
 // ---------------------------------------------------------------------------
@@ -813,6 +864,11 @@ const slug = (name) =>
 		.replace(/^-|-$/g, '')
 		.toLowerCase();
 
+/** The UTC day the baseline was recorded on, for DATED pages. */
+const recordedOn = existsSync(join(baseDir, 'recorded-on.txt'))
+	? readFileSync(join(baseDir, 'recorded-on.txt'), 'utf8').trim()
+	: undefined;
+
 if (opts.only !== 'traces') {
 	for (const path of PAGES) {
 		errors = [];
@@ -851,6 +907,10 @@ if (opts.only !== 'traces') {
 				report(name, 'FAIL', 'no upstream recording for this preview');
 				continue;
 			}
+			if (DATED.includes(path) && recordedOn !== today) {
+				report(name, 'DATED', `recorded on ${recordedOn}: record upstream again today`);
+				continue;
+			}
 			const r = await comparePngs(png, readFileSync(join(baseDir, file)));
 			const sizeOff = Math.max(Math.abs(r.aw - r.bw), Math.abs(r.ah - r.bh));
 			if (sizeOff > SIZE_PX) report(name, 'FAIL', `size ${r.aw}x${r.ah}, upstream ${r.bw}x${r.bh}`);
@@ -871,14 +931,20 @@ if (opts.only !== 'traces') {
 		}
 		if (errors.length) report(`errors ${path}`, 'FAIL', errors.slice(0, 3).join(' | '));
 	}
-	if (opts.record)
+	if (opts.record) {
 		writeFileSync(join(baseDir, 'shots.json'), JSON.stringify(shotIndex, null, '\t') + '\n');
+		writeFileSync(join(baseDir, 'recorded-on.txt'), today + '\n');
+	}
 }
 
 if (opts.only !== 'shots') {
 	for (const c of TRACES) {
 		errors = [];
 		const file = `${slug(c.name)}.json`;
+		if (!opts.record && DATED.includes(c.path) && recordedOn !== today) {
+			report(c.name, 'DATED', `recorded on ${recordedOn}: record upstream again today`);
+			continue;
+		}
 		try {
 			await go(c.path);
 			const n = await stageIndex(c.section);
