@@ -49,6 +49,7 @@ export const FLUID_HOVER_SLUGS: ReadonlySet<string> = new Set([
 	'card',
 	'carousel-dots',
 	'checkbox-group',
+	'color-picker',
 	'context-menu',
 	'dialog-sidebar',
 	'dropdown',
