@@ -17,6 +17,7 @@ import { describe, expect, it } from 'vitest';
 import { render } from '@testing-library/svelte';
 import { Button } from '#lib/components/ui/button/index.js';
 import { createRawSnippet } from 'svelte';
+import Empty from './fixtures/table/Empty.svelte';
 
 const label = (text: string) => createRawSnippet(() => ({ render: () => `<span>${text}</span>` }));
 
@@ -50,12 +51,29 @@ describe('base Slider value width', () => {
 });
 
 describe('TableEmpty', () => {
-	// PENDING(table): registry/default/table is not ported yet.
-	// oxlint-disable-next-line vitest/no-disabled-tests
-	it.skip('spans every column with the headline, explanation and action', () => {});
-	// PENDING(table)
-	// oxlint-disable-next-line vitest/no-disabled-tests
-	it.skip("holds its rows of height from the cells' own padding and borders", () => {});
+	it('spans every column with the headline, explanation and action', () => {
+		const { container, getByRole } = render(Empty);
+		expect(container.querySelector('td')?.getAttribute('colspan')).toBe('2');
+		const empty = container.querySelector('[data-slot=table-empty] div')!;
+		expect(empty.textContent).toContain('No members yet');
+		expect(empty.textContent).toContain('People you invite show up here.');
+		expect(getByRole('button', { name: 'Invite' })).toBeTruthy();
+	});
+
+	it("holds its rows of height from the cells' own padding and borders", () => {
+		const { container, unmount } = render(Empty);
+		const hold = container.querySelector<HTMLElement>('[data-slot=table-empty] div')!;
+		expect(hold.style.getPropertyValue('--table-empty-rows')).toBe('3');
+		expect(hold.className).toContain(
+			'min-h-[calc(var(--table-empty-rows)*(1lh+2*var(--table-cell-py)+1px))]',
+		);
+		// Cells and the empty state read the same variable, set per ladder step.
+		expect(container.querySelector('table')!.className).toContain('[--table-cell-py:--spacing(2)]');
+		expect(container.querySelector('th')!.className).toContain('py-(--table-cell-py)');
+		unmount();
+		const compact = render(Empty, { size: 'compact' }).container;
+		expect(compact.querySelector('table')!.className).toContain('[--table-cell-py:5px]');
+	});
 });
 
 describe('shortcut caps platform', () => {
