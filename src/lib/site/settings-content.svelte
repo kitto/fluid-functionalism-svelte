@@ -11,7 +11,6 @@
 	 * - Accent opens no ColorPicker (not ported): accent-trigger.svelte.
 	 * - Heading font has no "Browse Google Fonts…" row, nor the weight row
 	 *   it leads to: the picker is a CommandMenu.
-	 * - No Hover row: the site's lists can't switch hover modes yet.
 	 * - Primitive offers Base UI alone: Radix isn't ported.
 	 * - The install prompt button lands with the docs pages' Copy prompt.
 	 */
@@ -36,7 +35,8 @@
 		useIconLibrary,
 		type IconLibrary,
 	} from '#lib/docs/icon-playground.svelte.js';
-	import type { HeadingFont } from '#lib/docs/site-settings.js';
+	import { HOVER_MODES, type HeadingFont, type HoverMode } from '#lib/docs/site-settings.js';
+	import { HOVER_MODE_LABELS, useHoverModeSetting } from '#lib/docs/hover-mode.svelte.js';
 	import { useBase, type Base } from '#lib/base-context.svelte.js';
 	import { useThemeContext, type Theme } from './theme-context.svelte.js';
 	import { setSettingHover, setSettingInset } from './settings-context.js';
@@ -54,6 +54,7 @@
 	const baseCtx = useBase();
 	const headingFont = useHeadingFont();
 	const accent = useAccent();
+	const hoverMode = useHoverModeSetting();
 	const shapeClasses = useShape();
 	let listRef = $state<HTMLDivElement | null>(null);
 	const hover = useFluidHover(() => listRef);
@@ -226,6 +227,23 @@
 				<SelectContent>
 					{#each iconOptions as o, i (o.value)}
 						<SelectItem value={o.value} index={i}>{o.label}</SelectItem>
+					{/each}
+				</SelectContent>
+			</Select>
+		</SettingRow>
+		<SettingRow
+			label="Hover"
+			hoverIndex={7}
+			shortcut="H"
+			index={HOVER_MODES.indexOf(hoverMode.mode)}
+		>
+			<Select value={hoverMode.mode} onValueChange={(v) => hoverMode.setMode(v as HoverMode)}>
+				<SelectTrigger variant="borderless" class="min-w-0 w-auto px-2 text-site-body" />
+				<SelectContent>
+					{#each HOVER_MODES as m, i (m)}
+						<SelectItem value={m} index={i}>
+							{HOVER_MODE_LABELS[m]}
+						</SelectItem>
 					{/each}
 				</SelectContent>
 			</Select>
