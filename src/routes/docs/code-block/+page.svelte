@@ -1,7 +1,7 @@
 <!-- Ported from mickadesign/fluid-functionalism app/docs/code-block/page.tsx @ 6c7bfa59 -->
 <script lang="ts">
-	// Svelte: the code samples are Svelte. PENDING(highlight): the "Highlighted" section needs
-	// the site's Shiki highlighter, which this site doesn't have yet.
+	// Svelte: the code samples are Svelte. The Highlighted demo takes the sample's colors from
+	// the site's build-time highlighting (the docs layout's server load), not a client effect.
 	import { CodeBlock } from '#lib/components/ui/code-block/index.js';
 	import ComponentPreview from '#lib/docs/component-preview.svelte';
 	import PropsTable from '#lib/docs/props-table.svelte';
@@ -9,7 +9,13 @@
 	import DocSection from '#lib/docs/doc-section.svelte';
 	import Code from '#lib/docs/code.svelte';
 	import { props } from '#lib/docs/api/code-block.js';
-	import { SAMPLE, OUTPUT, basicCode, outputCode } from './code.js';
+	import { useHighlighted } from '#lib/docs/highlighted.js';
+	import HighlightedCode from '#lib/docs/highlighted-code.svelte';
+	import { SAMPLE, OUTPUT, basicCode, highlightedCode, outputCode } from './code.js';
+
+	/** The sample colored by the site's own Shiki setup, to show children in use. */
+	const highlighted = useHighlighted();
+	const sampleColors = $derived(highlighted(SAMPLE));
 </script>
 
 <svelte:head>
@@ -30,6 +36,24 @@
 			<div class="flex w-full max-w-[480px] flex-col gap-3">
 				<CodeBlock language="tsx" code={SAMPLE} />
 				<CodeBlock title="greeting.tsx" code={SAMPLE} lineNumbers />
+			</div>
+		</ComponentPreview>
+	</DocSection>
+
+	<DocSection title="Highlighted">
+		<p class="text-site-body text-muted-foreground">
+			The block ships no highlighter. Pass colored markup as children and
+			<Code>code</Code> stays the plain string the button copies.
+		</p>
+		<ComponentPreview code={highlightedCode}>
+			<div class="w-full max-w-[480px]">
+				{#if sampleColors}
+					<CodeBlock language="tsx" code={SAMPLE}>
+						<div><HighlightedCode code={sampleColors} /></div>
+					</CodeBlock>
+				{:else}
+					<CodeBlock language="tsx" code={SAMPLE} />
+				{/if}
 			</div>
 		</ComponentPreview>
 	</DocSection>
