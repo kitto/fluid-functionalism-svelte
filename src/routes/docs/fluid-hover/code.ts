@@ -94,3 +94,6 @@ const workPerMove = performance.now() - t0;
 
 // The highlight is 1 element that travels on a transform: while it moves,
 // its top / left / width / height are never written.`;
+
+// Svelte: the languages Shiki colors these in at build time; the rest are Svelte.
+export const langs = { MATH_CODE: 'typescript', AXES_CODE: 'typescript', COST_CODE: 'typescript' };
