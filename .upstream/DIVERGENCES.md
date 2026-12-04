@@ -253,3 +253,8 @@ Every place our public API differs from upstream, and why. One line each, groupe
 - Rows count as history until the microtask after the scroller mounts, where upstream relies on React running child layout effects before the parent's.
 - `MessageScrollerButton` takes `onclick`, for `onClick`.
 - `ref` is bindable on every part (`bind:ref`), for forwardRef.
+
+## mobile-drawer-base
+
+- `children` is a snippet, and `triggerRef` a `{ current }` box (Base UI's `finalFocus` takes one), for a React ref.
+- Its own copy of `use-popup-exit.svelte.ts`, as the dialog's (tests/popup-exit-sync.node.test.ts keeps them identical).

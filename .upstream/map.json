@@ -95,10 +95,15 @@
 			"sha": "6c7bfa59"
 		},
 		"registry/base/mobile-drawer.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/base/mobile-drawer/index.ts",
+				"registry/base/mobile-drawer/mobile-drawer.svelte",
+				"registry/base/mobile-drawer/mobile-drawer.ts",
+				"registry/base/mobile-drawer/use-popup-exit.svelte.ts"
+			],
 			"item": "mobile-drawer-base",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/base/radio-group.tsx": {
 			"svelte": [
