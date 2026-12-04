@@ -1,0 +1,10 @@
+// Cloudflare Workers config for the docs site and the registry it serves at /r.
+// The SvelteKit adapter fills in the Worker entry and the static assets at build time
+// (.svelte-kit/cloudflare/worker/wrangler.json); `wrangler deploy` reads that output.
+// Deploys run from Cloudflare's GitHub integration; see README.md, Deploy.
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "fluid-functionalism-svelte",
+	"compatibility_date": "2026-11-23",
+	"compatibility_flags": ["nodejs_als"],
+}
