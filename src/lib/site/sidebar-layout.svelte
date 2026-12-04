@@ -1,6 +1,6 @@
 <!-- Ported from mickadesign/fluid-functionalism app/components/sidebar-layout.tsx @ 6c7bfa59 (SidebarLayout) -->
 <script lang="ts">
-	// Svelte: the command menu and the release marks land in later steps of the site port.
+	// Svelte: the release marks land in a later step of the site port.
 	// pageOrder holds the pages this site has (nav.ts).
 	import type { Snippet } from 'svelte';
 	import { goto } from '$app/navigation';
@@ -17,6 +17,8 @@
 	import DesktopReopenTrigger from './desktop-reopen-trigger.svelte';
 	import SidebarShortcutToast from './sidebar-shortcut-toast.svelte';
 	import RightPanel from './right-panel.svelte';
+	import SiteCommandMenuProvider from './site-command-menu-provider.svelte';
+	import SiteCommandMenu from './site-command-menu.svelte';
 	import { provideRightRail } from '#lib/right-rail.svelte.js';
 
 	let { children, defaultOpen = true }: { children: Snippet; defaultOpen?: boolean } = $props();
@@ -87,37 +89,41 @@
 
 <svelte:window onkeydown={handleKeyDown} />
 
-{#if isFullscreen}
-	<main class="min-h-screen">
-		{@render children()}
-	</main>
-{:else}
-	<!-- The Sidebar component, dogfooded: the provider owns the desktop
-	     collapse (⌘B + cookie persistence) and the mobile sheet. The site
-	     switches rail ↔ sheet at xl, so the breakpoint is 1280 instead of the
-	     component's 768 default. -->
-	<SidebarProvider {defaultOpen} mobileBreakpoint={1280} class="min-h-screen">
-		<SiteSidebar />
-		<CloseSheetOnNavigate />
-
-		<!-- Mobile trigger for the sheet; desktop collapse uses [ or the rail.
-		     It floats over the page, so a blurred page-colored ground keeps
-		     the icon legible over headings scrolling under it. -->
-		<SidebarTrigger
-			class="xl:hidden fixed top-4 left-4 z-[calc(var(--z-sticky,30)+1)] bg-background/70 backdrop-blur-md"
-			aria-label="Open navigation"
-		/>
-		<DesktopReopenTrigger />
-		<SidebarShortcutToast />
-
-		<!-- Main content -->
-		<SidebarInset class="min-w-0">
+<SiteCommandMenuProvider>
+	<!-- ⌘K anywhere: every page and setting in one field. -->
+	<SiteCommandMenu />
+	{#if isFullscreen}
+		<main class="min-h-screen">
 			{@render children()}
-		</SidebarInset>
+		</main>
+	{:else}
+		<!-- The Sidebar component, dogfooded: the provider owns the desktop
+		     collapse (⌘B + cookie persistence) and the mobile sheet. The site
+		     switches rail ↔ sheet at xl, so the breakpoint is 1280 instead of the
+		     component's 768 default. -->
+		<SidebarProvider {defaultOpen} mobileBreakpoint={1280} class="min-h-screen">
+			<SiteSidebar />
+			<CloseSheetOnNavigate />
 
-		<!-- Desktop right panel. -->
-		<div data-site-right-panel class="contents">
-			<RightPanel />
-		</div>
-	</SidebarProvider>
-{/if}
+			<!-- Mobile trigger for the sheet; desktop collapse uses [ or the rail.
+			     It floats over the page, so a blurred page-colored ground keeps
+			     the icon legible over headings scrolling under it. -->
+			<SidebarTrigger
+				class="xl:hidden fixed top-4 left-4 z-[calc(var(--z-sticky,30)+1)] bg-background/70 backdrop-blur-md"
+				aria-label="Open navigation"
+			/>
+			<DesktopReopenTrigger />
+			<SidebarShortcutToast />
+
+			<!-- Main content -->
+			<SidebarInset class="min-w-0">
+				{@render children()}
+			</SidebarInset>
+
+			<!-- Desktop right panel. -->
+			<div data-site-right-panel class="contents">
+				<RightPanel />
+			</div>
+		</SidebarProvider>
+	{/if}
+</SiteCommandMenuProvider>

@@ -293,6 +293,13 @@ Every place our public API differs from upstream, and why. One line each, groupe
 - The eyedropper button and the named-swatch match wait for the first effect after mount, where upstream's `useSyncExternalStore` reads the client on a client-only first render too.
 - Its own copy of `use-popup-exit.svelte.ts`, as the dropdown's (tests/popup-exit-sync.node.test.ts keeps them identical).
 
+## command-menu
+
+- `CommandMenuList`'s `renderItem` is a snippet that takes the item and its index (`{#snippet renderItem(item, index)}`), for upstream's render function.
+- `CommandMenuDialog`'s `shortcutScope` is a getter for the element (`shortcutScope={() => scope}`), for upstream's ref.
+- `CommandMenu`'s `query` is also bindable (`bind:query`), as other controlled values are (PORTING.md).
+- `useIsMac()` returns a getter (`$derived.by(useIsMac())`). There is no store snapshot that tells hydration from a client render, so every reader draws `CommandMenuPlatform`'s guess (⌘ without one) until the first effect after it mounts, then the platform; effects run before the browser paints, so a client-only render never shows the guess.
+
 ## date-picker-base
 
 - `value`, `open`, `time` and `timeRange` are bindable (`bind:value`, `bind:open`, `bind:time`, `bind:timeRange`). An unbound value is overridden locally on change, as every bindable prop here; `onValueChange`, `onOpenChange`, `onTimeChange` and `onTimeRangeChange` still fire.
