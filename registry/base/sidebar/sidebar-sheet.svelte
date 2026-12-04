@@ -67,8 +67,9 @@
 		undefined;
 </script>
 
+<!-- Svelte: a no-op setter keeps the Root controlled, as in Base UI (PORTING.md, Controlled roots). -->
 <DialogPrimitive.Root
-	open={open || held}
+	bind:open={() => open || held, () => {}}
 	onOpenChange={(nextOpen: boolean) => {
 		if (!nextOpen) onClose();
 	}}

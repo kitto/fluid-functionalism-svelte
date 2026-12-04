@@ -58,6 +58,22 @@ describe.skipIf(isJSDOM)('Tooltip', () => {
 		await waitFor(() => expect(screen.queryByText('Save')).toBeNull(), { timeout: 2000 });
 	});
 
+	it('stays closed on hover while forceOpen is false', async () => {
+		render(TooltipDemo, { forceOpen: false });
+		await userEvent.hover(screen.getByRole('button', { name: 'S' }));
+		await new Promise((r) => setTimeout(r, 300));
+		expect(screen.queryByText('Save')).toBeNull();
+	});
+
+	it('stays open on Escape while forceOpen is true', async () => {
+		render(TooltipDemo, { forceOpen: true });
+		expect(await screen.findByText('Save')).toBeTruthy();
+		screen.getByRole('button', { name: 'S' }).focus();
+		await userEvent.keyboard('{Escape}');
+		await new Promise((r) => setTimeout(r, 300));
+		expect(screen.queryByText('Save')).not.toBeNull();
+	});
+
 	it('hands one bubble from trigger to trigger in a group', async () => {
 		render(TooltipDemo, { group: true });
 		await userEvent.hover(screen.getByRole('button', { name: 'B' }));
