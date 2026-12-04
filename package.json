@@ -33,6 +33,7 @@
 		"class-variance-authority": "0.7.1",
 		"clsx": "2.1.1",
 		"motion": "14.1.0",
+		"pdfjs-dist": "5.7.284",
 		"tailwind-merge": "3.4.0"
 	},
 	"devDependencies": {

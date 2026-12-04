@@ -7,6 +7,7 @@ export const PORTED_DOCS: ReadonlySet<string> = new Set([
 	'badge',
 	'button',
 	'card',
+	'chat-message',
 	'carousel-dots',
 	'checkbox',
 	'checkbox-group',

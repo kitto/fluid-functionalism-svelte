@@ -176,3 +176,15 @@ Every place our public API differs from upstream, and why. One line each, groupe
 ## code-block
 
 - `title` is a string or a snippet, and `children` a snippet, for upstream's ReactNode.
+
+## file-thumbnail
+
+- The object URL is taken in an effect, for useSyncExternalStore: the first render has none, as upstream's.
+- `class`, not `className`.
+
+## chat-message
+
+- `initial`, `animate` and `transition` are props, for the HTMLMotionProps upstream spreads onto its `motion.div`. AnimatePresence's `initial={false}` has no Svelte counterpart, so a message already there when the transcript first renders takes `initial={false}` itself. Other motion props (`exit`, `layout`, `whileHover`, …) are not taken.
+- `time` takes a string or a snippet, `actions` and `children` snippets, for ReactNode.
+- `style` merges with the entrance's `transform-origin`, which stays set; upstream's `style` prop replaces it.
+- `ref` is bindable (`bind:ref`), for forwardRef.

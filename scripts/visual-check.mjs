@@ -116,6 +116,7 @@ const PAGES = [
 	'/docs/textarea',
 	'/docs/thinking-indicator',
 	'/docs/fluid-hover',
+	'/docs/chat-message',
 ];
 
 // Upstream's sections this site leaves out for now, as "<path> <heading>".
@@ -140,6 +141,11 @@ const LIVE = [
 	'/docs/thinking-indicator Basic',
 	'/docs/carousel-dots Autoplay',
 ];
+
+// Previews that show a picture of this site's own in place of upstream's (upstream's sample
+// photo is not ours to ship). Their images are masked in both screenshots, on record too, so
+// everything around them is still compared.
+const OWN_ART = ['/docs/chat-message Attachments'];
 
 // ---------------------------------------------------------------------------
 // In-page sampler
@@ -818,7 +824,10 @@ if (opts.only !== 'traces') {
 			await st.scrollIntoViewIfNeeded();
 			await page.mouse.move(2, 2);
 			await page.waitForTimeout(300);
-			const png = await st.screenshot({ animations: 'disabled', caret: 'hide' });
+			const mask = OWN_ART.includes(`${path} ${key.replace(/ \d+$/, '')}`)
+				? [st.locator('img')]
+				: [];
+			const png = await st.screenshot({ animations: 'disabled', caret: 'hide', mask });
 			if (opts.record) {
 				writeFileSync(join(baseDir, file), png);
 				report(name, 'RECORD', file);
