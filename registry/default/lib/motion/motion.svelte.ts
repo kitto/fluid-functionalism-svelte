@@ -12,6 +12,9 @@
 //   <AnimatePresence initial={false}> → const group = presenceGroup(); {@attach group.attach} on
 //     the element holding the children, and `initial: group.initial({...})` on each child
 //   <MotionConfig reducedMotion="user"> → <MotionConfig reducedMotion="user"> (motion-config.svelte)
+//   <Reorder.Group values onReorder> + <Reorder.Item value> → reorderGroup(() => ({ values,
+//     onReorder })): {@attach reorder.attach} on the group, {@attach reorder.item(() => ({ value }))}
+//     on each item
 //
 // The same engine and the same spring tokens as upstream, so the curves match.
 import {
@@ -26,6 +29,7 @@ import {
 	type DOMKeyframesDefinition,
 } from 'motion';
 import { untrack } from 'svelte';
+import { on } from 'svelte/events';
 import type { Attachment } from 'svelte/attachments';
 import { prefersReducedMotion } from 'svelte/motion';
 import type { TransitionConfig } from 'svelte/transition';
@@ -368,7 +372,12 @@ export function presence(
 		touched,
 		(name) => [name, inline.getPropertyValue(name), inline.getPropertyPriority(name)] as const,
 	);
-	if (pop && node instanceof HTMLElement) popOut(node);
+	if (pop && node instanceof HTMLElement) {
+		popOut(node);
+		// Taking the element out of flow moves its siblings without touching the parent's child
+		// list or size, so tell their layout slides to measure again.
+		if (node.parentElement) relayout(node.parentElement);
+	}
 	const options = exitTransition ?? {};
 	const delay = typeof options.delay === 'number' ? options.delay : 0;
 	const seconds = (options.duration ?? 0.3) + delay;
@@ -510,11 +519,13 @@ export function layoutPosition(
 		mutations.observe(parent, { childList: true });
 		const resize = new ResizeObserver(check);
 		resize.observe(parent);
+		const unlisten = onRelayout(parent, check);
 		const win = node.ownerDocument.defaultView;
 		win?.addEventListener('scroll', rebase, { capture: true, passive: true });
 		win?.addEventListener('resize', rebase);
 
 		return () => {
+			unlisten();
 			mutations.disconnect();
 			resize.disconnect();
 			win?.removeEventListener('scroll', rebase, { capture: true });
@@ -522,6 +533,21 @@ export function layoutPosition(
 			controls?.stop();
 		};
 	};
+}
+
+// Layout slides by parent, for a change no observer sees: a `pop` exit taking a child out of
+// flow restyles it without touching the parent's child list or size.
+const relayoutChecks = new WeakMap<Element, Set<() => void>>();
+
+function onRelayout(parent: Element, check: () => void) {
+	let checks = relayoutChecks.get(parent);
+	if (!checks) relayoutChecks.set(parent, (checks = new Set()));
+	checks.add(check);
+	return () => checks.delete(check);
+}
+
+function relayout(parent: Element) {
+	for (const check of relayoutChecks.get(parent) ?? []) check();
 }
 
 /** Replaces the translate part of the element's transform, keeping the rest. */
@@ -625,4 +651,248 @@ export function presenceList<K>(current: () => K | null): {
 /** `useReducedMotion` from motion/react, as a getter over Svelte's own media query. */
 export function useReducedMotion(): () => boolean {
 	return () => prefersReducedMotion.current;
+}
+
+export interface ReorderGroupProps<T> {
+	/** The direction items are dragged in, as `Reorder.Group`'s `axis`. */
+	axis?: 'x' | 'y';
+	/** The items in their current order. Each item's attachment names one of them. */
+	values: T[];
+	/** Called with the new order when a drag moves an item past a neighbour's centre. */
+	onReorder: (values: T[]) => void;
+}
+
+export interface ReorderItemProps<T> {
+	/** The entry of `values` this element draws. */
+	value: T;
+	/** The slide's transition when the item moves because the order changed (its `layout`). */
+	transition?: AnimationOptions;
+}
+
+/**
+ * `Reorder.Group` and `Reorder.Item` from motion/react. Attach `attach` to the group element and
+ * `item(() => ({ value, transition }))` to each item, an element of a keyed `{#each}` over
+ * `values`. Dragging an item past the centre of its neighbour calls `onReorder` with the two
+ * swapped; the dragged item stays under the pointer and springs back into its slot on release
+ * (motion/react's `dragSnapToOrigin`), and the others slide to their new places (`layout`).
+ *
+ *   const reorder = reorderGroup(() => ({ axis: 'y', values: items, onReorder }));
+ *   <ul {@attach reorder.attach}>
+ *     {#each items as item (item.id)}<li {@attach reorder.item(() => ({ value: item }))}>{/each}
+ *   </ul>
+ *
+ * Motion measures before and after every React commit; here the group's child list is observed,
+ * which is where a reorder, an enter or an exit shows. Auto-scroll near a scroll container's edge
+ * is not ported.
+ */
+export function reorderGroup<T>(props: () => ReorderGroupProps<T>): {
+	attach: Attachment<HTMLElement>;
+	item: (itemProps: () => ReorderItemProps<T>) => Attachment<HTMLElement>;
+} {
+	const items = new Map<HTMLElement, () => T>();
+	// Set by a reorder until the new order comes back, so one drag step reorders once.
+	let reordering = false;
+	$effect.pre(() => {
+		void props().values;
+		reordering = false;
+	});
+
+	/** The item's box along the axis, without the transform a drag or a slide puts on it. */
+	function layoutBox(node: HTMLElement, axis: 'x' | 'y') {
+		const rect = node.getBoundingClientRect();
+		const t = currentTranslate(node)[axis];
+		return axis === 'y'
+			? { min: rect.top - t, max: rect.bottom - t }
+			: { min: rect.left - t, max: rect.right - t };
+	}
+
+	// motion/react's checkReorder, for one axis.
+	function updateOrder(value: T, offset: number, velocity: number) {
+		if (reordering || !velocity) return;
+		const { axis = 'y', values, onReorder } = untrack(props);
+		const order = values.flatMap((v) => {
+			for (const [node, read] of items) {
+				if (read() === v) return [{ value: v, layout: layoutBox(node, axis) }];
+			}
+			return [];
+		});
+		const index = order.findIndex((entry) => entry.value === value);
+		if (index === -1) return;
+		const step = velocity > 0 ? 1 : -1;
+		const next = order[index + step];
+		if (!next) return;
+		const item = order[index].layout;
+		const center = (next.layout.min + next.layout.max) / 2;
+		if ((step === 1 && item.max + offset > center) || (step === -1 && item.min + offset < center)) {
+			const moved = [...order];
+			const [entry] = moved.splice(index, 1);
+			moved.splice(index + step, 0, entry);
+			reordering = true;
+			const newValues = [...values];
+			const measured = order.map((entry) => values.indexOf(entry.value));
+			moved.forEach((entry, i) => {
+				newValues[measured[i]] = entry.value;
+			});
+			onReorder(newValues);
+		}
+	}
+
+	return {
+		attach(node) {
+			// Browser scroll anchoring would move the page as items swap under a drag.
+			node.style.overflowAnchor = 'none';
+		},
+		item: (itemProps) => (node) => {
+			const parent = node.parentElement;
+			if (!parent) return;
+			const read = () => untrack(itemProps).value;
+			items.set(node, read);
+			const axis = () => untrack(props).axis ?? 'y';
+			let controls: ReturnType<typeof animate> | undefined;
+			let last = measureLayout(node);
+
+			// The drag in progress: where the pointer went down, the translate the item had then,
+			// and how far reorders have since moved its slot.
+			let drag:
+				| {
+						pointerId: number;
+						start: number;
+						base: number;
+						shift: number;
+						active: boolean;
+						lastPoint: number;
+						lastTime: number;
+						velocity: number;
+						offset: number;
+				  }
+				| undefined;
+
+			const place = (offset: number) => {
+				setTranslate(node, axis() === 'y' ? { x: 0, y: offset } : { x: offset, y: 0 });
+				// A dragged item paints over its neighbours, as motion/react raises it.
+				node.style.zIndex = offset ? '1' : '';
+			};
+
+			// `layout`: an item whose slot moved slides there from where it was drawn. The dragged
+			// item keeps its place under the pointer instead.
+			const check = () => {
+				if (!node.isConnected) return;
+				const next = measureLayout(node);
+				const d = { x: last.x - next.x, y: last.y - next.y };
+				last = next;
+				if (Math.abs(d.x) < 0.5 && Math.abs(d.y) < 0.5) return;
+				const a = axis();
+				if (drag?.active) {
+					drag.shift -= d[a];
+					drag.offset += d[a];
+					place(drag.offset);
+					return;
+				}
+				if (shouldReduceMotion()) return;
+				const current = currentTranslate(node);
+				const from = { x: d.x + current.x, y: d.y + current.y };
+				controls?.stop();
+				setTranslate(node, from);
+				const { transition } = untrack(itemProps);
+				controls = animate(node, { x: [from.x, 0], y: [from.y, 0] }, transition);
+			};
+			const mutations = new MutationObserver(check);
+			mutations.observe(parent, { childList: true });
+			const unlisten = onRelayout(parent, check);
+			const win = node.ownerDocument.defaultView ?? window;
+			const rebase = () => {
+				if (node.isConnected) last = measureLayout(node);
+			};
+			win.addEventListener('scroll', rebase, { capture: true, passive: true });
+			win.addEventListener('resize', rebase);
+
+			const point = (e: PointerEvent) => (axis() === 'y' ? e.pageY : e.pageX);
+			const move = (e: PointerEvent) => {
+				if (!drag || e.pointerId !== drag.pointerId) return;
+				const p = point(e);
+				// motion/react's pan starts once the pointer has travelled 3px.
+				if (!drag.active) {
+					if (Math.abs(p - drag.start) < 3) return;
+					drag.active = true;
+					controls?.stop();
+				}
+				const now = e.timeStamp;
+				const dt = now - drag.lastTime;
+				if (p !== drag.lastPoint && dt > 0) drag.velocity = ((p - drag.lastPoint) / dt) * 1000;
+				drag.lastPoint = p;
+				drag.lastTime = now;
+				drag.offset = drag.base + (p - drag.start) - drag.shift;
+				place(drag.offset);
+				if (p !== drag.start) updateOrder(read(), drag.offset, drag.velocity);
+			};
+			const end = (e: PointerEvent) => {
+				if (!drag || e.pointerId !== drag.pointerId) return;
+				const { active, offset, velocity } = drag;
+				drag = undefined;
+				stopListening();
+				if (!active) return;
+				// dragSnapToOrigin: motion/react's inertia with both bounds at 0, which springs
+				// home carrying the release velocity.
+				const a = axis();
+				controls?.stop();
+				controls = animate(
+					node,
+					{ [a]: [offset, 0] },
+					{
+						type: 'inertia',
+						velocity,
+						min: 0,
+						max: 0,
+						bounceStiffness: 200,
+						bounceDamping: 40,
+						timeConstant: 750,
+						restDelta: 1,
+						restSpeed: 10,
+					},
+				);
+				void controls.then(() => {
+					if (!drag) node.style.zIndex = '';
+				});
+			};
+			let stopListening = () => {};
+			// Svelte's `on`, so a child's declarative onpointerdown that stops propagation (a
+			// remove button) keeps the drag from starting, as in React.
+			const offDown = on(node, 'pointerdown', (e: PointerEvent) => {
+				if (e.button !== 0 || drag) return;
+				const p = point(e);
+				drag = {
+					pointerId: e.pointerId,
+					start: p,
+					base: currentTranslate(node)[axis()],
+					shift: 0,
+					active: false,
+					lastPoint: p,
+					lastTime: e.timeStamp,
+					velocity: 0,
+					offset: 0,
+				};
+				const offMove = on(win, 'pointermove', move);
+				const offUp = on(win, 'pointerup', end);
+				const offCancel = on(win, 'pointercancel', end);
+				stopListening = () => {
+					offMove();
+					offUp();
+					offCancel();
+				};
+			});
+			// motion/react leaves the cross axis to the browser while dragging one axis.
+			node.style.touchAction = axis() === 'y' ? 'pan-x' : 'pan-y';
+
+			return () => {
+				items.delete(node);
+				offDown();
+				stopListening();
+				unlisten();
+				mutations.disconnect();
+				win.removeEventListener('scroll', rebase, { capture: true });
+				win.removeEventListener('resize', rebase);
+				controls?.stop();
+			};
+		},
+	};
 }

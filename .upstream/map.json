@@ -661,10 +661,17 @@
 			"sha": "6c7bfa59"
 		},
 		"registry/default/input-message.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/default/input-message/file-preview-tile.svelte",
+				"registry/default/input-message/index.ts",
+				"registry/default/input-message/input-message.svelte",
+				"registry/default/input-message/input-message.svelte.ts",
+				"registry/default/input-message/queued-row.svelte",
+				"registry/default/input-message/suggestion-row.svelte"
+			],
 			"item": "input-message",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/default/input.tsx": {
 			"svelte": [

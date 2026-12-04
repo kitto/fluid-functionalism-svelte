@@ -738,6 +738,32 @@ export const PROMPT_ENTRIES: Record<string, PromptEntry> = {
 			'disabled: boolean (default false). Disables the input.',
 		],
 	},
+	'input-message': {
+		usage: `<script lang="ts">
+  import { InputMessage } from '$lib/components/ui/input-message';
+
+  let value = $state('');
+</script>
+
+<div class="w-full max-w-xl">
+  <InputMessage bind:value onSend={(text) => console.log('send:', text)} />
+</div>`,
+		props: [
+			'value: string. Bindable (bind:value) textarea value.',
+			'onValueChange: (value: string) => void. Optional; called on every textarea change.',
+			'onSend: (value: string, files: File[]) => void. Fires on Enter (without Shift) or send click, skipped when empty.',
+			'placeholder: string (default "Ask me anything…"). Placeholder shown while the value is empty.',
+			'size: "default" | "compact" (default from SizeProvider). Step on the size ladder.',
+			'leftSlot / rightSlot: Snippet<[{ openFilePicker, files }]>. Content in the bottom action areas.',
+			'files / onFilesChange: File[] / (files: File[]) => void. Controlled attachments; enables drag-and-drop and the file picker.',
+			'status: "idle" | "streaming" | "submitted" | "ready" | "error". While busy (streaming, submitted), the send button becomes Stop (empty draft) or Queue (non-empty draft). The AI SDK Chat status passes straight through.',
+			'suggestions: string[]. Suggested prompts listed under the action bar while the draft is empty.',
+			'disabled: boolean (default false). Disables the textarea, send button, and drag-and-drop.',
+			'MessageScroller: autoScroll (default true), peek (default 16), viewportClassName, label. The transcript scroller; give it a height.',
+			'MessageScrollerItem.anchor: boolean (default false). Marks the start of a turn: the row glides to the top when it arrives.',
+			'MessageScrollerButton / useMessageScroller(): the button back to the latest message, and { atEnd, scrollToEnd } from anywhere inside.',
+		],
+	},
 	'radio-group': {
 		usage: `<script lang="ts">
   import { RadioGroup, RadioItem } from '$lib/components/ui/radio-group';

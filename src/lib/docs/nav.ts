@@ -25,6 +25,7 @@ export const PORTED_DOCS: ReadonlySet<string> = new Set([
 	'input',
 	'input-copy',
 	'input-group',
+	'input-message',
 	'motion',
 	'radio-group',
 	'reveal',
