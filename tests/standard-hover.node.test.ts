@@ -14,6 +14,14 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, posix } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { fluidHoverClosure } from '../scripts/registry-urls.mjs';
+import {
+	FLUID_HOVER_SLUGS,
+	buildInstallPrompt,
+	installUrl,
+} from '../src/lib/docs/install-prompt.js';
+
+// Svelte: the site's address is read when the prompt is copied (the site is prerendered).
+const SITE = 'https://x.dev';
 
 const ROOT = process.cwd();
 const OUT = join(ROOT, 'static/r');
@@ -27,12 +35,15 @@ beforeAll(() => {
 }, 60_000);
 
 describe('fluid hover closure', () => {
-	// PENDING(docs-site): upstream's hand-maintained FLUID_HOVER_SLUGS and standardHoverUrl live in
-	// its site's lib/ (the install buttons), which is not ported yet.
-	// oxlint-disable-next-line vitest/no-disabled-tests
-	it.skip('the hand-maintained list matches the closure derived from registry.json', () => {});
+	it('the hand-maintained list matches the closure derived from registry.json', () => {
+		// The client-side install URL reads the list; a component that starts
+		// using fluid hover must be added, or standard installs pull the glide.
+		expect([...FLUID_HOVER_SLUGS].sort()).toEqual([...closure].sort());
+	});
 
-	// PENDING(docs-site): see above.
+	// DIVERGENCE: upstream's standardHoverUrl rewrites absolute dependency URLs. Ours are relative
+	// (`./x.json`), and postbuild-registry.mjs points them at the twins in place; the
+	// 'r/standard/ output' tests below check the result.
 	// oxlint-disable-next-line vitest/no-disabled-tests
 	it.skip('rewrites only closure items, keeping the flavour path', () => {});
 });
@@ -139,12 +150,19 @@ describe('r/standard/ output', () => {
 });
 
 describe('install URLs and prompts', () => {
-	// PENDING(docs-site): installUrl and buildInstallPrompt are the site's install buttons and Copy
-	// prompt, which are not ported yet.
-	// oxlint-disable-next-line vitest/no-disabled-tests
-	it.skip('standard hover points closure items at r/standard/', () => {});
+	// Svelte: one flavor, so there is no base argument and no Radix sentence.
+	it('standard hover points closure items at r/standard/', () => {
+		expect(installUrl(SITE, 'dropdown', 'standard')).toBe(`${SITE}/r/standard/dropdown.json`);
+		expect(installUrl(SITE, 'button', 'standard')).toBe(`${SITE}/r/button.json`);
+		expect(installUrl(SITE, 'dropdown')).toBe(`${SITE}/r/dropdown.json`);
+	});
 
-	// PENDING(docs-site): see above.
-	// oxlint-disable-next-line vitest/no-disabled-tests
-	it.skip('the Copy prompt installs the standard twin and names the fluid one', () => {});
+	it('the Copy prompt installs the standard twin and names the fluid one', () => {
+		const prompt = buildInstallPrompt({ slug: 'dropdown', site: SITE, hover: 'standard' });
+		expect(prompt).toContain(
+			`npx shadcn-svelte@latest add ${SITE}/r/standard/dropdown.json --overwrite`,
+		);
+		expect(prompt).toContain(`Same API with fluid hover: ${SITE}/r/dropdown.json.`);
+		expect(buildInstallPrompt({ slug: 'dropdown', site: SITE })).not.toContain('standard');
+	});
 });

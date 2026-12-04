@@ -37,6 +37,19 @@ for (const item of registry.items) {
 	}
 }
 
+// Upstream's site keeps its own copy of these two: it runs fluid and standard hover side by side
+// and picks one by the Hover setting. Their shims point at the site's copies instead.
+const SITE = {
+	'src/lib/hooks/use-fluid-hover.svelte.ts': 'src/lib/site/hover/use-fluid-hover.svelte.ts',
+	'src/lib/components/ui/fluid-hover-highlight/index.ts':
+		'src/lib/site/hover/fluid-hover-highlight/index.ts',
+};
+for (const [shimPath, file] of Object.entries(SITE)) {
+	if (!shims.has(shimPath)) throw new Error(`no registry shim at ${shimPath}`);
+	const spec = relative(dirname(shimPath), file).replace(/\.ts$/, '.js');
+	shims.set(shimPath, `${HEADER}export * from '${spec.startsWith('.') ? spec : `./${spec}`}';\n`);
+}
+
 const check = process.argv.includes('--check');
 let stale = 0;
 for (const [path, body] of shims) {
