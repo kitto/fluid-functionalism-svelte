@@ -176,3 +176,7 @@ Every place our public API differs from upstream, and why. One line each, groupe
 ## code-block
 
 - `title` is a string or a snippet, and `children` a snippet, for upstream's ReactNode.
+
+## input-copy
+
+- The icon variant's tooltip is the ported Base UI Tooltip, where upstream imports `registry/radix/tooltip` directly (the Radix flavor is not ported). Its props are the same, and the copy-state tooltip behaves the same: it opens after 500ms, says "Copied" when it was showing as the press began, and stays shut after the 2000ms window until the pointer comes back.
