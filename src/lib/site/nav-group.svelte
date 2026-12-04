@@ -1,0 +1,55 @@
+<!-- Ported from mickadesign/fluid-functionalism app/components/sidebar.tsx @ 6c7bfa59 (NavGroup) -->
+<script lang="ts">
+	import {
+		SidebarGroup,
+		SidebarGroupLabel,
+		SidebarMenu,
+		SidebarMenuItem,
+		SidebarMenuButton,
+	} from '#lib/components/ui/sidebar/index.js';
+
+	interface NavEntry {
+		slug: string;
+		name: string;
+	}
+
+	let {
+		label,
+		entries,
+		pathname,
+		ariaLabel,
+	}: { label?: string; entries: NavEntry[]; pathname: string; ariaLabel: string } = $props();
+</script>
+
+<!-- A labelled group (System, Components) gets 16px above it instead of
+     the group's 8px, so each section starts clear of the one before. -->
+<SidebarGroup class={label ? 'pt-4' : undefined}>
+	{#if label}
+		<!-- Foreground, not the component's muted default: on the site the
+		     group names are wayfinding, and the counts beside them stay muted. -->
+		<SidebarGroupLabel class="text-foreground" {label}>
+			<!-- Styled like the "⌘K" badge in the Search row, so the counts line
+			     up in the same right-hand column. -->
+			<span
+				class="ml-auto flex h-5 min-w-5 items-center justify-center px-1 font-sans text-site-caption tabular-nums text-muted-foreground"
+			>
+				{entries.length}
+			</span>
+		</SidebarGroupLabel>
+	{/if}
+	<!-- A hairline under the label, from the name's first letter (the
+	     label's 8px padding) to the count's last digit (12px in: the count
+	     box's 4px padding on top), with 4px before the first row so its
+	     hover fill clears the line. -->
+	{#if label}<div aria-hidden="true" class="mb-1 ml-2 mr-3 h-px shrink-0 bg-border"></div>{/if}
+	<SidebarMenu aria-label={ariaLabel}>
+		{#each entries as entry (entry.slug)}
+			{@const href = `/docs/${entry.slug}`}
+			<SidebarMenuItem>
+				<SidebarMenuButton render="a" {href} isActive={pathname === href}>
+					{entry.name}
+				</SidebarMenuButton>
+			</SidebarMenuItem>
+		{/each}
+	</SidebarMenu>
+</SidebarGroup>
