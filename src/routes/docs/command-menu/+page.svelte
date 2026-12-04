@@ -208,8 +208,7 @@
 		<ComponentPreview code={dialogCode}>
 			<div class="flex flex-wrap items-center gap-3">
 				<Button variant="secondary" onclick={() => (open = true)} class="pr-3">
-					Open
-					<CommandMenuShortcut keys="mod+p" class="ml-1" />
+					Open<CommandMenuShortcut keys="mod+p" class="ml-1" />
 				</Button>
 				<CommandMenuDialog {open} onOpenChange={(next) => (open = next)} shortcut="mod+p">
 					<CommandMenu items={full} suggestions={COMMAND_MENU_SUGGESTIONS} onSelect={run}>
