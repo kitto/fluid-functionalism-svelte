@@ -8,7 +8,6 @@
 	 *
 	 * Svelte: what this port leaves out for now, each waiting on a part it
 	 * doesn't have yet:
-	 * - Accent opens no ColorPicker (not ported): accent-trigger.svelte.
 	 * - Heading font has no "Browse Google Fonts…" row, nor the weight row
 	 *   it leads to: the picker is a CommandMenu.
 	 * - Primitive offers Base UI alone: Radix isn't ported.
@@ -26,8 +25,8 @@
 		SelectContent,
 		SelectItem,
 	} from '#lib/components/ui/select/index.js';
-	import { ACCENT_ORDER } from '#lib/accent.js';
-	import { useAccent } from '#lib/docs/accent.svelte.js';
+	import { ACCENT_ORDER, accentLabel } from '#lib/accent.js';
+	import { accentHexOf, accentSwatches, useAccent } from '#lib/docs/accent.svelte.js';
 	import { headingFontLabel, useHeadingFont } from '#lib/docs/heading-font.svelte.js';
 	import {
 		iconLibraryLabels,
@@ -41,7 +40,7 @@
 	import { useThemeContext, type Theme } from './theme-context.svelte.js';
 	import { setSettingHover, setSettingInset } from './settings-context.js';
 	import SettingRow from './setting-row.svelte';
-	import AccentTrigger from './accent-trigger.svelte';
+	import { ColorPickerPopover } from '#lib/components/ui/color-picker/index.js';
 	import AccentContrastNote from './accent-contrast-note.svelte';
 	import Credit from './credit.svelte';
 
@@ -159,8 +158,13 @@
 			<!-- The presets are the picker's swatches; any other color is a
 			     custom accent. The trigger reads like the selects: the name
 			     (or hex) in the foreground, then the color. -->
-			<AccentTrigger
-				class="border-transparent px-2 text-site-body [&_span]:px-0 [&_span]:text-foreground"
+			<ColorPickerPopover
+				value={accent.hex}
+				onValueChange={(_, parsed) => accent.setColor(accentHexOf(parsed))}
+				swatches={accentSwatches(accent.dark)}
+				triggerLabel={accentLabel(accent.preset, accent.custom)}
+				triggerShowValue={false}
+				triggerClassName="border-transparent px-2 text-site-body [&_span]:px-0 [&_span]:text-foreground"
 			/>
 		</SettingRow>
 		<AccentContrastNote hex={accent.hex} dark={accent.dark} />
