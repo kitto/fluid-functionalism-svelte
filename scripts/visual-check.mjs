@@ -125,8 +125,6 @@ const PENDING = [
 	'/docs/dropdown Playground',
 	'/docs/ask-user-questions Playground',
 	'/docs/card Playground',
-	// PENDING(sidebar)
-	'/docs/dialog With a sidebar',
 	// PENDING(highlight): the site has no Shiki highlighter yet.
 	'/docs/code-block Highlighted',
 	'/docs/fluid-hover When to split a list',

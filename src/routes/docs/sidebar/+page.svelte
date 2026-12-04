@@ -2,9 +2,8 @@
 <script lang="ts">
 	// Svelte: the code samples are Svelte. A collapsible group's rows sit in
 	// SidebarGroupContent, which is what folds (DIVERGENCES.md, sidebar).
-	// PENDING(sidebar-docs): the Playground, Header & footer, Callouts, Inside a dialog, No icon
-	// rail version? and Functional and perfectly aligned sections wait for the playgrounds, the
-	// dialog-sidebar block and the scripted demos.
+	// PENDING(sidebar-docs): the Playground, Header & footer, Callouts, No icon rail version? and
+	// Functional and perfectly aligned sections wait for the playgrounds and the scripted demos.
 	import { MediaQuery } from 'svelte/reactivity';
 	import {
 		SidebarProvider,
@@ -57,7 +56,9 @@
 		WIKI_RECENT,
 		WIKI_SHARED,
 	} from './example-data.js';
-	import { nestingCode, actionsCode } from './code.js';
+	import { SettingsDialog } from '#lib/components/dialog-sidebar/index.js';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import { nestingCode, actionsCode, settingsDialogCode } from './code.js';
 	import {
 		SidebarWorkspaceHeader,
 		WorkspaceTile,
@@ -87,6 +88,7 @@
 	// The collapse previews' own open state.
 	let hoverOpen = $state(true);
 	let clickOpen = $state(false);
+	let settingsOpen = $state(false);
 </script>
 
 <!-- Bounded app-shell frame every preview runs inside — the provider fills it instead of the
@@ -433,6 +435,19 @@
 		</ComponentPreview>
 		<ComponentPreview padding="none" hideHeader caption="On click">
 			<div class="relative w-full self-stretch">{@render collapsePreview('click')}</div>
+		</ComponentPreview>
+	</DocSection>
+
+	<DocSection title="Inside a dialog">
+		<p class="text-site-body text-muted-foreground">
+			A settings dialog with the sidebar inside. 3 props make it fit:
+			<code>collapsible="none"</code> drops the rail and the drawer,
+			<code>persist={'{false}'}</code> skips the cookie, and <code>h-full</code> pins it to the
+			dialog's height. Below <code>sm</code> a Select takes over.
+		</p>
+		<ComponentPreview code={settingsDialogCode}>
+			<Button variant="secondary" onclick={() => (settingsOpen = true)}>Open settings</Button>
+			<SettingsDialog open={settingsOpen} onOpenChange={(next) => (settingsOpen = next)} />
 		</ComponentPreview>
 	</DocSection>
 
