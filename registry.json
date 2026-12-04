@@ -2783,6 +2783,236 @@
 			],
 			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/sidebar. Related blocks: sidebar-app, sidebar-workspace-header, sidebar-user-footer. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#sidebar.",
 			"categories": ["components"]
+		},
+		{
+			"name": "sidebar-workspace-header",
+			"type": "registry:block",
+			"title": "Sidebar Workspace Header",
+			"description": "Workspace brand row for a sidebar header: 20px tile on the rows' leading axis, name pinned to the 32px text axis, trigger cross-fading into the tile's slot while the collapsed rail peeks, and a trigger-width switcher menu on the shared sidebar grid.",
+			"registryDependencies": [
+				"utils",
+				"shape-context",
+				"size-context",
+				"icon-context",
+				"font-weight",
+				"sidebar-menu-grid",
+				"sidebar",
+				"dropdown",
+				"type-scale"
+			],
+			"files": [
+				{
+					"path": "registry/blocks/sidebar-workspace-header/index.ts",
+					"type": "registry:component",
+					"target": "sidebar-workspace-header/index.ts"
+				},
+				{
+					"path": "registry/blocks/sidebar-workspace-header/sidebar-workspace-header.svelte",
+					"type": "registry:component",
+					"target": "sidebar-workspace-header/sidebar-workspace-header.svelte"
+				},
+				{
+					"path": "registry/blocks/sidebar-workspace-header/sidebar-workspace-header.ts",
+					"type": "registry:component",
+					"target": "sidebar-workspace-header/sidebar-workspace-header.ts"
+				},
+				{
+					"path": "registry/blocks/sidebar-workspace-header/workspace-tile.svelte",
+					"type": "registry:component",
+					"target": "sidebar-workspace-header/workspace-tile.svelte"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/sidebar. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#sidebar.",
+			"categories": ["blocks"]
+		},
+		{
+			"name": "sidebar-user-footer",
+			"type": "registry:block",
+			"title": "Sidebar User Footer",
+			"description": "Footer identity row: a 20px avatar centred on the rows' leading icon axis, chevron on the trailing action axis, and an upward user menu on the shared sidebar grid so its rows align with the trigger exactly.",
+			"registryDependencies": [
+				"utils",
+				"size-context",
+				"icon-context",
+				"sidebar-menu-grid",
+				"sidebar",
+				"dropdown",
+				"type-scale"
+			],
+			"files": [
+				{
+					"path": "registry/blocks/sidebar-user-footer/index.ts",
+					"type": "registry:component",
+					"target": "sidebar-user-footer/index.ts"
+				},
+				{
+					"path": "registry/blocks/sidebar-user-footer/sidebar-user-footer.svelte",
+					"type": "registry:component",
+					"target": "sidebar-user-footer/sidebar-user-footer.svelte"
+				},
+				{
+					"path": "registry/blocks/sidebar-user-footer/sidebar-user-footer.ts",
+					"type": "registry:component",
+					"target": "sidebar-user-footer/sidebar-user-footer.ts"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/sidebar. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#sidebar.",
+			"categories": ["blocks"]
+		},
+		{
+			"name": "sidebar-search-field",
+			"type": "registry:block",
+			"title": "Sidebar Search Field",
+			"description": "Header search on the menu rows' rhythm: leading icon on the rows' 16px axis, text on the 32px axis, and a hover-revealed keystroke chip at the trailing edge.",
+			"registryDependencies": ["size-context", "icon-context", "sidebar", "type-scale", "key-cap"],
+			"files": [
+				{
+					"path": "registry/blocks/sidebar-search-field/index.ts",
+					"type": "registry:component",
+					"target": "sidebar-search-field/index.ts"
+				},
+				{
+					"path": "registry/blocks/sidebar-search-field/sidebar-search-field.svelte",
+					"type": "registry:component",
+					"target": "sidebar-search-field/sidebar-search-field.svelte"
+				},
+				{
+					"path": "registry/blocks/sidebar-search-field/sidebar-search-field.ts",
+					"type": "registry:component",
+					"target": "sidebar-search-field/sidebar-search-field.ts"
+				}
+			]
+		},
+		{
+			"name": "sidebar-inset-topbar",
+			"type": "registry:block",
+			"title": "Sidebar Inset Topbar",
+			"description": "The main region's topbar: h-12 with the trigger that hides while the rail peeks and fades back in at its settled spot after a pin.",
+			"registryDependencies": ["utils", "sidebar"],
+			"files": [
+				{
+					"path": "registry/blocks/sidebar-inset-topbar/index.ts",
+					"type": "registry:component",
+					"target": "sidebar-inset-topbar/index.ts"
+				},
+				{
+					"path": "registry/blocks/sidebar-inset-topbar/sidebar-inset-topbar.svelte",
+					"type": "registry:component",
+					"target": "sidebar-inset-topbar/sidebar-inset-topbar.svelte"
+				}
+			]
+		},
+		{
+			"name": "sidebar-app",
+			"type": "registry:block",
+			"title": "App Sidebar",
+			"description": "A complete app shell: workspace header with the peek cross-fade, search on the menu rows' rhythm with a hover-revealed shortcut chip, collapsible sections with label actions and badges, a user footer, and an inset topbar whose trigger fades back in at its settled position after a pin.",
+			"registryDependencies": [
+				"utils",
+				"icon-context",
+				"size-context",
+				"sidebar",
+				"tooltip",
+				"dropdown",
+				"sidebar-workspace-header",
+				"sidebar-user-footer",
+				"sidebar-search-field",
+				"sidebar-inset-topbar",
+				"type-scale",
+				"key-cap"
+			],
+			"files": [
+				{
+					"path": "registry/blocks/sidebar-app/+page.svelte",
+					"type": "registry:page",
+					"target": "sidebar/+page.svelte"
+				},
+				{
+					"path": "registry/blocks/sidebar-app/app-sidebar.svelte",
+					"type": "registry:component",
+					"target": "sidebar-app/app-sidebar.svelte"
+				},
+				{
+					"path": "registry/blocks/sidebar-app/index.ts",
+					"type": "registry:component",
+					"target": "sidebar-app/index.ts"
+				},
+				{
+					"path": "registry/blocks/sidebar-app/nav-data.ts",
+					"type": "registry:component",
+					"target": "sidebar-app/nav-data.ts"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/sidebar. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#sidebar-app.",
+			"categories": ["blocks"]
+		},
+		{
+			"name": "dialog-sidebar",
+			"type": "registry:block",
+			"title": "Settings Dialog (Sidebar in a Dialog)",
+			"description": "A settings dialog: the xl Dialog as a canvas, a non-collapsing Sidebar of sections down its left edge, and a scrolling panel of controls — switches, selects, and an input group. Below the sm breakpoint a Select takes over navigation.",
+			"registryDependencies": [
+				"utils",
+				"font-weight",
+				"icon-context",
+				"dialog",
+				"sidebar",
+				"scroll-area",
+				"button",
+				"switch",
+				"select",
+				"input-group",
+				"type-scale"
+			],
+			"files": [
+				{
+					"path": "registry/blocks/dialog-sidebar/appearance-panel.svelte",
+					"type": "registry:component",
+					"target": "dialog-sidebar/appearance-panel.svelte"
+				},
+				{
+					"path": "registry/blocks/dialog-sidebar/general-panel.svelte",
+					"type": "registry:component",
+					"target": "dialog-sidebar/general-panel.svelte"
+				},
+				{
+					"path": "registry/blocks/dialog-sidebar/index.ts",
+					"type": "registry:component",
+					"target": "dialog-sidebar/index.ts"
+				},
+				{
+					"path": "registry/blocks/dialog-sidebar/members-panel.svelte",
+					"type": "registry:component",
+					"target": "dialog-sidebar/members-panel.svelte"
+				},
+				{
+					"path": "registry/blocks/dialog-sidebar/notifications-panel.svelte",
+					"type": "registry:component",
+					"target": "dialog-sidebar/notifications-panel.svelte"
+				},
+				{
+					"path": "registry/blocks/dialog-sidebar/security-panel.svelte",
+					"type": "registry:component",
+					"target": "dialog-sidebar/security-panel.svelte"
+				},
+				{
+					"path": "registry/blocks/dialog-sidebar/setting-row.svelte",
+					"type": "registry:component",
+					"target": "dialog-sidebar/setting-row.svelte"
+				},
+				{
+					"path": "registry/blocks/dialog-sidebar/settings-dialog.svelte",
+					"type": "registry:component",
+					"target": "dialog-sidebar/settings-dialog.svelte"
+				},
+				{
+					"path": "registry/blocks/dialog-sidebar/settings-dialog.ts",
+					"type": "registry:component",
+					"target": "dialog-sidebar/settings-dialog.ts"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/dialog. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#dialog-sidebar.",
+			"categories": ["blocks"]
 		}
 	]
 }

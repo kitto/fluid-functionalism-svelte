@@ -194,10 +194,20 @@
 			"sha": "6c7bfa59"
 		},
 		"registry/blocks/dialog-sidebar/settings-dialog.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/blocks/dialog-sidebar/appearance-panel.svelte",
+				"registry/blocks/dialog-sidebar/general-panel.svelte",
+				"registry/blocks/dialog-sidebar/index.ts",
+				"registry/blocks/dialog-sidebar/members-panel.svelte",
+				"registry/blocks/dialog-sidebar/notifications-panel.svelte",
+				"registry/blocks/dialog-sidebar/security-panel.svelte",
+				"registry/blocks/dialog-sidebar/setting-row.svelte",
+				"registry/blocks/dialog-sidebar/settings-dialog.svelte",
+				"registry/blocks/dialog-sidebar/settings-dialog.ts"
+			],
 			"item": "dialog-sidebar",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/blocks/queued-stack.tsx": {
 			"svelte": [],
@@ -206,46 +216,65 @@
 			"sha": null
 		},
 		"registry/blocks/sidebar-app/app-sidebar.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/blocks/sidebar-app/app-sidebar.svelte",
+				"registry/blocks/sidebar-app/index.ts"
+			],
 			"item": "sidebar-app",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/blocks/sidebar-app/inset-topbar.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/blocks/sidebar-inset-topbar/index.ts",
+				"registry/blocks/sidebar-inset-topbar/sidebar-inset-topbar.svelte"
+			],
 			"item": "sidebar-inset-topbar",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/blocks/sidebar-app/nav-data.ts": {
-			"svelte": [],
+			"svelte": ["registry/blocks/sidebar-app/nav-data.ts"],
 			"item": "sidebar-app",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/blocks/sidebar-app/page.tsx": {
-			"svelte": [],
+			"svelte": ["registry/blocks/sidebar-app/+page.svelte"],
 			"item": "sidebar-app",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/blocks/sidebar-app/search-field.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/blocks/sidebar-search-field/index.ts",
+				"registry/blocks/sidebar-search-field/sidebar-search-field.svelte",
+				"registry/blocks/sidebar-search-field/sidebar-search-field.ts"
+			],
 			"item": "sidebar-search-field",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/blocks/sidebar-user-footer.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/blocks/sidebar-user-footer/index.ts",
+				"registry/blocks/sidebar-user-footer/sidebar-user-footer.svelte",
+				"registry/blocks/sidebar-user-footer/sidebar-user-footer.ts"
+			],
 			"item": "sidebar-user-footer",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/blocks/sidebar-workspace-header.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/blocks/sidebar-workspace-header/index.ts",
+				"registry/blocks/sidebar-workspace-header/sidebar-workspace-header.svelte",
+				"registry/blocks/sidebar-workspace-header/sidebar-workspace-header.ts",
+				"registry/blocks/sidebar-workspace-header/workspace-tile.svelte"
+			],
 			"item": "sidebar-workspace-header",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/default/ask-user-questions.tsx": {
 			"svelte": [

@@ -2,11 +2,8 @@
 <script lang="ts">
 	// Svelte: the code samples are Svelte. A collapsible group's rows sit in
 	// SidebarGroupContent, which is what folds (DIVERGENCES.md, sidebar).
-	// PENDING(sidebar-blocks): the header, footer and topbar here are local stand-ins for the
-	// sidebar-workspace-header, sidebar-search-field, sidebar-user-footer and
-	// sidebar-inset-topbar blocks, which are not ported yet. The Playground, Header & footer,
-	// Callouts, Inside a dialog, No icon rail version? and Functional and perfectly aligned
-	// sections wait for those blocks and the playgrounds.
+	// PENDING(sidebar-docs): the Playground, Header & footer, Callouts, No icon rail version? and
+	// Functional and perfectly aligned sections wait for the playgrounds and the scripted demos.
 	import { MediaQuery } from 'svelte/reactivity';
 	import {
 		SidebarProvider,
@@ -20,7 +17,6 @@
 		SidebarGroupAction,
 		SidebarGroupActions,
 		SidebarGroupContent,
-		SidebarInput,
 		SidebarMenu,
 		SidebarMenuItem,
 		SidebarMenuButton,
@@ -38,13 +34,9 @@
 		DropdownContent,
 	} from '#lib/components/ui/dropdown/index.js';
 	import { MenuItem } from '#lib/components/ui/menu-item/index.js';
-	import { KeyCaps } from '#lib/key-cap/index.js';
 	import { useIcons } from '#lib/icon-context/index.js';
-	import { useSize } from '#lib/size-context/index.js';
-	import { fontWeights } from '#lib/font-weight.js';
 	import { spring } from '#lib/springs.js';
 	import { motion } from '#lib/motion/index.js';
-	import { SIDEBAR_MENU_POPUP } from '#lib/sidebar-menu-grid.js';
 	import ComponentPreview from '#lib/docs/component-preview.svelte';
 	import PropsTable from '#lib/docs/props-table.svelte';
 	import DocPage from '#lib/docs/doc-page.svelte';
@@ -64,12 +56,20 @@
 		WIKI_RECENT,
 		WIKI_SHARED,
 	} from './example-data.js';
-	import { nestingCode, actionsCode } from './code.js';
-	import PeekAwareTrigger from './peek-aware-trigger.svelte';
+	import { SettingsDialog } from '#lib/components/dialog-sidebar/index.js';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import { nestingCode, actionsCode, settingsDialogCode } from './code.js';
+	import {
+		SidebarWorkspaceHeader,
+		WorkspaceTile,
+	} from '#lib/components/sidebar-workspace-header/index.js';
+	import { SidebarUserFooter } from '#lib/components/sidebar-user-footer/index.js';
+	import { SidebarSearchField } from '#lib/components/sidebar-search-field/index.js';
+	import { SidebarInsetTopbar } from '#lib/components/sidebar-inset-topbar/index.js';
+	import WorkspaceMenuItems from '#lib/docs/workspace-menu-items.svelte';
 
 	const SHELL_HEIGHT = 'h-[560px] md:h-[640px]';
 	const icons = useIcons();
-	const iconSize = $derived(useSize().icon);
 
 	// True below the sidebar's own 768px default breakpoint. The previews run inside bounded
 	// frames, so each pins `mobileBreakpoint={0}` to stay a rail and asks this instead, so the
@@ -88,6 +88,7 @@
 	// The collapse previews' own open state.
 	let hoverOpen = $state(true);
 	let clickOpen = $state(false);
+	let settingsOpen = $state(false);
 </script>
 
 <!-- Bounded app-shell frame every preview runs inside — the provider fills it instead of the
@@ -98,81 +99,42 @@
 	</div>
 {/snippet}
 
-<!-- The header's brand row and search field: a letter tile and the workspace name, then a
-     search field on the rows' rhythm. -->
+<!-- Workspace menu + search — the header block every example shares. -->
 {#snippet demoHeader()}
-	{@const SearchIcon = icons.search}
 	<SidebarHeader>
-		<SidebarMenu aria-label="Workspace">
-			<SidebarMenuItem>
-				<SidebarMenuButton aria-label="{AI_WORKSPACE} workspace">
-					<span
-						aria-hidden="true"
-						class="-ml-0.5 flex size-5 shrink-0 items-center justify-center rounded-[5px] bg-foreground text-[11px] text-background"
-						style:font-variation-settings={fontWeights.semibold}>A</span
-					>
-					<span
-						class="min-w-0 truncate text-[length:var(--fs-body,13px)] leading-[var(--lh-body,20px)] text-foreground"
-						style:font-variation-settings={fontWeights.semibold}>{AI_WORKSPACE}</span
-					>
-				</SidebarMenuButton>
-			</SidebarMenuItem>
-		</SidebarMenu>
-		<div class="group/search relative">
-			<SearchIcon
-				size={iconSize}
-				strokeWidth={1.5}
-				class="pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 text-muted-foreground"
-			/>
-			<SidebarInput placeholder="Search…" aria-label="Search" class="pl-8 pr-12" />
-			<KeyCaps
-				keys="⌘K"
-				class="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 opacity-0 transition-opacity duration-80 group-hover/search:opacity-100 group-focus-within/search:opacity-100"
-			/>
-		</div>
+		<SidebarWorkspaceHeader name={AI_WORKSPACE} checkedIndex={0}>
+			{#snippet tile()}<WorkspaceTile>A</WorkspaceTile>{/snippet}
+			{#snippet menu()}<WorkspaceMenuItems />{/snippet}
+		</SidebarWorkspaceHeader>
+		<SidebarSearchField />
 	</SidebarHeader>
 {/snippet}
 
-<!-- The footer's user row: avatar, name, and a menu that opens upward. -->
+<!-- The footer's identity row: the sidebar-user-footer block. Svelte: an initials avatar,
+     where upstream's twin of the block shows a photo. -->
 {#snippet demoFooter()}
-	{@const ChevronsUpDown = icons['chevrons-up-down']}
 	<SidebarFooter>
-		<SidebarMenu aria-label="User">
-			<SidebarMenuItem>
-				<DropdownMenu>
-					<DropdownTrigger>
-						{#snippet render(props)}
-							<SidebarMenuButton {...props} aria-label="Open user menu">
-								<span
-									aria-hidden="true"
-									class="-ml-0.5 -mr-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-muted text-[10px] text-muted-foreground outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
-									>AL</span
-								>
-								<span class="min-w-0 truncate text-[13px] text-foreground">Ada Lovelace</span>
-								<span class="ml-auto -mr-0.5 flex size-6 shrink-0 items-center justify-center">
-									<ChevronsUpDown size={16} strokeWidth={1.5} class="text-muted-foreground" />
-								</span>
-							</SidebarMenuButton>
-						{/snippet}
-					</DropdownTrigger>
-					<DropdownContent class={SIDEBAR_MENU_POPUP} side="top" align="start" sideOffset={6}>
-						<MenuItem index={0} icon={icons.user} label="Profile" onSelect={() => {}} />
-						<MenuItem index={1} icon={icons.settings} label="Settings" onSelect={() => {}} />
-						<MenuItem index={2} icon={icons['arrow-left']} label="Log out" onSelect={() => {}} />
-					</DropdownContent>
-				</DropdownMenu>
-			</SidebarMenuItem>
-		</SidebarMenu>
+		<SidebarUserFooter name="Ada Lovelace">
+			{#snippet avatar()}
+				<span
+					class="flex size-5 items-center justify-center rounded-full bg-muted-foreground text-[length:var(--fs-micro-compact,10px)] leading-[var(--lh-micro-compact,12px)] text-background"
+					>A</span
+				>
+			{/snippet}
+			{#snippet menu()}
+				<MenuItem index={0} icon={icons.user} label="Profile" onSelect={() => {}} />
+				<MenuItem index={1} icon={icons.settings} label="Settings" onSelect={() => {}} />
+				<MenuItem index={2} icon={icons['arrow-left']} label="Log out" onSelect={() => {}} />
+			{/snippet}
+		</SidebarUserFooter>
 	</SidebarFooter>
 {/snippet}
 
-<!-- The main region's topbar. While the sidebar is only peeked the trigger hides (the overlay
-     covers it anyway); after a pin it fades back in slightly late. -->
+<!-- The main region: a bare topbar with the trigger and an optional caption. -->
 {#snippet topbar(title?: string)}
-	<header class="flex h-12 shrink-0 items-center gap-2 px-1.5">
-		<PeekAwareTrigger />
+	<SidebarInsetTopbar>
 		{#if title}<span class="text-[13px] text-muted-foreground">{title}</span>{/if}
-	</header>
+	</SidebarInsetTopbar>
 {/snippet}
 
 <!-- A chevron-right glyph in an action-sized slot, sprung 90° to point down while open; at
@@ -473,6 +435,19 @@
 		</ComponentPreview>
 		<ComponentPreview padding="none" hideHeader caption="On click">
 			<div class="relative w-full self-stretch">{@render collapsePreview('click')}</div>
+		</ComponentPreview>
+	</DocSection>
+
+	<DocSection title="Inside a dialog">
+		<p class="text-site-body text-muted-foreground">
+			A settings dialog with the sidebar inside. 3 props make it fit:
+			<code>collapsible="none"</code> drops the rail and the drawer,
+			<code>persist={'{false}'}</code> skips the cookie, and <code>h-full</code> pins it to the
+			dialog's height. Below <code>sm</code> a Select takes over.
+		</p>
+		<ComponentPreview code={settingsDialogCode}>
+			<Button variant="secondary" onclick={() => (settingsOpen = true)}>Open settings</Button>
+			<SettingsDialog open={settingsOpen} onOpenChange={(next) => (settingsOpen = next)} />
 		</ComponentPreview>
 	</DocSection>
 

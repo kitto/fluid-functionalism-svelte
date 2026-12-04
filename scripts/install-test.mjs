@@ -114,10 +114,15 @@ function missingImports(name) {
 		for (const file of item.files ?? []) {
 			for (const [, specifier] of file.content.matchAll(/['"](\$[A-Z]+\$[^'"]*)['"]/g)) {
 				const [, placeholder, rest] = /^(\$[A-Z]+\$)\/?(.*)$/.exec(specifier);
-				// `registry:ui` files install under `$COMPONENTS$/ui/`.
+				// `registry:ui` files install under `$COMPONENTS$/ui/`; a block's `registry:component`
+				// files under `$COMPONENTS$/` itself.
 				const path = placeholder === '$UTILS$' ? 'utils.js' : rest.replace(/^ui\//, '');
 				const target = path.replace(/\.js$/, '.ts');
-				if (!provided.has(`${PLACEHOLDERS[placeholder]}:${target}`)) missing.add(specifier);
+				const type =
+					placeholder === '$COMPONENTS$' && !rest.startsWith('ui/')
+						? 'registry:component'
+						: PLACEHOLDERS[placeholder];
+				if (!provided.has(`${type}:${target}`)) missing.add(specifier);
 			}
 		}
 	}

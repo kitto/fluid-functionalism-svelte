@@ -124,3 +124,6 @@ export const LISTS_CODE = `<SidebarGroup>
     <SidebarMenuItem><SidebarMenuButton icon={ArrowLeft}>Log out</SidebarMenuButton></SidebarMenuItem>
   </SidebarMenu>
 </SidebarGroup>`;
+
+// Svelte: the languages Shiki colors these in at build time; the rest are Svelte.
+export const langs = { MATH_CODE: 'typescript', AXES_CODE: 'typescript', COST_CODE: 'typescript' };
