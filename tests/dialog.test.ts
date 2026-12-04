@@ -57,4 +57,14 @@ describe('Dialog', () => {
 		// The replayed close finds `open` already false: nothing to report.
 		expect(onOpenChange).not.toHaveBeenCalled();
 	});
+
+	it('stays open on Escape while the app holds open at true', async () => {
+		const onOpenChange = vi.fn();
+		render(DialogDemo, { open: true, onOpenChange });
+		await screen.findByRole('dialog');
+		await userEvent.keyboard('{Escape}');
+		expect(onOpenChange).toHaveBeenCalledWith(false);
+		await new Promise((r) => setTimeout(r, 600));
+		expect(screen.queryByRole('dialog')).not.toBeNull();
+	});
 });

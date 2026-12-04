@@ -67,6 +67,14 @@ A component's script runs once, so a hook cannot hand back a value it computed "
 Providers are components (`shape-provider.svelte`) that call a `set<Name>Context` helper with an
 object whose properties are getters over the provider's state.
 
+## Controlled roots
+
+A primitive Root's `open` is bindable, and a value passed without binding it is overridden locally
+on the next change (the primitives' DIVERGENCES, "bind:open"). Base UI leaves a controlled `open` to
+the parent. A wrapper that passes `open` the way upstream does binds it through a setter that does
+nothing: `bind:open={() => popupExit.rootOpen, () => {}}`. Otherwise a Tooltip held closed with
+`forceOpen={false}` still opens on hover.
+
 ## Motion
 
 Upstream uses `motion/react`. We use the same `motion` package (vanilla), the same version, and

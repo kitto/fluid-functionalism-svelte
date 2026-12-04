@@ -142,8 +142,9 @@
 {#snippet tooltip()}
 	<!-- A hoverable bubble keeps the triggers in the pointer's path from
 	     opening theirs, so in a group it closes with its trigger. -->
+	<!-- Svelte: a no-op setter keeps the Root controlled, as in Base UI (PORTING.md, Controlled roots). -->
 	<TooltipPrimitive.Root
-		open={popupExit.rootOpen}
+		bind:open={() => popupExit.rootOpen, () => {}}
 		onOpenChange={popupExit.onOpenChange}
 		{actionsRef}
 		disableHoverablePopup={passThrough ? true : undefined}

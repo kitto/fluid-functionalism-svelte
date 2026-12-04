@@ -131,5 +131,18 @@
 		"Default — Scrubber 0",
 		"Default — Format 0",
 		"Default — Disabled 0"
+	],
+	"/docs/breadcrumb": [
+		"Playground 0",
+		"Basic 0",
+		"With icons 0",
+		"Long step name 0",
+		"Dropdown on a step 0",
+		"Open on click 0",
+		"Collapsed 0",
+		"Collapse on overflow 0",
+		"Expand in place 0",
+		"Custom separator 0",
+		"Framework links 0"
 	]
 }

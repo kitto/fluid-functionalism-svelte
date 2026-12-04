@@ -44,8 +44,9 @@
 	});
 </script>
 
+<!-- Svelte: a no-op setter keeps the Root controlled, as in Base UI (PORTING.md, Controlled roots). -->
 <Menu.SubmenuRoot
-	open={popupExit.rootOpen}
+	bind:open={() => popupExit.rootOpen, () => {}}
 	onOpenChange={popupExit.onOpenChange}
 	actionsRef={popupExit.actionsRef}
 >

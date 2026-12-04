@@ -105,6 +105,7 @@ const PAGES = [
 	'/docs/banner',
 	'/docs/switch',
 	'/docs/slider',
+	'/docs/breadcrumb',
 	'/docs/tooltip',
 	'/docs/card',
 	'/docs/carousel-dots',
@@ -134,6 +135,7 @@ const PENDING = [
 	'/docs/ask-user-questions Playground',
 	'/docs/card Playground',
 	'/docs/banner Playground',
+	'/docs/breadcrumb Playground',
 	'/docs/accordion Playground',
 	// PENDING(highlight): the site has no Shiki highlighter yet.
 	'/docs/code-block Highlighted',
