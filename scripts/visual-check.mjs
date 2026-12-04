@@ -102,6 +102,7 @@ const PAGES = [
 	'/docs/dropdown',
 	'/docs/ask-user-questions',
 	'/docs/badge',
+	'/docs/banner',
 	'/docs/switch',
 	'/docs/tooltip',
 	'/docs/card',
@@ -125,6 +126,7 @@ const PENDING = [
 	'/docs/dropdown Playground',
 	'/docs/ask-user-questions Playground',
 	'/docs/card Playground',
+	'/docs/banner Playground',
 	// PENDING(sidebar)
 	'/docs/dialog With a sidebar',
 	// PENDING(highlight): the site has no Shiki highlighter yet.

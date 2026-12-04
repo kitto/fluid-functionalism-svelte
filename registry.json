@@ -2569,6 +2569,122 @@
 			],
 			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/code-block. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#code-block.",
 			"categories": ["components"]
+		},
+		{
+			"name": "banner",
+			"type": "registry:ui",
+			"title": "Banner",
+			"description": "Status message built from parts (Banner, BannerTitle, BannerDescription, BannerActions, BannerAction): 5 statuses (filled glyphs for info, success, warning and error; the icon set's outline info icon for default), low or high contrast, primary, secondary and ghost actions (the library Button) that trail a one-line banner (primary at the edge) and drop under a description (primary first), a dismiss that collapses its height, and a fixed variant that sticks full-bleed to the top of the page.",
+			"dependencies": ["motion"],
+			"registryDependencies": [
+				"utils",
+				"springs",
+				"font-weight",
+				"shape-context",
+				"size-context",
+				"icon-context",
+				"button",
+				"tokens",
+				"motion"
+			],
+			"cssVars": {
+				"light": {
+					"info": "#3B82F6",
+					"success": "#22C55E",
+					"warning": "#F59E0B"
+				},
+				"dark": {
+					"info": "#93C5FD",
+					"success": "#86EFAC",
+					"warning": "#FCD34D"
+				}
+			},
+			"files": [
+				{
+					"path": "registry/default/banner/banner-action.svelte",
+					"type": "registry:ui",
+					"target": "banner/banner-action.svelte"
+				},
+				{
+					"path": "registry/default/banner/banner-actions.svelte",
+					"type": "registry:ui",
+					"target": "banner/banner-actions.svelte"
+				},
+				{
+					"path": "registry/default/banner/banner-description.svelte",
+					"type": "registry:ui",
+					"target": "banner/banner-description.svelte"
+				},
+				{
+					"path": "registry/default/banner/banner-motion.svelte",
+					"type": "registry:ui",
+					"target": "banner/banner-motion.svelte"
+				},
+				{
+					"path": "registry/default/banner/banner-title.svelte",
+					"type": "registry:ui",
+					"target": "banner/banner-title.svelte"
+				},
+				{
+					"path": "registry/default/banner/banner.svelte",
+					"type": "registry:ui",
+					"target": "banner/banner.svelte"
+				},
+				{
+					"path": "registry/default/banner/banner.svelte.ts",
+					"type": "registry:ui",
+					"target": "banner/banner.svelte.ts"
+				},
+				{
+					"path": "registry/default/banner/index.ts",
+					"type": "registry:ui",
+					"target": "banner/index.ts"
+				},
+				{
+					"path": "registry/default/banner/status-glyph.svelte",
+					"type": "registry:ui",
+					"target": "banner/status-glyph.svelte"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/banner. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#banner.",
+			"categories": ["components"]
+		},
+		{
+			"name": "confirmation",
+			"type": "registry:ui",
+			"title": "Confirmation",
+			"description": "A yes or no question asked before something runs, such as an agent's tool call. Built on the Banner: its neutral fill, grid and actions, with Deny and Approve giving way to the answer in the same slot.",
+			"dependencies": ["motion", "@lucide/svelte"],
+			"registryDependencies": [
+				"utils",
+				"springs",
+				"size-context",
+				"icon-context",
+				"banner",
+				"button",
+				"type-scale",
+				"tokens",
+				"motion"
+			],
+			"files": [
+				{
+					"path": "registry/default/confirmation/confirmation.svelte",
+					"type": "registry:ui",
+					"target": "confirmation/confirmation.svelte"
+				},
+				{
+					"path": "registry/default/confirmation/confirmation.ts",
+					"type": "registry:ui",
+					"target": "confirmation/confirmation.ts"
+				},
+				{
+					"path": "registry/default/confirmation/index.ts",
+					"type": "registry:ui",
+					"target": "confirmation/index.ts"
+				}
+			],
+			"docs": "Docs & live demo: https://www.fluidfunctionalism.com/docs/banner. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#banner.",
+			"categories": ["components"]
 		}
 	]
 }

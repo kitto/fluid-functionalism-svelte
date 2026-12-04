@@ -176,3 +176,12 @@ Every place our public API differs from upstream, and why. One line each, groupe
 ## code-block
 
 - `title` is a string or a snippet, and `children` a snippet, for upstream's ReactNode.
+
+## banner
+
+- A `BannerDescription` tells its `Banner` it is there through context as it initializes, where upstream scans the banner's children first. In server-rendered HTML the banner renders before its children, so `data-described` (and the action layout it switches) arrives at hydration.
+- `style` is a string: the banner's own declarations (`--banner-tone`, `--banner-fill`, the fixed variant's fill) lead it and the caller's `style` follows, so the caller's wins, as upstream's spread of a style object does.
+
+## confirmation
+
+- `title` and `description` are a string or a snippet, for upstream's ReactNode.
