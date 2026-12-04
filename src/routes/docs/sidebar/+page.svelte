@@ -2,8 +2,8 @@
 <script lang="ts">
 	// Svelte: the code samples are Svelte. A collapsible group's rows sit in
 	// SidebarGroupContent, which is what folds (DIVERGENCES.md, sidebar).
-	// PENDING(sidebar-docs): the Playground, Header & footer, Callouts, No icon rail version? and
-	// Functional and perfectly aligned sections wait for the playgrounds and the scripted demos.
+	// PENDING(sidebar-docs): the Playground, Callouts, No icon rail version? and Functional and
+	// perfectly aligned sections wait for the playgrounds and the scripted demos.
 	import { MediaQuery } from 'svelte/reactivity';
 	import {
 		SidebarProvider,
@@ -27,7 +27,8 @@
 		SidebarMenuSubItem,
 		SidebarMenuSubButton,
 	} from '#lib/components/ui/sidebar/index.js';
-	import { Tooltip } from '#lib/components/ui/tooltip/index.js';
+	import { Tooltip, TooltipGroup } from '#lib/components/ui/tooltip/index.js';
+	import { KeyCaps } from '#lib/key-cap/index.js';
 	import {
 		DropdownMenu,
 		DropdownTrigger,
@@ -67,6 +68,7 @@
 	import { SidebarSearchField } from '#lib/components/sidebar-search-field/index.js';
 	import { SidebarInsetTopbar } from '#lib/components/sidebar-inset-topbar/index.js';
 	import WorkspaceMenuItems from '#lib/docs/workspace-menu-items.svelte';
+	import DemoCallout from './demo-callout.svelte';
 
 	const SHELL_HEIGHT = 'h-[560px] md:h-[640px]';
 	const icons = useIcons();
@@ -99,13 +101,19 @@
 	</div>
 {/snippet}
 
+<!-- The header's brand row — the sidebar-workspace-header block, fed this page's workspace name
+     and the shared switcher menu. -->
+{#snippet demoHeaderRow()}
+	<SidebarWorkspaceHeader name={AI_WORKSPACE} checkedIndex={0}>
+		{#snippet tile()}<WorkspaceTile>A</WorkspaceTile>{/snippet}
+		{#snippet menu()}<WorkspaceMenuItems />{/snippet}
+	</SidebarWorkspaceHeader>
+{/snippet}
+
 <!-- Workspace menu + search — the header block every example shares. -->
 {#snippet demoHeader()}
 	<SidebarHeader>
-		<SidebarWorkspaceHeader name={AI_WORKSPACE} checkedIndex={0}>
-			{#snippet tile()}<WorkspaceTile>A</WorkspaceTile>{/snippet}
-			{#snippet menu()}<WorkspaceMenuItems />{/snippet}
-		</SidebarWorkspaceHeader>
+		{@render demoHeaderRow()}
 		<SidebarSearchField />
 	</SidebarHeader>
 {/snippet}
@@ -113,22 +121,133 @@
 <!-- The footer's identity row: the sidebar-user-footer block. Svelte: an initials avatar,
      where upstream's twin of the block shows a photo. -->
 {#snippet demoFooter()}
+	<SidebarFooter>{@render demoFooterUser()}</SidebarFooter>
+{/snippet}
+
+{#snippet demoFooterUser()}
+	<SidebarUserFooter name="Ada Lovelace">
+		{#snippet avatar()}
+			<span
+				class="flex size-5 items-center justify-center rounded-full bg-muted-foreground text-[length:var(--fs-micro-compact,10px)] leading-[var(--lh-micro-compact,12px)] text-background"
+				>A</span
+			>
+		{/snippet}
+		{#snippet menu()}
+			<MenuItem index={0} icon={icons.user} label="Profile" onSelect={() => {}} />
+			<MenuItem index={1} icon={icons.settings} label="Settings" onSelect={() => {}} />
+			<MenuItem index={2} icon={icons['arrow-left']} label="Log out" onSelect={() => {}} />
+		{/snippet}
+	</SidebarUserFooter>
+{/snippet}
+
+<!-- Header, footer & callout: the two ends of the rail, stacked vertically — every element on its
+     own full-width row — against the horizontal packing that collapses the same pieces into icon
+     buttons. -->
+{#snippet headerFooterInner(vertical: boolean)}
+	{@const Plus = icons.plus}
+	{@const Search = icons.search}
+	{@const Settings = icons.settings}
+	<SidebarHeader>
+		{#if vertical}
+			{@render demoHeaderRow()}
+			<!-- Search and the action rows are ONE block: the header's gap-2
+			     separates it from the brand row, while inside it the search
+			     field reads as the list's first row (menu row rhythm). -->
+			<div class="flex flex-col gap-0.5">
+				<SidebarSearchField />
+				<SidebarMenu aria-label="Header actions">
+					<SidebarMenuItem>
+						<SidebarMenuButton icon={icons.plus} label="New thread">
+							<!-- Shortcut chip, revealed on row hover — a labeled row
+							     wants no tooltip. -->
+							<span
+								class="ml-auto inline-flex opacity-0 transition-opacity duration-80 group-hover/menu-item:opacity-100 group-focus-within/menu-item:opacity-100"
+							>
+								<KeyCaps keys="⇧⌘O" />
+							</span>
+						</SidebarMenuButton>
+					</SidebarMenuItem>
+				</SidebarMenu>
+			</div>
+		{:else}
+			<div class="flex items-center gap-1 pr-1.5">
+				<div class="min-w-0 flex-1">
+					{@render demoHeaderRow()}
+				</div>
+				<TooltipGroup>
+					<Tooltip content="Search" shortcut="⌘K" side="bottom">
+						{#snippet children(props)}
+							<Button
+								{...props}
+								variant="ghost"
+								size="icon-compact"
+								aria-label="Search"
+								class="size-6 shrink-0"
+							>
+								<Search />
+							</Button>
+						{/snippet}
+					</Tooltip>
+					<Tooltip content="New thread" shortcut="⇧⌘O" side="bottom">
+						{#snippet children(props)}
+							<Button
+								{...props}
+								variant="ghost"
+								size="icon-compact"
+								aria-label="New thread"
+								class="size-6 shrink-0"
+							>
+								<Plus />
+							</Button>
+						{/snippet}
+					</Tooltip>
+				</TooltipGroup>
+			</div>
+		{/if}
+	</SidebarHeader>
+
+	<SidebarContent>
+		<SidebarGroup>
+			<SidebarGroupLabel>Threads</SidebarGroupLabel>
+			<SidebarMenu>
+				{#each AI_THREADS.slice(0, 3) as thread (thread.label)}
+					<SidebarMenuItem>
+						<SidebarMenuButton status={thread.status}>{thread.label}</SidebarMenuButton>
+					</SidebarMenuItem>
+				{/each}
+			</SidebarMenu>
+		</SidebarGroup>
+	</SidebarContent>
+
 	<SidebarFooter>
-		<SidebarUserFooter name="Ada Lovelace">
-			{#snippet avatar()}
-				<span
-					class="flex size-5 items-center justify-center rounded-full bg-muted-foreground text-[length:var(--fs-micro-compact,10px)] leading-[var(--lh-micro-compact,12px)] text-background"
-					>A</span
-				>
-			{/snippet}
-			{#snippet menu()}
-				<MenuItem index={0} icon={icons.user} label="Profile" onSelect={() => {}} />
-				<MenuItem index={1} icon={icons.settings} label="Settings" onSelect={() => {}} />
-				<MenuItem index={2} icon={icons['arrow-left']} label="Log out" onSelect={() => {}} />
-			{/snippet}
-		</SidebarUserFooter>
+		{#if !vertical}<DemoCallout variant="inline" />{/if}
+		{#if vertical}
+			<!-- Actions stack above the user row, so identity stays anchored
+			     to the sidebar's outer edge — mirroring the brand row up top. -->
+			<SidebarMenu aria-label="Footer actions">
+				<SidebarMenuItem>
+					<SidebarMenuButton icon={icons.settings}>Settings</SidebarMenuButton>
+				</SidebarMenuItem>
+				<SidebarMenuItem>
+					<SidebarMenuButton icon={icons.lightbulb}>What's new</SidebarMenuButton>
+				</SidebarMenuItem>
+			</SidebarMenu>
+			{@render demoFooterUser()}
+		{:else}
+			<div class="flex items-center gap-1 pr-1.5">
+				<div class="min-w-0 flex-1">
+					{@render demoFooterUser()}
+				</div>
+				<Button variant="ghost" size="icon-compact" aria-label="Settings" class="size-6 shrink-0">
+					<Settings />
+				</Button>
+			</div>
+		{/if}
 	</SidebarFooter>
 {/snippet}
+
+{#snippet headerFooterVertical()}{@render headerFooterInner(true)}{/snippet}
+{#snippet headerFooterHorizontal()}{@render headerFooterInner(false)}{/snippet}
 
 <!-- The main region: a bare topbar with the trigger and an optional caption. -->
 {#snippet topbar(title?: string)}
@@ -202,7 +321,7 @@
 
 <!-- Rail-only shell: on a phone the mock main region is dropped and the rail takes the whole
      frame. -->
-{#snippet railShell(inner: import('svelte').Snippet)}
+{#snippet railShell(inner: import('svelte').Snippet, heightClass: string = SHELL_HEIGHT)}
 	{#snippet content()}
 		<SidebarProvider
 			class="h-full min-h-0"
@@ -218,7 +337,7 @@
 			{/if}
 		</SidebarProvider>
 	{/snippet}
-	{@render shellFrame(content)}
+	{@render shellFrame(content, heightClass)}
 {/snippet}
 
 {#snippet branch(item: (typeof WIKI_PRIVATE)[number])}
@@ -422,6 +541,23 @@
 		</p>
 		<ComponentPreview code={actionsCode} padding="none" minHeightClass={SHELL_HEIGHT}>
 			{@render railShell(actionsInner)}
+		</ComponentPreview>
+	</DocSection>
+
+	<DocSection title="Header & footer">
+		<p class="text-site-body text-muted-foreground">
+			Stack the header and footer content <code>vertically</code> or
+			<code>horizontally</code>.
+		</p>
+		<ComponentPreview padding="none" hideHeader caption="Vertical stacking">
+			<div class="relative w-full self-stretch">
+				{@render railShell(headerFooterVertical, 'aspect-square')}
+			</div>
+		</ComponentPreview>
+		<ComponentPreview padding="none" hideHeader caption="Horizontal stacking">
+			<div class="relative w-full self-stretch">
+				{@render railShell(headerFooterHorizontal, 'aspect-square')}
+			</div>
 		</ComponentPreview>
 	</DocSection>
 
