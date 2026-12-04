@@ -27,6 +27,7 @@ const COPIES = [
 const PORTED = new Set([
 	'registry/base/dialog/use-popup-exit.svelte.ts',
 	'registry/base/dropdown/use-popup-exit.svelte.ts',
+	'registry/base/mobile-drawer/use-popup-exit.svelte.ts',
 	'registry/base/tooltip/use-popup-exit.svelte.ts',
 ]);
 

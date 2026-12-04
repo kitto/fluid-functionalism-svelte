@@ -2569,6 +2569,45 @@
 			],
 			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/code-block. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#code-block.",
 			"categories": ["components"]
+		},
+		{
+			"name": "mobile-drawer-base",
+			"type": "registry:ui",
+			"title": "Mobile Drawer",
+			"description": "Slide-in navigation drawer with scrim, focus trap, and scroll lock. Base UI flavor.",
+			"dependencies": ["@mattpilott/base-ui-svelte", "motion"],
+			"registryDependencies": [
+				"springs",
+				"omit",
+				"surface-context",
+				"surface-classes",
+				"tokens",
+				"motion"
+			],
+			"files": [
+				{
+					"path": "registry/base/mobile-drawer/index.ts",
+					"type": "registry:ui",
+					"target": "mobile-drawer/index.ts"
+				},
+				{
+					"path": "registry/base/mobile-drawer/mobile-drawer.svelte",
+					"type": "registry:ui",
+					"target": "mobile-drawer/mobile-drawer.svelte"
+				},
+				{
+					"path": "registry/base/mobile-drawer/mobile-drawer.ts",
+					"type": "registry:ui",
+					"target": "mobile-drawer/mobile-drawer.ts"
+				},
+				{
+					"path": "registry/base/mobile-drawer/use-popup-exit.svelte.ts",
+					"type": "registry:ui",
+					"target": "mobile-drawer/use-popup-exit.svelte.ts"
+				}
+			],
+			"docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+			"categories": ["components"]
 		}
 	]
 }
