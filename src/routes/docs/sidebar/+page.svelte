@@ -2,8 +2,7 @@
 <script lang="ts">
 	// Svelte: the code samples are Svelte. A collapsible group's rows sit in
 	// SidebarGroupContent, which is what folds (DIVERGENCES.md, sidebar).
-	// PENDING(sidebar-docs): the Playground and No icon rail version? sections wait for the
-	// playground and the scripted demo.
+	// PENDING(sidebar-docs): the Playground section waits for the playground port.
 	import { MediaQuery } from 'svelte/reactivity';
 	import {
 		SidebarProvider,
@@ -71,6 +70,7 @@
 	import DemoCallout from './demo-callout.svelte';
 	import FooterCalloutStack from './footer-callout-stack.svelte';
 	import AlignmentPreview from './alignment-preview.svelte';
+	import IconRailVsPeek from './icon-rail-vs-peek.svelte';
 
 	const SHELL_HEIGHT = 'h-[560px] md:h-[640px]';
 	const icons = useIcons();
@@ -648,6 +648,24 @@
 			<Button variant="secondary" onclick={() => (settingsOpen = true)}>Open settings</Button>
 			<SettingsDialog open={settingsOpen} onOpenChange={(next) => (settingsOpen = next)} />
 		</ComponentPreview>
+	</DocSection>
+
+	<DocSection title="No icon rail version?">
+		<p class="text-site-body text-muted-foreground">
+			Hot take baked into this component: there's no icon-only collapsed mode. On purpose.
+		</p>
+		<p class="text-site-body text-muted-foreground">
+			Icon rails look tidy in screenshots but fail in use. Six ambiguous glyphs, and you suddenly
+			need to tooltip most of them until you've found the right one.
+		</p>
+		<p class="text-site-body text-muted-foreground">
+			Nesting, section labels and complementary actions are impossible to reflect. It only benefits
+			power users on simple sidebars — and it's your worst way to educate users.
+		</p>
+		<p class="text-site-body text-muted-foreground">
+			Half a sidebar is confusing for everybody. Convert yours now.
+		</p>
+		<IconRailVsPeek />
 	</DocSection>
 
 	<DocSection title="Functional and perfectly aligned">

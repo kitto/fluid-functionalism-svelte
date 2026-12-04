@@ -190,3 +190,20 @@ export const alignmentCode = `<!-- One rhythm everywhere: 24px icon buttons, gap
      snippet can never drift from the shipped value:
      "${SIDEBAR_MENU_POPUP}" -->
 <DropdownContent class={SIDEBAR_MENU_POPUP} align="start" sideOffset={4}>`;
+
+export const noIconRailCode = `<!-- ❌ The icon rail. Collapsing to a strip of glyphs keeps the
+     sidebar's cost without its value: every destination takes a
+     hover, a beat, a tooltip — and section labels have no icon to
+     shrink to, so the structure collapses to a divider. The nav
+     becomes a quiz — which is why \`collapsible\` here is only
+     "offcanvas" | "none". -->
+
+<!-- ✅ Collapsed means gone. The canvas gets every pixel back, and
+     peek="hover" floats the REAL sidebar — labels and all — the
+     moment the cursor reaches the collapsed edge or the trigger. -->
+<SidebarProvider peek="hover">
+  <Sidebar variant="inset">…</Sidebar>
+  <SidebarInset>
+    <SidebarTrigger />
+  </SidebarInset>
+</SidebarProvider>`;
