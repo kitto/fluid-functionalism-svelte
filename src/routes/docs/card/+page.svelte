@@ -147,8 +147,7 @@
 			<div class="w-full max-w-[560px]">
 				<CardGroup orientation="inline" separated>
 					{#each features as f (f.title)}
-						<Card onclick={() => {}}>
-							<CardImage src={CARD_BANNER} />
+						<Card onclick={() => {}} image={{ src: CARD_BANNER }}>
 							<CardHeader>
 								<CardTitle>{f.title}</CardTitle>
 								<CardDescription>{f.description}</CardDescription>

@@ -1,13 +1,16 @@
 <!-- Ported from mickadesign/fluid-functionalism lib/docs/ComponentPreview.tsx @ 6c7bfa59 (ComponentPreview) -->
 <script lang="ts">
-	// Svelte: the code is plain text until CodeBlock is ported (upstream highlights it with
-	// Shiki), and the Inspect overlay, the expand button and the header tooltips are left out of
-	// version 1.
+	// Svelte: the code is colored at build time (the docs layout's server load runs Shiki
+	// and hands the tokens down by context), not in a worker once the reader goes for the Code
+	// tab. A sample with no build-time colors shows as plain text. The Inspect overlay, the
+	// expand button and the header tooltips are left out of version 1.
 	import type { Snippet } from 'svelte';
 	import { fontWeights } from '#lib/font-weight.js';
 	import { useShape } from '#lib/shape-context/index.js';
 	import { useIcon } from '#lib/icon-context/index.js';
 	import { Tabs, TabsItem } from '#lib/components/ui/tabs/index.js';
+	import { useHighlighted } from '#lib/docs/highlighted.js';
+	import HighlightedCode from '#lib/docs/highlighted-code.svelte';
 
 	export interface PlaybackButton {
 		icon: Snippet;
@@ -73,6 +76,8 @@
 	const replayIcon = useIcon('rotate-ccw');
 	const ReplayIcon = $derived(replayIcon());
 	const showButton = $derived(!!playbackButton || !!onReplay);
+	const highlighted = useHighlighted();
+	const colors = $derived(highlighted(code));
 </script>
 
 {#snippet frame()}
@@ -149,7 +154,18 @@
 				>
 					{@render children()}
 				</div>
+			{:else if colors !== undefined}
+				<div
+					class="overflow-auto text-site-body [&_pre]:m-0 [&_pre]:p-4 {minHeightClass.replace(
+						'min-h-',
+						'[&_pre]:min-h-',
+					)} [&_.shiki]:!bg-transparent"
+				>
+					<HighlightedCode code={colors} />
+				</div>
 			{:else}
+				<!-- Plain text in the same box until the colors land, so the tab
+				     never opens empty. -->
 				<div
 					class="overflow-auto text-site-body [&_pre]:m-0 [&_pre]:p-4 {minHeightClass.replace(
 						'min-h-',
