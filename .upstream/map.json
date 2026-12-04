@@ -431,10 +431,33 @@
 			"sha": "6c7bfa59"
 		},
 		"registry/default/color-picker.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/default/color-picker/alpha-input.svelte",
+				"registry/default/color-picker/alpha-slider.svelte",
+				"registry/default/color-picker/channel-tooltip.svelte",
+				"registry/default/color-picker/color-input.svelte",
+				"registry/default/color-picker/color-inputs-row.svelte",
+				"registry/default/color-picker/color-picker-popover.svelte",
+				"registry/default/color-picker/color-picker-portal-container.svelte",
+				"registry/default/color-picker/color-picker.svelte",
+				"registry/default/color-picker/color-picker.svelte.ts",
+				"registry/default/color-picker/color-swatch.svelte",
+				"registry/default/color-picker/color-tile.svelte",
+				"registry/default/color-picker/eye-dropper-button.svelte",
+				"registry/default/color-picker/format-dropdown.svelte",
+				"registry/default/color-picker/format-item.svelte",
+				"registry/default/color-picker/hue-slider.svelte",
+				"registry/default/color-picker/index.ts",
+				"registry/default/color-picker/saturation-square.svelte",
+				"registry/default/color-picker/scrub-color-input.svelte",
+				"registry/default/color-picker/swatch-cell.svelte",
+				"registry/default/color-picker/swatch-strip.svelte",
+				"registry/default/color-picker/text-color-input.svelte",
+				"registry/default/color-picker/use-popup-exit.svelte.ts"
+			],
 			"item": "color-picker",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/default/command-menu.tsx": {
 			"svelte": [

@@ -283,6 +283,16 @@ Every place our public API differs from upstream, and why. One line each, groupe
 - `useBreadcrumbCollapse(() => options)` takes its options as a getter and returns `{ listRef, hidden }`: `listRef` is an attachment for `BreadcrumbList` (`{@attach listRef}`) and `hidden` is a live value. Upstream returns a ref object and a number.
 - `ref` is bindable (`bind:ref`) on every part, for forwardRef.
 
+## color-picker
+
+- Built on the Base UI Slider and Tooltip (`slider-base`, `tooltip-base`), the only flavor this port has; upstream's file imports the Radix ones. The rails render the same compact engine, and each hue or alpha thumb is a range input named by the Slider's `aria-label`, where Radix puts `role="slider"` on a span.
+- `value` is bindable (`bind:value`) on `ColorPicker` and `ColorPickerPopover`, and `open` on `ColorPickerPopover`. An unbound value is overridden locally on change, as every bindable prop here; `onValueChange` and `onOpenChange` still fire.
+- `ref` is bindable (`bind:ref`) on `ColorPicker`, `ColorPickerPopover` and `ColorSwatch`, for forwardRef.
+- `ColorTile`'s `style` is a CSS declaration string, for CSSProperties.
+- `ColorPickerPortalContainer` takes the element as `value`, read through a getter, so a container bound after the provider mounts reaches the format menu.
+- The eyedropper button and the named-swatch match wait for the first effect after mount, where upstream's `useSyncExternalStore` reads the client on a client-only first render too.
+- Its own copy of `use-popup-exit.svelte.ts`, as the dropdown's (tests/popup-exit-sync.node.test.ts keeps them identical).
+
 ## command-menu
 
 - `CommandMenuList`'s `renderItem` is a snippet that takes the item and its index (`{#snippet renderItem(item, index)}`), for upstream's render function.
