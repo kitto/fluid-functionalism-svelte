@@ -82,5 +82,13 @@
 		"3 axes 0",
 		"When to split a list 0",
 		"What it costs 0"
+	],
+	"/docs/input-copy": [
+		"Basic 0",
+		"With Label 0",
+		"Button Variant 0",
+		"Left Aligned 0",
+		"Disabled 0",
+		"Copy Callback 0"
 	]
 }
