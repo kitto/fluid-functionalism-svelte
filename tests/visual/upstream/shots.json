@@ -163,5 +163,23 @@
 		"OKLCH Format 0",
 		"Controlled 0",
 		"Removable Trigger 0"
+	],
+	"/docs/calendar": [
+		"Playground 0",
+		"Single 0",
+		"Range 0",
+		"Stacked months 0",
+		"Booked and unavailable 0",
+		"Booked and unavailable 1",
+		"Cell size 0",
+		"Week numbers 0"
+	],
+	"/docs/date-picker": [
+		"Playground 0",
+		"Date 0",
+		"Range with presets 0",
+		"Date and time 0",
+		"Date and time 1",
+		"Booked days 0"
 	]
 }

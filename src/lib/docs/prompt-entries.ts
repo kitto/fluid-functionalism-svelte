@@ -318,6 +318,40 @@ export const PROMPT_ENTRIES: Record<string, PromptEntry> = {
 			'disabled: boolean (default false). Disables the button.',
 		],
 	},
+	calendar: {
+		usage: `<script lang="ts">
+  import { Calendar, type DateRange } from '$lib/components/ui/calendar';
+
+  let range = $state<DateRange | undefined>();
+</script>
+
+<Calendar
+  mode="range"
+  numberOfMonths={2}
+  bind:selected={range}
+  booked={[new Date(2026, 10, 12)]}
+  disabled={{ before: new Date() }}
+/>`,
+		props: [
+			'mode: "single" | "range" (default "single"). One day, or a start and an end.',
+			'selected: Date | DateRange. Bindable (bind:selected); with onSelect the parent owns it.',
+			'onSelect: (value) => void. Called on every pick; in range mode the first pick returns a range with no `to`.',
+			'booked: Matcher | Matcher[]. Unavailable, struck through, announced as booked.',
+			'available: Matcher | Matcher[]. When set, every day it does not match is unavailable.',
+			"disabled: Matcher | Matcher[]. Days that can't be picked, e.g. { before: new Date() }.",
+			'numberOfMonths: 1 | 2 (default 1). Two months share one fluid hover and hide outside days.',
+			'orientation: "auto" | "horizontal" | "vertical" (default "auto"). auto: side by side when the container fits both months.',
+			'cellSize: number (default 36, 32 compact). Cell size in px.',
+			"dayDetail: (date: Date) => string | number | null. A line under each day's number (a price); null for none. Needs a taller cellSize (56+). A pure function of the date: results are memoized per day until the function changes. dayDetailContent: Snippet<[detail, date]> draws it (a colored price).",
+			"required: boolean (default false). Keeps a selection: picking the selected day again doesn't clear it.",
+			'fill: boolean (default false). Columns stretch to the container; cellSize caps the row height.',
+			'showWeekNumber: boolean (default false). Muted ISO week column.',
+			'size: "default" | "compact". Step on the size ladder.',
+			'Every other DayPicker prop (weekStartsOn, locale, timeZone, month, onMonthChange, min, max) passes through.',
+		],
+		flavorNote:
+			'Installs calendar plus day-picker, a Svelte port of react-day-picker v10 that holds the date math, grid keys and locale (date-fns).',
+	},
 	card: {
 		usage: `<script lang="ts">
   import {
@@ -536,6 +570,36 @@ export const PROMPT_ENTRIES: Record<string, PromptEntry> = {
 			'ContextMenuTrigger: filter (target: Element) => boolean picks which elements open it; render is a snippet that spreads the props it receives on your element; its oncontextmenu runs first, so record what was clicked there.',
 			"ContextMenuContent: DropdownContent's props (checkedIndex, checkedIndices, collisionBoundary, class), side and align fixed; sideOffset defaults to 2.",
 		],
+	},
+	'date-picker': {
+		usage: `<script lang="ts">
+  import { DatePicker, type TimeRange } from '$lib/components/ui/date-picker';
+
+  let date = $state<Date | undefined>(new Date());
+  let time = $state<TimeRange | null>({ start: '11:00', end: '12:45' });
+</script>
+
+<DatePicker variant="ghost" bind:value={date} bind:timeRange={time} />`,
+		props: [
+			'mode: "single" | "range" (default "single"). One date, or a start and an end.',
+			'value / defaultValue: Date | DateRange. Bindable (bind:value). A range reaches onValueChange only once both ends are set.',
+			'onValueChange: (value) => void. Called on a pick, a complete range, or a clear.',
+			'variant: "outline" | "ghost" (default "outline"). A bordered field like Select, or inline text with a hover fill.',
+			'placeholder: string (default "Pick a date" / "Pick dates").',
+			'presets: { label, range }[]. Range mode: ranges listed beside the calendar.',
+			'time / defaultTime / onTimeChange: string | null. One "HH:mm" time on the same day; bind:time. The field shows when time or defaultTime is set (null for empty).',
+			'timeRange / defaultTimeRange / onTimeRangeChange: { start, end } | null. A start and an end with the duration shown; bind:timeRange.',
+			'step: number (default 15). Minutes between slots.',
+			'hourCycle: 12 | 24 (default from the locale).',
+			'locale: string. BCP 47 locale for labels and times.',
+			'numberOfMonths: 1 | 2 (default 1 single, 2 range). orientation: "auto" | "horizontal" | "vertical".',
+			'calendarProps: Partial<CalendarProps>. booked, available, disabled, cellSize, showWeekNumber, weekStartsOn, locale.',
+			'clearable: boolean (default true). Outline variant: clear button once a value is set.',
+			'open / defaultOpen / onOpenChange: the date popover (bind:open). disabled: boolean. size: "default" | "compact".',
+			"name: string. Submits the value with a native form (hidden input, ISO 8601 local: 2026-10-21, 2026-10-21T11:00, or two joined by / for a range or a time range). id: the date trigger's id, for <label for>. aria-label: names the group, read before the date. class: classes on the group.",
+		],
+		flavorNote:
+			'Installs date-picker and date-picker-core on the Base UI Popover, with calendar; import from $lib/components/ui/date-picker.',
 	},
 	dialog: {
 		usage: `<script lang="ts">

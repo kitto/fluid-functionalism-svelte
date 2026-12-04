@@ -4,8 +4,7 @@
 	// SettingsRestore hands them the visitor's saved cookies once the page is up. app.html's
 	// head script paints the theme, size, heading font and accent before that. There is no
 	// request to read the platform from, so no CommandMenuPlatform: key caps start as ⌘ and
-	// swap to Ctrl after hydration off a Mac. The hover mode and the release marks land with
-	// their parts.
+	// swap to Ctrl after hydration off a Mac. The release marks land with their parts.
 	import '../app.css';
 	import { MotionConfig } from '#lib/motion/index.js';
 	import { ShapeProvider } from '#lib/shape-context/index.js';
@@ -19,6 +18,8 @@
 	import HeadingFontShortcut from '#lib/docs/heading-font-shortcut.svelte';
 	import ShapeShortcut from '#lib/docs/shape-shortcut.svelte';
 	import SizeShortcut from '#lib/docs/size-shortcut.svelte';
+	import HoverModeProvider from '#lib/docs/hover-mode-provider.svelte';
+	import HoverModeShortcut from '#lib/docs/hover-mode-shortcut.svelte';
 	import SizeAttribute from '#lib/docs/size-attribute.svelte';
 	import SettingsPersistence from '#lib/docs/settings-persistence.svelte';
 	import SettingsRestore from '#lib/docs/settings-restore.svelte';
@@ -50,12 +51,15 @@
 							<AccentShortcut />
 							<HeadingFontProvider defaultFont={DEFAULT_HEADING_FONT}>
 								<HeadingFontShortcut />
-								<SettingsPersistence initial={settings} />
-								<SettingsRestore />
-								<SidebarLayout>
-									{@render children()}
-								</SidebarLayout>
-								<SettingsToast />
+								<HoverModeProvider defaultMode="fluid">
+									<HoverModeShortcut />
+									<SettingsPersistence initial={settings} />
+									<SettingsRestore />
+									<SidebarLayout>
+										{@render children()}
+									</SidebarLayout>
+									<SettingsToast />
+								</HoverModeProvider>
 							</HeadingFontProvider>
 						</AccentProvider>
 					</BaseProvider>

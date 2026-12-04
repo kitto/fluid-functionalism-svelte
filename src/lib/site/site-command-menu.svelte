@@ -27,6 +27,8 @@
 	} from '#lib/docs/icon-playground.svelte.js';
 	import { useBase } from '#lib/base-context.svelte.js';
 	import { useAccent } from '#lib/docs/accent.svelte.js';
+	import { HOVER_MODE_LABELS, useHoverModeSetting } from '#lib/docs/hover-mode.svelte.js';
+	import { HOVER_MODES } from '#lib/docs/site-settings.js';
 	import { ACCENT_ORDER, ACCENT_PRESETS } from '#lib/accent.js';
 	import { useThemeContext } from './theme-context.svelte.js';
 	import { useSiteCommandMenu } from './site-command-menu.js';
@@ -54,6 +56,7 @@
 	const iconCtx = useIconLibrary();
 	const baseCtx = useBase();
 	const accent = useAccent();
+	const hoverSetting = useHoverModeSetting();
 	let tab = $state('all');
 	let recent = $state<string[]>([]);
 
@@ -199,6 +202,20 @@
 					showSuccessToast(`Primitive set to ${b.label}`);
 				},
 			})),
+			...HOVER_MODES.map((m) => ({
+				kind: 'setting' as const,
+				value: `hover:${m}`,
+				label: `Hover: ${HOVER_MODE_LABELS[m]}`,
+				action: `Set hover to ${HOVER_MODE_LABELS[m]}`,
+				description: current(hoverSetting.mode === m),
+				icon: icons.settings,
+				keywords: ['hover', 'fluid', 'standard', 'highlight', m],
+				group: 'Settings',
+				onSelect: () => {
+					hoverSetting.setMode(m);
+					showSuccessToast(`Hover set to ${HOVER_MODE_LABELS[m]}`);
+				},
+			})),
 		];
 		const component = currentComponent;
 		const actions: SiteItem[] = [
@@ -214,7 +231,7 @@
 							group: 'Actions',
 							onSelect: () => {
 								// Svelte: the shadcn-svelte command for this site's registry.
-								const cmd = installCommand(location.origin, component.slug);
+								const cmd = installCommand(location.origin, component.slug, hoverSetting.mode);
 								// The toast follows the write: no clipboard (an insecure
 								// context) or a refused write must not announce a copy.
 								navigator.clipboard

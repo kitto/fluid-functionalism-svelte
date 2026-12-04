@@ -53,10 +53,15 @@
 			"sha": null
 		},
 		"registry/base/date-picker.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/base/date-picker/date-picker-popover.svelte",
+				"registry/base/date-picker/date-picker.svelte",
+				"registry/base/date-picker/index.ts",
+				"registry/base/date-picker/use-popup-exit.svelte.ts"
+			],
 			"item": "date-picker-base",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/base/dialog.tsx": {
 			"svelte": [
@@ -370,10 +375,32 @@
 			"sha": "6c7bfa59"
 		},
 		"registry/default/calendar.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/default/calendar/calendar-month.svelte",
+				"registry/default/calendar/calendar-months.svelte",
+				"registry/default/calendar/calendar-root.svelte",
+				"registry/default/calendar/calendar.svelte",
+				"registry/default/calendar/calendar.ts",
+				"registry/default/calendar/caption-text.svelte",
+				"registry/default/calendar/day-button.svelte",
+				"registry/default/calendar/day.svelte",
+				"registry/default/calendar/index.ts",
+				"registry/default/calendar/month-caption.svelte",
+				"registry/default/calendar/month-grid.svelte",
+				"registry/default/calendar/nav-button.svelte",
+				"registry/default/calendar/nav-group.svelte",
+				"registry/default/calendar/nav-slot.svelte",
+				"registry/default/calendar/week-number-header.svelte",
+				"registry/default/calendar/week-number.svelte",
+				"registry/default/calendar/week.svelte",
+				"registry/default/calendar/weekday-cell.svelte",
+				"registry/default/calendar/weekday.svelte",
+				"registry/default/calendar/weekdays.svelte",
+				"registry/default/calendar/weeks.svelte"
+			],
 			"item": "calendar",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/default/card.tsx": {
 			"svelte": [
@@ -510,10 +537,19 @@
 			"sha": null
 		},
 		"registry/default/date-picker-core.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/default/date-picker-core/date-picker-core.svelte",
+				"registry/default/date-picker-core/date-picker-core.ts",
+				"registry/default/date-picker-core/date-picker-popup-frame.svelte",
+				"registry/default/date-picker-core/index.ts",
+				"registry/default/date-picker-core/preset-list.svelte",
+				"registry/default/date-picker-core/preset-row.svelte",
+				"registry/default/date-picker-core/time-field.svelte",
+				"registry/default/date-picker-core/time-row.svelte"
+			],
 			"item": "date-picker",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/default/dropdown-search.tsx": {
 			"svelte": [
