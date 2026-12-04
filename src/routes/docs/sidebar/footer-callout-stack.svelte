@@ -74,7 +74,7 @@
 	import { surfaceClasses, surfaceHoverClasses } from '#lib/surface-classes.js';
 	import { spring } from '#lib/springs.js';
 	import { motion, presence, presenceGroup } from '#lib/motion/index.js';
-	import { CARD_BANNER as BANNER } from '../card/art.js';
+	import { CARD_BANNER as BANNER } from '#lib/docs/card-art.js';
 
 	let { variant, onEmpty }: { variant: 'inline' | 'banner'; onEmpty: () => void } = $props();
 

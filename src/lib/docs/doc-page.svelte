@@ -4,13 +4,13 @@
 	// (install-prompt.ts), and it reads the site's address when it is copied: the site is
 	// prerendered for whatever host serves it. One flavor, so the note says so instead of
 	// pointing at a switch.
-	// The prev/next arrows have no tooltip until Tooltip is ported, and step through the pages
-	// this site has (nav.ts).
+	// The prev/next arrows step through the pages this site has (nav.ts).
 	import type { Snippet } from 'svelte';
 	import { fontWeights } from '#lib/font-weight.js';
 	import { useSizeVariant } from '#lib/size-context/index.js';
 	import { useIcon } from '#lib/icon-context/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
+	import { Tooltip, TooltipGroup } from '#lib/components/ui/tooltip/index.js';
 	import { systemList } from './components.js';
 	import { navOrder } from './nav.js';
 	import CopyPromptButton from './copy-prompt-button.svelte';
@@ -54,7 +54,15 @@
 	const iconSize = $derived(sizeVariant() === 'compact' ? 'icon-compact' : 'icon');
 
 	const currentIndex = $derived(slug ? navOrder.findIndex((c) => c.slug === slug) : -1);
-	const prev = $derived(currentIndex > 0 ? navOrder[currentIndex - 1] : null);
+	// The first doc page steps back to the Changelog, which sits between the
+	// Introduction and the systems in the sidebar.
+	const prev = $derived(
+		currentIndex > 0
+			? { href: `/docs/${navOrder[currentIndex - 1].slug}`, name: navOrder[currentIndex - 1].name }
+			: currentIndex === 0
+				? { href: '/changelog', name: 'Changelog' }
+				: null,
+	);
 	const next = $derived(
 		currentIndex >= 0 && currentIndex < navOrder.length - 1 ? navOrder[currentIndex + 1] : null,
 	);
@@ -83,36 +91,49 @@
 				     line box instead of stretching the row, so the description
 				     stays 8px under the title at every size. -->
 				<div class="flex items-center gap-1 shrink-0 -my-2">
-					{#if prev}
-						<Button
-							render="a"
-							href="/docs/{prev.slug}"
-							variant="ghost"
-							size={iconSize}
-							aria-label="Previous: {prev.name}"
-						>
-							<ArrowRight class="rotate-180" />
-						</Button>
-					{:else}
-						<Button variant="ghost" size={iconSize} disabled aria-label="No previous component">
-							<ArrowRight class="rotate-180" />
-						</Button>
-					{/if}
-					{#if next}
-						<Button
-							render="a"
-							href="/docs/{next.slug}"
-							variant="ghost"
-							size={iconSize}
-							aria-label="Next: {next.name}"
-						>
-							<ArrowRight />
-						</Button>
-					{:else}
-						<Button variant="ghost" size={iconSize} disabled aria-label="No next component">
-							<ArrowRight />
-						</Button>
-					{/if}
+					<!-- Prev and next share one gliding tooltip. -->
+					<TooltipGroup>
+						{#if prev}
+							<Tooltip content={prev.name} shortcut="←">
+								{#snippet children(props)}
+									<Button
+										{...props}
+										render="a"
+										href={prev.href}
+										variant="ghost"
+										size={iconSize}
+										aria-label="Previous: {prev.name}"
+									>
+										<ArrowRight class="rotate-180" />
+									</Button>
+								{/snippet}
+							</Tooltip>
+						{:else}
+							<Button variant="ghost" size={iconSize} disabled aria-label="No previous component">
+								<ArrowRight class="rotate-180" />
+							</Button>
+						{/if}
+						{#if next}
+							<Tooltip content={next.name} shortcut="→">
+								{#snippet children(props)}
+									<Button
+										{...props}
+										render="a"
+										href="/docs/{next.slug}"
+										variant="ghost"
+										size={iconSize}
+										aria-label="Next: {next.name}"
+									>
+										<ArrowRight />
+									</Button>
+								{/snippet}
+							</Tooltip>
+						{:else}
+							<Button variant="ghost" size={iconSize} disabled aria-label="No next component">
+								<ArrowRight />
+							</Button>
+						{/if}
+					</TooltipGroup>
 				</div>
 			{/if}
 		</div>
