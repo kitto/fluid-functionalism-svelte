@@ -1,8 +1,8 @@
 <!-- Ported from mickadesign/fluid-functionalism app/docs/chat-message/page.tsx @ 6c7bfa59 -->
 <script lang="ts">
 	// Svelte: the code samples are Svelte. AnimatePresence initial={false} is
-	// `initial={false}` on each message. Each message's text is on one line, as the
-	// bubble keeps line breaks (whitespace-pre-wrap) where JSX folds them.
+	// `initial={false}` on each message. The long messages are strings, so the formatter
+	// can't wrap them: the bubble keeps line breaks (whitespace-pre-wrap) where JSX folds them.
 	import { ChatMessage } from '#lib/components/ui/chat-message/index.js';
 	import ComponentPreview from '#lib/docs/component-preview.svelte';
 	import PropsTable from '#lib/docs/props-table.svelte';
@@ -40,16 +40,13 @@
 					What does &ldquo;good design&rdquo; actually mean? Everyone says it, no one defines it.
 				</ChatMessage>
 				<ChatMessage from="assistant" actions={assistantActions} initial={false}>
-					Good design is mostly invisible — you only notice it when it&apos;s missing. It&apos;s
-					less about how something looks and more about how effortlessly it lets you do what you
-					came to do.
+					{"Good design is mostly invisible — you only notice it when it's missing. It's less about how something looks and more about how effortlessly it lets you do what you came to do."}
 				</ChatMessage>
 				<ChatMessage from="user" time="Wednesday 6:07 PM" actions={userActions} initial={false}>
 					So function over form?
 				</ChatMessage>
 				<ChatMessage from="assistant" actions={assistantActions} initial={false}>
-					Not quite. Form is part of function — something that feels good to use is, in a real
-					sense, working better. The split between the two is mostly a myth.
+					{'Not quite. Form is part of function — something that feels good to use is, in a real sense, working better. The split between the two is mostly a myth.'}
 				</ChatMessage>
 				<ChatMessage from="user" time="Wednesday 6:08 PM" actions={userActions} initial={false}>
 					That reframes it completely.
