@@ -2,8 +2,8 @@
 <script lang="ts">
 	// Svelte: the code samples are Svelte. A collapsible group's rows sit in
 	// SidebarGroupContent, which is what folds (DIVERGENCES.md, sidebar).
-	// PENDING(sidebar-docs): the Playground, Callouts, No icon rail version? and Functional and
-	// perfectly aligned sections wait for the playgrounds and the scripted demos.
+	// PENDING(sidebar-docs): the Playground, No icon rail version? and Functional and perfectly
+	// aligned sections wait for the playgrounds and the scripted demos.
 	import { MediaQuery } from 'svelte/reactivity';
 	import {
 		SidebarProvider,
@@ -69,6 +69,7 @@
 	import { SidebarInsetTopbar } from '#lib/components/sidebar-inset-topbar/index.js';
 	import WorkspaceMenuItems from '#lib/docs/workspace-menu-items.svelte';
 	import DemoCallout from './demo-callout.svelte';
+	import FooterCalloutStack from './footer-callout-stack.svelte';
 
 	const SHELL_HEIGHT = 'h-[560px] md:h-[640px]';
 	const icons = useIcons();
@@ -91,6 +92,19 @@
 	let hoverOpen = $state(true);
 	let clickOpen = $state(false);
 	let settingsOpen = $state(false);
+
+	// The stacked callouts' restock: emptying a pile brings it back a beat later. Svelte:
+	// upstream's StackedCalloutPreview state, one entry per variant.
+	type CalloutVariant = 'inline' | 'banner';
+	let calloutRestock = $state<Record<CalloutVariant, number>>({ inline: 0, banner: 0 });
+	let calloutHidden = $state<Record<CalloutVariant, boolean>>({ inline: false, banner: false });
+	function restockCallouts(variant: CalloutVariant) {
+		calloutHidden[variant] = true;
+		setTimeout(() => {
+			calloutRestock[variant] += 1;
+			calloutHidden[variant] = false;
+		}, 1600);
+	}
 </script>
 
 <!-- Bounded app-shell frame every preview runs inside — the provider fills it instead of the
@@ -248,6 +262,37 @@
 
 {#snippet headerFooterVertical()}{@render headerFooterInner(true)}{/snippet}
 {#snippet headerFooterHorizontal()}{@render headerFooterInner(false)}{/snippet}
+
+<!-- Stacked callouts: the footer pile as its own subject — hover fans the inline pile out,
+     dismissing the front card promotes the next, and each card keeps its own step of the
+     brand-blue ladder. Emptying the pile brings it back a beat later so the demo stays stocked. -->
+{#snippet stackedCalloutInner(variant: CalloutVariant)}
+	{@render demoHeader()}
+	<SidebarContent>
+		<SidebarGroup>
+			<SidebarGroupLabel>Threads</SidebarGroupLabel>
+			<SidebarMenu>
+				{#each AI_THREADS.slice(0, 3) as thread (thread.label)}
+					<SidebarMenuItem>
+						<SidebarMenuButton status={thread.status}>{thread.label}</SidebarMenuButton>
+						<SidebarMenuBadge>{thread.badge}</SidebarMenuBadge>
+					</SidebarMenuItem>
+				{/each}
+			</SidebarMenu>
+		</SidebarGroup>
+	</SidebarContent>
+	<SidebarFooter>
+		{#if !calloutHidden[variant]}
+			{#key calloutRestock[variant]}
+				<FooterCalloutStack {variant} onEmpty={() => restockCallouts(variant)} />
+			{/key}
+		{/if}
+		{@render demoFooterUser()}
+	</SidebarFooter>
+{/snippet}
+
+{#snippet stackedInline()}{@render stackedCalloutInner('inline')}{/snippet}
+{#snippet stackedBanner()}{@render stackedCalloutInner('banner')}{/snippet}
 
 <!-- The main region: a bare topbar with the trigger and an optional caption. -->
 {#snippet topbar(title?: string)}
@@ -557,6 +602,23 @@
 		<ComponentPreview padding="none" hideHeader caption="Horizontal stacking">
 			<div class="relative w-full self-stretch">
 				{@render railShell(headerFooterHorizontal, 'aspect-square')}
+			</div>
+		</ComponentPreview>
+	</DocSection>
+
+	<DocSection title="Callouts">
+		<p class="text-site-body text-muted-foreground">
+			Elevate &amp; promote news using the callout with stackable <code>Banners</code> or
+			<code>Inlines</code>.
+		</p>
+		<ComponentPreview padding="none" hideHeader caption="Stacked inlines">
+			<div class="relative w-full self-stretch">
+				{@render railShell(stackedInline, 'aspect-square')}
+			</div>
+		</ComponentPreview>
+		<ComponentPreview padding="none" hideHeader caption="Stacked banners">
+			<div class="relative w-full self-stretch">
+				{@render railShell(stackedBanner, 'aspect-square')}
 			</div>
 		</ComponentPreview>
 	</DocSection>
