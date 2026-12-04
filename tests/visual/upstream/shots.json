@@ -108,5 +108,6 @@
 		"Single Expand 0",
 		"Multi Expand 0",
 		"Row highlight 0"
-	]
+	],
+	"/docs/chat-message": ["Conversation 0", "Roles 0", "Attachments 0"]
 }

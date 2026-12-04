@@ -371,10 +371,14 @@
 			"sha": "6c7bfa59"
 		},
 		"registry/default/chat-message.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/default/chat-message/chat-message.svelte",
+				"registry/default/chat-message/chat-message.ts",
+				"registry/default/chat-message/index.ts"
+			],
 			"item": "chat-message",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/default/code-block.tsx": {
 			"svelte": [
@@ -474,10 +478,14 @@
 			"sha": "6c7bfa59"
 		},
 		"registry/default/file-thumbnail.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/default/file-thumbnail/file-thumbnail.svelte",
+				"registry/default/file-thumbnail/file-thumbnail.ts",
+				"registry/default/file-thumbnail/index.ts"
+			],
 			"item": "file-thumbnail",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/default/fluid-hover-highlight.tsx": {
 			"svelte": [

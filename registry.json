@@ -2571,6 +2571,69 @@
 			"categories": ["components"]
 		},
 		{
+			"name": "file-thumbnail",
+			"type": "registry:ui",
+			"title": "File Thumbnail",
+			"description": "Read-only square preview of a File. Images render via object-cover; PDFs render their first page via pdfjs; a spinner shows while either resolves. Adapts its corner radius to the global shape setting. The pdf.js worker loads from jsDelivr by default; setPdfWorkerSrc() points it at a self-hosted copy for strict CSPs.",
+			"dependencies": ["pdfjs-dist"],
+			"registryDependencies": ["utils", "shape-context"],
+			"files": [
+				{
+					"path": "registry/default/file-thumbnail/file-thumbnail.svelte",
+					"type": "registry:ui",
+					"target": "file-thumbnail/file-thumbnail.svelte"
+				},
+				{
+					"path": "registry/default/file-thumbnail/file-thumbnail.ts",
+					"type": "registry:ui",
+					"target": "file-thumbnail/file-thumbnail.ts"
+				},
+				{
+					"path": "registry/default/file-thumbnail/index.ts",
+					"type": "registry:ui",
+					"target": "file-thumbnail/index.ts"
+				}
+			],
+			"docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+			"categories": ["components"]
+		},
+		{
+			"name": "chat-message",
+			"type": "registry:ui",
+			"title": "Chat Message",
+			"description": "A single chat transcript entry with baked-in entrance and layout motion. Right-aligned accent bubble for the user, left-aligned muted bubble for the assistant, with optional file attachments. Adapts to the global shape setting.",
+			"dependencies": ["motion"],
+			"registryDependencies": [
+				"utils",
+				"springs",
+				"shape-context",
+				"use-touch-primary",
+				"file-thumbnail",
+				"size-context",
+				"type-scale",
+				"motion"
+			],
+			"files": [
+				{
+					"path": "registry/default/chat-message/chat-message.svelte",
+					"type": "registry:ui",
+					"target": "chat-message/chat-message.svelte"
+				},
+				{
+					"path": "registry/default/chat-message/chat-message.ts",
+					"type": "registry:ui",
+					"target": "chat-message/chat-message.ts"
+				},
+				{
+					"path": "registry/default/chat-message/index.ts",
+					"type": "registry:ui",
+					"target": "chat-message/index.ts"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/chat-message. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#chat-message.",
+			"categories": ["components"]
+		},
+		{
 			"name": "table",
 			"type": "registry:ui",
 			"title": "Table",
