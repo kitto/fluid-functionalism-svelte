@@ -49,7 +49,7 @@ export function createSvelteTable<TData extends RowData>(
 	const read = (key: PropertyKey) => {
 		if (key === 'state') return view;
 		if (key === 'onStateChange') return onStateChange;
-		const own = current as Record<PropertyKey, unknown>;
+		const own = current as unknown as Record<PropertyKey, unknown>;
 		if (key in own) return own[key];
 		if (key === 'renderFallbackValue') return null;
 		return (defaults as Record<PropertyKey, unknown>)[key];
