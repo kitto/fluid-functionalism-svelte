@@ -85,6 +85,17 @@
 		"Error State 0",
 		"Disabled 0"
 	],
+	"/docs/combobox": [
+		"Playground 0",
+		"Basic 0",
+		"With icons 0",
+		"Multiple selection 0",
+		"Create from the query 0",
+		"Hide picked rows 0",
+		"Variants 0",
+		"Long list 0",
+		"Error & disabled 0"
+	],
 	"/docs/textarea": ["Basic 0", "With Field 0", "Invalid 0", "Disabled 0", "With a button 0"],
 	"/docs/thinking-indicator": ["Basic 0"],
 	"/docs/fluid-hover": [

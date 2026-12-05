@@ -4841,6 +4841,95 @@
 			],
 			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/input-message. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#queued-stack.",
 			"categories": ["blocks"]
+		},
+		{
+			"name": "combobox-base",
+			"type": "registry:ui",
+			"title": "Combobox",
+			"description": "Type-to-filter combobox with single or multiple (chips, merged selection backgrounds) selection: a text field that filters a list as you type, with keyboard highlight, fluid hover, spring-animated popover, animated checkmark, and clear/chevron controls. Optional create-from-query row (onCreate) and hideSelected for chips fields. Base UI flavor.",
+			"dependencies": [
+				"@mattpilott/base-ui-svelte",
+				"motion",
+				"class-variance-authority",
+				"@lucide/svelte"
+			],
+			"registryDependencies": [
+				"utils",
+				"springs",
+				"shape-context",
+				"surface-context",
+				"surface-classes",
+				"icon-context",
+				"use-fluid-hover",
+				"use-merge-split",
+				"elevated",
+				"scroll-area",
+				"use-keyboard-nav-gate",
+				"popup",
+				"size-context",
+				"tokens",
+				"type-scale",
+				"motion"
+			],
+			"files": [
+				{
+					"path": "registry/base/combobox/combobox-chips.svelte",
+					"type": "registry:ui",
+					"target": "combobox/combobox-chips.svelte"
+				},
+				{
+					"path": "registry/base/combobox/combobox-content.svelte",
+					"type": "registry:ui",
+					"target": "combobox/combobox-content.svelte"
+				},
+				{
+					"path": "registry/base/combobox/combobox-empty.svelte",
+					"type": "registry:ui",
+					"target": "combobox/combobox-empty.svelte"
+				},
+				{
+					"path": "registry/base/combobox/combobox-input.svelte",
+					"type": "registry:ui",
+					"target": "combobox/combobox-input.svelte"
+				},
+				{
+					"path": "registry/base/combobox/combobox-item-index.svelte",
+					"type": "registry:ui",
+					"target": "combobox/combobox-item-index.svelte"
+				},
+				{
+					"path": "registry/base/combobox/combobox-item.svelte",
+					"type": "registry:ui",
+					"target": "combobox/combobox-item.svelte"
+				},
+				{
+					"path": "registry/base/combobox/combobox-list.svelte",
+					"type": "registry:ui",
+					"target": "combobox/combobox-list.svelte"
+				},
+				{
+					"path": "registry/base/combobox/combobox.svelte",
+					"type": "registry:ui",
+					"target": "combobox/combobox.svelte"
+				},
+				{
+					"path": "registry/base/combobox/combobox.ts",
+					"type": "registry:ui",
+					"target": "combobox/combobox.ts"
+				},
+				{
+					"path": "registry/base/combobox/field-controls.svelte",
+					"type": "registry:ui",
+					"target": "combobox/field-controls.svelte"
+				},
+				{
+					"path": "registry/base/combobox/index.ts",
+					"type": "registry:ui",
+					"target": "combobox/index.ts"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/combobox. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#combobox.",
+			"categories": ["components"]
 		}
 	]
 }

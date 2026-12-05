@@ -439,9 +439,16 @@ export function presence(
 	};
 }
 
-/** Pins an element where it is, out of flow, as motion's PopChild does for `popLayout`. */
+/**
+ * Pins an element where it is, out of flow, as motion's PopChild does for `popLayout`: its
+ * computed size, unrounded (`offsetWidth` would shrink a 71.19px chip to 71px as it pops), and
+ * its offset position.
+ */
 function popOut(node: HTMLElement) {
-	const { offsetTop: top, offsetLeft: left, offsetWidth: width, offsetHeight: height } = node;
+	const { offsetTop: top, offsetLeft: left } = node;
+	const computed = getComputedStyle(node);
+	const width = parseFloat(computed.width);
+	const height = parseFloat(computed.height);
 	node.style.position = 'absolute';
 	node.style.top = `${top}px`;
 	node.style.left = `${left}px`;

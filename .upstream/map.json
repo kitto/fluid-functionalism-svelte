@@ -47,10 +47,22 @@
 			"sha": "6c7bfa59"
 		},
 		"registry/base/combobox.tsx": {
-			"svelte": [],
+			"svelte": [
+				"registry/base/combobox/combobox-chips.svelte",
+				"registry/base/combobox/combobox-content.svelte",
+				"registry/base/combobox/combobox-empty.svelte",
+				"registry/base/combobox/combobox-input.svelte",
+				"registry/base/combobox/combobox-item-index.svelte",
+				"registry/base/combobox/combobox-item.svelte",
+				"registry/base/combobox/combobox-list.svelte",
+				"registry/base/combobox/combobox.svelte",
+				"registry/base/combobox/combobox.ts",
+				"registry/base/combobox/field-controls.svelte",
+				"registry/base/combobox/index.ts"
+			],
 			"item": "combobox-base",
-			"status": "missing",
-			"sha": null
+			"status": "ported",
+			"sha": "6c7bfa59"
 		},
 		"registry/base/date-picker.tsx": {
 			"svelte": [

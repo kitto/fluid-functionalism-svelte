@@ -42,7 +42,6 @@ const STUCK_MS = 700;
 const PENDING = [
 	['select: Escape', 'select'],
 	['select: pick an item', 'select'],
-	['combobox: Escape', 'combobox'],
 	['tooltip: pointer leaves', 'compare-bases'],
 	['uncontrolled dialog: Escape', 'compare-bases'],
 	['checkbox square: two clicks', 'compare-bases'],
@@ -291,6 +290,15 @@ await run('submenu: ArrowLeft', () =>
 		popup: { selector: '[role="menu"]' },
 		keepParent: true,
 		close: () => page.keyboard.press('ArrowLeft'),
+	}),
+);
+
+await run('combobox: Escape', () =>
+	closeCase({
+		path: '/docs/combobox',
+		open: () => page.locator('[role="combobox"]').first().click(),
+		popup: { selector: '[role="listbox"]' },
+		close: () => page.keyboard.press('Escape'),
 	}),
 );
 

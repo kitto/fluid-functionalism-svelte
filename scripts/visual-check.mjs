@@ -120,6 +120,7 @@ const PAGES = [
 	'/docs/input-group',
 	'/docs/radio-group',
 	'/docs/select',
+	'/docs/combobox',
 	'/docs/textarea',
 	'/docs/thinking-indicator',
 	'/docs/fluid-hover',
@@ -142,6 +143,7 @@ const PENDING = [
 	'/docs/banner Playground',
 	'/docs/breadcrumb Playground',
 	'/docs/accordion Playground',
+	'/docs/combobox Playground',
 	'/docs/input-message Playground',
 	'/docs/calendar Playground',
 	'/docs/date-picker Playground',
@@ -680,6 +682,42 @@ const TRACES = [
 				.locator('[data-slot="date-picker-popup"]')
 				.getByRole('button', { name: /\b20th\b/ })
 				.click(),
+	},
+	{
+		name: 'combobox: opens',
+		path: '/docs/combobox',
+		section: 'Basic',
+		selector: '[role="listbox"]',
+		portaled: true,
+		on: 'pointerdown',
+		ms: 600,
+		before: settle,
+		act: (st) => st.getByRole('combobox').click(),
+	},
+	{
+		name: 'combobox: a pick beside a checked row grows its block',
+		path: '/docs/combobox',
+		section: 'Multiple selection',
+		selector: '[role="listbox"] [data-slot="selection-fill"], [role="listbox"] [role="option"] svg',
+		portaled: true,
+		on: 'pointerdown',
+		ms: 900,
+		before: async (st) => {
+			await settle(st);
+			await st.getByRole('combobox').click();
+			await page.waitForTimeout(700);
+		},
+		act: () => page.getByRole('option', { name: 'Remix' }).click(),
+	},
+	{
+		name: 'combobox: a removed chip fades and the next slides into its place',
+		path: '/docs/combobox',
+		section: 'Multiple selection',
+		selector: '[aria-label="Next.js"], [aria-label="Astro"]',
+		on: 'pointerdown',
+		ms: 600,
+		before: settle,
+		act: (st) => st.getByRole('button', { name: 'Remove Next.js' }).click(),
 	},
 ];
 

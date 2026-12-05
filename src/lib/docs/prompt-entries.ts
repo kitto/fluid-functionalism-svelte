@@ -787,6 +787,40 @@ export const PROMPT_ENTRIES: Record<string, PromptEntry> = {
 			'value: string. Optional value forwarded to the underlying primitive for form integration.',
 		],
 	},
+	combobox: {
+		usage: `<script lang="ts">
+  import {
+    Combobox, ComboboxInput, ComboboxContent,
+    ComboboxList, ComboboxItem, ComboboxEmpty,
+  } from '$lib/components/ui/combobox';
+
+  const frameworks = [{ value: 'next', label: 'Next.js' }, { value: 'astro', label: 'Astro' }];
+  let value = $state('');
+</script>
+
+<Combobox items={frameworks} bind:value>
+  <ComboboxInput placeholder="Select a framework" />
+  <ComboboxContent>
+    <ComboboxEmpty>No framework found.</ComboboxEmpty>
+    <ComboboxList>
+      {#snippet children(item)}<ComboboxItem value={item.value}>{item.label}</ComboboxItem>{/snippet}
+    </ComboboxList>
+  </ComboboxContent>
+</Combobox>`,
+		props: [
+			'items: readonly (string | { value: string; label: string })[]. The options; a string is its own value and label.',
+			'multiple: boolean (default false). Any number of picks; values become string[] and the field is ComboboxChips.',
+			'value: string | string[]. Bindable (bind:value) selected value; "" means none, an array when multiple.',
+			'onValueChange: (value: string | string[]) => void. Called with the pick, "" when cleared, or the array when multiple.',
+			'filter: (item, query: string) => boolean. Match an item against the query. Default is case-insensitive contains on the label.',
+			'onCreate: (query: string) => item | void. Adds a create row for the query when no label matches exactly.',
+			'hideSelected: boolean (default false). Multiple only; picked items leave the list.',
+			'disabled: boolean (default false). Disables the field and the popup.',
+			'size: "default" | "compact". Pins field and popup to one size step; otherwise follows the SizeProvider.',
+			'ComboboxInput variant: "bordered" | "borderless" (default "bordered"). Also takes icon, placeholder, error, clearable.',
+			'ComboboxList children: Snippet<[item, index]>. Renders a ComboboxItem per match; rows get their index from the list.',
+		],
+	},
 	select: {
 		usage: `<script lang="ts">
   import { Select, SelectTrigger, SelectContent, SelectItem } from '$lib/components/ui/select';

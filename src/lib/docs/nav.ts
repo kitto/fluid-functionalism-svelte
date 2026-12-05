@@ -16,6 +16,7 @@ export const PORTED_DOCS: ReadonlySet<string> = new Set([
 	'checkbox-group',
 	'code-block',
 	'color-picker',
+	'combobox',
 	'command-menu',
 	'context-menu',
 	'date-picker',

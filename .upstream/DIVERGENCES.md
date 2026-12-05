@@ -305,6 +305,14 @@ Every place our public API differs from upstream, and why. One line each, groupe
 - The eyedropper button and the named-swatch match wait for the first effect after mount, where upstream's `useSyncExternalStore` reads the client on a client-only first render too.
 - Its own copy of `use-popup-exit.svelte.ts`, as the dropdown's (tests/popup-exit-sync.node.test.ts keeps them identical).
 
+## combobox-base
+
+- `ComboboxList` `children` is a snippet that takes the item and its index (`{#snippet children(item, index)}`), for upstream's function child. Rows still learn their index from the list.
+- `value` is bindable (`bind:value`). An unbound `value` is overridden locally on change, as `value` is in select-base; `value` with `onValueChange` still works. A binding that starts `undefined` is written on the first pick too, as in select-base (the primitive's own `Combobox.Root` leaves such a binding alone).
+- `createLabel` returns a string or a snippet, and `ComboboxEmpty` `allSelected` is a string or a snippet, for ReactNode.
+- A chip's slide to its new place is `layoutPosition` (motion's `layout="position"`), for upstream's `layout`: a chip never changes size. A leaving chip stops taking pointer events as its exit starts, where upstream's exit target sets `pointerEvents: "none"`.
+- `ref` is bindable (`bind:ref`) on every part, for forwardRef. `ComboboxInput` and `ComboboxChips` bind the text input, as upstream forwards their ref to it.
+
 ## command-menu
 
 - `CommandMenuList`'s `renderItem` is a snippet that takes the item and its index (`{#snippet renderItem(item, index)}`), for upstream's render function.
