@@ -2,7 +2,7 @@
 // @ts-nocheck: a standalone Node script, checked by its tests, not the app types.
 // Svelte: reads the craft arrays by importing src/lib/docs/prompt-entries.ts (Node strips its
 // types), where upstream matches them with a regex, and writes the Svelte skill's craft.md.
-// Systems and components link to the docs site as `<site>`: the port has no fixed domain.
+// Systems and components link to this port's docs site, SITE in src/lib/docs/install-brief.ts.
 //
 // Generates skills/fluid-functionalism-svelte/references/craft.md from the craft
 // arrays in src/lib/docs/prompt-entries.ts. The skill is the one place the craft
@@ -100,7 +100,7 @@ export function buildCraft(entries) {
 		'before composing with, wrapping, extending, or imitating that component:',
 		'these are constraints to compose around, not suggestions. The installed',
 		'source (and its comments) remains the final word; the live demos are at',
-		'`<site>/docs/<slug>`, where `<site>` is the docs site the registry is served from.',
+		'`https://fluidfunctionalismsvelte.com/docs/<slug>`.',
 		'',
 		'Systems first — their craft applies across every component below.',
 		'',

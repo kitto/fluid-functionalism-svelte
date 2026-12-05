@@ -186,7 +186,7 @@ never lead the conversation. (An infra blocker can still appear _inside_ an
 entry, as the reason its effort is L.)
 
 **Systems before components.** Work through the system pages
-(`<site>/docs`: Motion, Fluid Hover, Surfaces, Sizes,
+(fluidfunctionalismsvelte.com/docs: Motion, Fluid Hover, Surfaces, Sizes,
 Typography, Scrollbars) before individual components: one system adopted lifts every
 surface at once, and components installed afterwards land on rails that
 already exist. Candidates in that order:
@@ -412,7 +412,7 @@ hold it to a higher bar than advice:
   from it: "GET /r/select-base.json → 404" is a fact; "the registry has no
   select" is a conclusion the fact doesn't support. Before stating anything
   about what the registry serves, try the documented form
-  (`<site>/r/<name>.json`; see components.md).
+  (`https://fluidfunctionalismsvelte.com/r/<name>.json`; see components.md).
 - A claim you couldn't verify is a question for the user, not a decision.
 
 ## Later runs

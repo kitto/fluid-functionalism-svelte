@@ -1,11 +1,10 @@
 <!-- Ported from mickadesign/fluid-functionalism app/docs/skill/page.tsx @ 033f95e7 -->
 <script lang="ts">
-	// Svelte: the skill is this port's, fluid-functionalism-svelte, so the title names it. The
-	// install prompt names the site it is copied from (the skill's `<site>`). No analytics:
-	// upstream's `track` call has no counterpart on this site.
+	// Svelte: the skill is this port's, fluid-functionalism-svelte, so the title names it. No
+	// analytics: upstream's `track` call has no counterpart on this site.
 	import DocPage from '#lib/docs/doc-page.svelte';
 	import DocSection from '#lib/docs/doc-section.svelte';
-	import { skillInstallPrompt } from '#lib/docs/install-brief.js';
+	import { SKILL_INSTALL_PROMPT } from '#lib/docs/install-brief.js';
 	import { skillEntry } from '#lib/docs/components.js';
 	import SkillExamples from './skill-examples.svelte';
 	import Timeline from './timeline.svelte';
@@ -26,7 +25,7 @@
 	title="/fluid-functionalism-svelte skill"
 	slug="skill"
 	installNote="One prompt for your coding agent: it installs the skill, then audits your project with it."
-	installPrompt={skillInstallPrompt}
+	installPrompt={SKILL_INSTALL_PROMPT}
 	description={skillEntry.description}
 >
 	<DocSection title="What it does">

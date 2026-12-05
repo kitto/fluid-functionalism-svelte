@@ -80,7 +80,7 @@
 					"shadow-8": "inset 0 1px 0 0 var(--dm-hi-peak), inset 0 0 0 1px var(--dm-ring-high), 0 0 0 1px rgba(0,0,0,0.22), 0 1px 1px -0.5px var(--dm-drop), 0 3px 3px -1.5px var(--dm-drop), 0 6px 6px -3px var(--dm-drop), 0 12px 12px -6px var(--dm-drop), 0 24px 24px -12px var(--dm-drop), 0 48px 48px -24px var(--dm-drop), 0 96px 96px -48px var(--dm-drop)"
 				}
 			},
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/surfaces. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#surfaces.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/surfaces. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#surfaces.",
 			"categories": ["theme"],
 			"registryDependencies": [],
 			"files": []
@@ -142,7 +142,7 @@
 				}
 			},
 			"files": [],
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/surfaces. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#surfaces.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/surfaces. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#surfaces.",
 			"categories": ["theme"],
 			"registryDependencies": []
 		},
@@ -193,7 +193,7 @@
 					"lh-micro-compact": "12px"
 				}
 			},
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/typography.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/typography.",
 			"categories": ["theme"],
 			"registryDependencies": [],
 			"files": []
@@ -536,7 +536,7 @@
 					}
 				}
 			},
-			"docs": "Docs & builder: https://www.fluidfunctionalism.com/docs/typography.",
+			"docs": "Docs & builder: https://fluidfunctionalismsvelte.com/docs/typography.",
 			"categories": ["theme"],
 			"files": []
 		},
@@ -553,7 +553,7 @@
 					"target": "utils.ts"
 				}
 			],
-			"docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+			"docs": "Part of Fluid Functionalism — https://fluidfunctionalismsvelte.com",
 			"categories": ["lib"],
 			"registryDependencies": []
 		},
@@ -569,7 +569,7 @@
 					"target": "springs.ts"
 				}
 			],
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/motion. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#motion.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/motion. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#motion.",
 			"categories": ["lib"],
 			"registryDependencies": []
 		},
@@ -585,7 +585,7 @@
 					"target": "font-weight.ts"
 				}
 			],
-			"docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+			"docs": "Part of Fluid Functionalism — https://fluidfunctionalismsvelte.com",
 			"categories": ["lib"],
 			"registryDependencies": []
 		},
@@ -611,7 +611,7 @@
 					"target": "surface-context/surface-provider.svelte"
 				}
 			],
-			"docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+			"docs": "Part of Fluid Functionalism — https://fluidfunctionalismsvelte.com",
 			"categories": ["lib"],
 			"registryDependencies": []
 		},
@@ -628,7 +628,7 @@
 				}
 			],
 			"registryDependencies": ["surfaces"],
-			"docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+			"docs": "Part of Fluid Functionalism — https://fluidfunctionalismsvelte.com",
 			"categories": ["lib"]
 		},
 		{
@@ -649,7 +649,7 @@
 					"target": "elevated/index.ts"
 				}
 			],
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/surfaces. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#surfaces.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/surfaces. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#surfaces.",
 			"categories": ["lib"]
 		},
 		{
@@ -664,7 +664,7 @@
 					"target": "omit.ts"
 				}
 			],
-			"docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+			"docs": "Part of Fluid Functionalism — https://fluidfunctionalismsvelte.com",
 			"categories": ["lib"],
 			"registryDependencies": []
 		},
@@ -695,7 +695,7 @@
 					"target": "key-cap/key-caps.svelte"
 				}
 			],
-			"docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+			"docs": "Part of Fluid Functionalism — https://fluidfunctionalismsvelte.com",
 			"categories": ["lib"],
 			"registryDependencies": ["utils", "type-scale"]
 		},
@@ -726,7 +726,7 @@
 					"transition": "border-radius 180ms ease-in-out, background-color 180ms ease-in-out, color 180ms ease-in-out, border-color 180ms ease-in-out, fill 180ms ease-in-out, stroke 180ms ease-in-out !important"
 				}
 			},
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/sizes. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#sizes.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/sizes. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#sizes.",
 			"categories": ["lib"],
 			"registryDependencies": ["live"]
 		},
@@ -757,7 +757,7 @@
 					"target": "type-scale.ts"
 				}
 			],
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/sizes. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#sizes.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/sizes. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#sizes.",
 			"categories": ["lib"],
 			"registryDependencies": ["type-scale", "live"]
 		},
@@ -784,7 +784,7 @@
 					"target": "icon-context/index.ts"
 				}
 			],
-			"docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+			"docs": "Part of Fluid Functionalism — https://fluidfunctionalismsvelte.com",
 			"categories": ["lib"],
 			"registryDependencies": ["live"]
 		},
@@ -858,7 +858,7 @@
 					"target": "fluid-hover-highlight/index.ts"
 				}
 			],
-			"docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+			"docs": "Part of Fluid Functionalism — https://fluidfunctionalismsvelte.com",
 			"categories": ["hook"]
 		},
 		{
@@ -917,7 +917,7 @@
 					}
 				}
 			},
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/button. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#button.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/button. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#button.",
 			"categories": ["components"]
 		},
 		{
@@ -997,7 +997,7 @@
 					"target": "dialog/use-popup-exit.svelte.ts"
 				}
 			],
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/dialog. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#dialog.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/dialog. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#dialog.",
 			"categories": ["components"]
 		},
 		{
@@ -1012,7 +1012,7 @@
 					"target": "use-touch-primary.svelte.ts"
 				}
 			],
-			"docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+			"docs": "Part of Fluid Functionalism — https://fluidfunctionalismsvelte.com",
 			"categories": ["hook"],
 			"registryDependencies": []
 		},
@@ -1039,7 +1039,7 @@
 					"target": "popup/popup.ts"
 				}
 			],
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/motion. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#motion.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/motion. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#motion.",
 			"categories": ["lib"]
 		},
 		{
@@ -1208,7 +1208,7 @@
 					}
 				}
 			},
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/scrollbars. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#scrollbars.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/scrollbars. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#scrollbars.",
 			"categories": ["components"]
 		},
 		{
@@ -1234,7 +1234,7 @@
 					"target": "use-merge-split/use-merge-split.svelte.ts"
 				}
 			],
-			"docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+			"docs": "Part of Fluid Functionalism — https://fluidfunctionalismsvelte.com",
 			"categories": ["hook"]
 		},
 		{
@@ -1369,7 +1369,7 @@
 					"target": "dropdown-sub/submenu-chevron.svelte"
 				}
 			],
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/dropdown. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#dropdown.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/dropdown. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#dropdown.",
 			"categories": ["components"]
 		},
 		{
@@ -1425,7 +1425,7 @@
 					"display": "none"
 				}
 			},
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/tabs. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#tabs.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/tabs. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#tabs.",
 			"categories": ["components"]
 		},
 		{
@@ -1486,7 +1486,7 @@
 					"target": "ask-user-questions/shortcut-chip.svelte"
 				}
 			],
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/ask-user-questions. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#ask-user-questions.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/ask-user-questions. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#ask-user-questions.",
 			"categories": ["components"]
 		},
 		{
@@ -1513,7 +1513,7 @@
 					"target": "fluid-provider/index.ts"
 				}
 			],
-			"docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+			"docs": "Part of Fluid Functionalism — https://fluidfunctionalismsvelte.com",
 			"categories": ["lib"]
 		},
 		{
@@ -1528,7 +1528,7 @@
 					"target": "sidebar-menu-grid.ts"
 				}
 			],
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/sidebar. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#sidebar.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/sidebar. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#sidebar.",
 			"categories": ["lib"],
 			"registryDependencies": []
 		},
@@ -1545,7 +1545,7 @@
 					"target": "use-keyboard-nav-gate.svelte.ts"
 				}
 			],
-			"docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+			"docs": "Part of Fluid Functionalism — https://fluidfunctionalismsvelte.com",
 			"categories": ["hook"]
 		},
 		{
@@ -1576,7 +1576,7 @@
 					"target": "fluid-hover-highlight/index.ts"
 				}
 			],
-			"docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+			"docs": "Part of Fluid Functionalism — https://fluidfunctionalismsvelte.com",
 			"categories": ["hook"]
 		},
 		{
@@ -1598,7 +1598,7 @@
 					"target": "icons-tabler/index.ts"
 				}
 			],
-			"docs": "Docs: https://www.fluidfunctionalism.com/docs (Icons). Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+			"docs": "Docs: https://fluidfunctionalismsvelte.com/docs (Icons). Part of Fluid Functionalism — https://fluidfunctionalismsvelte.com",
 			"categories": ["lib"]
 		},
 		{
@@ -1620,7 +1620,7 @@
 					"target": "icons-phosphor/index.ts"
 				}
 			],
-			"docs": "Docs: https://www.fluidfunctionalism.com/docs (Icons). Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+			"docs": "Docs: https://fluidfunctionalismsvelte.com/docs (Icons). Part of Fluid Functionalism — https://fluidfunctionalismsvelte.com",
 			"categories": ["lib"]
 		},
 		{
@@ -1642,7 +1642,7 @@
 					"target": "icons-hugeicons/index.ts"
 				}
 			],
-			"docs": "Docs: https://www.fluidfunctionalism.com/docs (Icons). Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+			"docs": "Docs: https://fluidfunctionalismsvelte.com/docs (Icons). Part of Fluid Functionalism — https://fluidfunctionalismsvelte.com",
 			"categories": ["lib"]
 		},
 		{
@@ -1814,7 +1814,7 @@
 					}
 				}
 			},
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/reveal. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#reveal.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/reveal. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#reveal.",
 			"categories": ["theme"],
 			"files": []
 		},
@@ -1850,7 +1850,7 @@
 					"target": "switch/switch.ts"
 				}
 			],
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/switch. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#switch.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/switch. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#switch.",
 			"categories": ["components"]
 		},
 		{
@@ -1917,7 +1917,7 @@
 					"target": "tooltip/use-popup-exit.svelte.ts"
 				}
 			],
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/tooltip. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#tooltip.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/tooltip. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#tooltip.",
 			"categories": ["components"]
 		},
 		{
@@ -2019,7 +2019,7 @@
 					"target": "card/index.ts"
 				}
 			],
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/card. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#card.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/card. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#card.",
 			"categories": ["components"]
 		},
 		{
@@ -2054,7 +2054,7 @@
 					"target": "input/input.ts"
 				}
 			],
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/input. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#input.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/input. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#input.",
 			"categories": ["components"]
 		},
 		{
@@ -2088,7 +2088,7 @@
 					"target": "textarea/textarea.ts"
 				}
 			],
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/textarea. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#textarea.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/textarea. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#textarea.",
 			"categories": ["components"]
 		},
 		{
@@ -2170,7 +2170,7 @@
 					"target": "field/index.ts"
 				}
 			],
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/field. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#field.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/field. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#field.",
 			"categories": ["components"]
 		},
 		{
@@ -2204,7 +2204,7 @@
 					"target": "checkbox/index.ts"
 				}
 			],
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/checkbox. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#checkbox.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/checkbox. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#checkbox.",
 			"categories": ["components"]
 		},
 		{
@@ -2247,7 +2247,7 @@
 					"target": "checkbox-group/index.ts"
 				}
 			],
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/checkbox-group. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#checkbox-group.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/checkbox-group. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#checkbox-group.",
 			"categories": ["components"]
 		},
 		{
@@ -2288,7 +2288,7 @@
 					"target": "radio-group/radio-item.svelte"
 				}
 			],
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/radio-group. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#radio-group.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/radio-group. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#radio-group.",
 			"categories": ["components"]
 		},
 		{
@@ -2371,7 +2371,7 @@
 					"target": "select/select.ts"
 				}
 			],
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/select. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#select.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/select. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#select.",
 			"categories": ["components"]
 		},
 		{
@@ -2398,7 +2398,7 @@
 					"target": "badge/index.ts"
 				}
 			],
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/badge. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#badge.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/badge. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#badge.",
 			"categories": ["components"]
 		},
 		{
@@ -2443,7 +2443,7 @@
 					"animation": "shimmer 1.5s ease-in-out infinite"
 				}
 			},
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/thinking-indicator. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#thinking-indicator.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/thinking-indicator. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#thinking-indicator.",
 			"categories": ["components"]
 		},
 		{
@@ -2484,7 +2484,7 @@
 					"target": "input-group/input-group.ts"
 				}
 			],
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/input-group. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#input-group.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/input-group. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#input-group.",
 			"categories": ["components"]
 		},
 		{
@@ -2523,7 +2523,7 @@
 					"target": "carousel-dots/index.ts"
 				}
 			],
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/carousel-dots. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#carousel-dots.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/carousel-dots. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#carousel-dots.",
 			"categories": ["components"]
 		},
 		{
@@ -2567,7 +2567,7 @@
 					"target": "code-block/index.ts"
 				}
 			],
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/code-block. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#code-block.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/code-block. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#code-block.",
 			"categories": ["components"]
 		},
 		{
@@ -2630,7 +2630,7 @@
 					"target": "slider/value-display.svelte"
 				}
 			],
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/slider. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#slider.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/slider. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#slider.",
 			"categories": ["components"]
 		},
 		{
@@ -2732,7 +2732,7 @@
 					"animation": "shimmer 1.5s ease-in-out infinite"
 				}
 			},
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/thinking-steps. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#thinking-steps.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/thinking-steps. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#thinking-steps.",
 			"categories": ["components"]
 		},
 		{
@@ -2771,7 +2771,7 @@
 					"target": "mobile-drawer/use-popup-exit.svelte.ts"
 				}
 			],
-			"docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+			"docs": "Part of Fluid Functionalism — https://fluidfunctionalismsvelte.com",
 			"categories": ["components"]
 		},
 		{
@@ -2820,7 +2820,7 @@
 					"target": "message-scroller/message-scroller.svelte.ts"
 				}
 			],
-			"docs": "Docs & live demo: https://www.fluidfunctionalism.com/docs/input-message. Craft notes, the scroll and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#input-message.",
+			"docs": "Docs & live demo: https://fluidfunctionalismsvelte.com/docs/input-message. Craft notes, the scroll and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#input-message.",
 			"categories": ["components"]
 		},
 		{
@@ -2847,7 +2847,7 @@
 					"target": "file-thumbnail/index.ts"
 				}
 			],
-			"docs": "Part of Fluid Functionalism — https://www.fluidfunctionalism.com",
+			"docs": "Part of Fluid Functionalism — https://fluidfunctionalismsvelte.com",
 			"categories": ["components"]
 		},
 		{
@@ -2883,7 +2883,7 @@
 					"target": "chat-message/index.ts"
 				}
 			],
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/chat-message. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#chat-message.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/chat-message. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#chat-message.",
 			"categories": ["components"]
 		},
 		{
@@ -2949,7 +2949,7 @@
 					"target": "table/table.svelte.ts"
 				}
 			],
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/table. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#table.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/table. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#table.",
 			"categories": ["components"]
 		},
 		{
@@ -3007,7 +3007,7 @@
 					"target": "accordion/index.ts"
 				}
 			],
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/accordion. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#accordion.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/accordion. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#accordion.",
 			"categories": ["components"]
 		},
 		{
@@ -3044,7 +3044,7 @@
 					"target": "input-copy/input-copy.ts"
 				}
 			],
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/input-copy. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#input-copy.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/input-copy. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#input-copy.",
 			"categories": ["components"]
 		},
 		{
@@ -3081,7 +3081,7 @@
 					"target": "context-menu/index.ts"
 				}
 			],
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/context-menu.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/context-menu.",
 			"categories": ["components"]
 		},
 		{
@@ -3160,7 +3160,7 @@
 					"target": "banner/status-glyph.svelte"
 				}
 			],
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/banner. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#banner.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/banner. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#banner.",
 			"categories": ["components"]
 		},
 		{
@@ -3197,7 +3197,7 @@
 					"target": "confirmation/index.ts"
 				}
 			],
-			"docs": "Docs & live demo: https://www.fluidfunctionalism.com/docs/banner. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#banner.",
+			"docs": "Docs & live demo: https://fluidfunctionalismsvelte.com/docs/banner. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#banner.",
 			"categories": ["components"]
 		},
 		{
@@ -3411,7 +3411,7 @@
 					"target": "sidebar-menu/sidebar-menu.svelte.ts"
 				}
 			],
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/sidebar. Related blocks: sidebar-app, sidebar-workspace-header, sidebar-user-footer. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#sidebar.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/sidebar. Related blocks: sidebar-app, sidebar-workspace-header, sidebar-user-footer. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#sidebar.",
 			"categories": ["components"]
 		},
 		{
@@ -3452,7 +3452,7 @@
 					"target": "sidebar-workspace-header/workspace-tile.svelte"
 				}
 			],
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/sidebar. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#sidebar.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/sidebar. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#sidebar.",
 			"categories": ["blocks"]
 		},
 		{
@@ -3486,7 +3486,7 @@
 					"target": "sidebar-user-footer/sidebar-user-footer.ts"
 				}
 			],
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/sidebar. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#sidebar.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/sidebar. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#sidebar.",
 			"categories": ["blocks"]
 		},
 		{
@@ -3573,7 +3573,7 @@
 					"target": "sidebar-app/nav-data.ts"
 				}
 			],
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/sidebar. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#sidebar-app.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/sidebar. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#sidebar-app.",
 			"categories": ["blocks"]
 		},
 		{
@@ -3641,7 +3641,7 @@
 					"target": "dialog-sidebar/settings-dialog.ts"
 				}
 			],
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/dialog. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#dialog-sidebar.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/dialog. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#dialog-sidebar.",
 			"categories": ["blocks"]
 		},
 		{
@@ -3723,7 +3723,7 @@
 					"target": "breadcrumb/index.ts"
 				}
 			],
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/breadcrumb. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#breadcrumb.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/breadcrumb. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#breadcrumb.",
 			"categories": ["components"]
 		},
 		{
@@ -3872,7 +3872,7 @@
 					"checker-b": "#2a2a2a"
 				}
 			},
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/color-picker. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#color-picker.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/color-picker. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#color-picker.",
 			"categories": ["components"]
 		},
 		{
@@ -4552,7 +4552,7 @@
 					"target": "calendar/weeks.svelte"
 				}
 			],
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/calendar. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#calendar.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/calendar. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#calendar.",
 			"categories": ["components"]
 		},
 		{
@@ -4641,7 +4641,7 @@
 					"target": "date-picker-core/time-row.svelte"
 				}
 			],
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/date-picker. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#date-picker.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/date-picker. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#date-picker.",
 			"categories": ["components"]
 		},
 		{
@@ -4746,7 +4746,7 @@
 					"target": "command-menu/index.ts"
 				}
 			],
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/command-menu. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#command-menu.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/command-menu. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#command-menu.",
 			"categories": ["components"]
 		},
 		{
@@ -4807,7 +4807,7 @@
 					"target": "input-message/suggestion-row.svelte"
 				}
 			],
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/input-message. Related block: queued-stack. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#input-message.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/input-message. Related block: queued-stack. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#input-message.",
 			"categories": ["components"]
 		},
 		{
@@ -4845,7 +4845,7 @@
 					"target": "queued-stack/queued-stack.svelte.ts"
 				}
 			],
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/input-message. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#queued-stack.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/input-message. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#queued-stack.",
 			"categories": ["blocks"]
 		},
 		{
@@ -4934,7 +4934,7 @@
 					"target": "combobox/index.ts"
 				}
 			],
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/combobox. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#combobox.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/combobox. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#combobox.",
 			"categories": ["components"]
 		},
 		{
@@ -5209,7 +5209,7 @@
 					"target": "data-table/wrapping-field.svelte"
 				}
 			],
-			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/data-table. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#data-table.",
+			"docs": "Docs & live playground: https://fluidfunctionalismsvelte.com/docs/data-table. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md#data-table.",
 			"categories": ["components"]
 		}
 	]

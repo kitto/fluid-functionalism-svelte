@@ -664,7 +664,7 @@ html[data-size='compact'] {
    The prose sheet (.typeset), same as the `typography` registry item.
    Generated from lib/typeset/generate.ts: edit it there. */
 /* <generated:typeset> */
-/* Fluid Functionalism typeset: https://www.fluidfunctionalism.com/docs/typography */
+/* Fluid Functionalism typeset: https://fluidfunctionalismsvelte.com/docs/typography */
 @layer components {
 	:where(.typeset) {
 		--typeset-display: var(--fs-display, 28px);

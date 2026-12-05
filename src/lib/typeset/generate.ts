@@ -506,7 +506,7 @@ export function generateTypesetCss(scale: TypeScaleData): string {
 	const forced = cssBlock(forcedColorsRules(), '    ');
 	const reduced = cssBlock(reducedMotionRules(), '    ');
 	return (
-		'/* Fluid Functionalism typeset: https://www.fluidfunctionalism.com/docs/typography */\n' +
+		'/* Fluid Functionalism typeset: https://fluidfunctionalismsvelte.com/docs/typography */\n' +
 		`@layer components {\n${body}\n\n  ${FORCED_COLORS} {\n${forced}\n  }\n\n  ${REDUCED_MOTION} {\n${reduced}\n  }\n}\n`
 	);
 }

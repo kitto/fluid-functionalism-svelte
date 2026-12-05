@@ -1,10 +1,13 @@
 // Ported from mickadesign/fluid-functionalism lib/docs/install-brief.ts @ 033f95e7
-// Svelte: the brief installs with shadcn-svelte into a SvelteKit app. The site is
-// prerendered on whatever host serves it, so its address is passed in at copy time
-// (`site`), where upstream names its own domain. The skill is this port's
-// (skills/fluid-functionalism-svelte, installed from this repository); its page's prompt names
-// the site, which the skill calls `<site>`. The changelog is the page, as this site serves no
-// Markdown copy of it.
+// Svelte: the brief installs with shadcn-svelte into a SvelteKit app. SITE is this port's
+// domain, where upstream names its own; the copy buttons still pass in the origin they run on
+// (`site`), so a preview build's prompts install from that preview's registry. The skill is
+// this port's (skills/fluid-functionalism-svelte, installed from this repository). The
+// changelog is the page, as this site serves no Markdown copy of it.
+
+/** Where the site and its registry (/r) live. The skill, the README, registry.json's docs links
+ *  and wrangler.jsonc name the same host; tests/site-url.node.test.ts keeps them in step. */
+export const SITE = 'https://fluidfunctionalismsvelte.com';
 
 /** The name the briefs use: this is an unofficial port, not upstream's library. */
 export const LIBRARY = 'Fluid Functionalism for Svelte (an unofficial Svelte 5 port)';
@@ -26,10 +29,9 @@ export const SKILL_LINE = `For the design details behind it (exact behaviors and
  *  agent goes on to run the skill once on the project. It names the skill,
  *  so an agent that already has it skips the install. Global (-g) keeps the
  *  skill out of the user's repo; -y skips the CLI's prompts, which an agent
- *  shell can't answer. Svelte: it also names the site, the skill's `<site>`. */
+ *  shell can't answer. */
 export const SKILL_INSTALL_COMMAND = `npx skills add ${SKILL_REPO} -g -y`;
-export const skillInstallPrompt = (site: string) =>
-	`Install the fluid-functionalism-svelte skill with \`${SKILL_INSTALL_COMMAND}\` (skip this if you already have it). Then read its SKILL.md and use it to audit this project. Its docs site, <site> in the skill, is ${site}.`;
+export const SKILL_INSTALL_PROMPT = `Install the fluid-functionalism-svelte skill with \`${SKILL_INSTALL_COMMAND}\` (skip this if you already have it). Then read its SKILL.md and use it to audit this project.`;
 
 /** What the project has to have before an install works. */
 export const PROJECT_NEEDS =

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // @ts-nocheck: a standalone Node script the skill ships, checked by its tests, not the app types.
 // Ported from mickadesign/fluid-functionalism skills/fluid-functionalism/scripts/upgrade.mjs @ 033f95e7
-// Svelte: the registry is `<site>/r` (`--site`), as the port has no fixed domain. One flavor, so
+// Svelte: the registry is this port's site's /r (`--site` points at another deploy). One flavor, so
 // no flavor matching. Files match registry files by type and install path (`button/button.svelte`
 // in the ui directory), and shadcn-svelte's `$UTILS$`/`$LIB$`/`$HOOKS$`/`$COMPONENTS$`
 // placeholders, rewritten to the project's aliases on install, are compared by last segment.
@@ -11,9 +11,10 @@
 // nothing; the agent reads the differences, the changelog, and the user's
 // edits, then decides what to re-install.
 //
-//   node <skill>/scripts/upgrade.mjs --site <url> [app-dir]              # the report
-//   node <skill>/scripts/upgrade.mjs --site <url> [app-dir] --diff select # one file's diff (item or path)
-//   node <skill>/scripts/upgrade.mjs --site <url> [app-dir] --json
+//   node <skill>/scripts/upgrade.mjs [app-dir]              # the report
+//   node <skill>/scripts/upgrade.mjs [app-dir] --diff select # one file's diff (item or path)
+//   node <skill>/scripts/upgrade.mjs [app-dir] --json
+//   --site <url>             another deploy of the docs site (a preview), its registry at <url>/r
 //   --registry <url or dir>  compare with a registry directory or URL instead (tests, mirrors)
 //
 // The CLI rewrites imports to the project's aliases when it installs, so
@@ -24,6 +25,9 @@ import { readFileSync, realpathSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readStack } from './stack.mjs';
+
+export const SITE = 'https://fluidfunctionalismsvelte.com';
+export const REGISTRY = `${SITE}/r`;
 
 const isRemote = (registry) => /^https?:\/\//.test(registry);
 
@@ -137,8 +141,7 @@ const matches = (file, installed) =>
 	TYPE_KIND[file.type] === installed.kind && file.target === installed.target;
 
 /** Compares every installed FF file with the registry. */
-export async function checkUpgrade(input = '.', { registry } = {}) {
-	if (!registry) throw new Error('Pass --site <docs site> (or --registry <url or dir>).');
+export async function checkUpgrade(input = '.', { registry = REGISTRY } = {}) {
 	const stack = readStack(input);
 	const index = await readJson(registry, 'index.json');
 	// Without the index no file can be matched to its item, and every one
@@ -235,8 +238,8 @@ function report(check) {
 	if (differs.length) {
 		lines.push(
 			'',
-			`CHANGELOG ${check.changelog ?? '<site>/changelog'}: read the entries for each DIFFERS item, breaking changes first. A difference the changelog explains is the registry moving on; one it doesn't is a local edit to keep or ask about.`,
-			'NEXT      node <skill>/scripts/upgrade.mjs --site <site> [dir] --diff <item or path> shows one difference.',
+			`CHANGELOG ${check.changelog ?? `${SITE}/changelog`}: read the entries for each DIFFERS item, breaking changes first. A difference the changelog explains is the registry moving on; one it doesn't is a local edit to keep or ask about.`,
+			'NEXT      node <skill>/scripts/upgrade.mjs [dir] --diff <item or path> shows one difference.',
 			"          Re-install only the items that should take the registry's version, one at a time. Leave out one whose difference is a local edit to keep.",
 		);
 		for (const r of reinstall) {
@@ -279,7 +282,7 @@ if (process.argv[1] && isMain()) {
 			: resolve(registryArg)
 		: site
 			? `${site.replace(/\/$/, '')}/r`
-			: undefined;
+			: REGISTRY;
 	try {
 		const check = await checkUpgrade(dir, { registry });
 		if (args.includes('--json')) console.log(JSON.stringify(check, null, 2));

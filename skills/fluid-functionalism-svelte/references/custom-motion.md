@@ -6,8 +6,9 @@ Installed components already follow these rules. Read this before writing any
 custom animation, hover treatment, or state-change styling in a project that
 uses these components — the point is that your bespoke list moves at the same
 magnitudes as the installed dropdown next to it. Live, interactive versions:
-`<site>/docs/motion`, `<site>/docs/fluid-hover`, and `<site>/docs/reveal`, where
-`<site>` is the docs site serving the registry.
+<https://fluidfunctionalismsvelte.com/docs/motion>,
+<https://fluidfunctionalismsvelte.com/docs/fluid-hover>, and
+<https://fluidfunctionalismsvelte.com/docs/reveal>.
 
 Code here uses the `motion` item, installed with every animated component:
 `{@attach motion(() => ({ initial, animate, transition }))}` animates an
@@ -336,7 +337,7 @@ async function reorder(list: HTMLElement, change: () => void) {
 Appear and scroll animation for whole pages: 2 presets for the page, each
 with a `-subtle` step, and 2 helpers for slow data (`reveal-swap`,
 `reveal-items`). Install `reveal` and put 1 class on the page's
-container. Live version: `<site>/docs/reveal`.
+container. Live version: <https://fluidfunctionalismsvelte.com/docs/reveal>.
 
 ### Pick by context
 
