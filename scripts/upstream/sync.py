@@ -14,21 +14,51 @@ file did not change in the range, and fresh copies of upstream's changelog files
 catalog. Ports of changed files keep the old sha, so map.json shows them `stale` until ported.
 The runbook is .upstream/SYNC.md.
 """
-import json, os, re, subprocess, sys
+import fnmatch, json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 STATE = os.path.join(ROOT, '.upstream', 'state.json')
-# A header names one or more upstream files, possibly over two comment lines:
+# A header names one or more upstream files, a list possibly over two comment lines, anywhere
+# in the file:
 #   Ported from mickadesign/fluid-functionalism app/docs/banner/page.tsx and confirmation-demo.tsx @ <sha>
 HEADER = re.compile(r'Ported from mickadesign/fluid-functionalism ((?:(?!Ported from).)*?) @ ([0-9a-f]{7,40})', re.S)
-PATH = re.compile(r'[\w.@/-]+\.(?:tsx?|mjs|js|md|css|json)\b')
+# A path: has a folder, an extension or a glob. Brackets stay, for dynamic routes ([slug]).
+TOKEN = re.compile(r'[\w.@/\[\]*-]*[/.*][\w.@/\[\]*-]*\w|[\w.@/\[\]*-]*\*')
 
 
-def header_paths(text):
-    """The upstream paths a header names. A bare file name sits in the first path's folder."""
-    paths = PATH.findall(text)
-    base = os.path.dirname(paths[0]) if paths else ''
-    return [p if '/' in p or not base else f'{base}/{p}' for p in paths]
+def upstream_files(*refs):
+    files = set()
+    for ref in refs:
+        files.update((git('ls-tree', '-r', '--name-only', ref, ok=True) or '').split('\n'))
+    files.discard('')
+    return files
+
+
+def header_paths(text, files):
+    """The upstream paths a header names. The first is from the repo root; a later one can be
+    relative to the first one's folder or any folder above it, and can be a glob."""
+    tokens = TOKEN.findall(text)
+    if not tokens:
+        return []
+    base = os.path.dirname(tokens[0])
+    out = []
+    for t in tokens:
+        dirs, d = [''], base
+        while d:
+            dirs.append(d)
+            d = os.path.dirname(d)
+        cands = [os.path.join(d, t) if d else t for d in reversed(dirs)] if t != tokens[0] else [t]
+        hit = []
+        for c in cands:
+            hit = sorted(f for f in files if fnmatch.fnmatchcase(f, c)) if '*' in c else ([c] if c in files else [])
+            if hit:
+                break
+        out += hit or [cands[0]]
+    return out
+
+
+def same_sha(a, b):
+    return a.startswith(b) or b.startswith(a)
 FLAVORS = ('registry/default/', 'registry/base/', 'registry/blocks/', 'registry/standard/')
 # Copied as is on every sync (upstream path -> ours).
 COPIED = {'lib/docs/google-fonts.json': 'src/lib/docs/google-fonts.json'}
@@ -106,22 +136,35 @@ def kind_of(path):
 
 def tracked():
     out = subprocess.run(['git', '-C', ROOT, 'ls-files', '-z'], capture_output=True, text=True, check=True).stdout
-    return [p for p in out.split('\0') if p and not p.startswith(('node_modules/', 'static/r/'))]
+    # The sync's own notes and this script quote headers as examples; they are not ports.
+    return [p for p in out.split('\0')
+            if p and not p.startswith(('node_modules/', 'static/r/', '.upstream/'))
+            and p not in ('scripts/upstream/sync.py', 'CLAUDE.md')]
 
 
-def header_index():
-    """upstream path -> {our path: sha} from the first 2000 characters of every tracked text file."""
-    idx = {}
+def read_text(p):
+    try:
+        with open(os.path.join(ROOT, p), encoding='utf-8', newline='') as f:
+            return f.read()
+    except (UnicodeDecodeError, IsADirectoryError, FileNotFoundError):
+        return None
+
+
+def header_index(files, pin):
+    """upstream path -> {our path: sha}, and our ports whose headers name a sha other than the
+    pin (left by an earlier sync), from every tracked text file."""
+    idx, older = {}, {}
     for p in tracked():
-        try:
-            with open(os.path.join(ROOT, p), encoding='utf-8') as f:
-                head = f.read(2000)
-        except (UnicodeDecodeError, IsADirectoryError, FileNotFoundError):
+        src = read_text(p)
+        if not src or 'Ported from mickadesign/fluid-functionalism' not in src:
             continue
-        for text, sha in HEADER.findall(head):
-            for up in header_paths(text):
+        for text, sha in HEADER.findall(src):
+            ups = header_paths(text, files)
+            for up in ups:
                 idx.setdefault(up, {})[p] = sha
-    return idx
+            if not same_sha(sha, pin):
+                older.setdefault(p, set()).update(ups)
+    return idx, {p: sorted(u) for p, u in older.items()}
 
 
 def changes(base, head):
@@ -185,6 +228,12 @@ def detect(head_arg):
         die('no head ref')
     plan = {'base': base[:8], 'head': head[:8], 'upstream': st['upstream'], 'units': [], 'registry': [],
             'months': [], 'commits': 0}
+    files = upstream_files(base, head)
+    idx, older = header_index(files, st['sha'])
+    # Ports an earlier sync left behind stay on the list until they are brought up.
+    plan['older'] = older
+    # A header naming a file upstream never had is a typo that hides the port from every sync.
+    plan['unknown'] = sorted(f'{o} names {up}' for up, ours in idx.items() if up not in files for o in ours)
     if base == head:
         return plan
     if git('merge-base', '--is-ancestor', base, head, ok=True) is None:
@@ -192,7 +241,6 @@ def detect(head_arg):
     plan['commits'] = int(git('rev-list', '--count', f'{base}..{head}').strip())
     if not plan['commits']:
         return plan
-    idx = header_index()
     stats = numstat(base, head)
     for row in changes(base, head):
         p = row['path']
@@ -211,6 +259,8 @@ def detect(head_arg):
 
 
 def title(plan):
+    if not plan['units']:
+        return f"Finish the upstream {plan['base']} sync: {len(plan['older'])} ports left"
     when = f" ({', '.join(plan['months'])} changelog)" if plan['months'] else ''
     return f"Sync upstream {plan['base']}..{plan['head']}{when}"
 
@@ -219,9 +269,15 @@ def body(plan):
     url = plan['upstream'].rstrip('/')
     lines = [
         f"Upstream moved from `{plan['base']}` to `{plan['head']}`: {plan['commits']} commits, "
-        f"[compare]({url}/compare/{plan['base']}...{plan['head']}).",
+        f"[compare]({url}/compare/{plan['base']}...{plan['head']})."
+        if plan['units'] else f"Upstream has not moved since `{plan['base']}`. Follow `.upstream/SYNC.md` step 3 for these.",
         '',
     ]
+    if plan['older']:
+        lines += [f"{len(plan['older'])} ports were left at an older sha by an earlier sync and still need bringing up: "
+                  + ', '.join(f'`{p}`' for p in sorted(plan['older'])[:20]) + (' …' if len(plan['older']) > 20 else ''), '']
+    if not plan['units']:
+        return '\n'.join(lines)
     if plan['months']:
         lines += ['New changelog months: ' + ', '.join(f'[{m}]({url}/blob/{plan["head"]}/content/changelog/{m}.md)' for m in plan['months']), '']
     if plan['registry']:
@@ -252,7 +308,7 @@ def out(name, value):
 
 def cmd_detect(args):
     plan = detect(opt(args, '--head'))
-    changed = bool(plan['units'])
+    changed = bool(plan['units'] or plan['older'])
     if (j := opt(args, '--json')):
         json.dump(plan, open(j, 'w'), indent='\t')
     if (b := opt(args, '--body')):
@@ -261,6 +317,10 @@ def cmd_detect(args):
     out('head', plan['head'])
     out('title', title(plan))
     print(title(plan) if changed else f"Up to date at {plan['base']}")
+    for u in plan['unknown']:
+        print(f'warning: {u}, which upstream does not have', file=sys.stderr)
+    if plan['older']:
+        print(f"  {len(plan['older'])} ports left at an older sha")
     if changed:
         for u in plan['units']:
             print(f"  {u['kind']:<10} {u['status']} {u['path']}" + (f"  -> {len(u['ours'])} ports" if u['ours'] else ''))
@@ -274,29 +334,26 @@ def cmd_repin(args):
     st = state()
     old, new = st['sha'], plan['head']
     changed = {u['path'] for u in plan['units']} | {u['from'] for u in plan['units'] if 'from' in u}
+    files = upstream_files(old, new)
     bumped = kept = 0
     for p in tracked():
-        full = os.path.join(ROOT, p)
-        try:
-            src = open(full, encoding='utf-8').read()
-        except (UnicodeDecodeError, IsADirectoryError, FileNotFoundError):
-            continue
-        head, rest = src[:2000], src[2000:]
-        if not HEADER.search(head):
+        src = read_text(p)
+        if not src or 'Ported from mickadesign/fluid-functionalism' not in src:
             continue
 
         def bump(m):
             nonlocal bumped, kept
-            ups, sha = header_paths(m.group(1)), m.group(2)
-            if not ups or any(u in changed for u in ups) or not (old.startswith(sha) or sha.startswith(old)):
+            ups, sha = header_paths(m.group(1), files), m.group(2)
+            if not ups or any(u in changed for u in ups) or not same_sha(sha, old):
                 kept += 1
                 return m.group(0)
             bumped += 1
-            return m.group(0).replace(f'@ {sha}', f'@ {new}')
+            return m.group(0)[: -len(sha)] + new
 
-        new_head = HEADER.sub(bump, head)
-        if new_head != head:
-            open(full, 'w', encoding='utf-8').write(new_head + rest)
+        out = HEADER.sub(bump, src)
+        if out != src:
+            with open(os.path.join(ROOT, p), 'w', encoding='utf-8', newline='') as f:
+                f.write(out)
     copies = []
     for up, ours in COPIED.items():
         data = git('show', f'{new}:{up}', ok=True)
