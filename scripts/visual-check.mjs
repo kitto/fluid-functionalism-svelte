@@ -673,7 +673,16 @@ const TRACES = [
 		portaled: true,
 		on: 'pointerdown',
 		ms: 600,
-		before: settle,
+		// An open and close first: upstream's first open on a fresh page also mounts and lays
+		// out the month for the first time, and how many frames that stall swallowed decided
+		// its recording's first frames (opacity 0.2 to 0.9 one frame in), not the motion.
+		before: async (st) => {
+			await settle(st);
+			await st.locator('[data-slot="date-picker-trigger"]').click();
+			await page.waitForTimeout(700);
+			await page.keyboard.press('Escape');
+			await page.waitForTimeout(900);
+		},
 		act: (st) => st.locator('[data-slot="date-picker-trigger"]').click(),
 	},
 	{
