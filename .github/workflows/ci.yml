@@ -57,6 +57,13 @@ jobs:
       - run: pnpm parity
         env:
           UPSTREAM_DIR: ../upstream
+      # The monthly sync's detector (.upstream/SYNC.md) still reads this repo and upstream.
+      - name: Sync detector
+        run: |
+          git -C ../upstream fetch -q origin main
+          python3 scripts/upstream/sync.py detect --head origin/main --json ../sync.json
+        env:
+          UPSTREAM_DIR: ../upstream
       # The check has to catch faults planted to test it, or a pass above means nothing.
       - name: Plant faults and expect them caught
         run: |
