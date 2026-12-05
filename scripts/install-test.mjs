@@ -218,6 +218,9 @@ const starterPath = starter
 	? `${starter.startsWith('standard/') ? 'standard/' : ''}starter/${starter.replace(/^standard\//, '')}`
 	: null;
 if (starter) {
+	// The route's modules load through Vite, which reads tsconfig.json, which extends
+	// `$app/tsconfig`: `svelte-kit sync` writes it, and a fresh checkout has none.
+	await run(join(ROOT, 'node_modules/.bin/svelte-kit'), ['sync'], ROOT);
 	const { runnerImport } = await import('vite');
 	const load = async (/** @type {string} */ path) =>
 		(await runnerImport(join(ROOT, path), { configFile: false, root: ROOT })).module;
