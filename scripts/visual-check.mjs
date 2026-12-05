@@ -177,6 +177,8 @@ const LIVE = [
 	// steady-numbers count climbs and starts over, while each is on screen.
 	'/docs/typography 5 tweaks 0',
 	'/docs/typography 5 tweaks 1',
+	// Each example's scripted cursor plays the generic side, then the skill side, on a loop.
+	'/docs/skill Examples',
 ];
 
 // Previews that show a picture of this site's own in place of upstream's (upstream's sample
