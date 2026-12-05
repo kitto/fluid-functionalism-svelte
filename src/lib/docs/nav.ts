@@ -33,6 +33,7 @@ export const PORTED_DOCS: ReadonlySet<string> = new Set([
 	'radio-group',
 	'reveal',
 	'select',
+	'sizes',
 	'scrollbars',
 	'sidebar',
 	'switch',
