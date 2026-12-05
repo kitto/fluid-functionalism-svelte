@@ -388,7 +388,8 @@ export function useDataTable<TData>(
 			return filterRequest;
 		},
 		_registerChips: (mounted) => {
-			chipsMounted += mounted ? 1 : -1;
+			// Svelte: called from the chips' effect, so the count is read untracked.
+			chipsMounted = untrack(() => chipsMounted) + (mounted ? 1 : -1);
 		},
 		get filtersHidden() {
 			return filtersHidden;
