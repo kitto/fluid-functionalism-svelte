@@ -4930,6 +4930,281 @@
 			],
 			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/combobox. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#combobox.",
 			"categories": ["components"]
+		},
+		{
+			"name": "data-table",
+			"type": "registry:ui",
+			"title": "Data Table",
+			"description": "TanStack Table drawn with the library's Table: the fluid hover row highlight plus resizable, draggable columns, sorting headers with an animated sort glyph, a ghost search field with a magnifying glass, an icon Columns menu that shows and hides columns, a checkbox selection column with a select-all dash, a row actions menu, pagination with arrow buttons, and skeleton loading rows that hand over cell by cell. A useDataTable hook wires the row models; every part reads and sets TanStack state, so each one is optional.",
+			"dependencies": ["@tanstack/table-core@^8.21.3", "motion"],
+			"registryDependencies": [
+				"utils",
+				"springs",
+				"icon-context",
+				"size-context",
+				"table",
+				"checkbox",
+				"input",
+				"button",
+				"dropdown",
+				"switch",
+				"select",
+				"tooltip",
+				"tokens",
+				"font-weight",
+				"shape-context",
+				"scroll-area",
+				"skeleton",
+				"reveal",
+				"combobox",
+				"date-picker",
+				"dialog",
+				"command-menu",
+				"elevated",
+				"badge",
+				"context-menu",
+				"use-fluid-hover",
+				"motion"
+			],
+			"files": [
+				{
+					"path": "registry/default/data-table/badge-dot.svelte",
+					"type": "registry:ui",
+					"target": "data-table/badge-dot.svelte"
+				},
+				{
+					"path": "registry/default/data-table/cell-skeleton.svelte",
+					"type": "registry:ui",
+					"target": "data-table/cell-skeleton.svelte"
+				},
+				{
+					"path": "registry/default/data-table/cell-text-editor.svelte",
+					"type": "registry:ui",
+					"target": "data-table/cell-text-editor.svelte"
+				},
+				{
+					"path": "registry/default/data-table/column-menu-row.svelte",
+					"type": "registry:ui",
+					"target": "data-table/column-menu-row.svelte"
+				},
+				{
+					"path": "registry/default/data-table/create-table.svelte.ts",
+					"type": "registry:ui",
+					"target": "data-table/create-table.svelte.ts"
+				},
+				{
+					"path": "registry/default/data-table/data-table-body-row.svelte",
+					"type": "registry:ui",
+					"target": "data-table/data-table-body-row.svelte"
+				},
+				{
+					"path": "registry/default/data-table/data-table-column-header.svelte",
+					"type": "registry:ui",
+					"target": "data-table/data-table-column-header.svelte"
+				},
+				{
+					"path": "registry/default/data-table/data-table-filter-chips.svelte",
+					"type": "registry:ui",
+					"target": "data-table/data-table-filter-chips.svelte"
+				},
+				{
+					"path": "registry/default/data-table/data-table-filters.svelte",
+					"type": "registry:ui",
+					"target": "data-table/data-table-filters.svelte"
+				},
+				{
+					"path": "registry/default/data-table/data-table-pagination.svelte",
+					"type": "registry:ui",
+					"target": "data-table/data-table-pagination.svelte"
+				},
+				{
+					"path": "registry/default/data-table/data-table-row-actions.svelte",
+					"type": "registry:ui",
+					"target": "data-table/data-table-row-actions.svelte"
+				},
+				{
+					"path": "registry/default/data-table/data-table-search.svelte",
+					"type": "registry:ui",
+					"target": "data-table/data-table-search.svelte"
+				},
+				{
+					"path": "registry/default/data-table/data-table-selection-bar.svelte",
+					"type": "registry:ui",
+					"target": "data-table/data-table-selection-bar.svelte"
+				},
+				{
+					"path": "registry/default/data-table/data-table-title.svelte",
+					"type": "registry:ui",
+					"target": "data-table/data-table-title.svelte"
+				},
+				{
+					"path": "registry/default/data-table/data-table-view-options.svelte",
+					"type": "registry:ui",
+					"target": "data-table/data-table-view-options.svelte"
+				},
+				{
+					"path": "registry/default/data-table/data-table.svelte",
+					"type": "registry:ui",
+					"target": "data-table/data-table.svelte"
+				},
+				{
+					"path": "registry/default/data-table/data-table.svelte.ts",
+					"type": "registry:ui",
+					"target": "data-table/data-table.svelte.ts"
+				},
+				{
+					"path": "registry/default/data-table/editable-cell.svelte",
+					"type": "registry:ui",
+					"target": "data-table/editable-cell.svelte"
+				},
+				{
+					"path": "registry/default/data-table/expand-toggle.svelte",
+					"type": "registry:ui",
+					"target": "data-table/expand-toggle.svelte"
+				},
+				{
+					"path": "registry/default/data-table/filter-chip.svelte",
+					"type": "registry:ui",
+					"target": "data-table/filter-chip.svelte"
+				},
+				{
+					"path": "registry/default/data-table/flex-render.svelte",
+					"type": "registry:ui",
+					"target": "data-table/flex-render.svelte"
+				},
+				{
+					"path": "registry/default/data-table/handle-marker.svelte",
+					"type": "registry:ui",
+					"target": "data-table/handle-marker.svelte"
+				},
+				{
+					"path": "registry/default/data-table/header-label.svelte",
+					"type": "registry:ui",
+					"target": "data-table/header-label.svelte"
+				},
+				{
+					"path": "registry/default/data-table/index.ts",
+					"type": "registry:ui",
+					"target": "data-table/index.ts"
+				},
+				{
+					"path": "registry/default/data-table/link-field.svelte",
+					"type": "registry:ui",
+					"target": "data-table/link-field.svelte"
+				},
+				{
+					"path": "registry/default/data-table/number-editor.svelte",
+					"type": "registry:ui",
+					"target": "data-table/number-editor.svelte"
+				},
+				{
+					"path": "registry/default/data-table/op-menu.svelte",
+					"type": "registry:ui",
+					"target": "data-table/op-menu.svelte"
+				},
+				{
+					"path": "registry/default/data-table/pin-layers.svelte",
+					"type": "registry:ui",
+					"target": "data-table/pin-layers.svelte"
+				},
+				{
+					"path": "registry/default/data-table/pinned-markers.svelte",
+					"type": "registry:ui",
+					"target": "data-table/pinned-markers.svelte"
+				},
+				{
+					"path": "registry/default/data-table/plain-text-field.svelte",
+					"type": "registry:ui",
+					"target": "data-table/plain-text-field.svelte"
+				},
+				{
+					"path": "registry/default/data-table/render.ts",
+					"type": "registry:ui",
+					"target": "data-table/render.ts"
+				},
+				{
+					"path": "registry/default/data-table/resize-handle.svelte",
+					"type": "registry:ui",
+					"target": "data-table/resize-handle.svelte"
+				},
+				{
+					"path": "registry/default/data-table/rest-field.svelte",
+					"type": "registry:ui",
+					"target": "data-table/rest-field.svelte"
+				},
+				{
+					"path": "registry/default/data-table/rest-tags.svelte",
+					"type": "registry:ui",
+					"target": "data-table/rest-tags.svelte"
+				},
+				{
+					"path": "registry/default/data-table/reveal-item.svelte",
+					"type": "registry:ui",
+					"target": "data-table/reveal-item.svelte"
+				},
+				{
+					"path": "registry/default/data-table/rolling-count.svelte",
+					"type": "registry:ui",
+					"target": "data-table/rolling-count.svelte"
+				},
+				{
+					"path": "registry/default/data-table/row-actions-cell.svelte",
+					"type": "registry:ui",
+					"target": "data-table/row-actions-cell.svelte"
+				},
+				{
+					"path": "registry/default/data-table/row-handle.svelte",
+					"type": "registry:ui",
+					"target": "data-table/row-handle.svelte"
+				},
+				{
+					"path": "registry/default/data-table/row-reveal.svelte",
+					"type": "registry:ui",
+					"target": "data-table/row-reveal.svelte"
+				},
+				{
+					"path": "registry/default/data-table/select-all-cell.svelte",
+					"type": "registry:ui",
+					"target": "data-table/select-all-cell.svelte"
+				},
+				{
+					"path": "registry/default/data-table/select-editor.svelte",
+					"type": "registry:ui",
+					"target": "data-table/select-editor.svelte"
+				},
+				{
+					"path": "registry/default/data-table/select-hit.svelte",
+					"type": "registry:ui",
+					"target": "data-table/select-hit.svelte"
+				},
+				{
+					"path": "registry/default/data-table/select-marker.svelte",
+					"type": "registry:ui",
+					"target": "data-table/select-marker.svelte"
+				},
+				{
+					"path": "registry/default/data-table/select-row-cell.svelte",
+					"type": "registry:ui",
+					"target": "data-table/select-row-cell.svelte"
+				},
+				{
+					"path": "registry/default/data-table/sub-row-guides.svelte",
+					"type": "registry:ui",
+					"target": "data-table/sub-row-guides.svelte"
+				},
+				{
+					"path": "registry/default/data-table/tags-editor.svelte",
+					"type": "registry:ui",
+					"target": "data-table/tags-editor.svelte"
+				},
+				{
+					"path": "registry/default/data-table/wrapping-field.svelte",
+					"type": "registry:ui",
+					"target": "data-table/wrapping-field.svelte"
+				}
+			],
+			"docs": "Docs & live playground: https://www.fluidfunctionalism.com/docs/data-table. Craft notes, the color, layout and motion decisions to keep when you change it: https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md#data-table.",
+			"categories": ["components"]
 		}
 	]
 }

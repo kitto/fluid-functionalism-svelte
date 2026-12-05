@@ -17,7 +17,10 @@ DEPMAP={'lucide-react':'@lucide/svelte','@base-ui/react@^1.9.0':'@mattpilott/bas
         '@hugeicons/react':'@hugeicons/svelte',
         # DayPicker has no Svelte release: the `day-picker` item is our port of it, and brings
         # DayPicker's own dependencies (date-fns, @date-fns/tz).
-        '@daypicker/react@~10.0.2':None}
+        '@daypicker/react@~10.0.2':None,
+        # TanStack Table's framework-free core; data-table's create-table.svelte.ts is the adapter
+        # in place of useReactTable.
+        '@tanstack/react-table@^8.21.3':'@tanstack/table-core@^8.21.3'}
 def block_files(name):
     """A block's port is one folder, registry/blocks/<name>/, installed at components/<name>/.
     Upstream groups several blocks' files under components/sidebar-app/; one folder per item
@@ -99,6 +102,8 @@ for n in names:
     it=translate(n, extra_reg=extra)
     it.setdefault('registryDependencies',[]); it.setdefault('files',[])
     items.append(it)
+# Imports that shadcn-svelte's default registry provides, by the item that installs them.
+EXTERNAL={'components/ui/skeleton/index.js':'skeleton'}
 # Own registry deps from the files' `#lib/...` imports, so an item installs what it imports.
 import re
 PREFIX={'registry:lib':'','registry:hook':'hooks/','registry:ui':'components/ui/','registry:component':'components/','registry:block':'components/'}
@@ -117,6 +122,9 @@ for it in items:
         src=open(os.path.join(ROOT,f['path'])).read()
         for imp in re.findall(r"from '#lib/([^']+)'",src):
             owner=provides.get(imp)
+            # shadcn-svelte's own items, named bare in registryDependencies as upstream names
+            # shadcn's (data-table's `skeleton`).
+            if owner is None and EXTERNAL.get(imp) in deps: continue
             if owner is None: raise SystemExit(f"{f['path']}: no item provides #lib/{imp}")
             # Upstream names the flavor-neutral item (`button`); ours is `button-base`, served as `button`.
             same=owner in deps or (owner.endswith('-base') and owner[:-5] in deps)

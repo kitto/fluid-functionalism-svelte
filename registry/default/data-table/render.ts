@@ -1,4 +1,5 @@
-// Svelte-only, no upstream file: TanStack's `flexRender` draws whatever a column's `header` or
+// Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ 6c7bfa59 (in place of flexRender)
+// Svelte-only: TanStack's `flexRender` draws whatever a column's `header` or
 // `cell` returns, and React columns return elements. Svelte columns return one of these instead
 // (see DIVERGENCES.md), as shadcn-svelte's data table does.
 import type { Component, ComponentProps, Snippet } from 'svelte';
