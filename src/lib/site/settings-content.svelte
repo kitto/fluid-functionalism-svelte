@@ -8,8 +8,6 @@
 	 *
 	 * Svelte: what this port leaves out for now, each waiting on a part it
 	 * doesn't have yet:
-	 * - Heading font has no "Browse Google Fonts…" row, nor the weight row
-	 *   it leads to: the picker is a CommandMenu.
 	 * - Primitive offers Base UI alone: Radix isn't ported.
 	 * - The install prompt button lands with the docs pages' Copy prompt.
 	 */
@@ -28,6 +26,9 @@
 	import { ACCENT_ORDER, accentLabel } from '#lib/accent.js';
 	import { accentHexOf, accentSwatches, useAccent } from '#lib/docs/accent.svelte.js';
 	import { headingFontLabel, useHeadingFont } from '#lib/docs/heading-font.svelte.js';
+	import HeadingWeightSelect from '#lib/docs/heading-weight-select.svelte';
+	import { motion, presence, presenceGroup, useReducedMotion } from '#lib/motion/index.js';
+	import { spring } from '#lib/springs.js';
 	import {
 		iconLibraryLabels,
 		iconLibraryOrder,
@@ -46,6 +47,9 @@
 
 	let { credit = true, inset = true }: { credit?: boolean; inset?: boolean } = $props();
 
+	/** The Heading font select's last row: an action, not a value. */
+	const BROWSE = '__browse';
+
 	const themeCtx = useThemeContext();
 	const shapeCtx = useShapeContext();
 	const sizeCtx = useSizeContext();
@@ -55,6 +59,9 @@
 	const accent = useAccent();
 	const hoverMode = useHoverModeSetting();
 	const shapeClasses = useShape();
+	const reduceMotion = $derived.by(useReducedMotion());
+	// Svelte: AnimatePresence's initial={false} for the Heading weight row.
+	const group = presenceGroup();
 	let listRef = $state<HTMLDivElement | null>(null);
 	const hover = useFluidHover(() => listRef);
 	setSettingHover(hover.registerItem);
@@ -123,6 +130,7 @@
 	<div
 		bind:this={listRef}
 		class="relative flex flex-col"
+		{@attach group.attach}
 		onmouseenter={hover.handlers.onmouseenter}
 		onmouseleave={hover.handlers.onmouseleave}
 		onclick={hover.handlers.onclick}
@@ -174,15 +182,70 @@
 			shortcut="F"
 			index={headingFont.fonts.indexOf(headingFont.font)}
 		>
-			<Select value={headingFont.font} onValueChange={(v) => headingFont.setFont(v as HeadingFont)}>
+			<!-- The last row is an action, not a value: it opens the
+			     Google Fonts picker and leaves the selection alone. -->
+			<!-- Svelte: a function binding, so the select keeps showing the font while the
+			     picker is open (an unbound value would take "Browse" locally; see select-base). -->
+			<Select
+				bind:value={
+					(): string => headingFont.font,
+					(v: string) =>
+						v === BROWSE ? headingFont.browse() : headingFont.setFont(v as HeadingFont)
+				}
+			>
 				<SelectTrigger variant="borderless" class="min-w-0 w-auto px-2 text-site-body" />
 				<SelectContent>
 					{#each headingFont.fonts as f, i (f)}
-						<SelectItem value={f} index={i}>{headingFontLabel(f, null)}</SelectItem>
+						<SelectItem value={f} index={i}>{headingFontLabel(f, headingFont.custom)}</SelectItem>
 					{/each}
+					<SelectItem value={BROWSE} index={headingFont.fonts.length}>
+						Browse Google Fonts…
+					</SelectItem>
 				</SelectContent>
 			</Select>
 		</SettingRow>
+		<!-- Only while a custom Google Fonts family is the heading font. It
+		     opens and closes in place (grid rows 0fr to 1fr), so the rows
+		     below slide instead of jumping. Clipped only while it moves: at rest
+		     the select's focus ring needs the room. -->
+		{#if headingFont.font === 'custom' && headingFont.custom}
+			<div
+				class="grid"
+				style:overflow="hidden"
+				{@attach motion(() => ({
+					initial: group.initial({ gridTemplateRows: '0fr', opacity: 0 }),
+					animate: { gridTemplateRows: '1fr', opacity: 1 },
+					// Reduced motion: the row snaps open or shut, and only fades.
+					transition: reduceMotion
+						? { duration: 0, opacity: { duration: spring.moderate.duration } }
+						: spring.moderate,
+				}))}
+				{@attach (node) => {
+					// framer's transitionEnd: overflow goes visible once the row is open.
+					const id = setTimeout(
+						() => (node.style.overflow = 'visible'),
+						reduceMotion ? 0 : spring.moderate.duration * 1000,
+					);
+					return () => clearTimeout(id);
+				}}
+				out:presence={{
+					exit: {
+						gridTemplateRows: '0fr',
+						opacity: 0,
+						overflow: 'hidden',
+						transition: reduceMotion
+							? { duration: 0, opacity: spring.moderate.exit }
+							: spring.moderate.exit,
+					},
+				}}
+			>
+				<div class="min-h-0">
+					<SettingRow label="Heading weight" hoverIndex={3}>
+						<HeadingWeightSelect triggerClassName="min-w-0 w-auto px-2 text-site-body" />
+					</SettingRow>
+				</div>
+			</div>
+		{/if}
 		<SettingRow
 			label="Radius"
 			hoverIndex={4}

@@ -21,6 +21,15 @@
 					if (c.ff_theme === 'light' || c.ff_theme === 'dark') root.classList.add(c.ff_theme);
 					root.dataset.size = c.ff_size === 'compact' ? 'compact' : 'default';
 					if (c.ff_font === 'geist-serif') root.dataset.font = c.ff_font;
+					// A custom Google Fonts family: its name and weight now, its stylesheet once
+					// SettingsRestore has checked the family against the catalog.
+					var family = c.ff_font_custom ? decodeURIComponent(c.ff_font_custom) : '';
+					if (c.ff_font === 'custom' && family && !/["\\]/.test(family)) {
+						root.dataset.font = 'custom';
+						root.style.setProperty('--font-custom', '"' + family + '"');
+						if (/^\d{3}$/.test(c.ff_font_weight || ''))
+							root.style.setProperty('--font-custom-weight', c.ff_font_weight);
+					}
 					var custom = c.ff_accent_custom ? decodeURIComponent(c.ff_accent_custom) : '';
 					var presets = %ff.accentPresets%;
 					var accent = /^#[0-9a-fA-F]{6}$/.test(custom)

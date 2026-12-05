@@ -12,6 +12,7 @@
 	import { useIconLibrary } from './icon-playground.svelte.js';
 	import { useAccent } from './accent.svelte.js';
 	import { useHeadingFont } from './heading-font.svelte.js';
+	import { googleFontWeights, type GoogleFont } from './google-fonts.js';
 	import { useHoverModeSetting } from './hover-mode.svelte.js';
 	import {
 		DEFAULT_HEADING_FONT,
@@ -31,6 +32,30 @@
 	const font = useHeadingFont();
 	const hover = useHoverModeSetting();
 
+	// The heading font, and the Google Fonts family behind "custom": unknown
+	// families fall back to Inter, and a weight the family lacks to Auto (as
+	// upstream's root layout does). The catalog loads only when a family was saved.
+	function restoreCustomFont(saved: ReturnType<typeof readHeadingFont>) {
+		void import('./google-fonts.json').then(
+			(m) => {
+				const catalog = m.default as GoogleFont[];
+				const custom = catalog.find((f) => f.n === saved.customFamily) ?? null;
+				const next = saved.font === 'custom' && !custom ? DEFAULT_HEADING_FONT : saved.font;
+				const weight =
+					custom &&
+					saved.customWeight !== null &&
+					googleFontWeights(custom).includes(saved.customWeight)
+						? saved.customWeight
+						: null;
+				font.restore(next, custom, weight);
+			},
+			() => {
+				// Offline: the built-in fonts still apply.
+				if (saved.font !== 'custom' && saved.font !== font.font) font.setFont(saved.font);
+			},
+		);
+	}
+
 	onMount(() => {
 		const saved = readSettings(readCookie);
 		if (saved.theme !== theme.theme) theme.setTheme(saved.theme);
@@ -41,8 +66,10 @@
 		const custom = readCustomAccent(readCookie);
 		if (custom) accent.setColor(custom);
 		else if (saved.accent !== accent.preset) accent.setPreset(saved.accent);
-		const savedFont = readHeadingFont(readCookie).font;
-		if (savedFont !== DEFAULT_HEADING_FONT && savedFont !== font.font) font.setFont(savedFont);
+		const savedFont = readHeadingFont(readCookie);
+		if (savedFont.customFamily) restoreCustomFont(savedFont);
+		else if (savedFont.font !== DEFAULT_HEADING_FONT && savedFont.font !== 'custom')
+			font.setFont(savedFont.font);
 		const savedHover = readHoverMode(readCookie);
 		if (savedHover !== hover.mode) hover.setMode(savedHover);
 	});
