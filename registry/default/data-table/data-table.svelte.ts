@@ -38,7 +38,8 @@ import RowActionsCell from './row-actions-cell.svelte';
 // ---------------------------------------------------------------------------
 
 declare module '@tanstack/table-core' {
-	// eslint-disable-next-line @typescript-eslint/no-unused-vars
+	// TData and TValue go unused: the declaration must match TanStack's own (upstream turns off
+	// no-unused-vars on this line; the autofixer's linter has no such rule).
 	interface ColumnMeta<TData extends RowData, TValue> {
 		/** The column's name in the Columns menu. Defaults to a string `header`,
 		 *  then the column id. */

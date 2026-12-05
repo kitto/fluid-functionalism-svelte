@@ -2408,8 +2408,9 @@
 
 <svelte:head>
 	{#if pinnedLeft || pinnedRight}
-		<!-- Svelte: a style in the head for upstream's hoisted <style href>, the same rules. -->
-		{@html `<style data-ff-data-table-pin>${PIN_CSS}</style>`}
+		<!-- Svelte: a style in the head for upstream's hoisted <style href>, the same rules. A
+		     dynamic element, as a literal <style> would take `{PIN_CSS}` as its CSS text. -->
+		<svelte:element this={"style"} data-ff-data-table-pin>{PIN_CSS}</svelte:element>
 	{/if}
 </svelte:head>
 
