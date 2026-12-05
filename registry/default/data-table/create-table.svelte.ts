@@ -27,19 +27,19 @@ export function createSvelteTable<TData extends RowData>(
 	options: () => TableOptions<TData>,
 ): Table<TData> {
 	const current = $derived.by(options);
-	let defaults: Partial<TableOptionsResolved<TData>> = {};
 	const table = createTable<TData>({
 		state: {},
 		onStateChange: () => {},
 		renderFallbackValue: null,
 		...untrack(() => current),
-		// Captures the features' default options (each state's own `on…Change` updater among them),
-		// so the live options below can fall back to them.
-		mergeOptions: (base: object, own: object) => {
-			defaults = base as Partial<TableOptionsResolved<TData>>;
-			return { ...base, ...own };
-		},
 	} as TableOptionsResolved<TData>);
+	// The features' default options (each state's own `on…Change` updater among them), built the
+	// way createTable builds them, so the live options below can fall back to them. createTable
+	// only hands them to `mergeOptions` from `setOptions`, which this adapter never calls.
+	const defaults: Partial<TableOptionsResolved<TData>> = Object.assign(
+		{},
+		...table._features.map((feature) => feature.getDefaultOptions?.(table)),
+	);
 
 	let state = $state.raw<TableState>(table.initialState);
 	const view = $derived(current.state ? { ...state, ...current.state } : state);
