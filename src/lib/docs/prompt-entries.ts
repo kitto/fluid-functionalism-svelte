@@ -131,6 +131,30 @@ export const PROMPT_ENTRIES: Record<string, PromptEntry> = {
 			'class: string. Classes for the outer container; set the height or width constraint here.',
 		],
 	},
+	sizes: {
+		usage: `<!-- Toolbar.svelte -->
+<script lang="ts">
+  import { SizeProvider, useSize } from '$lib/size-context';
+
+  // One SizeProvider pins every control in its subtree to a step:
+  // default is 36px controls, compact is 28px. Components also take a
+  // per-instance size prop that wins over the provider.
+  const sizeClasses = useSize(); // Tailwind classes plus icon px for the current step
+</script>
+
+<SizeProvider size="compact">
+  <div class="flex items-center {sizeClasses.gap}">...</div>
+</SizeProvider>`,
+		props: [
+			'SizeProvider size: "default" | "compact". Controlled variant; pins every control in the subtree to one step.',
+			'SizeProvider defaultSize: "default" | "compact" (default "default"). Uncontrolled initial variant, switchable via useSizeContext().setSize.',
+			"useSize(override?): SizeClasses. A live object { variant, control, controlHeight, segmentItem, segmentPad, text, field, type, px, itemPx, gap, icon } (field = text plus 16px on touch screens, for editable fields; type = one size + leading class per role) for the current step. Read its fields where you use them; don't destructure.",
+			'useSizeVariant(override?): () => "default" | "compact". A getter for the resolved step, honoring a per-component override over the provider.',
+			'useSizeContext(): { size, setSize }. Read or switch the step from inside a SizeProvider.',
+			'useTypeScale(override?): Record<TypeScaleRole, number>. Font size in px per role (display, title, subtitle, body, caption, micro) for the current step. Line heights are in typeStyles and the --lh-* tokens.',
+			'size (on components): "default" | "compact" (default from provider). Per-component override on Button, Badge, Select, Tabs, Dropdown, Accordion, Card and most others.',
+		],
+	},
 	accordion: {
 		usage: `<script lang="ts">
   import {
