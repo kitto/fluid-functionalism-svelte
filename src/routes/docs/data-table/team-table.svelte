@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/data-table/capability-demos.tsx @ 6c7bfa59 (TeamTable) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/data-table/capability-demos.tsx @ 033f95e7 (TeamTable) -->
 <script lang="ts">
 	import type { Row } from '@tanstack/table-core';
 	import {
@@ -17,6 +17,7 @@
 		renderSnippet,
 		type ColumnDef,
 	} from '#lib/components/ui/data-table/index.js';
+	import { useFiltersPreference } from '#lib/docs/filters-preference.svelte.js';
 	import { MenuItem } from '#lib/components/ui/menu-item/index.js';
 	import { TooltipGroup } from '#lib/components/ui/tooltip/index.js';
 	import { useIcons } from '#lib/icon-context/index.js';
@@ -82,7 +83,10 @@
 		rowActionsColumn<Member>(rowMenu),
 	];
 
+	// The chips row, shown or hidden as the reader last left it.
+	const filtersPreference = useFiltersPreference(false, () => table);
 	const table = useDataTable(() => ({
+		...filtersPreference,
 		data: history.rows,
 		columns,
 		pageSize: 8,

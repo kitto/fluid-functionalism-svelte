@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ 6c7bfa59 (HeaderLabel, Icon14) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ 033f95e7 (HeaderLabel, Icon14) -->
 <script lang="ts">
 	import type { IconComponent } from '#lib/icon-context/index.js';
 

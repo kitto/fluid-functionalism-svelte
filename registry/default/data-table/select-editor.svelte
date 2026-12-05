@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ 6c7bfa59 (SelectEditor) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ 033f95e7 (SelectEditor) -->
 <script lang="ts" module>
 	/** A select's trigger content: the column's own cell, drawn by FlexRender. */
 	export interface CellDisplay {

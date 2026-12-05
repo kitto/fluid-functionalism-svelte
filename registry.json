@@ -2583,6 +2583,7 @@
 				"font-weight",
 				"shape-context",
 				"size-context",
+				"tooltip",
 				"tokens",
 				"type-scale",
 				"motion"
@@ -2612,6 +2613,11 @@
 					"path": "registry/base/slider/slider.ts",
 					"type": "registry:ui",
 					"target": "slider/slider.ts"
+				},
+				{
+					"path": "registry/base/slider/step-hover-value.svelte",
+					"type": "registry:ui",
+					"target": "slider/step-hover-value.svelte"
 				},
 				{
 					"path": "registry/base/slider/tooltip-value.svelte",

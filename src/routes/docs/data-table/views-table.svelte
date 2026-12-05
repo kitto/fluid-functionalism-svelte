@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/data-table/capability-demos.tsx @ 6c7bfa59 (ViewsTable) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/data-table/capability-demos.tsx @ 033f95e7 (ViewsTable) -->
 <script lang="ts">
 	import {
 		useDataTable,
@@ -8,6 +8,7 @@
 		DataTableTitle,
 		type ColumnDef,
 	} from '#lib/components/ui/data-table/index.js';
+	import { useFiltersPreference } from '#lib/docs/filters-preference.svelte.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import ViewTabs from '#lib/docs/playgrounds/view-tabs.svelte';
 	import { showUndoToast } from '#lib/docs/settings-toast.js';
@@ -35,15 +36,17 @@
 		},
 	];
 
+	// The filter row starts tucked away, so the tabs lead (the Filter button,
+	// its dot saying filters apply, brings it back), unless the reader has
+	// chosen to keep filters shown.
+	const filtersPreference = useFiltersPreference(true, () => table);
 	const table = useDataTable(() => ({
+		...filtersPreference,
 		data: MEMBERS,
 		columns: viewColumns,
 		pageSize: 6,
 		getRowId: (m) => m.id,
 		initialState: VIEWS[OPEN_VIEW - 1].state,
-		// The filter row starts tucked away, so the tabs lead: the Filter
-		// button (its dot says filters apply) brings it back.
-		filtersHidden: true,
 	}));
 	let views = $state.raw(VIEWS);
 	// The open tab: 0 is Everyone, a saved view is its index + 1.

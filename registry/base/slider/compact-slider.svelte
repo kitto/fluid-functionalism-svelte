@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/slider.tsx @ 6c7bfa59 (CompactSlider, internal) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/slider.tsx @ 033f95e7 (CompactSlider, internal) -->
 <script lang="ts">
 	// ---------------------------------------------------------------------------
 	// CompactSlider — the compact-step design (formerly the only `Slider`).
@@ -20,8 +20,10 @@
 	import { motion, presence } from '#lib/motion/index.js';
 	import ValueDisplay from './value-display.svelte';
 	import TooltipValue from './tooltip-value.svelte';
+	import StepHoverValue from './step-hover-value.svelte';
 	import {
 		DOT_SIZE,
+		STEP_GLIDE_MIN_GAP,
 		THUMB_SIZE,
 		THUMB_SIZE_REST,
 		TRACK_BG_HEIGHT,
@@ -109,6 +111,7 @@
 		width: number;
 		snappedValue: number;
 		cursorX: number;
+		glide: boolean;
 	} | null>(null);
 	let focusedThumb = $state<number | null>(null);
 	// Set 100ms into a hover; reset as soon as the hover ends.
@@ -184,9 +187,21 @@
 		const edgeX = snappedVal === min ? 0 : snappedVal === max ? trackWidth : snappedX;
 		const left = Math.min(nearest, edgeX);
 		const width = Math.abs(edgeX - nearest);
+		// The average distance between steps, in px: the value bubble glides
+		// only where that is at least STEP_GLIDE_MIN_GAP. An average, so a
+		// list with one close pair still glides; only a track dense overall
+		// keeps the following bubble.
+		const gaps = stepValues ? stepValues.length - 1 : (max - min) / step;
+		const gapPx = gaps > 0 ? usable / gaps : 0;
 		// cursorX holds the snapped center, not the raw cursor, so the tooltip
 		// sits over the step a click would land on.
-		hoverPreview = { left, width, snappedValue: snappedVal, cursorX: snappedX };
+		hoverPreview = {
+			left,
+			width,
+			snappedValue: snappedVal,
+			cursorX: snappedX,
+			glide: gapPx >= STEP_GLIDE_MIN_GAP,
+		};
 	};
 
 	// --- Initial sync (before paint) ---
@@ -681,8 +696,19 @@
 			></div>
 			<!-- Hover value tooltip -->
 			<!-- Waits out the 100ms delay, hides while pressed, and gives way
-			     in tooltip mode, where each thumb carries its own bubble. -->
-			{#if hoverPreview && showHoverTooltip && !isPressed && valuePosition !== 'tooltip'}
+			     in tooltip mode, where each thumb carries its own bubble.
+			     Between steps far enough apart it glides from one to the next. -->
+			{#if valuePosition !== 'tooltip'}
+				<StepHoverValue
+					open={!!hoverPreview?.glide && showHoverTooltip && !isPressed}
+					step={hoverPreview?.glide
+						? { value: hoverPreview.snappedValue, x: hoverPreview.cursorX }
+						: null}
+					inset={4}
+					{formatValue}
+				/>
+			{/if}
+			{#if hoverPreview && showHoverTooltip && !isPressed && valuePosition !== 'tooltip' && !hoverPreview.glide}
 				<div
 					class="absolute -translate-x-1/2 pointer-events-none z-20"
 					style:left="{hoverPreview.cursorX}px"

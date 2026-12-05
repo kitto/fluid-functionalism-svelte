@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ 6c7bfa59 (EditableCell, EditorBody) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ 033f95e7 (EditableCell, EditorBody) -->
 <script lang="ts" module>
 	import type { Row } from '@tanstack/table-core';
 	import type { ColumnLines, DataTableEditor } from './data-table.svelte.js';
