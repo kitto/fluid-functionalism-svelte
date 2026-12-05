@@ -155,6 +155,36 @@ export const PROMPT_ENTRIES: Record<string, PromptEntry> = {
 			'size (on components): "default" | "compact" (default from provider). Per-component override on Button, Badge, Select, Tabs, Dropdown, Accordion, Card and most others.',
 		],
 	},
+	surfaces: {
+		usage: `<script lang="ts">
+  import { Elevated } from '$lib/elevated';
+  import { SurfaceProvider, useSurface } from '$lib/surface-context';
+  import { surfaceClasses } from '$lib/surface-classes';
+  import { nestedRadius, useShape } from '$lib/shape-context';
+
+  // Manual: const surface = useSurface(); const level = $derived(Math.min(surface() + 2, 8));
+  // then class={surfaceClasses(level)}
+  // Nested corner: const shape = useShape();
+  // const inner = nestedRadius(shape.containerRadius, padding, borderWidth);
+</script>
+
+<!-- Elevated reads the substrate from context, computes min(substrate + offset, 8),
+     applies the surface background and shadow classes, then re-provides the new
+     level so nested surfaces keep climbing the ladder. -->
+<Elevated offset={2} class="rounded-xl p-2">        <!-- popover / dropdown: 2 above -->
+  <Elevated offset={4} shadowLevel={5}>...</Elevated> <!-- dialog: 4 above, fixed shadow -->
+</Elevated>`,
+		props: [
+			'offset: number. Steps above the current substrate; the surface level becomes min(substrate + offset, 8). Use 2 for dropdown, popover, select menu and 4 for dialog, modal.',
+			'shadowLevel: number (default the computed level). Override the shadow level so a dropdown keeps a constant shadow weight however deep it nests.',
+			'class: string. Merged after the surface classes; radius and padding go here.',
+			'...div props: HTMLAttributes<HTMLDivElement>. Everything else is forwarded to the div; bind:ref gives the element.',
+			'SurfaceProvider value: number. Set the substrate for a subtree by hand (1 page, 3 popover, 5 dialog).',
+			'useSurface(): () => number. A getter for the current substrate level from context, 1 when no provider is present.',
+			'surfaceClasses(bgLevel, shadowLevel = bgLevel): string. Background plus shadow Tailwind classes for a level, for components that do not use Elevated.',
+			'nestedRadius(outerRadius, inset, borderWidth = 0): number. Returns max(0, outerRadius - inset - borderWidth) for concentric nested corners.',
+		],
+	},
 	accordion: {
 		usage: `<script lang="ts">
   import {
