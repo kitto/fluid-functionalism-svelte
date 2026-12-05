@@ -135,6 +135,7 @@ const PAGES = [
 	'/docs/data-table',
 	'/docs/sizes',
 	'/docs/surfaces',
+	'/docs/typography',
 ];
 
 // Upstream's sections this site leaves out for now, as "<path> <heading>".

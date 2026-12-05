@@ -155,6 +155,35 @@ export const PROMPT_ENTRIES: Record<string, PromptEntry> = {
 			'size (on components): "default" | "compact" (default from provider). Per-component override on Button, Badge, Select, Tabs, Dropdown, Accordion, Card and most others.',
 		],
 	},
+	typography: {
+		usage: `<script lang="ts">
+  import { typeClass } from '$lib/type-scale'; // plain TypeScript, fine on the server
+  import { useSize } from '$lib/size-context';
+
+  // Or follow the surrounding SizeProvider:
+  const sizeClasses = useSize(); // sizeClasses.type.caption, sizeClasses.type.body, ...
+</script>
+
+<!-- Six roles (display, title, subtitle, body, caption, micro), each a size and
+     a leading, at the default and compact steps of the size ladder. -->
+<p class={typeClass('caption')}>Last updated 4 minutes ago</p>
+<p class={typeClass('caption', 'compact')}>In a dense toolbar</p>
+
+<!-- Theme utilities from the tokens: text-caption, text-body, ...
+     Stock tailwind-merge reads a bare text-caption as a color, so prefer
+     typeClass() inside cn(). -->
+
+<!-- Prose (rendered markdown, chat replies, editors), same install: -->
+<article class="typeset">{@html markdown}</article>
+<!-- One notch down in a compact region: -->
+<article class={cn('typeset', compact && 'typeset-compact')}>{@html markdown}</article>`,
+		props: [
+			'typeClass(role, variant = "default"): string. Size + leading classes with px fallbacks for one role at one step.',
+			'useSize().type: Record<TypeScaleRole, string>. The same classes for the resolved step.',
+			'useTypeScale(override?): Record<TypeScaleRole, number>. Font size in px per role for the resolved step.',
+			'.typeset: sets plain elements in the type styles, as on the site. .typeset-compact (next to it) steps it down; .not-typeset opts a subtree out; .typeset-scroll wraps wide tables.',
+		],
+	},
 	surfaces: {
 		usage: `<script lang="ts">
   import { Elevated } from '$lib/elevated';
