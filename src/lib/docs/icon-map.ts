@@ -6,6 +6,10 @@
 // (icons-tabler, icons-phosphor, icons-hugeicons, icons-untitledui), which
 // is also how the starter installs the library a visitor picked.
 // Svelte: Untitled UI's icons stay out of this port, so three libraries join Lucide.
+// Upstream's site opens on Untitled UI, whose adapter hands its glyphs the stroke width a
+// component passes and none otherwise, so an icon drawn without one has SVG's 1px stroke.
+// This site opens on Lucide, so its Lucide entry draws the same way (`siteLucide`), to look
+// like upstream's site; the registry's defaultIcons keep Lucide's own 2px.
 
 import { defaultIcons, type IconComponent, type IconName } from '#lib/icon-context/index.js';
 import { tablerIcons } from '#lib/icons-tabler/index.js';
@@ -23,10 +27,34 @@ export const iconLibraryLabels: Record<IconLibrary, string> = {
 	hugeicons: 'HugeIcons',
 };
 
+/** Lucide's glyphs with upstream's default stroke: the width a component passes, else 1. */
+function thin(Icon: IconComponent): IconComponent {
+	return function SiteLucideIcon(internals, props) {
+		return Icon(internals, {
+			get size() {
+				return props.size;
+			},
+			get strokeWidth() {
+				return props.strokeWidth ?? 1;
+			},
+			get class() {
+				return props.class;
+			},
+			get 'aria-hidden'() {
+				return props['aria-hidden'];
+			},
+		});
+	};
+}
+
+const siteLucide = Object.fromEntries(
+	Object.entries(defaultIcons).map(([name, Icon]) => [name, thin(Icon)]),
+) as Record<IconName, IconComponent>;
+
 // ── Unified Map ─────────────────────────────────────────────
 
 export const iconMap: Record<IconLibrary, Record<IconName, IconComponent>> = {
-	lucide: defaultIcons,
+	lucide: siteLucide,
 	tabler: tablerIcons,
 	phosphor: phosphorIcons,
 	hugeicons: hugeiconsIcons,
