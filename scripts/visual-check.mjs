@@ -134,6 +134,7 @@ const PAGES = [
 	'/docs/date-picker',
 	'/docs/data-table',
 	'/docs/sizes',
+	'/docs/skill',
 	'/docs/surfaces',
 	'/docs/typography',
 ];

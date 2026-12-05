@@ -31,6 +31,12 @@
 		showInstall?: boolean;
 		/** Replaces the note under the install command. Defaults to the page's `systemList` entry. */
 		installNote?: string;
+		/** Replaces the generated install brief, for a page whose install is not a
+		 *  registry item (the skill page installs an agent skill). Svelte: may be a
+		 *  function of the site's address, read when it is copied. */
+		installPrompt?: string | ((site: string) => string);
+		/** Runs after the install prompt is copied, e.g. for analytics. */
+		onInstallCopy?: () => void;
 		children: Snippet;
 	}
 
@@ -42,6 +48,8 @@
 		installSlug: installSlugProp,
 		showInstall = true,
 		installNote: installNoteProp,
+		installPrompt,
+		onInstallCopy,
 		children,
 	}: DocPageProps = $props();
 
@@ -166,12 +174,17 @@
 			</div>
 			<CopyPromptButton
 				prompt={() =>
-					buildInstallPrompt({
-						slug: slug!,
-						installSlug,
-						site: window.location.origin,
-						hover: hover(),
-					})}
+					installPrompt === undefined
+						? buildInstallPrompt({
+								slug: slug!,
+								installSlug,
+								site: window.location.origin,
+								hover: hover(),
+							})
+						: typeof installPrompt === 'function'
+							? installPrompt(window.location.origin)
+							: installPrompt}
+				onCopy={onInstallCopy}
 			/>
 		</div>
 	{/if}

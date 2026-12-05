@@ -11,6 +11,7 @@ import {
 	OVERWRITE_NOTE,
 	PROJECT_NEEDS,
 	INSTALLED_FILES,
+	SKILL_LINE,
 	changelogLine,
 	plainDescription,
 } from './install-brief.js';
@@ -148,6 +149,9 @@ export function buildInstallPrompt({
 		lines.push('Props:');
 		for (const prop of details.props) lines.push(`- ${prop}`);
 	}
+
+	lines.push('');
+	lines.push(SKILL_LINE);
 
 	lines.push('');
 	const about: string[] = [];
