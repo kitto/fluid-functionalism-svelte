@@ -4,8 +4,25 @@ An unofficial Svelte 5 port of [Fluid Functionalism](https://github.com/mickades
 by Micka Touillaud, shipped as a [shadcn-svelte](https://shadcn-svelte.com) registry. Components that
 touch a primitive are built on [`@mattpilott/base-ui-svelte`](https://github.com/kitto/base-ui-svelte).
 
-Not affiliated with Fluid Functionalism, MUI or the Base UI team. Work in progress: see the open pull
-requests for what is ported so far.
+Not affiliated with Fluid Functionalism, MUI or the Base UI team.
+
+## Install
+
+Every component is a registry item, installed into your app with the shadcn-svelte CLI from the docs
+site's `/r`, as upstream's are with shadcn:
+
+```bash
+npx shadcn-svelte@latest add https://<docs site>/r/button.json
+```
+
+Each docs page shows the command for its component. Items built on primitives install
+`@mattpilott/base-ui-svelte` from npm at the range they declare (`^0.1.0`).
+
+## Releases
+
+A release is a `v*` tag on `main` (`v0.1.0` first), with the registry served from the docs site as
+`main` deploys. This repository publishes nothing to npm; the primitives do, from
+[`kitto/base-ui-svelte`](https://github.com/kitto/base-ui-svelte).
 
 ## Deploy
 
@@ -16,10 +33,13 @@ names the Worker; the SvelteKit adapter fills in the rest at build time.
 One-time setup in the Cloudflare dashboard (Workers & Pages > Create > Import a repository, pick
 `kitto/fluid-functionalism-svelte`), then under the Worker's Settings > Build:
 
-| Setting        | Value                                                                                                  |
-| -------------- | ------------------------------------------------------------------------------------------------------ |
-| Build command  | `node scripts/primitives.mjs && pnpm install --frozen-lockfile && pnpm build`                          |
-| Deploy command | `npx wrangler deploy`                                                                                  |
-| Build variable | `SKIP_DEPENDENCY_INSTALL` = `1` (the install needs `.primitives/`, which the build command puts there) |
+| Setting        | Value                 |
+| -------------- | --------------------- |
+| Build command  | `pnpm build`          |
+| Deploy command | `npx wrangler deploy` |
+
+Workers Builds installs the dependencies itself. A Worker set up with the older command
+(`node scripts/primitives.mjs && pnpm install --frozen-lockfile && pnpm build`, with
+`SKIP_DEPENDENCY_INSTALL=1`) still builds: the script now does nothing without `PRIMITIVES_DIR`.
 
 pnpm comes from `packageManager` in `package.json` and Node from `.node-version`.

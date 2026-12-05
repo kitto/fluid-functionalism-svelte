@@ -1,5 +1,0 @@
-{
-	"repository": "kitto/base-ui-svelte",
-	"ref": "ab74eac5b22dda8dcfdb49dccde7ac0200df7a9c",
-	"note": "Head of kitto/base-ui-svelte#18 (all 40 modules at Base UI 1.9 with bind:open, renamed to @mattpilott/base-ui-svelte, stacked on #1-#17). Move to a published version once it is on npm."
-}

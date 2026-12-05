@@ -1,39 +1,31 @@
 #!/usr/bin/env node
-// Puts the primitives package, @mattpilott/base-ui-svelte, at .primitives/ so `pnpm install` can take
-// it as a `file:` dependency. It is not on npm yet. Once it is, package.json pins a published
-// version and this script goes away.
+// The primitives package, @mattpilott/base-ui-svelte, comes from npm at the version in package.json.
+// This script only matters when working on both repos at once:
 //
-//   node scripts/primitives.mjs                  clone kitto/base-ui-svelte at the pinned ref and build it
 //   PRIMITIVES_DIR=../base-ui-svelte node scripts/primitives.mjs
-//                                                build a local checkout and link .primitives to it
+//       build a local checkout and put it at node_modules/@mattpilott/base-ui-svelte (run after
+//       `pnpm install`; the next install puts the npm version back)
 //
-// The ref lives in .upstream/primitives.json. primitives-bump.yml moves it.
+// Without PRIMITIVES_DIR it does nothing, so older build commands that still call it keep working.
 import { execFileSync } from 'node:child_process';
-import { existsSync, lstatSync, readFileSync, rmSync, symlinkSync } from 'node:fs';
-import { resolve } from 'node:path';
-
-const { repository, ref } = JSON.parse(readFileSync('.upstream/primitives.json', 'utf8'));
-const target = resolve('.primitives');
-const run = (cmd, args, cwd) => execFileSync(cmd, args, { cwd, stdio: 'inherit' });
+import { existsSync, lstatSync, mkdirSync, rmSync, symlinkSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
 
 const local = process.env.PRIMITIVES_DIR && resolve(process.env.PRIMITIVES_DIR);
-if (local) {
-	if (existsSync(target) || isLink(target)) rmSync(target, { recursive: true, force: true });
-	symlinkSync(local, target, 'dir');
-	console.log(`.primitives -> ${local} (local checkout, pinned ref ${ref} not enforced)`);
-} else {
-	if (!existsSync(resolve(target, '.git'))) {
-		rmSync(target, { recursive: true, force: true });
-		run('git', ['init', '-q', target]);
-		run('git', ['remote', 'add', 'origin', `https://github.com/${repository}.git`], target);
-	}
-	run('git', ['fetch', '-q', '--depth', '1', 'origin', ref], target);
-	run('git', ['checkout', '-q', '--force', 'FETCH_HEAD'], target);
-	console.log(`.primitives at ${repository}@${ref}`);
+if (!local) {
+	console.log('@mattpilott/base-ui-svelte comes from npm; nothing to do.');
+	process.exit(0);
 }
 
-run('pnpm', ['install', '--frozen-lockfile', '--ignore-workspace'], target);
-run('pnpm', ['build'], target);
+const run = (cmd, args, cwd) => execFileSync(cmd, args, { cwd, stdio: 'inherit' });
+run('pnpm', ['install', '--frozen-lockfile', '--ignore-workspace'], local);
+run('pnpm', ['build'], local);
+
+const target = resolve('node_modules/@mattpilott/base-ui-svelte');
+if (existsSync(target) || isLink(target)) rmSync(target, { recursive: true, force: true });
+mkdirSync(dirname(target), { recursive: true });
+symlinkSync(local, target, 'dir');
+console.log(`node_modules/@mattpilott/base-ui-svelte -> ${local}`);
 
 function isLink(path) {
 	try {

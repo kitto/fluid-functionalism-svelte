@@ -11,8 +11,8 @@
 // Offline from shadcn-svelte.com: static/r is served on localhost, along with an empty style index
 // at r/styles/<style>/index.json (the CLI reads the configured registry's index before it adds a
 // URL; its default style is `nova`). The CLI sends every fetch through a proxy and ignores NO_PROXY, so a proxy that only
-// reaches that server is passed with --proxy. @mattpilott/base-ui-svelte comes from .primitives through
-// a pnpm override until it is on npm.
+// reaches that server is passed with --proxy. @mattpilott/base-ui-svelte comes from npm, at the range
+// the registry items declare.
 import { spawn } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import http from 'node:http';
@@ -36,8 +36,6 @@ const STYLE = 'nova';
 
 if (!existsSync(join(ROOT, 'static/r/index.json')))
 	fail('static/r is missing: run pnpm registry:build');
-if (!existsSync(join(ROOT, '.primitives/package.json')))
-	fail('.primitives is missing: run node scripts/primitives.mjs');
 
 function fail(message) {
 	console.error(`install-test: ${message}`);
@@ -322,9 +320,6 @@ files['package.json'] = JSON.stringify(
 			check: `${kit === '2' ? 'svelte-kit sync && ' : ''}svelte-check --tsconfig ./tsconfig.json --fail-on-warnings`,
 		},
 		devDependencies,
-		pnpm: {
-			overrides: { '@mattpilott/base-ui-svelte': `link:${join(ROOT, '.primitives')}` },
-		},
 	},
 	null,
 	'\t',

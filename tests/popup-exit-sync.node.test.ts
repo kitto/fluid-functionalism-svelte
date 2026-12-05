@@ -75,23 +75,30 @@ describe('Base UI version', () => {
 
 	// preventUnmountOnClose on Select/Combobox and the checkbox click that
 	// reaches the row once both need Base UI 1.9.
-	// Svelte: the primitives are @mattpilott/base-ui-svelte, linked at the ref in
-	// .upstream/primitives.json until it is on npm, so the dependency carries no
-	// version range yet. Every item whose files import the primitives must
-	// declare it.
+	// Svelte: @mattpilott/base-ui-svelte 0.1.0 is the first release on Base UI 1.9.
+	it.each(
+		registry.items
+			.filter((item) =>
+				(item.dependencies ?? []).some((dep) => dep.startsWith('@mattpilott/base-ui-svelte')),
+			)
+			.map((item) => item.name),
+	)('%s requires @mattpilott/base-ui-svelte@^0.1.0', (name) => {
+		const item = registry.items.find((i) => i.name === name)!;
+		expect(item.dependencies).toContain('@mattpilott/base-ui-svelte@^0.1.0');
+	});
+
+	// Svelte: an item whose files import the primitives must declare them, or the install
+	// leaves the import unresolved.
 	const users = registry.items.filter((item) =>
 		item.files.some((f) =>
 			readFileSync(join(ROOT, f.path), 'utf-8').includes("from '@mattpilott/base-ui-svelte"),
 		),
 	);
 
-	it.each(users.map((item) => item.name))('%s requires @mattpilott/base-ui-svelte', (name) => {
+	it.each(users.map((item) => item.name))('%s declares @mattpilott/base-ui-svelte', (name) => {
 		const item = registry.items.find((i) => i.name === name)!;
-		expect(item.dependencies).toContain('@mattpilott/base-ui-svelte');
+		expect(item.dependencies?.some((dep) => dep.startsWith('@mattpilott/base-ui-svelte'))).toBe(
+			true,
+		);
 	});
-
-	// TODO(needs-human): pin `@mattpilott/base-ui-svelte@^<version on Base UI 1.9>` once it is
-	// published, and check the range here as upstream checks `@base-ui/react@^1.9.0`.
-	// oxlint-disable-next-line vitest/no-disabled-tests
-	it.skip('pins a @mattpilott/base-ui-svelte release on Base UI 1.9', () => {});
 });
