@@ -365,6 +365,10 @@ Every place our public API differs from upstream, and why. One line each, groupe
 
 - `reorderGroup`'s items take `dragListener`, `dragControls` (from `dragControls()`, whose `start(event)` begins a drag from a handle), `dragConstraints` (a getter for the element that bounds the drag), `release` (the spring back into the slot, in place of the default inertia) and `onDragEnd`, as `Reorder.Item`'s props of the same names.
 
+## docs site (icons)
+
+- The site's icon switcher has no Untitled UI set (its icons stay out of this port), so the site opens on Lucide where upstream's opens on Untitled UI. The site's Lucide entry draws the way upstream's default set does: a glyph takes the stroke width its component passes, else SVG's 1px, where Lucide's own default is 2px. The registry's `defaultIcons` keep Lucide's 2px, as upstream's do.
+
 ## docs site (data-table)
 
 - The home tile's Primitives column reads "Base UI" where upstream reads "Radix + Base UI": this port ships only the Base UI flavor.

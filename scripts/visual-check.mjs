@@ -674,9 +674,17 @@ const TRACES = [
 		portaled: true,
 		on: 'pointerdown',
 		ms: 900,
+		// The pointer rests on the day before the press, so the highlight's glide to it is over
+		// when recording starts. Upstream re-renders the whole month on that hover (50-100ms of
+		// script here), and how much of the glide that stall swallowed decided the recording's
+		// first frames rather than the motion. The glide has its own case on /docs/calendar.
 		before: async (st) => {
 			await settle(st);
 			await st.locator('[data-slot="date-picker-trigger"]').click();
+			await page.waitForTimeout(700);
+			await moveTo(
+				page.locator('[data-slot="date-picker-popup"]').getByRole('button', { name: /\b20th\b/ }),
+			);
 			await page.waitForTimeout(700);
 		},
 		act: () =>
