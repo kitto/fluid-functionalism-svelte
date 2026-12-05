@@ -1,6 +1,6 @@
 {
 	"name": "fluid-functionalism-svelte",
-	"version": "0.0.0",
+	"version": "0.1.0",
 	"private": true,
 	"description": "Unofficial Svelte 5 port of Fluid Functionalism, as a shadcn-svelte registry. Not affiliated with Fluid Functionalism, MUI or the Base UI team.",
 	"license": "MIT",
@@ -30,7 +30,7 @@
 	"dependencies": {
 		"@date-fns/tz": "1.5.0",
 		"@lucide/svelte": "0.564.0",
-		"@mattpilott/base-ui-svelte": "file:.primitives",
+		"@mattpilott/base-ui-svelte": "0.1.0",
 		"@tanstack/table-core": "8.21.3",
 		"class-variance-authority": "0.7.1",
 		"clsx": "2.1.1",

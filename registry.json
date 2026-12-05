@@ -868,7 +868,7 @@
 			"description": "Animated button with variants (primary, secondary, tertiary, ghost), icon support, loading spinner, and fluid font-weight transitions on hover. Base UI flavor.",
 			"dependencies": [
 				"motion",
-				"@mattpilott/base-ui-svelte",
+				"@mattpilott/base-ui-svelte@^0.1.0",
 				"class-variance-authority",
 				"@lucide/svelte"
 			],
@@ -925,7 +925,7 @@
 			"type": "registry:ui",
 			"title": "Dialog (Base UI)",
 			"description": "Animated modal dialog with spring-based scale and opacity transitions in three widths (sm, lg, and an xl canvas for composed layouts such as a sidebar), plus a container prop to scope it to a region. Base UI flavor.",
-			"dependencies": ["motion", "@mattpilott/base-ui-svelte", "@lucide/svelte"],
+			"dependencies": ["motion", "@mattpilott/base-ui-svelte@^0.1.0", "@lucide/svelte"],
 			"registryDependencies": [
 				"utils",
 				"springs",
@@ -1047,7 +1047,7 @@
 			"type": "registry:ui",
 			"title": "Scroll Area (Base UI)",
 			"description": "Scroll container with a restyled overlay scrollbar that stays discoverable on hover and follows the shape system. Falls back to native overflow scrolling on touch-primary devices. Base UI flavor; adapted from Lina (https://lina.sameer.sh).",
-			"dependencies": ["@mattpilott/base-ui-svelte"],
+			"dependencies": ["@mattpilott/base-ui-svelte@^0.1.0"],
 			"registryDependencies": ["utils", "shape-context", "use-touch-primary", "tokens"],
 			"files": [
 				{
@@ -1242,7 +1242,7 @@
 			"type": "registry:ui",
 			"title": "Dropdown",
 			"description": "Dropdown menu with fluid hover, animated selection indicator, inline panel or triggered popup with collision-aware positioning, typeahead, and close-on-select. Includes MenuItem, DropdownSearch (a search field inside the popup), submenus (DropdownSub) whose trigger row stays lit across the safe area, and multiple selection with merged backgrounds. Base UI flavor.",
-			"dependencies": ["@mattpilott/base-ui-svelte", "motion"],
+			"dependencies": ["@mattpilott/base-ui-svelte@^0.1.0", "motion"],
 			"registryDependencies": [
 				"utils",
 				"springs",
@@ -1377,7 +1377,7 @@
 			"type": "registry:ui",
 			"title": "Tabs",
 			"description": "Horizontal tab navigation with fluid hover, animated pill selection indicator, and fluid font-weight transitions. Base UI flavor.",
-			"dependencies": ["@mattpilott/base-ui-svelte", "motion", "@lucide/svelte"],
+			"dependencies": ["@mattpilott/base-ui-svelte@^0.1.0", "motion", "@lucide/svelte"],
 			"registryDependencies": [
 				"utils",
 				"springs",
@@ -1433,7 +1433,7 @@
 			"type": "registry:ui",
 			"title": "Ask User Questions",
 			"description": "Stepped question flow with numbered options, keyboard shortcuts (1–9), single or multi-select, inline 'other' text input, optional skip, fluid hover, and multi-question navigation. Auto-advances on selection in single-select.",
-			"dependencies": ["motion", "@mattpilott/base-ui-svelte"],
+			"dependencies": ["motion", "@mattpilott/base-ui-svelte@^0.1.0"],
 			"registryDependencies": [
 				"utils",
 				"springs",
@@ -1823,7 +1823,7 @@
 			"type": "registry:ui",
 			"title": "Switch (Base UI)",
 			"description": "Animated toggle switch with spring-based thumb animation and fluid font-weight label transitions. Base UI flavor.",
-			"dependencies": ["motion", "@mattpilott/base-ui-svelte"],
+			"dependencies": ["motion", "@mattpilott/base-ui-svelte@^0.1.0"],
 			"registryDependencies": [
 				"utils",
 				"springs",
@@ -1858,7 +1858,7 @@
 			"type": "registry:ui",
 			"title": "Tooltip (Base UI)",
 			"description": "Floating tooltip with spring-based animations, configurable placement, and rich content support. Base UI flavor.",
-			"dependencies": ["motion", "@mattpilott/base-ui-svelte"],
+			"dependencies": ["motion", "@mattpilott/base-ui-svelte@^0.1.0"],
 			"registryDependencies": [
 				"utils",
 				"springs",
@@ -2178,7 +2178,7 @@
 			"type": "registry:ui",
 			"title": "Checkbox (Base UI)",
 			"description": "A single checkbox: a hairline square that darkens on hover and a check that draws itself. Pairs with Field. Base UI flavor.",
-			"dependencies": ["motion", "@mattpilott/base-ui-svelte"],
+			"dependencies": ["motion", "@mattpilott/base-ui-svelte@^0.1.0"],
 			"registryDependencies": [
 				"utils",
 				"shape-context",
@@ -2212,7 +2212,7 @@
 			"type": "registry:ui",
 			"title": "Checkbox Group (Base UI)",
 			"description": "Animated checkbox group with fluid hover, contiguous selection merging, and spring-animated check marks. Base UI flavor.",
-			"dependencies": ["motion", "@mattpilott/base-ui-svelte"],
+			"dependencies": ["motion", "@mattpilott/base-ui-svelte@^0.1.0"],
 			"registryDependencies": [
 				"utils",
 				"springs",
@@ -2255,7 +2255,7 @@
 			"type": "registry:ui",
 			"title": "Radio Group (Base UI)",
 			"description": "Animated radio group with fluid hover, spring-animated selection dot. Base UI flavor.",
-			"dependencies": ["motion", "@mattpilott/base-ui-svelte"],
+			"dependencies": ["motion", "@mattpilott/base-ui-svelte@^0.1.0"],
 			"registryDependencies": [
 				"utils",
 				"springs",
@@ -2297,7 +2297,7 @@
 			"title": "Select",
 			"description": "Animated select menu with collision-aware positioning, typeahead, fluid hover, spring-animated popover, and animated checkmark. Base UI flavor.",
 			"dependencies": [
-				"@mattpilott/base-ui-svelte",
+				"@mattpilott/base-ui-svelte@^0.1.0",
 				"motion",
 				"class-variance-authority",
 				"@lucide/svelte"
@@ -2451,7 +2451,7 @@
 			"type": "registry:ui",
 			"title": "Input Group",
 			"description": "Grouped input fields with fluid hover highlighting, animated label transitions, optional icons, and error states.",
-			"dependencies": ["@lucide/svelte", "@mattpilott/base-ui-svelte"],
+			"dependencies": ["@lucide/svelte", "@mattpilott/base-ui-svelte@^0.1.0"],
 			"registryDependencies": [
 				"utils",
 				"font-weight",
@@ -2575,7 +2575,7 @@
 			"type": "registry:ui",
 			"title": "Slider (Base UI)",
 			"description": "Animated slider with spring-snapped thumb, step dots, range mode, and click-to-edit value display. Base UI flavor.",
-			"dependencies": ["motion", "@mattpilott/base-ui-svelte"],
+			"dependencies": ["motion", "@mattpilott/base-ui-svelte@^0.1.0"],
 			"registryDependencies": [
 				"utils",
 				"springs",
@@ -2632,7 +2632,7 @@
 			"type": "registry:ui",
 			"title": "Thinking Steps",
 			"description": "Collapsible AI reasoning steps with animated expand/collapse, per-step icons, sources, and nested details. Base UI flavor.",
-			"dependencies": ["@mattpilott/base-ui-svelte", "motion", "@lucide/svelte"],
+			"dependencies": ["@mattpilott/base-ui-svelte@^0.1.0", "motion", "@lucide/svelte"],
 			"registryDependencies": [
 				"utils",
 				"springs",
@@ -2734,7 +2734,7 @@
 			"type": "registry:ui",
 			"title": "Mobile Drawer",
 			"description": "Slide-in navigation drawer with scrim, focus trap, and scroll lock. Base UI flavor.",
-			"dependencies": ["@mattpilott/base-ui-svelte", "motion"],
+			"dependencies": ["@mattpilott/base-ui-svelte@^0.1.0", "motion"],
 			"registryDependencies": [
 				"springs",
 				"omit",
@@ -2951,7 +2951,7 @@
 			"type": "registry:ui",
 			"title": "Accordion (Base UI)",
 			"description": "Collapsible accordion with animated height transitions, spring-animated chevron, and fluid hover in grouped mode. Base UI flavor.",
-			"dependencies": ["motion", "@mattpilott/base-ui-svelte", "@lucide/svelte"],
+			"dependencies": ["motion", "@mattpilott/base-ui-svelte@^0.1.0", "@lucide/svelte"],
 			"registryDependencies": [
 				"utils",
 				"springs",
@@ -3200,7 +3200,7 @@
 			"title": "Sidebar",
 			"description": "Refined, composable app sidebar with offcanvas collapse, floating and inset variants, a mobile drawer, cookie-persisted state, keyboard shortcut, and fluid-hover menus with traveling selection, hover, and focus indicators. Base UI flavor.",
 			"dependencies": [
-				"@mattpilott/base-ui-svelte",
+				"@mattpilott/base-ui-svelte@^0.1.0",
 				"motion",
 				"@lucide/svelte",
 				"class-variance-authority"
@@ -3725,7 +3725,7 @@
 			"type": "registry:ui",
 			"title": "Color Picker",
 			"description": "Color picker with HEX, RGB, HSL, and OKLCH formats, alpha channel, optional swatches, and a popover trigger. Built on Base UI's Popover, Menu, and NumberField primitives with native EyeDropper support.",
-			"dependencies": ["@mattpilott/base-ui-svelte", "motion"],
+			"dependencies": ["@mattpilott/base-ui-svelte@^0.1.0", "motion"],
 			"registryDependencies": [
 				"utils",
 				"springs",
@@ -4554,7 +4554,7 @@
 			"type": "registry:ui",
 			"title": "Date Picker",
 			"description": "Field or ghost trigger for a date, a range, or a date and a time: a calendar popover that opens on the selected day, optional range presets, and editable time fields with slot lists that show each duration. Base UI flavor.",
-			"dependencies": ["@mattpilott/base-ui-svelte", "motion", "@lucide/svelte"],
+			"dependencies": ["@mattpilott/base-ui-svelte@^0.1.0", "motion", "@lucide/svelte"],
 			"registryDependencies": [
 				"calendar",
 				"utils",
@@ -4848,7 +4848,7 @@
 			"title": "Combobox",
 			"description": "Type-to-filter combobox with single or multiple (chips, merged selection backgrounds) selection: a text field that filters a list as you type, with keyboard highlight, fluid hover, spring-animated popover, animated checkmark, and clear/chevron controls. Optional create-from-query row (onCreate) and hideSelected for chips fields. Base UI flavor.",
 			"dependencies": [
-				"@mattpilott/base-ui-svelte",
+				"@mattpilott/base-ui-svelte@^0.1.0",
 				"motion",
 				"class-variance-authority",
 				"@lucide/svelte"

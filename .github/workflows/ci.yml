@@ -27,7 +27,6 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-      - run: node scripts/primitives.mjs
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm fmt:check
@@ -54,7 +53,6 @@ jobs:
           sha=$(node -p "require('./.upstream/state.json').sha")
           git clone -q --filter=blob:none "$(node -p "require('./.upstream/state.json').upstream")" ../upstream
           git -C ../upstream checkout -q "$sha"
-      - run: node scripts/primitives.mjs
       - run: pnpm install --frozen-lockfile
       - run: pnpm parity
         env:
@@ -79,7 +77,6 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-      - run: node scripts/primitives.mjs
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
 
@@ -94,7 +91,6 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-      - run: node scripts/primitives.mjs
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:browser
@@ -110,7 +106,6 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-      - run: node scripts/primitives.mjs
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - name: Registry output
@@ -127,7 +122,6 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-      - run: node scripts/primitives.mjs
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm build
@@ -164,7 +158,6 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-      - run: node scripts/primitives.mjs
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
       # Text antialiasing differs from machine to machine, so a recording made elsewhere
@@ -228,7 +221,6 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-      - run: node scripts/primitives.mjs
       - run: pnpm install --frozen-lockfile
       - run: pnpm registry:build
       - run: node scripts/install-test.mjs --kit ${{ matrix.kit }}

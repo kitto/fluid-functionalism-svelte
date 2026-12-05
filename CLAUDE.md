@@ -8,7 +8,6 @@ and fix; a person approves every merge.
 ## Commands
 
 ```bash
-node scripts/primitives.mjs                # put @mattpilott/base-ui-svelte at .primitives/ (before install)
 pnpm install
 pnpm dev                                   # docs site
 pnpm test                                  # jsdom
@@ -32,8 +31,8 @@ pnpm visual --url http://localhost:4173      # probe screenshots + motion traces
 node scripts/plant-{check,popup,visual}-faults.mjs   # CI's planted faults; a check that misses one fails
 ```
 
-`PRIMITIVES_DIR=../base-ui-svelte node scripts/primitives.mjs` links a local checkout of the
-primitives instead of cloning the pinned ref. In this cloud container set
+`@mattpilott/base-ui-svelte` comes from npm. After `pnpm install`,
+`PRIMITIVES_DIR=../base-ui-svelte node scripts/primitives.mjs` swaps in a local checkout. In this cloud container set
 `PLAYWRIGHT_CHROMIUM_PATH=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`.
 
 ## Map
