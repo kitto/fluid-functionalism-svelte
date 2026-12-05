@@ -35,9 +35,16 @@
 	// The heading font, and the Google Fonts family behind "custom": unknown
 	// families fall back to Inter, and a weight the family lacks to Auto (as
 	// upstream's root layout does). The catalog loads only when a family was saved.
+	// A built-in saved font applies at once; the catalog only decides the custom family. If the
+	// visitor changes the font (panel or F) before it loads, their choice stands.
 	function restoreCustomFont(saved: ReturnType<typeof readHeadingFont>) {
+		if (saved.font !== 'custom' && saved.font !== font.font) font.setFont(saved.font);
+		const before = { font: font.font, custom: font.custom, weight: font.weight };
+		const untouched = () =>
+			font.font === before.font && font.custom === before.custom && font.weight === before.weight;
 		void import('./google-fonts.json').then(
 			(m) => {
+				if (!untouched()) return;
 				const catalog = m.default as GoogleFont[];
 				const custom = catalog.find((f) => f.n === saved.customFamily) ?? null;
 				const next = saved.font === 'custom' && !custom ? DEFAULT_HEADING_FONT : saved.font;
@@ -50,8 +57,7 @@
 				font.restore(next, custom, weight);
 			},
 			() => {
-				// Offline: the built-in fonts still apply.
-				if (saved.font !== 'custom' && saved.font !== font.font) font.setFont(saved.font);
+				// Offline: a built-in font has already applied; the custom family can't.
 			},
 		);
 	}
