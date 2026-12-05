@@ -19,6 +19,7 @@ pnpm autofix                               # Svelte autofixer on changed .svelte
 pnpm registry:build                        # static/r, served at /r
 UPSTREAM_DIR=../fluid-functionalism python3 scripts/upstream/registry.py $(python3 scripts/upstream/items.py) <new-item>
 UPSTREAM_DIR=../fluid-functionalism python3 scripts/upstream/map.py
+UPSTREAM_DIR=../fluid-functionalism python3 scripts/upstream/sync.py detect|repin   # monthly sync, .upstream/SYNC.md
 pnpm exec oxfmt registry.json .upstream/map.json   # after either script
 node scripts/shims.mjs                     # after editing registry.json
 pnpm build                                 # registry + site, adapter-cloudflare
@@ -54,6 +55,7 @@ node scripts/plant-{check,popup,visual}-faults.mjs   # CI's planted faults; a ch
   its `lib/docs/`, each file with its `Ported from` header.
 - `tests/`: upstream's component tests, ported. First line names the source file and sha.
 - `.upstream/map.json`: upstream path to Svelte path(s), sha and status. The sha and status come from the ports' `Ported from … @ <sha>` headers, so a port counts as ported only once its header names the pinned sha.
+- `.upstream/SYNC.md`: the monthly upstream sync (detect, re-pin, port, PR).
 - `.upstream/PORTING.md`: how to translate. `.upstream/DIVERGENCES.md`: every API difference.
 - `.upstream/reference/`: upstream's own guideline files, copied as reference.
 
