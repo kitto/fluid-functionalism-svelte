@@ -31,7 +31,50 @@
 		"Controlled 0"
 	],
 	"/docs/badge": ["Solid 0", "Dot 0", "Ghost 0", "Colors 0"],
+	"/docs/banner": [
+		"Playground 0",
+		"Statuses 0",
+		"Actions 0",
+		"Fixed 0",
+		"Custom icon 0",
+		"Confirmation 0",
+		"Confirmation with the AI SDK 0"
+	],
 	"/docs/switch": ["Basic 0", "Disabled 0"],
+	"/docs/slider": [
+		"Compact 0",
+		"Range 0",
+		"Steps 0",
+		"Non-uniform Steps 0",
+		"Value Display 0",
+		"Format 0",
+		"Disabled 0",
+		"Default 0",
+		"Default — Scrubber 0",
+		"Default — Format 0",
+		"Default — Disabled 0"
+	],
+	"/docs/breadcrumb": [
+		"Playground 0",
+		"Basic 0",
+		"With icons 0",
+		"Long step name 0",
+		"Dropdown on a step 0",
+		"Open on click 0",
+		"Collapsed 0",
+		"Collapse on overflow 0",
+		"Expand in place 0",
+		"Custom separator 0",
+		"Framework links 0"
+	],
+	"/docs/color-picker": [
+		"Default 0",
+		"Popover 0",
+		"With Swatches 0",
+		"OKLCH Format 0",
+		"Controlled 0",
+		"Removable Trigger 0"
+	],
 	"/docs/tooltip": [
 		"Basic 0",
 		"Placement 0",
@@ -48,7 +91,7 @@
 		"Grid: 2-D fluid hover 0",
 		"Outlined group 0",
 		"Separated tiles 0",
-		"Fully yours \u2014 compose anything 0",
+		"Fully yours — compose anything 0",
 		"Selected 0"
 	],
 	"/docs/carousel-dots": ["Static 0", "Autoplay 0"],
@@ -66,6 +109,19 @@
 		"Footer hints 0",
 		"Custom rows 0"
 	],
+	"/docs/context-menu": ["Usage 0", "Pick what opens it 0"],
+	"/docs/field": [
+		"Form 0",
+		"Input 0",
+		"Textarea 0",
+		"Select 0",
+		"Checkbox 0",
+		"Choice card 0",
+		"Fieldset 0",
+		"Validation and errors 0",
+		"Horizontal 0",
+		"Separator 0"
+	],
 	"/docs/input": [
 		"Basic 0",
 		"With Field 0",
@@ -73,6 +129,14 @@
 		"Disabled 0",
 		"Types 0",
 		"With a button 0"
+	],
+	"/docs/input-copy": [
+		"Basic 0",
+		"With Label 0",
+		"Button Variant 0",
+		"Left Aligned 0",
+		"Disabled 0",
+		"Copy Callback 0"
 	],
 	"/docs/input-group": ["Basic 0", "Multiple Fields 0", "Error State 0"],
 	"/docs/radio-group": ["Basic 0"],
@@ -105,24 +169,6 @@
 		"When to split a list 0",
 		"What it costs 0"
 	],
-	"/docs/banner": [
-		"Playground 0",
-		"Statuses 0",
-		"Actions 0",
-		"Fixed 0",
-		"Custom icon 0",
-		"Confirmation 0",
-		"Confirmation with the AI SDK 0"
-	],
-	"/docs/context-menu": ["Usage 0", "Pick what opens it 0"],
-	"/docs/input-copy": [
-		"Basic 0",
-		"With Label 0",
-		"Button Variant 0",
-		"Left Aligned 0",
-		"Disabled 0",
-		"Copy Callback 0"
-	],
 	"/docs/table": ["Basic 0", "Empty 0"],
 	"/docs/accordion": [
 		"Playground 0",
@@ -141,32 +187,6 @@
 		"Full Example 0",
 		"Reasoning, tools and plans 0"
 	],
-	"/docs/slider": [
-		"Compact 0",
-		"Range 0",
-		"Steps 0",
-		"Non-uniform Steps 0",
-		"Value Display 0",
-		"Format 0",
-		"Disabled 0",
-		"Default 0",
-		"Default \u2014 Scrubber 0",
-		"Default \u2014 Format 0",
-		"Default \u2014 Disabled 0"
-	],
-	"/docs/breadcrumb": [
-		"Playground 0",
-		"Basic 0",
-		"With icons 0",
-		"Long step name 0",
-		"Dropdown on a step 0",
-		"Open on click 0",
-		"Collapsed 0",
-		"Collapse on overflow 0",
-		"Expand in place 0",
-		"Custom separator 0",
-		"Framework links 0"
-	],
 	"/docs/input-message": [
 		"Playground 0",
 		"Basic 0",
@@ -178,14 +198,6 @@
 		"Right Slot Only 0",
 		"Send Handler 0",
 		"Disabled 0"
-	],
-	"/docs/color-picker": [
-		"Default 0",
-		"Popover 0",
-		"With Swatches 0",
-		"OKLCH Format 0",
-		"Controlled 0",
-		"Removable Trigger 0"
 	],
 	"/docs/calendar": [
 		"Playground 0",
@@ -219,5 +231,24 @@
 		"Sorting 0",
 		"Search and empty 0",
 		"Loading 0"
+	],
+	"/docs/sizes": ["The principle 0"],
+	"/docs/skill": ["Examples 0", "Examples 1", "Examples 2", "Examples 3"],
+	"/docs/surfaces": [
+		"The problem 0",
+		"The solution 0",
+		"The solution 1",
+		"The solution 2",
+		"The solution 3",
+		"Examples 0",
+		"Examples 1"
+	],
+	"/docs/typography": [
+		"Heading font 0",
+		"5 tweaks 0",
+		"5 tweaks 1",
+		"5 tweaks 2",
+		"5 tweaks 3",
+		"5 tweaks 4"
 	]
 }
