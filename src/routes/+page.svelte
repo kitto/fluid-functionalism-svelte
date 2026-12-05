@@ -1,11 +1,8 @@
 <!-- Ported from mickadesign/fluid-functionalism app/page.tsx @ 6c7bfa59 (Page) -->
 <script lang="ts">
-	/**
-	 * Svelte: no Copy install prompt (StarterPromptButton) yet: the starter prompt installs
-	 * upstream's Next.js starter, which this port has no SvelteKit twin for yet.
-	 */
 	import { componentList } from '#lib/docs/components.js';
 	import BentoGrid from '#lib/site/bento-grid.svelte';
+	import StarterPromptButton from '#lib/site/starter-prompt-button.svelte';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { Tooltip } from '#lib/components/ui/tooltip/index.js';
 	import { fontWeights } from '#lib/font-weight.js';
@@ -66,6 +63,7 @@
 		<!-- flex-wrap: a narrow screen moves a whole button down; a label
 		     never breaks (Button is whitespace-nowrap). -->
 		<div class="mt-4 flex flex-wrap items-center gap-2">
+			<StarterPromptButton size="sm" />
 			<Button render="a" href="/docs" variant="secondary" size="sm">Learn more</Button>
 			<!-- The demo is a desktop stage: phones skip the button. -->
 			<Button render="a" href="/demo" variant="ghost" size="sm" class="max-sm:hidden"

@@ -6,10 +6,7 @@
 	 * by default) starts the labels 8px in, under the right panel's group
 	 * label; the mobile sheet turns it off, so they start under its heading.
 	 *
-	 * Svelte: what this port leaves out for now, each waiting on a part it
-	 * doesn't have yet:
-	 * - Primitive offers Base UI alone: Radix isn't ported.
-	 * - The install prompt button lands with the docs pages' Copy prompt.
+	 * Svelte: Primitive offers Base UI alone, as Radix isn't ported.
 	 */
 	import type { IconComponent } from '#lib/icon-context/index.js';
 	import { useIcons } from '#lib/icon-context/index.js';
@@ -44,6 +41,8 @@
 	import { ColorPickerPopover } from '#lib/components/ui/color-picker/index.js';
 	import AccentContrastNote from './accent-contrast-note.svelte';
 	import Credit from './credit.svelte';
+	import StarterPromptButton from './starter-prompt-button.svelte';
+	import { cn } from '#lib/utils.js';
 
 	let { credit = true, inset = true }: { credit?: boolean; inset?: boolean } = $props();
 
@@ -330,6 +329,11 @@
 			</Select>
 		</SettingRow>
 	</div>
+
+	<!-- The home page's install prompt, carrying everything set above.
+	     mt-2 + the column's gap-2: 16px under the rows, and the same 16px
+	     (mb-2 + gap-2) on to the credit when it follows. -->
+	<StarterPromptButton size="sm" class={cn('mt-2 w-full', credit && 'mb-2')} />
 
 	{#if credit}
 		<Credit {inset} />

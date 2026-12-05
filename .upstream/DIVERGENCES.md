@@ -373,3 +373,8 @@ Every place our public API differs from upstream, and why. One line each, groupe
 
 - The home tile's Primitives column reads "Base UI" where upstream reads "Radix + Base UI": this port ships only the Base UI flavor.
 - The docs page's interactive Playground is not ported (the site's other playgrounds are not either); every other section is, with the keyboard table and the API reference.
+
+## docs site (starter)
+
+- The starter's "Copy install prompt" scaffolds a SvelteKit app in three commands (`sv create`, `shadcn-svelte init` with every answer as a flag, then `shadcn-svelte add` of `r/starter/<slug>.json`), where upstream's is one `shadcn create`: shadcn-svelte has no `create`. The starter and setup payloads are `registry:block`s (upstream: `registry:base` with a components.json config, and `registry:item`).
+- The starter writes `src/app.html` (the accent and font classes on `<html>`), `src/routes/+layout.svelte` (Inter's opsz axis from `@fontsource-variable/inter`, for next/font) and its theme through mode-watcher (for next-themes). Its app shell is the sidebar-app block's own files, where upstream generates them from the sidebar playground's default preset. No analytics on the copy.

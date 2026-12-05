@@ -3,6 +3,8 @@
 //
 //   pnpm registry:build && node scripts/install-test.mjs [--kit 2|3] [item ...]
 //   node scripts/install-test.mjs standard/ask-user-questions    one item on standard hover
+//   node scripts/install-test.mjs --starter pill-compact-dark       the starter, into an app laid
+//                                                                   out as `sv create` makes one
 //
 // Items default to every item in registry.json, by their served names (`button`, not
 // `button-base`). `--kit 3` (default) is an app on this repo's toolchain with `#lib`
@@ -25,13 +27,20 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const kitFlag = args.indexOf('--kit');
 const kit = kitFlag === -1 ? '3' : args.splice(kitFlag, 2)[1];
+// The starter (src/lib/starter): its payload is built here, as the /r/starter route builds it,
+// and served beside the registry. `standard/<slug>` takes the standard-hover twin.
+const starterFlag = args.indexOf('--starter');
+const starter = starterFlag === -1 ? null : args.splice(starterFlag, 2)[1];
+if (starter && kit !== '3') fail('--starter needs --kit 3: sv create makes SvelteKit 3 apps');
 // Standard hover installs at fluid hover's paths, so it goes in an app of its own: pass
 // `standard/<item>` (served under r/standard/) to install an item on the standard hover chain.
-const items = args.length
-	? args
-	: JSON.parse(readFileSync(join(ROOT, 'registry.json'), 'utf8'))
-			.items.filter((item) => !item.name.endsWith('-standard'))
-			.map((item) => item.name.replace(/-base$/, ''));
+const items = starter
+	? []
+	: args.length
+		? args
+		: JSON.parse(readFileSync(join(ROOT, 'registry.json'), 'utf8'))
+				.items.filter((item) => !item.name.endsWith('-standard'))
+				.map((item) => item.name.replace(/-base$/, ''));
 const STYLE = 'nova';
 
 if (!existsSync(join(ROOT, 'static/r/index.json')))
@@ -204,6 +213,41 @@ writeFileSync(
 );
 writeFileSync(join(served, 'r/styles', STYLE, 'skeleton.json'), `${JSON.stringify(skeleton)}\n`);
 
+// The starter's payload, built by the route's own code and served where the route serves it.
+const starterPath = starter
+	? `${starter.startsWith('standard/') ? 'standard/' : ''}starter/${starter.replace(/^standard\//, '')}`
+	: null;
+if (starter) {
+	// The route's modules load through Vite, which reads tsconfig.json, which extends
+	// `$app/tsconfig`: `svelte-kit sync` writes it, and a fresh checkout has none.
+	await run(join(ROOT, 'node_modules/.bin/svelte-kit'), ['sync'], ROOT);
+	const { runnerImport } = await import('vite');
+	const load = async (/** @type {string} */ path) =>
+		(await runnerImport(join(ROOT, path), { configFile: false, root: ROOT })).module;
+	const { parseStarterSlug } = await load('src/lib/starter/settings.ts');
+	const { buildStarterItem, shellFiles } = await load('src/lib/starter/install.ts');
+	const { fluidHoverClosure } = await import('./registry-urls.mjs');
+	const hover = starter.startsWith('standard/') ? 'standard' : 'fluid';
+	const parsed = parseStarterSlug(starter.replace(/^standard\//, ''));
+	if (!parsed.ok) fail(parsed.error);
+	const manifest = JSON.parse(readFileSync(join(ROOT, 'registry.json'), 'utf8'));
+	const shell = shellFiles(
+		JSON.parse(
+			readFileSync(
+				join(served, 'r', hover === 'standard' ? 'standard' : '', 'sidebar-app.json'),
+				'utf8',
+			),
+		),
+	);
+	const item = buildStarterItem(parsed.settings, manifest.items, shell, {
+		site: `http://${registryHost}`,
+		hover,
+		closure: fluidHoverClosure(manifest.items),
+	});
+	mkdirSync(dirname(join(served, 'r', `${starterPath}.json`)), { recursive: true });
+	writeFileSync(join(served, 'r', `${starterPath}.json`), `${JSON.stringify(item, null, '\t')}\n`);
+}
+
 const proxy = http.createServer((req, res) => {
 	const url = new URL(req.url);
 	if (url.host !== registryHost) return res.writeHead(403).end();
@@ -283,6 +327,20 @@ const used = items.map((item) => item.replace(/^standard\//, '')).filter((item) 
 files['src/routes/+page.svelte'] =
 	`<script lang="ts">\n${used.map((item) => `\t${page[item][0]}`).join('\n')}\n</script>\n\n` +
 	`${used.map((item) => page[item][1]).join('\n')}\n`;
+if (starter) {
+	// As `sv create --template minimal --add tailwindcss` lays an app out today: the stylesheet
+	// beside the root layout, a favicon in $lib/assets. The starter replaces the layout, the page
+	// and app.html.
+	delete files['src/app.css'];
+	files['src/routes/layout.css'] = "@import 'tailwindcss';\n";
+	files['src/lib/assets/favicon.svg'] =
+		'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><rect width="1" height="1"/></svg>\n';
+	files['src/routes/+layout.svelte'] =
+		'<script lang="ts">\n\timport \'./layout.css\';\n\timport favicon from \'#lib/assets/favicon.svg\';\n\n\tlet { children } = $props();\n</script>\n\n<svelte:head>\n\t<link rel="icon" href={favicon} />\n</svelte:head>\n\n{@render children()}\n';
+	const config = JSON.parse(files['components.json']);
+	config.tailwind.css = 'src/routes/layout.css';
+	files['components.json'] = JSON.stringify(config, null, '\t');
+}
 
 const devDependencies =
 	kit === '2'
@@ -368,7 +426,9 @@ try {
 	// components.json against.
 	if (kit === '2') await run('pnpm', ['exec', 'svelte-kit', 'sync'], app);
 	const cli = join(ROOT, 'node_modules/.bin/shadcn-svelte');
-	const urls = items.map((item) => `http://${registryHost}/r/${item}.json`);
+	const urls = starter
+		? [`http://${registryHost}/r/${starterPath}.json`]
+		: items.map((item) => `http://${registryHost}/r/${item}.json`);
 	await run(
 		cli,
 		[
@@ -386,7 +446,7 @@ try {
 	await run('pnpm', ['check'], app);
 	await run('pnpm', ['build'], app);
 	console.log(
-		`\ninstall-test: ${items.join(', ')} installed, checked and built (SvelteKit ${kit})`,
+		`\ninstall-test: ${starter ? `starter ${starter}` : items.join(', ')} installed, checked and built (SvelteKit ${kit})`,
 	);
 } finally {
 	registry.close();
