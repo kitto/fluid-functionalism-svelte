@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism scripts/generate-type-scale.mjs @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism scripts/generate-type-scale.mjs @ 033f95e7
 // @ts-nocheck -- upstream's plain JavaScript, kept as written.
 // Svelte: the outputs are formatted by oxfmt, so each marked block is compared with whitespace,
 // quote style and trailing commas normalised, and `oxfmt` runs after a write. The `type-scale` and

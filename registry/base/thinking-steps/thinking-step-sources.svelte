@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/thinking-steps.tsx @ 6c7bfa59 (ThinkingStepSources) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/thinking-steps.tsx @ 033f95e7 (ThinkingStepSources) -->
 <script lang="ts">
 	import { cn } from '#lib/utils.js';
 	import type { ThinkingStepSourcesProps } from './thinking-steps.js';

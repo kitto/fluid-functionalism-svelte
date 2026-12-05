@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism tests/ui-polish.test.tsx @ 6c7bfa59 ("registry source")
+// Ported from mickadesign/fluid-functionalism tests/ui-polish.test.tsx @ 033f95e7 ("registry source")
 /**
  * UI polish guards (the emil-ui-polish audit, 2026-11-02):
  * - no `transition-all` in the registry, and portalled or fixed layers read

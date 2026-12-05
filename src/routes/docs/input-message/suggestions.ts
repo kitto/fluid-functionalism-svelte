@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/preset/input-message-options.ts @ 6c7bfa59 (IM_SUGGESTIONS)
+// Ported from mickadesign/fluid-functionalism lib/preset/input-message-options.ts @ 033f95e7 (IM_SUGGESTIONS)
 // Svelte: the Suggestions demo's prompts. Upstream keeps them with the playground's preset
 // options, which this site doesn't have yet.
 export const SUGGESTIONS: string[] = [

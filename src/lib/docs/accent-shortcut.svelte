@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism lib/docs/accent.tsx @ 6c7bfa59 (AccentShortcut) -->
+<!-- Ported from mickadesign/fluid-functionalism lib/docs/accent.tsx @ 033f95e7 (AccentShortcut) -->
 <script lang="ts">
 	/**
 	 * Docs-site-only global shortcut: A cycles the accent presets (from blue

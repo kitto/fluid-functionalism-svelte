@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/date-picker-core.tsx @ 6c7bfa59 (DatePickerCore) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/date-picker-core.tsx @ 033f95e7 (DatePickerCore) -->
 <script lang="ts">
 	// ---------------------------------------------------------------------------
 	// Date picker core

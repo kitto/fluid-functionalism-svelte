@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/typography/demos.tsx @ 6c7bfa59 (BalanceDemo, PrettyDemo) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/typography/demos.tsx @ 033f95e7 (BalanceDemo, PrettyDemo) -->
 <script lang="ts" module>
 	// Measured at 214px: wrap sets the headline 4 words over 2 (199px, then
 	// 97px), balance 3 over 3 with the first line the longer (171px, 126px).

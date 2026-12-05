@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/thinking-steps.tsx @ 6c7bfa59 (ThinkingSteps) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/thinking-steps.tsx @ 033f95e7 (ThinkingSteps) -->
 <script lang="ts">
 	import { Collapsible } from '@mattpilott/base-ui-svelte/collapsible';
 	import { cn } from '#lib/utils.js';

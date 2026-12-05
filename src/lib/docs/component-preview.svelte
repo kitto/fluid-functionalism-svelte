@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism lib/docs/ComponentPreview.tsx @ 6c7bfa59 (ComponentPreview) -->
+<!-- Ported from mickadesign/fluid-functionalism lib/docs/ComponentPreview.tsx @ 033f95e7 (ComponentPreview) -->
 <script lang="ts">
 	// Svelte: the code is colored at build time (the docs layout's server load runs Shiki
 	// and hands the tokens down by context), not in a worker once the reader goes for the Code

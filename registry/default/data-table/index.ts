@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ 6c7bfa59 (exports)
+// Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ 033f95e7 (exports)
 export {
 	useDataTable,
 	moveRows,

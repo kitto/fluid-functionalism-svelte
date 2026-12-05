@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/components/bento-previews.tsx @ 6c7bfa59 (AccordionPreview) -->
+<!-- Ported from mickadesign/fluid-functionalism app/components/bento-previews.tsx @ 033f95e7 (AccordionPreview) -->
 <script lang="ts">
 	// Svelte: the Base UI flavor's AccordionGroup, where upstream's tile draws the Radix one.
 	import {

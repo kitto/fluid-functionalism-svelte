@@ -1,5 +1,5 @@
 // Ported from mickadesign/fluid-functionalism tests/skill-stack.test.mjs, skill-upgrade.test.mjs
-// and skill-audit.test.mjs @ 6c7bfa59
+// and skill-audit.test.mjs @ 033f95e7
 // Svelte: one file for the three scripts. Projects are SvelteKit fixtures written to a temp
 // directory, with installed files taken from the registry source (the `#lib` imports rewritten to
 // `$lib`, as shadcn-svelte does), and the upgrade check reads a fixture registry built the same

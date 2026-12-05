@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/accordion.tsx @ 6c7bfa59 (AccordionTrigger) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/accordion.tsx @ 033f95e7 (AccordionTrigger) -->
 <script lang="ts">
 	import {
 		Accordion as AccordionPrimitive,

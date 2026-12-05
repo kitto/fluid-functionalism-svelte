@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/lib/theme-context.tsx @ 6c7bfa59 (ThemeProvider) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/lib/theme-context.tsx @ 033f95e7 (ThemeProvider) -->
 <script lang="ts">
 	import { untrack, type Snippet } from 'svelte';
 	import { setThemeContext, swapTheme, themeOrder, type Theme } from './theme-context.svelte.js';

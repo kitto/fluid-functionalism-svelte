@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/skill/hero.tsx @ 6c7bfa59 (SkillExamples) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/skill/hero.tsx @ 033f95e7 (SkillExamples) -->
 <script lang="ts">
 	// Svelte: ComponentPreview has no `inspectable` here (nothing to turn off).
 	import DocSection from '#lib/docs/doc-section.svelte';

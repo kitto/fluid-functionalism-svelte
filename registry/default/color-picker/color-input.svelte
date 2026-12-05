@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/color-picker.tsx @ 6c7bfa59 (ColorInput) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/color-picker.tsx @ 033f95e7 (ColorInput) -->
 <script lang="ts">
 	// ---------------------------------------------------------------------------
 	// ColorInput

@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/message-scroller.tsx @ 6c7bfa59 (MessageScroller) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/message-scroller.tsx @ 033f95e7 (MessageScroller) -->
 <script lang="ts">
 	import { untrack } from 'svelte';
 	import { animate } from 'motion';

@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism lib/docs/ApiReferenceTable.tsx @ 6c7bfa59 (ApiReferenceTable) -->
+<!-- Ported from mickadesign/fluid-functionalism lib/docs/ApiReferenceTable.tsx @ 033f95e7 (ApiReferenceTable) -->
 <script lang="ts" module>
 	/** A row of the reference: a group (a component, a hook) with its props
 	 *  under it, or one prop. */

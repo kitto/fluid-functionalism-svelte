@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/chat-message.tsx @ 6c7bfa59 (types)
+// Ported from mickadesign/fluid-functionalism registry/default/chat-message.tsx @ 033f95e7 (types)
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
 import type { AnimationOptions } from 'motion';

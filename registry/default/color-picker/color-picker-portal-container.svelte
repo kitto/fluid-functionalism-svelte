@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/color-picker.tsx @ 6c7bfa59 (ColorPickerPortalContainer) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/color-picker.tsx @ 033f95e7 (ColorPickerPortalContainer) -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { setColorPickerPortalContainer } from './color-picker.svelte.js';

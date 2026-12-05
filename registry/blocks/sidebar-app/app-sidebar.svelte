@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/blocks/sidebar-app/app-sidebar.tsx @ 6c7bfa59 (AppSidebar) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/blocks/sidebar-app/app-sidebar.tsx @ 033f95e7 (AppSidebar) -->
 <script lang="ts">
 	// ---------------------------------------------------------------------------
 	// A complete app sidebar assembled from the workspace-header, search-field,

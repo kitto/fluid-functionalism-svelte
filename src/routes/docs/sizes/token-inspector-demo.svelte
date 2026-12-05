@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/sizes/page.tsx @ 6c7bfa59 (TokenInspectorDemo, tokenReadout) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/sizes/page.tsx @ 033f95e7 (TokenInspectorDemo, tokenReadout) -->
 <script lang="ts">
 	// Token inspector — the reference table, measured live.
 	import { Plus } from '@lucide/svelte';

@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/typography/demos.tsx @ 6c7bfa59 (TrimChip) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/typography/demos.tsx @ 033f95e7 (TrimChip) -->
 <script lang="ts" module>
 	// Measured at 13px on a 20px line: the line box reaches 5.3px past the
 	// capitals and 5.3px past the baseline (Inter's two are equal), so 8px of

@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/lib/shape-context.tsx @ 6c7bfa59 (ShapeProvider) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/lib/shape-context.tsx @ 033f95e7 (ShapeProvider) -->
 <script lang="ts">
 	import { untrack, type Snippet } from 'svelte';
 	import { setShapeContext, shapeMap, type ShapeVariant } from './shape-context.js';

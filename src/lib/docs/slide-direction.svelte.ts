@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/slide-direction.ts @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism lib/docs/slide-direction.ts @ 033f95e7
 import { spring } from '#lib/springs.js';
 
 // Shared by the CarouselDots demos (doc page and home tile): slide state

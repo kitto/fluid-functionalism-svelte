@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/api/checkbox-group.ts @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism lib/docs/api/checkbox-group.ts @ 033f95e7
 // The API reference of /docs/checkbox-group: its PropsTables and the API section
 // of /docs/checkbox-group.md both read these, so the two cannot drift.
 import type { ApiTable, PropDef } from './types.js';

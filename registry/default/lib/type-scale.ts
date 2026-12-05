@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/lib/type-scale.ts @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism registry/default/lib/type-scale.ts @ 033f95e7
 // Six-role type scale: each role is a font size and a line height, per step
 // of the size ladder. This file is the single source: the CSS variables, the
 // Tailwind theme tokens (text-<role>) and the registry `type-scale` item are

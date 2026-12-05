@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/sidebar-menu.tsx @ 6c7bfa59 (SidebarMenuActions) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/sidebar-menu.tsx @ 033f95e7 (SidebarMenuActions) -->
 <script lang="ts">
 	// Row-level cluster for more than one SidebarMenuAction. It owns the
 	// positioning and publishes the whole count to the row, so the button

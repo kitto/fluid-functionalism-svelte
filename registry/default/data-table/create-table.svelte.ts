@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ 6c7bfa59 (in place of useReactTable)
+// Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ 033f95e7 (in place of useReactTable)
 // Svelte-only: the adapter in place of `useReactTable` from
 // `@tanstack/react-table` (see DIVERGENCES.md). TanStack Table's core is framework-free; this keeps
 // its state in a `$state` so every `table.getState()` (and each row model built from it) is read

@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism app/components/bento-grid.tsx @ 6c7bfa59 (displayOrder)
+// Ported from mickadesign/fluid-functionalism app/components/bento-grid.tsx @ 033f95e7 (displayOrder)
 
 /**
  * Band layout. At xl (3 cols) the grid reads as horizontal bands: each 2-wide

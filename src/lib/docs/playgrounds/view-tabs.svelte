@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism lib/docs/playgrounds/view-tabs.tsx @ 6c7bfa59 (ViewTabs) -->
+<!-- Ported from mickadesign/fluid-functionalism lib/docs/playgrounds/view-tabs.tsx @ 033f95e7 (ViewTabs) -->
 <script lang="ts" module>
 	// Saved views as tabs you can rename, delete and reorder: the Saved views
 	// demo's. Docs code, built from the library's Tabs.
@@ -56,7 +56,8 @@
 	 *  the draft, so the tab grows as you type and pushes the ones after it,
 	 *  and a bare field sits on that label (the tab's fill shows through, no
 	 *  box or shadow of its own), with a × fading in at the tab's end. Clicking
-	 *  the open tab again opens it to rename. Enter or a click away keeps the
+	 *  the open tab again opens it to rename (the click that opens a tab only
+	 *  opens it). Enter or a click away keeps the
 	 *  name, Esc keeps the old one, and the × deletes the view.
 	 *
 	 *  Saved tabs reorder the way the table's column headers do (the first
@@ -156,8 +157,18 @@
 		endNaming();
 	};
 	// (The tabs fire no change for the tab already open: its own click does.)
+	// Only a click on the tab that was open when the press began, pointer
+	// or key: the Radix tabs open one on the press (mousedown, or keydown for
+	// Enter and Space), so by its click the tab just opened is the open one
+	// too, and switching views went straight to naming. A click with no
+	// press before it (a script, assistive tech) goes by the open tab.
+	// Svelte: Base UI's tabs open one on its click, which may run before this one; the same
+	// gate keeps that click from naming the tab it just opened.
+	let openAtPress: number | null = null;
 	const renameView = (i: number) => {
-		if (i !== selected || i === 0) return;
+		const wasOpen = openAtPress ?? selected;
+		openAtPress = null;
+		if (i !== selected || i !== wasOpen || i === 0) return;
 		nameView(i, views[i - 1]?.name ?? '');
 	};
 
@@ -193,6 +204,7 @@
 		}
 	});
 	const onTabsPointerDown = (e: PointerEvent) => {
+		openAtPress = selected;
 		if (e.button !== 0 || naming) return;
 		const box = tabsRef;
 		const from = tabEls().findIndex((t) => t.contains(e.target as Node));
@@ -264,6 +276,7 @@
 		window.addEventListener('pointercancel', up);
 	};
 	const onTabsKeyDown = (e: KeyboardEvent) => {
+		if (e.key === 'Enter' || e.key === ' ') openAtPress = selected;
 		if (!e.altKey || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
 		const from = tabEls().findIndex((t) => t === document.activeElement);
 		if (from < 1) return;

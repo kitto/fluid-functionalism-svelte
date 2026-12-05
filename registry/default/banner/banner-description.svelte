@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/banner.tsx @ 6c7bfa59 (BannerDescription) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/banner.tsx @ 033f95e7 (BannerDescription) -->
 <script lang="ts">
 	// ── BannerDescription ────────────────────────────────────
 	// Foreground, like the title: muted grey drops under 4.5:1 on the tinted

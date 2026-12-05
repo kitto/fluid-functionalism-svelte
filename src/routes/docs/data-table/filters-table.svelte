@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/data-table/capability-demos.tsx @ 6c7bfa59 (FiltersTable) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/data-table/capability-demos.tsx @ 033f95e7 (FiltersTable) -->
 <script lang="ts">
 	import {
 		useDataTable,
@@ -9,6 +9,7 @@
 		renderSnippet,
 		type ColumnDef,
 	} from '#lib/components/ui/data-table/index.js';
+	import { useFiltersPreference } from '#lib/docs/filters-preference.svelte.js';
 	import { useFontsReady } from '#lib/docs/use-fonts-ready.svelte.js';
 	import { badgeCell } from './cells.svelte';
 	import { sortHeader } from './columns.js';
@@ -61,7 +62,10 @@
 		},
 	];
 
+	// The chips row, shown or hidden as the reader last left it.
+	const filtersPreference = useFiltersPreference(false, () => table);
 	const table = useDataTable(() => ({
+		...filtersPreference,
 		data: INVOICES,
 		columns: invoiceColumns,
 		getRowId: (i) => i.id,

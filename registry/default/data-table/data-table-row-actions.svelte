@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ 6c7bfa59 (DataTableRowActions) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ 033f95e7 (DataTableRowActions) -->
 <script lang="ts" module>
 	import type { Snippet } from 'svelte';
 	export interface DataTableRowActionsProps {

@@ -1,3 +1,3 @@
-// Ported from mickadesign/fluid-functionalism registry/base/checkbox.tsx @ 6c7bfa59 (exports)
+// Ported from mickadesign/fluid-functionalism registry/base/checkbox.tsx @ 033f95e7 (exports)
 export { default as Checkbox } from './checkbox.svelte';
 export type { CheckboxProps } from './checkbox.js';

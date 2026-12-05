@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/base/tabs.tsx @ 6c7bfa59 (exports)
+// Ported from mickadesign/fluid-functionalism registry/base/tabs.tsx @ 033f95e7 (exports)
 import Tabs from './tabs.svelte';
 
 export { Tabs };

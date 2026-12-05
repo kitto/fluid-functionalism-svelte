@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism tests/color-picker-sync.test.tsx @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism tests/color-picker-sync.test.tsx @ 033f95e7
 /**
  * A controlled ColorPicker follows its value during the render that brings
  * it, skips its own emitted string coming back, and keeps the hue it holds

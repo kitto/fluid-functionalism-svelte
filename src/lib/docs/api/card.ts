@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/api/card.ts @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism lib/docs/api/card.ts @ 033f95e7
 // Svelte: React's types read as Svelte's (Snippet for ReactNode, onclick for onClick), as
 // .upstream/DIVERGENCES.md says.
 // The API reference of /docs/card: its PropsTables and the API section

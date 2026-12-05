@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism lib/docs/heading-font.tsx @ 6c7bfa59 (HeadingFontProvider) -->
+<!-- Ported from mickadesign/fluid-functionalism lib/docs/heading-font.tsx @ 033f95e7 (HeadingFontProvider) -->
 <script lang="ts">
 	/**
 	 * Docs-site-only: the font of the site's headings, set from the right panel,

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // @ts-nocheck: a standalone Node script the skill ships, checked by its tests, not the app types.
-// Ported from mickadesign/fluid-functionalism skills/fluid-functionalism/scripts/upgrade.mjs @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism skills/fluid-functionalism/scripts/upgrade.mjs @ 033f95e7
 // Svelte: the registry is `<site>/r` (`--site`), as the port has no fixed domain. One flavor, so
 // no flavor matching. Files match registry files by type and install path (`button/button.svelte`
 // in the ui directory), and shadcn-svelte's `$UTILS$`/`$LIB$`/`$HOOKS$`/`$COMPONENTS$`

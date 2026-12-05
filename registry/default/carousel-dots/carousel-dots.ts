@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/carousel-dots.tsx @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism registry/default/carousel-dots.tsx @ 033f95e7
 // Svelte: the components are `carousel-dots.svelte` and `carousel-dot.svelte`; this file keeps
 // the constants, the fill math and the props types.
 import type { HTMLAttributes } from 'svelte/elements';

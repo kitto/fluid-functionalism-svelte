@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/card.tsx @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism registry/default/card.tsx @ 033f95e7
 // Svelte: the parts are `card*.svelte`; this file keeps the types, the two contexts and the
 // button variants they share.
 import { getContext, setContext, type Snippet } from 'svelte';

@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism lib/docs/accent.tsx @ 6c7bfa59 (AccentProvider) -->
+<!-- Ported from mickadesign/fluid-functionalism lib/docs/accent.tsx @ 033f95e7 (AccentProvider) -->
 <script lang="ts">
 	/**
 	 * Docs-site-only: the accent (--fluid-accent) behind every focus ring and

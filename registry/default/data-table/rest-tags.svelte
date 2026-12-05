@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ 6c7bfa59 (RestTags) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ 033f95e7 (RestTags) -->
 <script lang="ts">
 	import { cn } from '#lib/utils.js';
 	import { typeClass, useSize } from '#lib/size-context/index.js';

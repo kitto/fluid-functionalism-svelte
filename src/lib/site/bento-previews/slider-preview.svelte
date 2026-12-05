@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/components/bento-previews.tsx @ 6c7bfa59 (SliderPreview) -->
+<!-- Ported from mickadesign/fluid-functionalism app/components/bento-previews.tsx @ 033f95e7 (SliderPreview) -->
 <script lang="ts">
 	import { Slider } from '#lib/components/ui/slider/index.js';
 	import { SLIDER_OPACITY, SLIDER_VOLUME } from '../demo-data.js';

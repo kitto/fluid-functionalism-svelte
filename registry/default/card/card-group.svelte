@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/card.tsx @ 6c7bfa59 (CardGroup) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/card.tsx @ 033f95e7 (CardGroup) -->
 <script lang="ts">
 	import { cn } from '#lib/utils.js';
 	import { useShape } from '#lib/shape-context/index.js';

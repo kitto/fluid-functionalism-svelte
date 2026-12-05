@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/card.tsx @ 6c7bfa59 (CardFeature) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/card.tsx @ 033f95e7 (CardFeature) -->
 <script lang="ts">
 	// ── CardFeature ──────────────────────────────────────────
 	// FF addition: an icon + title + description row, for feature lists inside

@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/table.tsx @ 6c7bfa59 (types, context)
+// Ported from mickadesign/fluid-functionalism registry/default/table.tsx @ 033f95e7 (types, context)
 import { getContext, setContext, type Snippet } from 'svelte';
 import type { HTMLAttributes, HTMLTdAttributes, HTMLThAttributes } from 'svelte/elements';
 import type { SizeVariant } from '#lib/size-context/index.js';

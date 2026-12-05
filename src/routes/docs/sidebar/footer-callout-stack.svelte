@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism lib/docs/playgrounds/sidebar.tsx @ 6c7bfa59 (FooterCalloutStack) -->
+<!-- Ported from mickadesign/fluid-functionalism lib/docs/playgrounds/sidebar.tsx @ 033f95e7 (FooterCalloutStack) -->
 <script lang="ts" module>
 	// ── Stacked footer callouts ──────────────────────────────
 	// Sonner-style pile, on the queued-message stack's geometry: cards peek out

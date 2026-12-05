@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/command-menu.tsx @ 6c7bfa59 (CommandMenuShortcut) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/command-menu.tsx @ 033f95e7 (CommandMenuShortcut) -->
 <script lang="ts" module>
 	import type { HTMLAttributes } from 'svelte/elements';
 

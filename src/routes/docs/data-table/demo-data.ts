@@ -1,5 +1,5 @@
-// Ported from mickadesign/fluid-functionalism app/docs/data-table/capability-demos.tsx @ 6c7bfa59 (the demos' data)
-// Ported from mickadesign/fluid-functionalism app/docs/data-table/demo-data.tsx @ 6c7bfa59 (Payment, PAYMENTS)
+// Ported from mickadesign/fluid-functionalism app/docs/data-table/capability-demos.tsx @ 033f95e7 (the demos' data)
+// Ported from mickadesign/fluid-functionalism app/docs/data-table/demo-data.tsx @ 033f95e7 (Payment, PAYMENTS)
 // Svelte: each demo is its own component beside this file; the data they share lives here.
 import type { TableState } from '#lib/components/ui/data-table/index.js';
 import type { BadgeColor } from '#lib/components/ui/badge/index.js';

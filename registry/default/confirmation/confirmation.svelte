@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/confirmation.tsx @ 6c7bfa59 (Confirmation) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/confirmation.tsx @ 033f95e7 (Confirmation) -->
 <script lang="ts">
 	// ---------------------------------------------------------------------------
 	// Confirmation asks for a yes or a no before something runs: an agent's tool

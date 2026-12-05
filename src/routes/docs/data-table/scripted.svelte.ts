@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism app/docs/data-table/scripted.tsx @ 6c7bfa59 (GLIDE, dragSteps, useScriptRows, useScriptFocus, setFieldValue, retypeSteps, useHoldHeight)
+// Ported from mickadesign/fluid-functionalism app/docs/data-table/scripted.tsx @ 033f95e7 (GLIDE, dragSteps, useScriptRows, useScriptFocus, setFieldValue, retypeSteps, useHoldHeight)
 // The scripted cursor for this page's demos, as the skill page plays its
 // examples: usePlayback / useLoop / useScriptCursor from hero-shared, drawn
 // here over the page rather than inside the demo. CursorLayer is cursor-layer.svelte.

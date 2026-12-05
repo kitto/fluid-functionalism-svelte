@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/data-table/capability-demos.tsx @ 6c7bfa59 (FrozenTable) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/data-table/capability-demos.tsx @ 033f95e7 (FrozenTable) -->
 <script lang="ts">
 	import type { Row } from '@tanstack/table-core';
 	import { animate } from 'motion';

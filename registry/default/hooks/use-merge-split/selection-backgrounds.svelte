@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/hooks/use-merge-split.tsx @ 6c7bfa59 (SelectionBackgrounds) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/hooks/use-merge-split.tsx @ 033f95e7 (SelectionBackgrounds) -->
 <script lang="ts">
 	import { motion, presence } from '#lib/motion/index.js';
 	import { spring } from '#lib/springs.js';

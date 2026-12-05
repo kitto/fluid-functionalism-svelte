@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/card.tsx @ 6c7bfa59 (CardFooter) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/card.tsx @ 033f95e7 (CardFooter) -->
 <script lang="ts">
 	// ── CardFooter ───────────────────────────────────────────
 	// Actions row. Rises above the stretched overlay (z-30) so buttons stay

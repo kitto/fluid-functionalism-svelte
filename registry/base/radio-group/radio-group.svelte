@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/radio-group.tsx @ 6c7bfa59 (RadioGroup) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/radio-group.tsx @ 033f95e7 (RadioGroup) -->
 <script lang="ts">
 	// ---------------------------------------------------------------------------
 	// RadioGroup is a vertical list of RadioItem rows sharing one fluid hover

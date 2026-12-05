@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/preset/combobox-options.ts @ 6c7bfa59 (demo content)
+// Ported from mickadesign/fluid-functionalism lib/preset/combobox-options.ts @ 033f95e7 (demo content)
 // Svelte: only the demo content the docs page and the home tile read. The playground's
 // state, preset codec and generator are not ported (playgrounds are out of v1).
 

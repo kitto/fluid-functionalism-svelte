@@ -1,7 +1,7 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/command-menu-items.ts @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism lib/docs/command-menu-items.ts @ 033f95e7
 // Svelte: the demo data lives in lib/preset/command-menu-options.ts upstream, beside the
 // playground's preset codec. The playgrounds are not ported, so its demo content is here.
-// (Ported from mickadesign/fluid-functionalism lib/preset/command-menu-options.ts @ 6c7bfa59, demo content)
+// (Ported from mickadesign/fluid-functionalism lib/preset/command-menu-options.ts @ 033f95e7, demo content)
 import { useIcons, type IconName } from '#lib/icon-context/index.js';
 import type { CommandMenuItemData } from '#lib/components/ui/command-menu/index.js';
 

@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/fluid-hover/demos.tsx @ 6c7bfa59 (ListsSidebar) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/fluid-hover/demos.tsx @ 033f95e7 (ListsSidebar) -->
 <script lang="ts">
 	// A sidebar with the three cases a real nav has: a parent with children, a
 	// disabled row, and a second group behind a divider. One SidebarMenu is one

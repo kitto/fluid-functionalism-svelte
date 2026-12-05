@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/banner.tsx @ 6c7bfa59 (StatusGlyph) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/banner.tsx @ 033f95e7 (StatusGlyph) -->
 <script lang="ts">
 	// ── Status glyphs ────────────────────────────────────────
 	// The 4 colored statuses get filled shapes with the mark cut out in the page

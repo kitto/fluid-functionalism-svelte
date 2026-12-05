@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/surfaces/page.tsx @ 6c7bfa59 (the dialog shared by ProblemDemo and InviteDialogDemo) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/surfaces/page.tsx @ 033f95e7 (the dialog shared by ProblemDemo and InviteDialogDemo) -->
 <script lang="ts">
 	// Svelte: upstream writes this dialog out twice (the broken one and the fixed one);
 	// here they share it, and each passes its role menu in as `menu`.

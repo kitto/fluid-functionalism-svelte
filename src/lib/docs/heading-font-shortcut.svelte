@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism lib/docs/heading-font.tsx @ 6c7bfa59 (HeadingFontShortcut) -->
+<!-- Ported from mickadesign/fluid-functionalism lib/docs/heading-font.tsx @ 033f95e7 (HeadingFontShortcut) -->
 <script lang="ts">
 	/**
 	 * Docs-site-only global shortcut: F cycles the heading fonts on offer and

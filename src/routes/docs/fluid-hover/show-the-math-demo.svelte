@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/fluid-hover/demos.tsx @ 6c7bfa59 (ShowTheMathDemo) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/fluid-hover/demos.tsx @ 033f95e7 (ShowTheMathDemo) -->
 <script lang="ts">
 	// Svelte: upstream's page draws the Switch flavor the site is set to; this one draws the Base
 	// UI flavor, the only one ported.

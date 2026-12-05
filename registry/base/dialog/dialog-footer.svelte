@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/dialog.tsx @ 6c7bfa59 (DialogFooter) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/dialog.tsx @ 033f95e7 (DialogFooter) -->
 <script lang="ts">
 	import type { HTMLAttributes } from 'svelte/elements';
 	import { cn } from '#lib/utils.js';

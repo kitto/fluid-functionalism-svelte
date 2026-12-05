@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/api/data-table.ts @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism lib/docs/api/data-table.ts @ 033f95e7
 // Svelte: React's types read as Svelte's (Snippet for ReactNode, `class` for className), and
 // useDataTable takes a getter of its options, as .upstream/DIVERGENCES.md says.
 // The API reference of /docs/data-table: its PropsTables and the API section
@@ -23,6 +23,12 @@ export const useDataTableProps: PropDef[] = [
 		default: 'false',
 		description:
 			'Starts with the chips row hidden while filters are set, for a table that opens on a saved view.',
+	},
+	{
+		name: 'onFiltersHiddenChange',
+		type: '(hidden: boolean) => void',
+		description:
+			'The reader showed or hid the chips row. Save it with their preferences and pass it back as `filtersHidden`.',
 	},
 	{
 		name: 'getSubRows',

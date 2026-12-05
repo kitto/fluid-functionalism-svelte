@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/blocks/queued-stack.tsx @ 6c7bfa59 (constants, hooks and props)
+// Ported from mickadesign/fluid-functionalism registry/blocks/queued-stack.tsx @ 033f95e7 (constants, hooks and props)
 // Svelte: the component is queued-stack.svelte beside this file.
 import type { QueuedMessage } from '#lib/components/ui/input-message/index.js';
 import { useSizeVariant } from '#lib/size-context/index.js';

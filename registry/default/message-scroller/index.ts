@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/message-scroller.tsx @ 6c7bfa59 (exports)
+// Ported from mickadesign/fluid-functionalism registry/default/message-scroller.tsx @ 033f95e7 (exports)
 export { default as MessageScroller } from './message-scroller.svelte';
 export { default as MessageScrollerContent } from './message-scroller-content.svelte';
 export { default as MessageScrollerItem } from './message-scroller-item.svelte';

@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/menu-item.tsx @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism registry/default/menu-item.tsx @ 033f95e7
 import MenuItem from './menu-item.svelte';
 
 export { MenuItem };

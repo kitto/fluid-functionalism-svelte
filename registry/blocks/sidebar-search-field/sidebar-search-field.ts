@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/blocks/sidebar-app/search-field.tsx @ 6c7bfa59 (props)
+// Ported from mickadesign/fluid-functionalism registry/blocks/sidebar-app/search-field.tsx @ 033f95e7 (props)
 import type { SidebarInputProps } from '#lib/components/ui/sidebar/index.js';
 
 export interface SidebarSearchFieldProps extends Omit<SidebarInputProps, 'class'> {

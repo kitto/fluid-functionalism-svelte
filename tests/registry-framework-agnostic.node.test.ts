@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism tests/registry-framework-agnostic.test.mjs @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism tests/registry-framework-agnostic.test.mjs @ 033f95e7
 /**
  * Installed components run in any React app (Vite, Remix, Astro...), not just
  * Next.js, so nothing under registry/ may import from "next". Links are plain

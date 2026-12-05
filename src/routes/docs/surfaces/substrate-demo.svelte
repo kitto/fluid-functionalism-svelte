@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/surfaces/page.tsx @ 6c7bfa59 (SubstrateDemo, SwatchRow) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/surfaces/page.tsx @ 033f95e7 (SubstrateDemo, SwatchRow) -->
 <script lang="ts">
 	// Substrate context — page → popover → dialog.
 	import { fontWeights } from '#lib/font-weight.js';

@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/banner.tsx @ 6c7bfa59 (BannerAction) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/banner.tsx @ 033f95e7 (BannerAction) -->
 <script lang="ts">
 	// ── BannerAction ─────────────────────────────────────────
 	// The library Button at its compact 28px size, so it presses like every

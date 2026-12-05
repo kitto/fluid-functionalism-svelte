@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/install-prompt.ts @ 6c7bfa59 (buildInstallPrompt, buildStarterPrompt)
+// Ported from mickadesign/fluid-functionalism lib/docs/install-prompt.ts @ 033f95e7 (buildInstallPrompt, buildStarterPrompt)
 // Svelte: the briefs are for a SvelteKit app and install with shadcn-svelte. The doc pages'
 // prompt and the starter's (the home page's and the right panel's "Copy install prompt") are
 // ported; the playground's preset prompt waits for the playgrounds. One flavor, so there is no

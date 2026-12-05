@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/starter/install.ts @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism lib/starter/install.ts @ 033f95e7
 // ---------------------------------------------------------------------------
 // The starter: one registry item that turns a fresh SvelteKit app (sv create, then
 // shadcn-svelte init) into a Fluid Functionalism app with every component installed and the

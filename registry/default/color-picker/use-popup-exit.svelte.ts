@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/color-picker.tsx @ 6c7bfa59 (usePopupExit)
+// Ported from mickadesign/fluid-functionalism registry/default/color-picker.tsx @ 033f95e7 (usePopupExit)
 // Each Base UI popup folder carries its own copy, as upstream's files do: registry items install
 // one by one. tests/popup-exit-sync.node.test.ts keeps the copies identical.
 import { untrack } from 'svelte';

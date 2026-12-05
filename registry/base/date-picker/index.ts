@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/base/date-picker.tsx @ 6c7bfa59 (exports)
+// Ported from mickadesign/fluid-functionalism registry/base/date-picker.tsx @ 033f95e7 (exports)
 export { default as DatePicker } from './date-picker.svelte';
 export {
 	formatDateLabel,

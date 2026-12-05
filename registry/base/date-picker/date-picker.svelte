@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/date-picker.tsx @ 6c7bfa59 (DatePicker) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/date-picker.tsx @ 033f95e7 (DatePicker) -->
 <script lang="ts">
 	import {
 		DatePickerCore,

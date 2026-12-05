@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/keyboard-scope.ts @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism lib/keyboard-scope.ts @ 033f95e7
 // A keyboard scope is a region that keeps its keys: a component preview on
 // the docs, a /demo card, a Showcase tile. While focus is inside one, the
 // site's own shortcuts (settings keys, page arrows, the sidebar toggle, ⌘K)

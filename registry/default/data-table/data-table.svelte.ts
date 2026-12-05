@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ 6c7bfa59 (hooks and helpers)
+// Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ 033f95e7 (hooks and helpers)
 import {
 	functionalUpdate,
 	getCoreRowModel,
@@ -182,6 +182,12 @@ export type UseDataTableOptions<TData> = Omit<TableOptions<TData>, 'getCoreRowMo
 	 *  (the DataTableFilters button shows it): for a table that opens on a
 	 *  saved view, where the view's name says what is filtered. @default false */
 	filtersHidden?: boolean;
+	/** The reader showed or hid the chips row with the DataTableFilters
+	 *  button: keep it with their preferences (a cookie, storage, your
+	 *  database) and hand it back as `filtersHidden` next time. Not called
+	 *  when the row comes back on its own, for a filter just added, nor
+	 *  for `table.setFiltersHidden` called from code. */
+	onFiltersHiddenChange?: (hidden: boolean) => void;
 };
 
 /** A column definition's id, as TanStack derives it: its `id`, else its
@@ -231,6 +237,7 @@ export function useDataTable<TData>(
 		const {
 			pageSize = 10,
 			filtersHidden: _hidden,
+			onFiltersHiddenChange: _onHidden,
 			initialState,
 			...rest
 		} = options() as UseDataTableOptions<TData>;
@@ -361,7 +368,19 @@ export function useDataTable<TData>(
 	// The filter a part asked to open (a column's header menu, the Filter
 	// menu): DataTableFilterChips opens that chip's editor. The count opens
 	// a chip that's already there again.
-	let filterRequest = $state.raw<{ id: string; n: number } | null>(null);
+	let filterRequest = $state.raw<{ id: string; n: number; met?: boolean } | null>(null);
+	// Asked for once: when the filter goes (removed, or a saved view without
+	// it opened), the request goes with it, so the filter coming back later
+	// shows its chip closed. `met` marks a request whose filter has been in
+	// the state, for a filter kept outside that lands a render after its request.
+	// Svelte: upstream sets this while rendering; here a pre-effect does, before the chips read it.
+	$effect.pre(() => {
+		const request = filterRequest;
+		if (!request) return;
+		const filtered = table.getState().columnFilters.some((f) => f.id === request.id);
+		if (filtered && !request.met) filterRequest = { ...request, met: true };
+		else if (request.met && !filtered) filterRequest = null;
+	});
 	// How many DataTableFilterChips are mounted to show added filters.
 	// State: the headers' menus read it (their Filter item), so mounting or
 	// unmounting the chips must redraw them.
@@ -394,6 +413,17 @@ export function useDataTable<TData>(
 		},
 		get filtersHidden() {
 			return filtersHidden;
+		},
+		// The reader's own press on the DataTableFilters button: the one
+		// change that is reported. Set from code (setFiltersHidden below,
+		// the row back with no filter left to tuck away), it is not theirs
+		// to remember.
+		// Svelte: the options getter is read at the press, so the latest callback is called
+		// (upstream keeps it in a ref).
+		_pressFiltersHidden: (hidden) => {
+			filtersHidden = hidden;
+			if (hidden) filterRequest = null;
+			untrack(options).onFiltersHiddenChange?.(hidden);
 		},
 		setFiltersHidden: (hidden) => {
 			filtersHidden = hidden;
@@ -458,13 +488,15 @@ export interface DataTableExtras {
 	/** Whether a DataTableFilterChips is mounted to show added filters. */
 	canOpenFilter: () => boolean;
 	/** The filter last asked to open, counted. */
-	filterRequest: { id: string; n: number } | null;
+	filterRequest: { id: string; n: number; met?: boolean } | null;
 	/** @internal DataTableFilterChips counts itself here. */
 	_registerChips: (mounted: boolean) => void;
 	/** Whether the chips row is tucked away while filters are set (the
 	 *  DataTableFilters button toggles it). The filters still apply. */
 	filtersHidden: boolean;
 	setFiltersHidden: (hidden: boolean) => void;
+	/** @internal The DataTableFilters button: sets it and reports it. */
+	_pressFiltersHidden: (hidden: boolean) => void;
 }
 
 export type DataTableInstance<TData> = TanStackTable<TData> & DataTableExtras;

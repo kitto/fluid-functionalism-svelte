@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/textarea.tsx @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism registry/default/textarea.tsx @ 033f95e7
 // Svelte: the component is `textarea.svelte`; this file keeps the props type.
 import type { HTMLTextareaAttributes } from 'svelte/elements';
 import type { SizeVariant } from '#lib/size-context/index.js';

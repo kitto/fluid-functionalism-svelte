@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/field.tsx @ 6c7bfa59 (FieldSet) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/field.tsx @ 033f95e7 (FieldSet) -->
 <script lang="ts">
 	import { cn } from '#lib/utils.js';
 	import type { FieldSetProps } from './field.js';

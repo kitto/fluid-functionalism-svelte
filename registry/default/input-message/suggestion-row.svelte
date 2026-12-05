@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/input-message.tsx @ 6c7bfa59 (SuggestionRow) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/input-message.tsx @ 033f95e7 (SuggestionRow) -->
 <script lang="ts">
 	import { cn } from '#lib/utils.js';
 	import { fontWeights } from '#lib/font-weight.js';

@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/breadcrumb.tsx @ 6c7bfa59 (FullName, internal) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/breadcrumb.tsx @ 033f95e7 (FullName, internal) -->
 <script lang="ts">
 	// The full name of a crumb whose label is cut, in a tooltip under it. It
 	// stays closed while the name fits and while the crumb's own menu is open,

@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/dialog.tsx @ 6c7bfa59 (Dialog) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/dialog.tsx @ 033f95e7 (Dialog) -->
 <script lang="ts">
 	import { untrack } from 'svelte';
 	import { Dialog as DialogPrimitive } from '@mattpilott/base-ui-svelte/dialog';

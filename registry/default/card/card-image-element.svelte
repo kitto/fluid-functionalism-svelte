@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/card.tsx @ 6c7bfa59 (CardImage) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/card.tsx @ 033f95e7 (CardImage) -->
 <script lang="ts">
 	// Svelte: CardImage's <img>, drawn by CardImage in place or by an inline Card ahead of its
 	// text column.

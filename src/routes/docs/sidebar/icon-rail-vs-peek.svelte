@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/sidebar/page.tsx @ 6c7bfa59 (IconRailVsPeekDemo, IconRailVsPeekPreview) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/sidebar/page.tsx @ 033f95e7 (IconRailVsPeekDemo, IconRailVsPeekPreview) -->
 <script lang="ts" module>
 	import type { IconName } from '#lib/icon-context/index.js';
 

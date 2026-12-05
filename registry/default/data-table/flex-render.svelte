@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ 6c7bfa59 (in place of flexRender) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ 033f95e7 (in place of flexRender) -->
 <!-- Svelte-only: TanStack's flexRender (see render.ts). -->
 <script lang="ts" module>
 	import type { Snippet } from 'svelte';

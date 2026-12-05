@@ -1,5 +1,5 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/playgrounds/calendar.tsx @ 6c7bfa59 (demoBookedDays)
-// and lib/preset/calendar-options.ts @ 6c7bfa59 (CALENDAR_BOOKED_OFFSETS)
+// Ported from mickadesign/fluid-functionalism lib/docs/playgrounds/calendar.tsx @ 033f95e7 (demoBookedDays)
+// Ported from mickadesign/fluid-functionalism lib/preset/calendar-options.ts @ 033f95e7 (CALENDAR_BOOKED_OFFSETS)
 // Svelte: the playground itself is not ported yet; the doc page's booking demo uses these.
 import { demoToday } from '../demo-today.js';
 

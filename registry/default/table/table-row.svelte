@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/table.tsx @ 6c7bfa59 (TableRow) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/table.tsx @ 033f95e7 (TableRow) -->
 <script lang="ts">
 	import { cn } from '#lib/utils.js';
 	import { fontWeights } from '#lib/font-weight.js';

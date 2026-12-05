@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ 6c7bfa59 (BadgeDot) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ 033f95e7 (BadgeDot) -->
 <script lang="ts">
 	import { badgeColors, type BadgeColor } from '#lib/components/ui/badge/index.js';
 

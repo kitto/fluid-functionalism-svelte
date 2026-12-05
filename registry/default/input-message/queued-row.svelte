@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/input-message.tsx @ 6c7bfa59 (QueuedRow) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/input-message.tsx @ 033f95e7 (QueuedRow) -->
 <script lang="ts">
 	import { tick } from 'svelte';
 	import type { Attachment } from 'svelte/attachments';

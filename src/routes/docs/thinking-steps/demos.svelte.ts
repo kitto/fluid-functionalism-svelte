@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism app/docs/thinking-steps/page.tsx @ 6c7bfa59 (useSequencedSteps, DemoProps)
+// Ported from mickadesign/fluid-functionalism app/docs/thinking-steps/page.tsx @ 033f95e7 (useSequencedSteps, DemoProps)
 import type { StepStatus } from '#lib/components/ui/thinking-steps/index.js';
 
 // ─── Sequenced timer hook with pause/resume ─────────────────────────────────

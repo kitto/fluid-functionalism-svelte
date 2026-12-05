@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism components/ui/fluid-hover-highlight.tsx @ 6c7bfa59 (FluidHoverHighlight) -->
+<!-- Ported from mickadesign/fluid-functionalism components/ui/fluid-hover-highlight.tsx @ 033f95e7 (FluidHoverHighlight) -->
 <script lang="ts">
 	// The site's copy of `#lib/components/ui/fluid-hover-highlight`: renders fluid
 	// hover's highlight or standard hover's, as the Hover setting says. See

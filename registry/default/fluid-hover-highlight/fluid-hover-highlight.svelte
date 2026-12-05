@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/fluid-hover-highlight.tsx @ 6c7bfa59 (FluidHoverHighlight) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/fluid-hover-highlight.tsx @ 033f95e7 (FluidHoverHighlight) -->
 <script lang="ts">
 	import { cn } from '#lib/utils.js';
 	import { spring } from '#lib/springs.js';
