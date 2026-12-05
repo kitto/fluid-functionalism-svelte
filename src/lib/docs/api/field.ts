@@ -1,6 +1,5 @@
 // Ported from mickadesign/fluid-functionalism lib/docs/api/field.ts @ 6c7bfa59
-// Svelte: React's names read as Svelte's (class, for, Snippet). The page itself is not ported
-// yet; the DataTable tile and playground rows count its props.
+// Svelte: React's names read as Svelte's (class, for, Snippet).
 // The API reference of /docs/field: its PropsTables and the API section of
 // /docs/field.md both read these, so the two cannot drift.
 import type { ApiTable, PropDef } from './types.js';
