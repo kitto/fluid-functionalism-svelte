@@ -35,8 +35,9 @@
 	];
 
 	const pathname = $derived(page.url.pathname.replace(/(.)\/$/, '$1'));
-	// Svelte: our test pages (/probe) stand where upstream's full-screen pages do.
-	const isFullscreen = $derived(pathname.startsWith('/probe'));
+	// Svelte: /demo is the one full-screen page ported so far; our test pages (/probe) stand
+	// where upstream's others (/compare, /stars, /og, /concepts) do.
+	const isFullscreen = $derived(pathname === '/demo' || pathname.startsWith('/probe'));
 
 	// Arrow key navigation between pages — a plain index so held keys keep advancing (a
 	// handler reading the current path would lose key-repeat events between navigations).
