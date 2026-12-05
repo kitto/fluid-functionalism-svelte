@@ -86,9 +86,11 @@
 	);
 	const toggleWrap = () => {
 		if (!setLines) return;
+		// Svelte: read once, as upstream's render value; `wrapped` follows each change in the loop.
+		const unwrap = wrapped;
 		for (const column of textColumns) {
 			const own = column.columnDef.meta?.lines;
-			if (wrapped) setLines(column.id, own === 'wrap' ? 1 : undefined);
+			if (unwrap) setLines(column.id, own === 'wrap' ? 1 : undefined);
 			else setLines(column.id, 'wrap');
 		}
 	};
