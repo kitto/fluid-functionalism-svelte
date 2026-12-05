@@ -16,7 +16,9 @@ const registry = JSON.parse(readFileSync('registry.json', 'utf8')) as {
 };
 const pages = readdirSync('src/routes/docs', { withFileTypes: true })
 	.filter((d) => d.isDirectory())
-	.map((d) => d.name);
+	.map((d) => d.name)
+	// The skill page installs the agent skill, not a registry item.
+	.filter((slug) => slug !== 'skill');
 
 /** Where shadcn-svelte writes each file type, as `$lib` import paths. */
 const ROOTS: Record<string, string> = {
@@ -41,7 +43,7 @@ describe('install prompt', () => {
 	});
 
 	it.each(Object.entries(PROMPT_ENTRIES))('%s imports only installed paths', (_, entry) => {
-		const imports = [...entry.usage.matchAll(/from '(\$lib\/[^']+)'/g)].map((m) => m[1]);
+		const imports = [...(entry.usage ?? '').matchAll(/from '(\$lib\/[^']+)'/g)].map((m) => m[1]);
 		expect(imports.filter((path) => !installed.has(path))).toEqual([]);
 	});
 
@@ -73,6 +75,7 @@ describe('install prompt', () => {
 		expect(prompt).toContain("import { Button } from '$lib/components/ui/button';");
 		expect(prompt).toContain('\nProps:\n- variant:');
 		expect(prompt).toContain('Docs: https://x.dev/docs/button');
+		expect(prompt).toContain('npx skills add kitto/fluid-functionalism-svelte');
 		expect(prompt).not.toMatch(/—/);
 	});
 

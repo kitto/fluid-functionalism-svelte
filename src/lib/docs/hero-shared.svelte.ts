@@ -1,6 +1,6 @@
-// Ported from mickadesign/fluid-functionalism app/docs/skill/hero-shared.tsx @ 6c7bfa59 (usePlayback, firePointer, useLoop, useScriptCursor, glideStep, clickStep)
-// Svelte: the scripted cursor the DataTable page's demos play (the skill page itself is not
-// ported). Hooks take and return getters; `rootRef` is a `{ current }` box for `bind:this`, and
+// Ported from mickadesign/fluid-functionalism app/docs/skill/hero-shared.tsx @ 6c7bfa59 (usePlayback, Side, firePointer, useLoop, useScriptCursor, glideStep, clickStep, turns)
+// Svelte: the scripted cursor the skill page's examples and the DataTable page's demos play.
+// Hooks take and return getters; `rootRef` is a `{ current }` box for `bind:this`, and
 // `bind` holds Svelte event attributes to spread on the root. FakeCursor is hero-fake-cursor.svelte.
 import { animate, motionValue, type MotionValue } from 'motion';
 import { usePreviewPlayback } from './preview-playback.js';
@@ -133,6 +133,8 @@ export function usePlayback({
 		bind,
 	};
 }
+
+export type Side = 'generic' | 'skill';
 
 /** A scripted pointer event, marked as the script's own. */
 export function firePointer(
@@ -429,4 +431,22 @@ export function clickStep(
 			},
 		},
 	];
+}
+
+/** Builds turn-by-turn steps: the generic side plays its whole turn, then
+ *  the skill side plays the same one. `turn(side)` returns that side's steps. */
+export function turns(setActive: (side: Side) => void, turn: (side: Side) => Step[]): Step[] {
+	return (['generic', 'skill'] as const).flatMap((side) => {
+		const [first, ...rest] = turn(side);
+		return [
+			{
+				ms: first.ms,
+				run: () => {
+					setActive(side);
+					first.run();
+				},
+			},
+			...rest,
+		];
+	});
 }

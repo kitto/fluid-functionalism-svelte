@@ -34,6 +34,7 @@ export const PORTED_DOCS: ReadonlySet<string> = new Set([
 	'reveal',
 	'select',
 	'sizes',
+	'skill',
 	'surfaces',
 	'scrollbars',
 	'sidebar',

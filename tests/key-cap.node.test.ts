@@ -13,7 +13,9 @@ const ROOT = process.cwd();
 const DIRS = ['src', 'registry'];
 // Svelte: KeyCap's classes live in key-cap.ts and its markup in key-cap.svelte.
 const KEY_CAP = 'registry/default/lib/key-cap/';
-const SKIP = [KEY_CAP];
+// The prompt entries name `<kbd>` in prose (the craft upstream's skips too); shadcn's own
+// files are not in this port.
+const SKIP = [KEY_CAP, 'src/lib/docs/prompt-entries.ts'];
 
 function sourceFiles(dir: string): string[] {
 	return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {

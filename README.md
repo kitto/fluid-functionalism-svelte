@@ -18,6 +18,14 @@ npx shadcn-svelte@latest add https://<docs site>/r/button.json
 Each docs page shows the command for its component. Items built on primitives install
 `@mattpilott/base-ui-svelte` from npm at the range they declare (`^0.1.0`).
 
+## Skill
+
+`skills/fluid-functionalism-svelte` is an agent skill, ported from upstream's: the components and
+the craft behind them for a coding agent, plus scripts that read a project's stack, check installed
+files against the registry and measure a running page. Install it with
+`npx skills add kitto/fluid-functionalism-svelte`. Its `references/craft.md` is generated from the
+craft notes in `src/lib/docs/prompt-entries.ts` by `node scripts/build-skill-craft.mjs`.
+
 ## Releases
 
 A release is a `v*` tag on `main` (`v0.1.0` first), with the registry served from the docs site as
