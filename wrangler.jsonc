@@ -7,4 +7,15 @@
 	"name": "fluid-functionalism-svelte",
 	"compatibility_date": "2026-11-23",
 	"compatibility_flags": ["nodejs_als"],
+	// The site's home (SITE in src/lib/docs/install-brief.ts). `wrangler deploy` attaches both
+	// hostnames as Custom Domains, creating their DNS records and certificates; www is sent on to
+	// the apex by a Redirect Rule on the zone (README.md, Deploy).
+	"routes": [
+		{ "pattern": "fluidfunctionalismsvelte.com", "custom_domain": true },
+		{ "pattern": "www.fluidfunctionalismsvelte.com", "custom_domain": true },
+	],
+	// With routes set, wrangler turns workers.dev off unless told otherwise. Keep it, and the
+	// per-version preview URLs, for branch builds and links already shared.
+	"workers_dev": true,
+	"preview_urls": true,
 }

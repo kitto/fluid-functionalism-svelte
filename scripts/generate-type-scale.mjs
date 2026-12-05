@@ -176,7 +176,7 @@ export function registryItem(scale) {
 			theme: themeVars(scale),
 			light: cssVars(scale),
 		},
-		docs: 'Docs & live playground: https://www.fluidfunctionalism.com/docs/typography.',
+		docs: 'Docs & live playground: https://fluidfunctionalismsvelte.com/docs/typography.',
 		categories: ['theme'],
 	};
 }
@@ -199,7 +199,7 @@ export async function typographyItem(scale) {
 		// tokens size-context brings (with px fallbacks without them).
 		registryDependencies: ['size-context'],
 		css: typesetRegistryCss(scale),
-		docs: 'Docs & builder: https://www.fluidfunctionalism.com/docs/typography.',
+		docs: 'Docs & builder: https://fluidfunctionalismsvelte.com/docs/typography.',
 		categories: ['theme'],
 	};
 }
