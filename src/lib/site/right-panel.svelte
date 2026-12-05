@@ -148,8 +148,9 @@
 		     panel's true edge — any breathing room lives INSIDE the scroller,
 		     under the mask, never outside pushing the gradient down.
 		     max-h leaves room for the credit pinned under the panel: its 32px
-		     row and 16px over it, on top of the 16px insets above and below. -->
-		<ScrollArea viewportClassName="scroll-fade max-h-[calc(100svh-2rem-48px)]">
+		     row and 16px over it, on top of the 16px insets above and below.
+		     Ours: 80px, for the Ported by row's 32px under Created by. -->
+		<ScrollArea viewportClassName="scroll-fade max-h-[calc(100svh-2rem-80px)]">
 			<!-- Groups stack like the left sidebar's: each later one brings its own
 			     16px (pt-4) above its label. -->
 			<div class="flex flex-col px-1">
@@ -176,6 +177,6 @@
 		<!-- The credit, pinned to the page's bottom-right corner in the panel's
 		     column: 16px off the bottom like the panel's 16px off the top, and
 		     fading with it. -->
-		<Credit class="fixed bottom-4 right-4 h-8 w-64" />
+		<Credit class="fixed bottom-4 right-4 w-64" />
 	</div>
 </div>

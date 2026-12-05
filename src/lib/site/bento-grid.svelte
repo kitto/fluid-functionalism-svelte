@@ -3,9 +3,8 @@
 	/**
 	 * Svelte: the column count stays in the responsive classes. Upstream moves it into React
 	 * state after hydration only so the cards can FLIP between layouts (the computed layout
-	 * is the same); with no layout animation here the classes alone do it. No New badges
-	 * yet: the release marks land with the changelog's, and none of the tiles drawn here is
-	 * marked at this sha. The order is bento-order.ts's.
+	 * is the same); with no layout animation here the classes alone do it. The order is
+	 * bento-order.ts's.
 	 */
 	import { cn } from '#lib/utils.js';
 	import type { ComponentEntry } from '#lib/docs/components.js';
@@ -14,8 +13,10 @@
 	import BentoCard from './bento-card.svelte';
 	import BentoTile from './bento-tile.svelte';
 	import TileStage from './tile-stage.svelte';
+	import { useReleaseMarks } from '#lib/changelog/marks.svelte.js';
 
 	let { components }: { components: ComponentEntry[] } = $props();
+	const marks = useReleaseMarks();
 
 	/**
 	 * How many tiles render their live preview from the start (bands 1 and 2,
@@ -76,6 +77,7 @@
 			<BentoCard
 				slug={c.slug}
 				name={c.name}
+				isNew={marks.isNew(c.slug)}
 				class="min-w-0 flex-1"
 				previewClassName={STAGE_PADDING[c.slug]}
 			>

@@ -7,6 +7,8 @@
 		SidebarMenuItem,
 		SidebarMenuButton,
 	} from '#lib/components/ui/sidebar/index.js';
+	import { useReleaseMarks } from '#lib/changelog/marks.svelte.js';
+	import NewDot from './new-dot.svelte';
 
 	interface NavEntry {
 		slug: string;
@@ -19,6 +21,9 @@
 		pathname,
 		ariaLabel,
 	}: { label?: string; entries: NavEntry[]; pathname: string; ariaLabel: string } = $props();
+
+	// Landed since the latest release and listed ahead of the next.
+	const marks = useReleaseMarks();
 </script>
 
 <!-- A labelled group (System, Components) gets 16px above it instead of
@@ -46,8 +51,8 @@
 		{#each entries as entry (entry.slug)}
 			{@const href = `/docs/${entry.slug}`}
 			<SidebarMenuItem>
-				<SidebarMenuButton render="a" {href} isActive={pathname === href}>
-					{entry.name}
+				<SidebarMenuButton render="a" {href} isActive={pathname === href} label={entry.name}>
+					{#if marks.isRecent(entry.slug)}<NewDot />{/if}
 				</SidebarMenuButton>
 			</SidebarMenuItem>
 		{/each}
