@@ -1,8 +1,8 @@
 // Ours: the home Showcase's tile order (src/lib/site/bento-order.ts). Upstream checks its
-// balance by hand (the comment on displayOrder); here the interim order is checked against the
-// previews this port has, and laid out the way the xl grid's dense flow places it.
+// balance by hand (the comment on displayOrder); here the order is checked against the
+// previews, and laid out the way the xl grid's dense flow places it.
 import { describe, expect, it } from 'vitest';
-import { bentoOrder, displayOrder, interimOrder } from '../src/lib/site/bento-order.js';
+import { displayOrder } from '../src/lib/site/bento-order.js';
 import { previewMap } from '../src/lib/site/bento-previews/index.js';
 import { componentList } from '../src/lib/docs/components.js';
 
@@ -32,38 +32,26 @@ function placeXl(order: { slug: string; side?: 'right' }[]) {
 }
 
 describe('bento order', () => {
-	it('draws every preview this port has, once', () => {
-		const slugs = interimOrder.map((d) => d.slug);
+	it('draws every preview, once', () => {
+		const slugs = displayOrder.map((d) => d.slug);
 		expect(new Set(slugs).size).toBe(slugs.length);
 		expect([...slugs].sort()).toEqual(Object.keys(previewMap).sort());
 	});
 
 	it('names only listed components', () => {
-		for (const { slug } of [...displayOrder, ...interimOrder]) {
+		for (const { slug } of displayOrder) {
 			expect(componentList.some((c) => c.slug === slug)).toBe(true);
 		}
 	});
 
-	it("keeps upstream's sides and sequence", () => {
-		const upstream = displayOrder.filter((d) => d.slug in previewMap);
-		const wide = (list: typeof displayOrder) =>
-			list.filter((d) => sizeOf(d.slug) !== 'small').map((d) => `${d.slug}:${d.side ?? 'left'}`);
-		expect(wide(interimOrder)).toEqual(wide(upstream));
-	});
-
-	it('fills the xl grid with no holes but the last row, wide cards alternating', () => {
-		const grid = placeXl(interimOrder);
-		for (const row of grid.slice(0, -1)) expect(row.every(Boolean)).toBe(true);
+	it('fills the xl grid with no holes, wide cards alternating', () => {
+		const grid = placeXl(displayOrder);
+		for (const row of grid) expect(row.every(Boolean)).toBe(true);
 		// Each band's wide card sits on the side its entry asks for.
-		for (const { slug, side } of interimOrder) {
+		for (const { slug, side } of displayOrder) {
 			if (sizeOf(slug) === 'small') continue;
 			const first = grid.find((row) => row.includes(slug))!;
 			expect(first.indexOf(slug)).toBe(side === 'right' ? 1 : 0);
 		}
-	});
-
-	it("uses upstream's order once every tile has a preview", () => {
-		expect(bentoOrder(() => true)).toBe(displayOrder);
-		expect(bentoOrder((slug) => slug in previewMap)).toBe(interimOrder);
 	});
 });

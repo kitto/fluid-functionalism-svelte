@@ -10,7 +10,7 @@
 	import { cn } from '#lib/utils.js';
 	import type { ComponentEntry } from '#lib/docs/components.js';
 	import { previewMap } from './bento-previews/index.js';
-	import { bentoOrder } from './bento-order.js';
+	import { displayOrder } from './bento-order.js';
 	import BentoCard from './bento-card.svelte';
 	import BentoTile from './bento-tile.svelte';
 	import TileStage from './tile-stage.svelte';
@@ -44,7 +44,7 @@
 
 	const ordered = $derived.by(() => {
 		const componentMap = new Map(components.map((c) => [c.slug, c]));
-		return bentoOrder((slug) => slug in previewMap).flatMap(({ slug, side }) => {
+		return displayOrder.flatMap(({ slug, side }) => {
 			const entry = componentMap.get(slug);
 			return entry && previewMap[slug] ? [{ entry, side }] : [];
 		});

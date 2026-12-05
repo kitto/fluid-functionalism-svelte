@@ -571,6 +571,62 @@ export const PROMPT_ENTRIES: Record<string, PromptEntry> = {
 			"ContextMenuContent: DropdownContent's props (checkedIndex, checkedIndices, collisionBoundary, class), side and align fixed; sideOffset defaults to 2.",
 		],
 	},
+	'data-table': {
+		usage: `<script lang="ts">
+  import {
+    useDataTable, DataTable, DataTableColumnHeader,
+    DataTableSearch, DataTableViewOptions, DataTablePagination,
+    selectColumn, renderComponent, type ColumnDef,
+  } from '$lib/components/ui/data-table';
+
+  type Payment = { id: string; email: string; amount: number };
+  // payments and isLoading come from your data request.
+  let { payments, isLoading }: { payments: Payment[]; isLoading: boolean } = $props();
+
+  const columns: ColumnDef<Payment>[] = [
+    selectColumn<Payment>(),
+    { accessorKey: 'email', header: ({ column }) => renderComponent(DataTableColumnHeader, { column, title: 'Email' }) },
+    { accessorKey: 'amount', header: 'Amount' },
+  ];
+
+  const table = useDataTable(() => ({ data: payments, columns, pageSize: 5 }));
+</script>
+
+<div class="flex flex-col gap-3">
+  <div class="flex justify-end gap-1">
+    <DataTableViewOptions {table} />
+    <DataTableSearch {table} column="email" placeholder="Search emails…" />
+  </div>
+  <DataTable {table} loading={isLoading} />
+  <DataTablePagination {table} />
+</div>`,
+		props: [
+			'useDataTable(() => ({ data, columns, pageSize = 10, ...TableOptions })). TanStack Table (@tanstack/table-core) with the sorted, filtered and paginated row models set; pass every option from one getter so new data reaches the table.',
+			'DataTable.table: Table<TData>. What useDataTable returns.',
+			'DataTable.size: "default" | "compact" (default from SizeProvider). Pins the rows to one ladder step.',
+			'DataTable.empty: { title?, description?, action? } (default title "No results"). The empty body; title and description take a string or a snippet, action a snippet.',
+			'DataTable.onRowClick: (row) => void. Clickable rows; clicks on controls in the row are ignored.',
+			'DataTable.resizeColumns: boolean (default false). Drag or arrow-key handles on header edges; fixed columns set enableResizing: false and a size.',
+			'DataTable.rowHover: boolean (default: by the table). The gliding hover fill on rows; unset, on where a row answers a click and off on a read-only table.',
+			'DataTable.cellAlign: "auto" | "center" | "top" (default "auto"). Auto aligns to the top while text wraps.',
+			'DataTable.loading: boolean (default false). Skeleton rows the size of real ones; set false with the data in place and each cell crossfades in. loadingRows: number (default the page size).',
+			"DataTable.fill: boolean (default false). Fills a flex-column parent's height: rows scroll under a sticky header.",
+			'DataTable.reorderColumns: boolean (default false). Drag headers, or Alt + arrow keys, to move data columns.',
+			'ColumnDef.header / cell: a string, or a function of the context returning renderComponent(Component, props) or renderSnippet(snippet, value) in place of JSX.',
+			'ColumnDef.meta: { label?, className?, lines?: 1 | 2 | "wrap", icon? }. Columns menu name, cell classes, how text fits, and a header icon. Every column is left-aligned.',
+			"DataTableColumnHeader: { column, title }. A plain-text header on a data column renders through it too, so every data column has the menu. Click opens the column's menu (Sort ascending / descending / Clear sort, Filter when DataTableFilters is mounted, Move left / right with reorderColumns, Freeze up to here / Unfreeze columns); shift-click adds to the sort.",
+			'DataTableSearch: { table, column?, placeholder = "Search…", collapsible = true, width = 224 }. A ghost search button that opens into a ghost field (its width springs open from the button\'s), over one column, or every column when column is omitted. An empty field closes on blur or Esc; collapsible={false} keeps it open. Put it at the toolbar\'s right end, after the Columns button.',
+			"useUndoableRows(initial, { getId, limit = 100 }) → { rows, edit, remove, insert, apply, undo, redo, canUndo, canRedo, lastStep }, read live off the object. Pass rows to useDataTable and undo / redo to DataTable's onUndo / onRedo.",
+			"DataTableTitle: { children, table?, as = \"h1\", size? }. The table's heading on the toolbar's row, the display role (28px, 24 compact) at semibold; given the table, it steps in 28px past a selection column so it starts where the first data column does; the view tabs and the filter chips step in the same 28px, so all three keep the table's first-column edge with or without boxes. Optional.",
+			'DataTableFilters: { table, size? }. An icon-only filter button whose searchable menu adds a filter on a column (by its meta.filter, editor or values: text contains, options, a number range, a range of days).',
+			'DataTableFilterChips: { table, size? }. The filters set, one chip each, on their own row between the toolbar and the table, ended by a + Add filter button and then its children; nothing while none is set.',
+			'DataTableViewOptions: { table, label = "Columns" }. Icon button menu, with a tooltip, that shows and hides columns.',
+			'DataTableRowActions: { children, label = "Row actions" }. The ⋯ menu for a row; children are MenuItems.',
+			'DataTablePagination: { table, pageSizes = [10, 20, 50] }. Row count ("10 / 35 rows" across pages) or selection count, a rows-per-page select, page, and previous / next arrow buttons.',
+			'selectColumn<TData>(): ColumnDef. Checkbox column; the header box selects every matching row on every page.',
+			'rowActionsColumn<TData>(rowMenu, { label? }): ColumnDef. The ⋯ column, sized to line up with the toolbar icons; rowMenu is a snippet of the row that draws its MenuItems.',
+		],
+	},
 	'date-picker': {
 		usage: `<script lang="ts">
   import { DatePicker, type TimeRange } from '$lib/components/ui/date-picker';

@@ -8,7 +8,7 @@
 		BreadcrumbPage,
 		useBreadcrumbCollapse,
 	} from '#lib/components/ui/breadcrumb/index.js';
-	import EllipsisMenu from './ellipsis-menu.svelte';
+	import EllipsisMenu from '#lib/docs/playgrounds/ellipsis-menu.svelte';
 	import { OVERFLOW_STEPS, stay } from './demo.js';
 
 	let width = $state(340);

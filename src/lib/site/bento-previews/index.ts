@@ -1,11 +1,11 @@
 // Ported from mickadesign/fluid-functionalism app/components/bento-previews.tsx @ 6c7bfa59 (previewMap)
-// Svelte: one component per preview. The tiles of components this port doesn't have yet
-// (breadcrumb, data-table) join as those land.
+// Svelte: one component per preview.
 import type { Component } from 'svelte';
 import AccordionPreview from './accordion-preview.svelte';
 import AskUserQuestionsPreview from './ask-user-questions-preview.svelte';
 import BadgePreview from './badge-preview.svelte';
 import BannerPreview from './banner-preview.svelte';
+import BreadcrumbPreview from './breadcrumb-preview.svelte';
 import ButtonPreview from './button-preview.svelte';
 import CalendarPreview from './calendar-preview.svelte';
 import DatePickerPreview from './date-picker-preview.svelte';
@@ -16,6 +16,7 @@ import ColorPickerPreview from './color-picker-preview.svelte';
 import CheckboxPreview from './checkbox-preview.svelte';
 import ComboboxPreview from './combobox-preview.svelte';
 import CommandMenuPreview from './command-menu-preview.svelte';
+import DataTablePreview from './data-table-preview.svelte';
 import DialogPreview from './dialog-preview.svelte';
 import DropdownPreview from './dropdown-preview.svelte';
 import InputCopyPreview from './input-copy-preview.svelte';
@@ -44,6 +45,7 @@ export const previewMap: Record<string, Component> = {
 	accordion: AccordionPreview,
 	'ask-user-questions': AskUserQuestionsPreview,
 	badge: BadgePreview,
+	breadcrumb: BreadcrumbPreview,
 	'carousel-dots': CarouselDotsPreview,
 	button: ButtonPreview,
 	'checkbox-group': CheckboxPreview,
@@ -58,6 +60,7 @@ export const previewMap: Record<string, Component> = {
 	slider: SliderPreview,
 	switch: SwitchPreview,
 	table: TablePreview,
+	'data-table': DataTablePreview,
 	tabs: TabsPreview,
 	'thinking-indicator': ThinkingIndicatorPreview,
 	'thinking-steps': ThinkingStepsPreview,

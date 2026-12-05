@@ -56,6 +56,7 @@ export const FLUID_HOVER_SLUGS: ReadonlySet<string> = new Set([
 	'combobox',
 	'command-menu',
 	'context-menu',
+	'data-table',
 	'date-picker',
 	'dialog-sidebar',
 	'dropdown',

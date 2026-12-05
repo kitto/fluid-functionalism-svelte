@@ -10,7 +10,7 @@
 		/** The table it names: with a selection column, the title steps in to
 		 *  start where the first data column does (past the 28px column of
 		 *  boxes), the edge it shares with the table when there are none. */
-		table?: TanStackTable<any>; // eslint-disable-line @typescript-eslint/no-explicit-any
+		table?: TanStackTable<any>;
 		size?: SizeVariant;
 	}
 </script>
