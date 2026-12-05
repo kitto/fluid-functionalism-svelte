@@ -135,6 +135,7 @@ const PAGES = [
 	'/docs/data-table',
 	'/docs/sizes',
 	'/docs/surfaces',
+	'/docs/typography',
 ];
 
 // Upstream's sections this site leaves out for now, as "<path> <heading>".
@@ -171,6 +172,10 @@ const LIVE = [
 	'/docs/thinking-steps Full Example',
 	// A reply paused mid-think: its ThinkingIndicator cycles through its words.
 	'/docs/input-message Queued messages',
+	// One preview of a section, by its index: the weight demo's scripted cursor loops, and the
+	// steady-numbers count climbs and starts over, while each is on screen.
+	'/docs/typography 5 tweaks 0',
+	'/docs/typography 5 tweaks 1',
 ];
 
 // Previews that show a picture of this site's own in place of upstream's (upstream's sample
@@ -985,7 +990,7 @@ if (opts.only !== 'traces') {
 		for (const [n, key] of keys.entries()) {
 			const name = `shot ${path} ${key}`;
 			const file = `${slug(`${path} ${key}`)}.png`;
-			if (LIVE.includes(`${path} ${key.replace(/ \d+$/, '')}`)) {
+			if (LIVE.includes(`${path} ${key.replace(/ \d+$/, '')}`) || LIVE.includes(`${path} ${key}`)) {
 				report(name, 'LIVE', 'moves on its own, not screenshotted');
 				continue;
 			}

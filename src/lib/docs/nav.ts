@@ -44,6 +44,7 @@ export const PORTED_DOCS: ReadonlySet<string> = new Set([
 	'thinking-steps',
 	'tooltip',
 	'tabs',
+	'typography',
 	'table',
 	'accordion',
 ]);
