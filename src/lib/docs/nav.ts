@@ -23,6 +23,7 @@ export const PORTED_DOCS: ReadonlySet<string> = new Set([
 	'date-picker',
 	'dialog',
 	'dropdown',
+	'field',
 	'fluid-hover',
 	'input',
 	'input-copy',

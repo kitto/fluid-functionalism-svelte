@@ -115,6 +115,7 @@ const PAGES = [
 	'/docs/code-block',
 	'/docs/command-menu',
 	'/docs/context-menu',
+	'/docs/field',
 	'/docs/input',
 	'/docs/input-copy',
 	'/docs/input-group',

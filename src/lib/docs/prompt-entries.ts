@@ -732,6 +732,31 @@ export const PROMPT_ENTRIES: Record<string, PromptEntry> = {
 		flavorNote:
 			'Dropdown (inline panel without a trigger), DropdownLabel, DropdownSeparator, DropdownSub, DropdownSubTrigger, DropdownSubContent, DropdownSearch and DropdownEmpty export from the same folder; MenuItem installs alongside at $lib/components/ui/menu-item. Escape inside a submenu closes just the submenu.',
 	},
+	field: {
+		usage: `<script lang="ts">
+  import {
+    Field, FieldDescription, FieldError, FieldLabel,
+  } from '$lib/components/ui/field';
+  import { Input } from '$lib/components/ui/input';
+
+  let error = $state('');
+</script>
+
+<Field data-invalid={!!error}>
+  <FieldLabel for="email">Work email address</FieldLabel>
+  <Input id="email" type="email" placeholder="you@company.com" aria-invalid={!!error} />
+  <FieldDescription>We only use it to send your ticket.</FieldDescription>
+  {#if error}<FieldError>{error}</FieldError>{/if}
+</Field>`,
+		props: [
+			'Field orientation: "vertical" | "horizontal" | "responsive" (default "vertical"). Label above, beside, or beside once the FieldGroup is wide enough.',
+			'Field data-invalid: boolean. Turns the label red; put aria-invalid on the control too.',
+			'FieldLegend variant: "legend" | "label" (default "legend"). Section title, or label-sized for a nested fieldset.',
+			'FieldLabel for: string. The id of the control it names. Wrap a whole Field in it for a choice card.',
+			'FieldSeparator children: Snippet. Optional text centered on the rule.',
+			'FieldError children: Snippet, or errors: Array<{ message?: string } | undefined>. Duplicates collapse, several render as a list.',
+		],
+	},
 	input: {
 		usage: `<script lang="ts">
   import { Input } from '$lib/components/ui/input';
