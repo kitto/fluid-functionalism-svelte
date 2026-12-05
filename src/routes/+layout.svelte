@@ -29,6 +29,8 @@
 	import { setGitHubStars } from '#lib/site/github-stars.js';
 	import { setReleaseMarks } from '#lib/changelog/marks.svelte.js';
 	import SidebarLayout from '#lib/site/sidebar-layout.svelte';
+	import { page } from '$app/state';
+	import { SITE } from '#lib/docs/install-brief.js';
 
 	let { children, data } = $props();
 
@@ -36,6 +38,12 @@
 	setGitHubStars(() => data.stars);
 	setReleaseMarks(() => data.marks);
 </script>
+
+<!-- Svelte: the same pages are also served on workers.dev and preview URLs, so each names its
+     address on the site's own domain. Upstream's Next metadata sets one only on /changelog. -->
+<svelte:head>
+	<link rel="canonical" href={SITE + page.url.pathname} />
+</svelte:head>
 
 <!-- reducedMotion="user" makes every motion component honor the OS "reduce
      motion" setting: transform / scale / position / layout animations are

@@ -32,10 +32,8 @@ Components that touch a primitive are built on
 [`@mattpilott/base-ui-svelte`](https://github.com/kitto/base-ui-svelte), a
 Svelte port of Base UI. Not affiliated with Fluid Functionalism, MUI or Base UI.
 
-**The site.** The registry is served at `<site>/r`, where `<site>` is the docs
-site the user got this skill from: the address in the prompt that installed
-it, or in any Copy prompt from the site. If you don't have it, ask once. The
-docs and live demos are at `<site>/docs`; every component page has a **Copy
+Docs and live demos: <https://fluidfunctionalismsvelte.com>, with the registry
+at `https://fluidfunctionalismsvelte.com/r`. Every component page has a **Copy
 prompt** button whose text is a self-contained brief (install command, usage
 snippet, props, docs URL).
 
@@ -144,7 +142,7 @@ since they installed them:
 2. **Check what's behind:**
 
    ```bash
-   node <skill>/scripts/upgrade.mjs --site <site> [apps/web]
+   node <skill>/scripts/upgrade.mjs [apps/web]
    ```
 
    It compares every installed file with the item the registry ships today,
@@ -152,9 +150,9 @@ since they installed them:
    extensions, line endings). `CURRENT` files need nothing. `DIFFERS` lists
    the rest with their line counts; `--diff <name>` (or a path) prints one,
    local on the `-` side, registry on the `+`. It writes nothing and needs
-   network access to `<site>`.
+   network access to fluidfunctionalismsvelte.com.
 
-3. **Read the changelog:** `<site>/changelog`, newest month first.
+3. **Read the changelog:** <https://fluidfunctionalismsvelte.com/changelog>, newest month first.
 4. **Sort each difference.** A change the changelog explains is the registry
    moving on: re-install that item with its line from the report. A change
    it doesn't explain is a local edit: show it and ask before overwriting.
@@ -191,7 +189,7 @@ The stack read tells you which of these are already done. Skip those.
    <FluidProvider>{@render children()}</FluidProvider>
    ```
 
-   Install it with `npx shadcn-svelte@latest add <site>/r/fluid-provider.json`.
+   Install it with `npx shadcn-svelte@latest add https://fluidfunctionalismsvelte.com/r/fluid-provider.json`.
    Without it, `<MotionConfig reducedMotion="user">` from `$lib/motion` (the
    `motion` item) covers the reduced-motion part on its own. Either way, every
    component honours the OS `prefers-reduced-motion` setting: transforms and
@@ -210,8 +208,8 @@ The stack read tells you which of these are already done. Skip those.
 ## Installing components
 
 ```bash
-npx shadcn-svelte@latest add <site>/r/button.json
-npx shadcn-svelte@latest add <site>/r/dialog.json <site>/r/tooltip.json
+npx shadcn-svelte@latest add https://fluidfunctionalismsvelte.com/r/button.json
+npx shadcn-svelte@latest add https://fluidfunctionalismsvelte.com/r/dialog.json https://fluidfunctionalismsvelte.com/r/tooltip.json
 ```
 
 Dependencies, shared libs (`springs`, `font-weight`, contexts), hooks, and
@@ -227,11 +225,11 @@ stories/tests (diff each target to find out), `--overwrite` destroys that
 work: review or diff instead of a blind pass.
 
 ```bash
-npx shadcn-svelte@latest add <site>/r/dialog.json --overwrite
+npx shadcn-svelte@latest add https://fluidfunctionalismsvelte.com/r/dialog.json --overwrite
 ```
 
 **Hover.** Every item that brings fluid hover has a twin under
-`<site>/r/standard/` that uses a plain per-row hover instead, for a project
+`https://fluidfunctionalismsvelte.com/r/standard/` that uses a plain per-row hover instead, for a project
 that has decided against the gliding highlight. Install from one tree only.
 
 Prefer a **block** when one matches the ask: `sidebar-app` (complete app
@@ -373,8 +371,8 @@ down. In order of reach:
   wrap or compose instead. Edits are lost on the next `--overwrite` install
   and drift the app away from the system.
 - **One flavor.** Upstream ships Radix and Base UI flavors; this port ships
-  the Base UI one only, at the plain name (`<site>/r/select.json`, also served
-  at `<site>/r/base/select.json`). There is no flavor to pick and nothing to
+  the Base UI one only, at the plain name (`https://fluidfunctionalismsvelte.com/r/select.json`, also served
+  at `https://fluidfunctionalismsvelte.com/r/base/select.json`). There is no flavor to pick and nothing to
   consolidate.
 - The registry expects Svelte 5 (runes), Tailwind CSS v4, and `motion`. The
   install test covers SvelteKit 2 and 3. On older stacks, flag the mismatch

@@ -21,6 +21,10 @@ DEPMAP={'lucide-react':'@lucide/svelte','@base-ui/react@^1.9.0':'@mattpilott/bas
         # TanStack Table's framework-free core; data-table's create-table.svelte.ts is the adapter
         # in place of useReactTable.
         '@tanstack/react-table@^8.21.3':'@tanstack/table-core@^8.21.3'}
+SITE='https://fluidfunctionalismsvelte.com'
+DOCS_LINKS=(('https://www.fluidfunctionalism.com',SITE),
+            ('https://github.com/mickadesign/fluid-functionalism/blob/main/skills/fluid-functionalism/references/craft.md',
+             'https://github.com/kitto/fluid-functionalism-svelte/blob/main/skills/fluid-functionalism-svelte/references/craft.md'))
 def block_files(name):
     """A block's port is one folder, registry/blocks/<name>/, installed at components/<name>/.
     Upstream groups several blocks' files under components/sidebar-app/; one folder per item
@@ -77,6 +81,9 @@ def translate(name, extra_deps=(), extra_reg=()):
     if i.get('type')=='registry:item' and not i.get('files'): i['type']='registry:theme'
     if 'description' in i:
         i['description']=i['description'].replace('React context','Svelte context')
+    # Docs links point at this port's site and skill (SITE in src/lib/docs/install-brief.ts).
+    if 'docs' in i:
+        for old,new in DOCS_LINKS: i['docs']=i['docs'].replace(old,new)
     return i
 
 names=sys.argv[1:]
