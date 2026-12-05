@@ -349,3 +349,23 @@ Every place our public API differs from upstream, and why. One line each, groupe
 - `useQueueCardHeight()` returns a getter, read in an effect or the template so it follows the size step.
 - The Edit, Remove and Collapse buttons chain the Tooltip trigger's handlers after their own (Radix's Slot order), without `mergeProps`.
 - The queued→sent morph uses the motion adapter's `layoutId` (see motion).
+
+## data-table
+
+- `@tanstack/table-core` stands in for `@tanstack/react-table`, the same TanStack Table 8.21 with no React layer. `createSvelteTable` (`create-table.svelte.ts`) is the adapter in place of `useReactTable`: the table object is one for its whole life and `getState()` and the row models are read reactively.
+- `useDataTable` takes a getter for its options (`useDataTable(() => ({ data, columns }))`), so a new `data` array reaches the table; keep `columns` in a constant. `useFilters` takes a getter for the table. `useUndoableRows` returns a live object: read `rows` and the flags off it where they are used.
+- A column's `header` and `cell` return text, `renderComponent(Component, props)` or `renderSnippet(snippet, value)`, drawn by `FlexRender`, for JSX and `flexRender`. `FlexRender`, `renderComponent` and `renderSnippet` are exported beside upstream's names.
+- `rowActionsColumn(items)` takes a snippet that gets the row (`{#snippet items(row)}`), and `meta.rowMenu` is that snippet, for upstream's function returning nodes. `DataTableEmpty`'s `title` and `description` are a string or a snippet and `action` a snippet, for ReactNode.
+- `className` is `class` on every part; a column's `meta.className` keeps its name, as it is data TanStack carries.
+- The pinned columns' rules go in a `<style>` in `<svelte:head>`, for React's hoisted `<style href>`; the CSS is a module constant.
+- The selection bar is portalled to `document.body` with an attachment, for `createPortal`. React's portal event bubbling is not reproduced: nothing outside the bar listens for its events.
+- The Columns menu's drag uses the motion adapter's `reorderGroup` with `dragControls()`, `dragListener: false`, `dragConstraints` and `release` (see motion), for `Reorder.Item` with `useDragControls`.
+
+## motion (data-table additions)
+
+- `reorderGroup`'s items take `dragListener`, `dragControls` (from `dragControls()`, whose `start(event)` begins a drag from a handle), `dragConstraints` (a getter for the element that bounds the drag), `release` (the spring back into the slot, in place of the default inertia) and `onDragEnd`, as `Reorder.Item`'s props of the same names.
+
+## docs site (data-table)
+
+- The home tile's Primitives column reads "Base UI" where upstream reads "Radix + Base UI": this port ships only the Base UI flavor.
+- The docs page's interactive Playground is not ported (the site's other playgrounds are not either); every other section is, with the keyboard table and the API reference.

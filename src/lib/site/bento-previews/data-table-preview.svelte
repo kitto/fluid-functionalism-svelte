@@ -25,8 +25,6 @@
 	// `Column<unknown>`, which a typed column does not fit.
 	const sortHeader =
 		(title: string) =>
-
-
 		({ column }: { column: any }) =>
 			renderComponent(DataTableColumnHeader, { column, title });
 
