@@ -18,7 +18,17 @@ import json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 STATE = os.path.join(ROOT, '.upstream', 'state.json')
-HEADER = re.compile(r'Ported from mickadesign/fluid-functionalism (\S+) @ ([0-9a-f]{7,40})')
+# A header names one or more upstream files, possibly over two comment lines:
+#   Ported from mickadesign/fluid-functionalism app/docs/banner/page.tsx and confirmation-demo.tsx @ <sha>
+HEADER = re.compile(r'Ported from mickadesign/fluid-functionalism ((?:(?!Ported from).)*?) @ ([0-9a-f]{7,40})', re.S)
+PATH = re.compile(r'[\w.@/-]+\.(?:tsx?|mjs|js|md|css|json)\b')
+
+
+def header_paths(text):
+    """The upstream paths a header names. A bare file name sits in the first path's folder."""
+    paths = PATH.findall(text)
+    base = os.path.dirname(paths[0]) if paths else ''
+    return [p if '/' in p or not base else f'{base}/{p}' for p in paths]
 FLAVORS = ('registry/default/', 'registry/base/', 'registry/blocks/', 'registry/standard/')
 # Copied as is on every sync (upstream path -> ours).
 COPIED = {'lib/docs/google-fonts.json': 'src/lib/docs/google-fonts.json'}
@@ -100,16 +110,17 @@ def tracked():
 
 
 def header_index():
-    """upstream path -> {our path: sha} from the first 800 characters of every tracked text file."""
+    """upstream path -> {our path: sha} from the first 2000 characters of every tracked text file."""
     idx = {}
     for p in tracked():
         try:
             with open(os.path.join(ROOT, p), encoding='utf-8') as f:
-                head = f.read(800)
+                head = f.read(2000)
         except (UnicodeDecodeError, IsADirectoryError, FileNotFoundError):
             continue
-        for up, sha in HEADER.findall(head):
-            idx.setdefault(up, {})[p] = sha
+        for text, sha in HEADER.findall(head):
+            for up in header_paths(text):
+                idx.setdefault(up, {})[p] = sha
     return idx
 
 
@@ -270,14 +281,14 @@ def cmd_repin(args):
             src = open(full, encoding='utf-8').read()
         except (UnicodeDecodeError, IsADirectoryError, FileNotFoundError):
             continue
-        head, rest = src[:800], src[800:]
+        head, rest = src[:2000], src[2000:]
         if not HEADER.search(head):
             continue
 
         def bump(m):
             nonlocal bumped, kept
-            up, sha = m.group(1), m.group(2)
-            if up in changed or not (old.startswith(sha) or sha.startswith(old)):
+            ups, sha = header_paths(m.group(1)), m.group(2)
+            if not ups or any(u in changed for u in ups) or not (old.startswith(sha) or sha.startswith(old)):
                 kept += 1
                 return m.group(0)
             bumped += 1
