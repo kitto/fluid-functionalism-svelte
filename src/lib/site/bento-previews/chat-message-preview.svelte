@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/components/bento-previews.tsx @ 6c7bfa59 (ChatMessagePreview) -->
+<!-- Ported from mickadesign/fluid-functionalism app/components/bento-previews.tsx @ 033f95e7 (ChatMessagePreview) -->
 <script lang="ts">
 	import { ChatMessage } from '#lib/components/ui/chat-message/index.js';
 </script>

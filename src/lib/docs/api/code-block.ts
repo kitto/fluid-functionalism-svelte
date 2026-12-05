@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/api/code-block.ts @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism lib/docs/api/code-block.ts @ 033f95e7
 // The API reference of /docs/code-block: its PropsTables and the API section
 // of /docs/code-block.md both read these, so the two cannot drift.
 import type { ApiTable, PropDef } from './types.js';

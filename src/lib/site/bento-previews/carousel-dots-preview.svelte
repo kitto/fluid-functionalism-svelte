@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/components/bento-previews.tsx @ 6c7bfa59 (CarouselDotsPreview) -->
+<!-- Ported from mickadesign/fluid-functionalism app/components/bento-previews.tsx @ 033f95e7 (CarouselDotsPreview) -->
 <script lang="ts">
 	import { CarouselDots } from '#lib/components/ui/carousel-dots/index.js';
 	import { motion, presence, presenceGroup } from '#lib/motion/index.js';

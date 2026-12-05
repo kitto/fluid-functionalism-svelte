@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/data-table/demo-data.tsx @ 6c7bfa59 (SortableTable) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/data-table/demo-data.tsx @ 033f95e7 (SortableTable) -->
 <script lang="ts">
 	import { useDataTable, DataTable, DataTableTitle } from '#lib/components/ui/data-table/index.js';
 	import { useFontsReady } from '#lib/docs/use-fonts-ready.svelte.js';

@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/input-group/page.tsx @ 6c7bfa59 -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/input-group/page.tsx @ 033f95e7 -->
 <script lang="ts">
 	// Svelte: the code samples are Svelte, and bind the value.
 	import { useIcon } from '#lib/icon-context/index.js';

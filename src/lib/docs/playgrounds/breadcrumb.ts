@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/playgrounds/breadcrumb.tsx @ 6c7bfa59 (BREADCRUMB_MENU_CLASS, hiddenLabel)
+// Ported from mickadesign/fluid-functionalism lib/docs/playgrounds/breadcrumb.tsx @ 033f95e7 (BREADCRUMB_MENU_CLASS, hiddenLabel)
 // Svelte: EllipsisMenu is ellipsis-menu.svelte beside this file, shared by the doc page and the
 // home tile.
 

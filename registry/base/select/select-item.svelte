@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/select.tsx @ 6c7bfa59 (SelectItem) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/select.tsx @ 033f95e7 (SelectItem) -->
 <script lang="ts">
 	import { untrack, type Snippet } from 'svelte';
 	import type { HTMLAttributes } from 'svelte/elements';

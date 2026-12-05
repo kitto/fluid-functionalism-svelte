@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/surfaces/page.tsx @ 6c7bfa59 (ProblemDemo, StaticRoleItem, ProblemAnnotations) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/surfaces/page.tsx @ 033f95e7 (ProblemDemo, StaticRoleItem, ProblemAnnotations) -->
 <script lang="ts">
 	// The problem — annotated invite dialog whose role picker collapses.
 	import { cn } from '#lib/utils.js';

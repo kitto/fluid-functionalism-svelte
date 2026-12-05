@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/components/right-panel.tsx @ 6c7bfa59 (SettingsContent) -->
+<!-- Ported from mickadesign/fluid-functionalism app/components/right-panel.tsx @ 033f95e7 (SettingsContent) -->
 <script lang="ts">
 	/**
 	 * The inner settings content: reused in the right column and mobile drawer.

@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/base/dropdown.tsx @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism registry/base/dropdown.tsx @ 033f95e7
 import { Menu, type MenuTriggerProps } from '@mattpilott/base-ui-svelte/menu';
 import Dropdown from './dropdown.svelte';
 

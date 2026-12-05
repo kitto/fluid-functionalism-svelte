@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/components/bento-previews.tsx @ 6c7bfa59 (DatePickerPreview) -->
+<!-- Ported from mickadesign/fluid-functionalism app/components/bento-previews.tsx @ 033f95e7 (DatePickerPreview) -->
 <script lang="ts">
 	import { DatePicker } from '#lib/components/ui/date-picker/index.js';
 	import { demoToday } from '#lib/demo-today.js';

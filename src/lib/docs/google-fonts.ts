@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/google-fonts.ts @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism lib/docs/google-fonts.ts @ 033f95e7
 // ---------------------------------------------------------------------------
 // The Google Fonts catalog behind the custom heading font, and the css2 URLs
 // that load a family. The list itself is lib/docs/google-fonts.json, imported lazily on

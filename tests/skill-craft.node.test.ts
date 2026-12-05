@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism tests/skill-craft.test.mjs @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism tests/skill-craft.test.mjs @ 033f95e7
 // Svelte: PROMPT_ENTRIES is imported rather than matched with a regex, the docs pages are the
 // site's PORTED_DOCS, and the drift check compares with buildCraft's output directly.
 //

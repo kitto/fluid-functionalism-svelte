@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/calendar.tsx @ 6c7bfa59 (MonthGrid) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/calendar.tsx @ 033f95e7 (MonthGrid) -->
 <script lang="ts">
 	import type { MonthGridProps } from '#lib/day-picker/index.js';
 	import { cn } from '#lib/utils.js';

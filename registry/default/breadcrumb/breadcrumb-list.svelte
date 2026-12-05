@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/breadcrumb.tsx @ 6c7bfa59 (BreadcrumbList) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/breadcrumb.tsx @ 033f95e7 (BreadcrumbList) -->
 <script lang="ts">
 	import { cn } from '#lib/utils.js';
 	import { useSize } from '#lib/size-context/index.js';

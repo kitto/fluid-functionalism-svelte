@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/thinking-steps.tsx @ 6c7bfa59 (ThinkingStepSource) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/thinking-steps.tsx @ 033f95e7 (ThinkingStepSource) -->
 <script lang="ts">
 	import { spring } from '#lib/springs.js';
 	import { motion } from '#lib/motion/index.js';

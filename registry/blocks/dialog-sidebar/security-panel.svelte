@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/blocks/dialog-sidebar/settings-dialog.tsx @ 6c7bfa59 (SecurityPanel) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/blocks/dialog-sidebar/settings-dialog.tsx @ 033f95e7 (SecurityPanel) -->
 <script lang="ts">
 	import { Switch } from '#lib/components/ui/switch/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';

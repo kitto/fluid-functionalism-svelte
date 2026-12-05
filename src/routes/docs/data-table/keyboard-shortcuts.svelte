@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/data-table/keyboard.tsx @ 6c7bfa59 (KeyboardShortcuts) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/data-table/keyboard.tsx @ 033f95e7 (KeyboardShortcuts) -->
 <script lang="ts" module>
 	// The DataTable page's keys, grouped by what they act on. Each row is its
 	// keys as caps (the one key cap design) and what they do, in a DataTable

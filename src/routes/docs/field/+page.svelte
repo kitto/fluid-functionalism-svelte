@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/field/page.tsx @ 6c7bfa59 -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/field/page.tsx @ 033f95e7 -->
 <script lang="ts">
 	// Svelte: the code samples are Svelte. FieldError mounts only when there is a message
 	// (a snippet always counts as content here, where upstream drops an empty one).

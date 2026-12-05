@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/combobox.tsx @ 6c7bfa59 (ComboboxItem) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/combobox.tsx @ 033f95e7 (ComboboxItem) -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import type { HTMLAttributes } from 'svelte/elements';

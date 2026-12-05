@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/reveal/demos.tsx @ 6c7bfa59 (PresetDemo) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/reveal/demos.tsx @ 033f95e7 (PresetDemo) -->
 <script lang="ts">
 	// The demos: 1 window per preset, 2 intensities each.
 	// Svelte: useInView({ once: true, amount: 0.5 }) is motion's vanilla `inView`, stopped after

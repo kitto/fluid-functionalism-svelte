@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/card.tsx @ 6c7bfa59 (CardMedia) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/card.tsx @ 033f95e7 (CardMedia) -->
 <script lang="ts">
 	// ── CardMedia ────────────────────────────────────────────
 	// FF addition: a leading icon or brand logo(s). Not part of shadcn's anatomy,

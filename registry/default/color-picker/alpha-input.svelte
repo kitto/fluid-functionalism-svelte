@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/color-picker.tsx @ 6c7bfa59 (AlphaInput) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/color-picker.tsx @ 033f95e7 (AlphaInput) -->
 <script lang="ts">
 	import ChannelTooltip from './channel-tooltip.svelte';
 	import ColorInput from './color-input.svelte';

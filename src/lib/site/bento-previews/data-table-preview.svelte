@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/components/bento-previews.tsx @ 6c7bfa59 (DataTablePreview) -->
+<!-- Ported from mickadesign/fluid-functionalism app/components/bento-previews.tsx @ 033f95e7 (DataTablePreview) -->
 <script lang="ts" module>
 	import { Badge } from '#lib/components/ui/badge/index.js';
 	import {

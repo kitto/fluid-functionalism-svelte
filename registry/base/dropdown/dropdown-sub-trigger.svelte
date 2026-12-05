@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/dropdown.tsx @ 6c7bfa59 (DropdownSubTrigger) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/dropdown.tsx @ 033f95e7 (DropdownSubTrigger) -->
 <script lang="ts">
 	import { Menu } from '@mattpilott/base-ui-svelte/menu';
 	import {

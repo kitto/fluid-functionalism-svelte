@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/page.tsx @ 6c7bfa59 (Page) -->
+<!-- Ported from mickadesign/fluid-functionalism app/page.tsx @ 033f95e7 (Page) -->
 <script lang="ts">
 	import { componentList } from '#lib/docs/components.js';
 	import BentoGrid from '#lib/site/bento-grid.svelte';

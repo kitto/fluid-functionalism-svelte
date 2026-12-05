@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/sidebar-core.tsx @ 6c7bfa59 (SidebarSeparator) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/sidebar-core.tsx @ 033f95e7 (SidebarSeparator) -->
 <script lang="ts">
 	import { cn } from '#lib/utils.js';
 	import type { SidebarSectionProps } from './sidebar-core.svelte.js';

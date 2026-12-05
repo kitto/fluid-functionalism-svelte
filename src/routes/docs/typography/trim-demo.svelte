@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/typography/demos.tsx @ 6c7bfa59 (TrimDemo) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/typography/demos.tsx @ 033f95e7 (TrimDemo) -->
 <script lang="ts">
 	import ComponentPreview from '#lib/docs/component-preview.svelte';
 	import Specimen from './specimen.svelte';

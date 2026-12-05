@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/components/bento-previews.tsx @ 6c7bfa59 (ButtonPreview) -->
+<!-- Ported from mickadesign/fluid-functionalism app/components/bento-previews.tsx @ 033f95e7 (ButtonPreview) -->
 <script lang="ts">
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { BUTTON_ITEMS } from '../demo-data.js';

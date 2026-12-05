@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism lib/docs/settings-toast.tsx @ 6c7bfa59 (ShortcutToast) -->
+<!-- Ported from mickadesign/fluid-functionalism lib/docs/settings-toast.tsx @ 033f95e7 (ShortcutToast) -->
 <script lang="ts">
 	/**
 	 * The toast body — rendered by Sonner inside the Toaster (which mounts within

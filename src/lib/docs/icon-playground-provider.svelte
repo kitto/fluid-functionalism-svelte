@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism lib/docs/icon-playground.tsx @ 6c7bfa59 (IconPlaygroundProvider) -->
+<!-- Ported from mickadesign/fluid-functionalism lib/docs/icon-playground.tsx @ 033f95e7 (IconPlaygroundProvider) -->
 <script lang="ts">
 	// Docs-site wrapper around the installed IconProvider: holds the active
 	// library choice, feeds the matching icon map down, and binds the global

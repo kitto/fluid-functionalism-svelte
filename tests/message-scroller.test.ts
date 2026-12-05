@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism tests/message-scroller.test.tsx @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism tests/message-scroller.test.tsx @ 033f95e7
 /**
  * MessageScroller's follow state lives in refs and a ResizeObserver, where a
  * regression makes no noise. These pin it with a mocked observer and a

@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/thinking-steps/page.tsx @ 6c7bfa59 (FullDemo) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/thinking-steps/page.tsx @ 033f95e7 (FullDemo) -->
 <script lang="ts">
 	import {
 		ThinkingSteps,

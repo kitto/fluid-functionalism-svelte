@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/command-menu.tsx @ 6c7bfa59 (CommandMenuPlatform) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/command-menu.tsx @ 033f95e7 (CommandMenuPlatform) -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { setPlatformContext } from './command-menu.svelte.js';

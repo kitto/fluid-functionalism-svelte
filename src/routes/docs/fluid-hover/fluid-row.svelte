@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/fluid-hover/demos.tsx @ 6c7bfa59 (FluidRow) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/fluid-hover/demos.tsx @ 033f95e7 (FluidRow) -->
 <script lang="ts">
 	// Svelte: also CostDemo's CostRow, the same row. Upstream memoizes that one so a parent render
 	// skips the 200 rows; a Svelte row only updates for what it reads.

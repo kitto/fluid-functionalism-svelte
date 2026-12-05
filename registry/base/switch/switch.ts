@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/base/switch.tsx @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism registry/base/switch.tsx @ 033f95e7
 // Svelte: the component is `switch.svelte`; this file keeps the props type.
 import type { Transition } from 'motion';
 import type { HTMLAttributes } from 'svelte/elements';

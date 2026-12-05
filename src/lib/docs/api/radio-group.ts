@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/api/radio-group.ts @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism lib/docs/api/radio-group.ts @ 033f95e7
 // The API reference of /docs/radio-group: its PropsTables and the API section
 // of /docs/radio-group.md both read these, so the two cannot drift.
 import type { ApiTable, PropDef } from './types.js';

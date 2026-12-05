@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/components/bento-previews.tsx @ 6c7bfa59 (InputCopyPreview) -->
+<!-- Ported from mickadesign/fluid-functionalism app/components/bento-previews.tsx @ 033f95e7 (InputCopyPreview) -->
 <script lang="ts">
 	import { InputCopy } from '#lib/components/ui/input-copy/index.js';
 </script>

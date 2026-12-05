@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/components/sidebar-layout.tsx @ 6c7bfa59 (SidebarShortcutToast) -->
+<!-- Ported from mickadesign/fluid-functionalism app/components/sidebar-layout.tsx @ 033f95e7 (SidebarShortcutToast) -->
 <script lang="ts">
 	// The "[" key's toast: the sidebar provider owns the key, so this watches
 	// for the press and the open state it changes, like the settings toasts.

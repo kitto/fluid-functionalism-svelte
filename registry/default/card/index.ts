@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/card.tsx @ 6c7bfa59 (the exports)
+// Ported from mickadesign/fluid-functionalism registry/default/card.tsx @ 033f95e7 (the exports)
 export { default as Card } from './card.svelte';
 export { default as CardGroup } from './card-group.svelte';
 export { default as CardHeader } from './card-header.svelte';

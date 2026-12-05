@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/card.tsx @ 6c7bfa59 (CardEyebrow) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/card.tsx @ 033f95e7 (CardEyebrow) -->
 <script lang="ts">
 	// ── CardEyebrow ──────────────────────────────────────────
 	// Small label above the title (e.g. "New Model"). Deprecated: Fluid

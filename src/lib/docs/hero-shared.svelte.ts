@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism app/docs/skill/hero-shared.tsx @ 6c7bfa59 (usePlayback, Side, firePointer, useLoop, useScriptCursor, glideStep, clickStep, turns)
+// Ported from mickadesign/fluid-functionalism app/docs/skill/hero-shared.tsx @ 033f95e7 (usePlayback, Side, firePointer, useLoop, useScriptCursor, glideStep, clickStep, turns)
 // Svelte: the scripted cursor the skill page's examples and the DataTable page's demos play.
 // Hooks take and return getters; `rootRef` is a `{ current }` box for `bind:this`, and
 // `bind` holds Svelte event attributes to spread on the root. FakeCursor is hero-fake-cursor.svelte.

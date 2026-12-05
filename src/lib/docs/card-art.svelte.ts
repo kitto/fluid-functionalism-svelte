@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/playgrounds/card.tsx @ 6c7bfa59 (useCardArt)
+// Ported from mickadesign/fluid-functionalism lib/docs/playgrounds/card.tsx @ 033f95e7 (useCardArt)
 import { useAccent } from './accent.svelte.js';
 import { CARD_BANNER, CARD_THUMB, tintCardArt } from './card-art.js';
 

@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism tests/skill-examples.test.mjs @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism tests/skill-examples.test.mjs @ 033f95e7
 // Svelte: the example is copy-example.svelte, InputCopy is registry/default/input-copy, whose
 // markup uses `class=` (upstream `className=`).
 //

@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/lib/icons-tabler.tsx @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism registry/default/lib/icons-tabler.tsx @ 033f95e7
 // Svelte: the glyphs come from @tabler/icons-svelte-runes, one module each (its barrel compiles
 // every glyph), `className` is `class`, and an adapter is a component function that calls the
 // glyph's own component with the props it takes (getters keep them live).

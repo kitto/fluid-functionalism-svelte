@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/dropdown-search.tsx @ 6c7bfa59 (DropdownEmpty) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/dropdown-search.tsx @ 033f95e7 (DropdownEmpty) -->
 <script lang="ts">
 	// The "no results" row a filtered menu shows instead of items.
 	import type { HTMLAttributes } from 'svelte/elements';

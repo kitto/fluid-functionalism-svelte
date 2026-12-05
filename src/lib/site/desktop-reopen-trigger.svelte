@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/components/sidebar-layout.tsx @ 6c7bfa59 (DesktopReopenTrigger) -->
+<!-- Ported from mickadesign/fluid-functionalism app/components/sidebar-layout.tsx @ 033f95e7 (DesktopReopenTrigger) -->
 <script lang="ts">
 	// Desktop reopen affordance: collapsing the rail (the "[" key, the rail
 	// click) would otherwise leave NO visible way back — the layout's only

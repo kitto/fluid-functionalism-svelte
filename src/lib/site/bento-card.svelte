@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/components/bento-card.tsx @ 6c7bfa59 (BentoCard) -->
+<!-- Ported from mickadesign/fluid-functionalism app/components/bento-card.tsx @ 033f95e7 (BentoCard) -->
 <script lang="ts">
 	/**
 	 * Svelte: no `animateLayout`. Upstream FLIPs a card when the grid re-slots it at a

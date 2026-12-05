@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/components/sidebar-layout.tsx @ 6c7bfa59 (CloseSheetOnNavigate) -->
+<!-- Ported from mickadesign/fluid-functionalism app/components/sidebar-layout.tsx @ 033f95e7 (CloseSheetOnNavigate) -->
 <script lang="ts">
 	// Closes the mobile sheet whenever the route changes.
 	import { afterNavigate } from '$app/navigation';

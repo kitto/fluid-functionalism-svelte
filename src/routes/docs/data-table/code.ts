@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism app/docs/data-table/page.tsx @ 6c7bfa59 (sortCode, searchCode, loadingCode)
+// Ported from mickadesign/fluid-functionalism app/docs/data-table/page.tsx @ 033f95e7 (sortCode, searchCode, loadingCode)
 // Ported from mickadesign/fluid-functionalism app/docs/data-table/capability-demos.tsx @ 6c7bfa59 (the demos' code)
 // Svelte: the samples are Svelte, and live outside the page because Vite's dependency scan reads
 // import lines out of a .svelte file's script as text, strings included, and $lib in a sample

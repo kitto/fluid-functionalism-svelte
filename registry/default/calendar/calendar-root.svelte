@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/calendar.tsx @ 6c7bfa59 (Root) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/calendar.tsx @ 033f95e7 (Root) -->
 <script lang="ts">
 	import type { RootProps } from '#lib/day-picker/index.js';
 

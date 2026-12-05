@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/sidebar-menu.tsx @ 6c7bfa59 (SidebarMenuSubButton) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/sidebar-menu.tsx @ 033f95e7 (SidebarMenuSubButton) -->
 <script lang="ts">
 	import { cn } from '#lib/utils.js';
 	import { useShape } from '#lib/shape-context/index.js';

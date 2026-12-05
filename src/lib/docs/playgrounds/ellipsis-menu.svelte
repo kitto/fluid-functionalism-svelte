@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism lib/docs/playgrounds/breadcrumb.tsx @ 6c7bfa59 (EllipsisMenu) -->
+<!-- Ported from mickadesign/fluid-functionalism lib/docs/playgrounds/breadcrumb.tsx @ 033f95e7 (EllipsisMenu) -->
 <script lang="ts">
 	// The collapsed middle as a menu. A menu that opens on hover already shows
 	// the hidden steps, so only a click-to-open menu gets the tooltip counting

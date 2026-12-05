@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/lib/icons-hugeicons.tsx @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism registry/default/lib/icons-hugeicons.tsx @ 033f95e7
 // Svelte: the renderer comes from @hugeicons/svelte and the two Lucide slots from @lucide/svelte,
 // `className` is `class`, and an adapter is a component function that calls HugeiconsIcon with the
 // props it takes (getters keep them live).

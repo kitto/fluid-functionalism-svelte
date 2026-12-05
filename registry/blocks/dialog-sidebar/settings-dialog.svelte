@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/blocks/dialog-sidebar/settings-dialog.tsx @ 6c7bfa59 (SettingsDialog) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/blocks/dialog-sidebar/settings-dialog.tsx @ 033f95e7 (SettingsDialog) -->
 <script lang="ts">
 	// ---------------------------------------------------------------------------
 	// A settings dialog: the `xl` Dialog as a canvas, a non-collapsing Sidebar

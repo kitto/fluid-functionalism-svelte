@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/blocks/sidebar-user-footer.tsx @ 6c7bfa59 (SidebarUserFooter) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/blocks/sidebar-user-footer.tsx @ 033f95e7 (SidebarUserFooter) -->
 <script lang="ts">
 	// ---------------------------------------------------------------------------
 	// Footer user row: identity anchors the sidebar's outer edge. The 20px

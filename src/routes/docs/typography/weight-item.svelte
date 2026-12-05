@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/typography/demos.tsx @ 6c7bfa59 (WeightItem) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/typography/demos.tsx @ 033f95e7 (WeightItem) -->
 <script lang="ts">
 	/** One menu item that behaves like a sidebar row: a hover background under
 	 *  the pointer, and a click that sets the active background and turns the

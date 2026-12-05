@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism lib/docs/size-shortcut.tsx @ 6c7bfa59 (SizeShortcut) -->
+<!-- Ported from mickadesign/fluid-functionalism lib/docs/size-shortcut.tsx @ 033f95e7 (SizeShortcut) -->
 <script lang="ts">
 	/**
 	 * Docs-site-only global shortcut: S toggles the size variant. Mount once

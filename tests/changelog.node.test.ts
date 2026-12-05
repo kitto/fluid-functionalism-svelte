@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism tests/changelog.test.ts @ 6c7bfa59 (latestMarks)
+// Ported from mickadesign/fluid-functionalism tests/changelog.test.ts @ 033f95e7 (latestMarks)
 // Svelte: only the release marks are ported; the parser's format checks, /changelog.md and the
 // migration prompts port with the changelog page. Releases are passed as a map of file contents
 // (load.server.ts reads them through Vite) instead of a temp directory.

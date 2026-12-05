@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/calendar.tsx @ 6c7bfa59 (Weekday) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/calendar.tsx @ 033f95e7 (Weekday) -->
 <script lang="ts">
 	import type { WeekdayProps } from '#lib/day-picker/index.js';
 	import { cn } from '#lib/utils.js';

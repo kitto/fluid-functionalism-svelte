@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/switch.tsx @ 6c7bfa59 (Switch) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/switch.tsx @ 033f95e7 (Switch) -->
 <script lang="ts" module>
 	// Track/thumb geometry per ladder step. The hover pill-extend is the same 2px
 	// at both steps; only the press extend/squash scales down with the thumb, so the

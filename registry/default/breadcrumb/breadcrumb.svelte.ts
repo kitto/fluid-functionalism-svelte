@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/breadcrumb.tsx @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism registry/default/breadcrumb.tsx @ 033f95e7
 // Svelte: the components are one .svelte file each; this file keeps the types, the context and
 // the hooks they share.
 import { getContext, setContext, untrack, type Snippet } from 'svelte';

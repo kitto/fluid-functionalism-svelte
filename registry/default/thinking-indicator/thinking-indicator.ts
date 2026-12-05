@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/thinking-indicator.tsx @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism registry/default/thinking-indicator.tsx @ 033f95e7
 // Svelte: the component is `thinking-indicator.svelte`; this file keeps the glyph paths, the
 // words and the props type.
 import type { HTMLAttributes } from 'svelte/elements';

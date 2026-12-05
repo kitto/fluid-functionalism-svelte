@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/breadcrumb.tsx @ 6c7bfa59 (wrapLabels, internal) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/breadcrumb.tsx @ 033f95e7 (wrapLabels, internal) -->
 <script lang="ts">
 	// Puts a crumb's text in its own span so it can truncate: a text node in a
 	// flex row can't take an ellipsis. Icons and other elements pass through,

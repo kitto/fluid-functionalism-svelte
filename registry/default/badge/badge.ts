@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/badge.tsx @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism registry/default/badge.tsx @ 033f95e7
 // Svelte: the component is `badge.svelte`; this file keeps the colors, the variants and the
 // props type.
 import type { Snippet } from 'svelte';

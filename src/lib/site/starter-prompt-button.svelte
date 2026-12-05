@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/components/starter-install.tsx @ 6c7bfa59 (StarterPromptButton) -->
+<!-- Ported from mickadesign/fluid-functionalism app/components/starter-install.tsx @ 033f95e7 (StarterPromptButton) -->
 <script lang="ts">
 	/**
 	 * Home page "Copy install prompt": a brief that has a coding agent start a

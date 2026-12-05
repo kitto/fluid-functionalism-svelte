@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/dialog.tsx @ 6c7bfa59 (DialogClose) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/dialog.tsx @ 033f95e7 (DialogClose) -->
 <script lang="ts">
 	import { Dialog as DialogPrimitive } from '@mattpilott/base-ui-svelte/dialog';
 	import type { DialogSlotProps } from './dialog.js';

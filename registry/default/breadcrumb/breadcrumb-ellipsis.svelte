@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/breadcrumb.tsx @ 6c7bfa59 (BreadcrumbEllipsis) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/breadcrumb.tsx @ 033f95e7 (BreadcrumbEllipsis) -->
 <script lang="ts">
 	// The collapsed middle of a long trail. Put it in a BreadcrumbButton to open
 	// the hidden steps in a Dropdown or reveal them in place. The button is

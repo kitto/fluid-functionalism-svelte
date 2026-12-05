@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/components/sidebar.tsx @ 6c7bfa59 (SiteSidebar) -->
+<!-- Ported from mickadesign/fluid-functionalism app/components/sidebar.tsx @ 033f95e7 (SiteSidebar) -->
 <script lang="ts">
 	// The site's own navigation rail — the Sidebar component, dogfooded.
 	// Svelte: the mobile sheet's settings block lands with the right panel. Rows link only to

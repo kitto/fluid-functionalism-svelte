@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/color-picker.tsx @ 6c7bfa59 (SwatchCell) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/color-picker.tsx @ 033f95e7 (SwatchCell) -->
 <script lang="ts">
 	import type { HTMLButtonAttributes } from 'svelte/elements';
 	import { cn } from '#lib/utils.js';

@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/components/right-panel.tsx @ 6c7bfa59 (GitHubIcon) -->
+<!-- Ported from mickadesign/fluid-functionalism app/components/right-panel.tsx @ 033f95e7 (GitHubIcon) -->
 <script lang="ts">
 	/** GitHub mark, shaped as an IconComponent so it can ride Button's leadingIcon slot. */
 	let { size = 16, class: className }: { size?: number; class?: string } = $props();

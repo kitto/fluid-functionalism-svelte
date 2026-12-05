@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/thinking-steps.tsx @ 6c7bfa59 (ThinkingStepsHeader) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/thinking-steps.tsx @ 033f95e7 (ThinkingStepsHeader) -->
 <script lang="ts">
 	import TriggerRow from './trigger-row.svelte';
 	import { useThinkingSteps, type ThinkingStepsHeaderProps } from './thinking-steps.js';

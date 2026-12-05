@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/tabs.tsx @ 6c7bfa59 (TabsItem) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/tabs.tsx @ 033f95e7 (TabsItem) -->
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { Tabs as TabsPrimitive } from '@mattpilott/base-ui-svelte/tabs';

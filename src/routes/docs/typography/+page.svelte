@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/typography/page.tsx @ 6c7bfa59 -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/typography/page.tsx @ 033f95e7 -->
 <script lang="ts">
 	// Svelte: the prose helpers (Code, P, Rule, H3, ExternalLink) are snippets here, and the
 	// demos are components beside this page.

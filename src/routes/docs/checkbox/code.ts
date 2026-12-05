@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism app/docs/checkbox/page.tsx @ 6c7bfa59 (the code samples)
+// Ported from mickadesign/fluid-functionalism app/docs/checkbox/page.tsx @ 033f95e7 (the code samples)
 // Svelte: the samples live outside the page because Vite's dependency scan reads import
 // lines out of a .svelte file's script as text, strings included, and $lib in a sample
 // fails it.

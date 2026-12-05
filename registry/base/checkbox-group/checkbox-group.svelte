@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/checkbox-group.tsx @ 6c7bfa59 (CheckboxGroup) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/checkbox-group.tsx @ 033f95e7 (CheckboxGroup) -->
 <script lang="ts">
 	// ---------------------------------------------------------------------------
 	// CheckboxGroup is a vertical list of CheckboxItem rows sharing one fluid

@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/lib/icons-phosphor.tsx @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism registry/default/lib/icons-phosphor.tsx @ 033f95e7
 // Svelte: the glyphs come from phosphor-svelte (its `…Icon` names; the bare names are deprecated
 // there), one module each (its barrel compiles every glyph), `className` is `class`, and an adapter
 // is a component function that calls the glyph's own component with the props it takes (getters

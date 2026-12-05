@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism lib/docs/hover-mode.tsx @ 6c7bfa59 (HoverModeProvider) -->
+<!-- Ported from mickadesign/fluid-functionalism lib/docs/hover-mode.tsx @ 033f95e7 (HoverModeProvider) -->
 <script lang="ts">
 	/**
 	 * Docs-site-only: which hover every list on the site runs, fluid or

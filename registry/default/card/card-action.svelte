@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/card.tsx @ 6c7bfa59 (CardAction) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/card.tsx @ 033f95e7 (CardAction) -->
 <script lang="ts">
 	// ── CardAction ───────────────────────────────────────────
 	// Pinned to the header's top-right column (shadcn's slot). Sits above the

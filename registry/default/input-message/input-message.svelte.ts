@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/input-message.tsx @ 6c7bfa59 (types and hooks)
+// Ported from mickadesign/fluid-functionalism registry/default/input-message.tsx @ 033f95e7 (types and hooks)
 // Svelte: the components are `.svelte` files beside this one; this file keeps the types, the
 // constants and the hooks they share.
 import type { Snippet } from 'svelte';

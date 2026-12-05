@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism lib/base-context.tsx @ 6c7bfa59 (BaseProvider) -->
+<!-- Ported from mickadesign/fluid-functionalism lib/base-context.tsx @ 033f95e7 (BaseProvider) -->
 <script lang="ts">
 	import { untrack, type Snippet } from 'svelte';
 	import { setBaseContext, type Base } from './base-context.svelte.js';

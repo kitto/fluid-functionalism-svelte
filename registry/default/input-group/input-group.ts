@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/input-group.tsx @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism registry/default/input-group.tsx @ 033f95e7
 // Svelte: the components are `input-group.svelte` and `input-field.svelte`; this file keeps the
 // context and the props types.
 import { getContext, setContext, type Snippet } from 'svelte';

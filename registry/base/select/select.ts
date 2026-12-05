@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/base/select.tsx @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism registry/base/select.tsx @ 033f95e7
 // Svelte: the components are `select*.svelte`; this file keeps the types, the contexts and
 // the trigger variants they share.
 import { getContext, setContext, type Snippet } from 'svelte';

@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/table.tsx @ 6c7bfa59 (TableBody) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/table.tsx @ 033f95e7 (TableBody) -->
 <script lang="ts">
 	import { cn } from '#lib/utils.js';
 	import type { TableSectionProps } from './table.svelte.js';

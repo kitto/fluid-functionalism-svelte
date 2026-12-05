@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/banner.tsx @ 6c7bfa59 (the exports)
+// Ported from mickadesign/fluid-functionalism registry/default/banner.tsx @ 033f95e7 (the exports)
 export { default as Banner } from './banner.svelte';
 export { default as BannerTitle } from './banner-title.svelte';
 export { default as BannerDescription } from './banner-description.svelte';

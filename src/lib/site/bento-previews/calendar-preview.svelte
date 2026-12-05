@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/components/bento-previews.tsx @ 6c7bfa59 (CalendarPreview) -->
+<!-- Ported from mickadesign/fluid-functionalism app/components/bento-previews.tsx @ 033f95e7 (CalendarPreview) -->
 <script lang="ts">
 	import { MediaQuery } from 'svelte/reactivity';
 	import { Calendar, type DateRange } from '#lib/components/ui/calendar/index.js';

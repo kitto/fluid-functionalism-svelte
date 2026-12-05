@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism tests/registry-source-hygiene.test.mjs @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism tests/registry-source-hygiene.test.mjs @ 033f95e7
 /**
  * Guards registry sources against two defects: raw control bytes and imports
  * from framer-motion. A raw NUL byte once made git treat a component as

@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/sizes/page.tsx @ 6c7bfa59 (CompactRegionDemo) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/sizes/page.tsx @ 033f95e7 (CompactRegionDemo) -->
 <script lang="ts">
 	// Compact region demo — one provider pins the bar AND the menu it opens.
 	import { ChevronDown, ListFilter, Plus } from '@lucide/svelte';

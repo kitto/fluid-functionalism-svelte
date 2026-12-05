@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/install-brief.ts @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism lib/docs/install-brief.ts @ 033f95e7
 // Svelte: the brief installs with shadcn-svelte into a SvelteKit app. The site is
 // prerendered on whatever host serves it, so its address is passed in at copy time
 // (`site`), where upstream names its own domain. The skill is this port's

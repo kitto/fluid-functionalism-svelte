@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism tests/file-thumbnail-worker.test.ts @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism tests/file-thumbnail-worker.test.ts @ 033f95e7
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 // Sites whose CSP blocks jsDelivr self-host the pdf.js worker. The setting has

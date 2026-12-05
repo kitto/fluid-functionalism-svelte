@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/blocks/sidebar-app/search-field.tsx @ 6c7bfa59 (SidebarSearchField) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/blocks/sidebar-app/search-field.tsx @ 033f95e7 (SidebarSearchField) -->
 <script lang="ts">
 	// ---------------------------------------------------------------------------
 	// The header's search field, on the menu rows' own rhythm. The leading icon
