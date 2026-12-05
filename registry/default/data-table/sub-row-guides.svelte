@@ -39,9 +39,7 @@
 			class={cn(
 				rule,
 				'top-0',
-				alignTop
-					? 'h-[max(0px,calc(var(--table-cell-py)+0.5lh-18px))]'
-					: 'bottom-[calc(50%+18px)]',
+				alignTop ? 'h-[max(0px,calc(var(--table-cell-py)+0.5lh-18px))]' : 'bottom-[calc(50%+18px)]',
 			)}
 			style:left={x}
 		></span>

@@ -2,11 +2,7 @@
 <script lang="ts" module>
 	import type { Row, Table as TanStackTable } from '@tanstack/table-core';
 	import type { SizeVariant } from '#lib/size-context/index.js';
-	import type {
-		DataTableCellEdit,
-		DataTableEmpty,
-		DataTableRowMove,
-	} from './data-table.svelte.js';
+	import type { DataTableCellEdit, DataTableEmpty, DataTableRowMove } from './data-table.svelte.js';
 
 	export interface DataTableProps<TData> {
 		table: TanStackTable<TData>;
@@ -217,7 +213,9 @@
 		let fresh = 0;
 		return rows.filter((row) => mounted.has(row.id) || fresh++ < ROW_BATCH);
 	});
-	const drawnKey = $derived(drawn.length === rows.length ? '' : drawn.map((row) => row.id).join('\n'));
+	const drawnKey = $derived(
+		drawn.length === rows.length ? '' : drawn.map((row) => row.id).join('\n'),
+	);
 	$effect(() => {
 		void drawnKey;
 		const count = rows.length;
@@ -571,7 +569,8 @@
 		}
 		// The selection's fills (and their copies over the frozen columns)
 		// under the rows that moved.
-		for (const el of fills) el.animate([{ translate: `0 ${shift}px` }, { translate: '0 0' }], slide);
+		for (const el of fills)
+			el.animate([{ translate: `0 ${shift}px` }, { translate: '0 0' }], slide);
 		const host = box.querySelector('table')?.parentElement;
 		if (from.ghost && host) {
 			const copy = from.ghost;
@@ -633,7 +632,6 @@
 	$effect(() => {
 		extras._registerLayout?.(captureLayout);
 	});
-
 
 	$effect(() => {
 		void commitKey;
@@ -705,9 +703,7 @@
 			if (tr.dataset.rowId !== before.lit) return;
 			let frame = 0;
 			const riders = () => {
-				const fills = [
-					...box.querySelectorAll<HTMLElement>('[data-slot=fluid-hover-highlight]'),
-				];
+				const fills = [...box.querySelectorAll<HTMLElement>('[data-slot=fluid-hover-highlight]')];
 				// The rows' fill is the table's width; a header's is one cell's.
 				const fillEl = fills.sort((a, b) => b.offsetWidth - a.offsetWidth)[0];
 				return {
@@ -981,9 +977,7 @@
 	// Measured again when the rows change in number, not when they're
 	// sorted, searched or edited: widths that jumped with every keystroke
 	// and every sort would be worse than ones read once.
-	const pageKey = $derived(
-		`${table.options.data.length}:${table.getState().pagination.pageSize}`,
-	);
+	const pageKey = $derived(`${table.options.data.length}:${table.getState().pagination.pageSize}`);
 	// Rows gaining sub-rows (or losing them) widen the chevron's column: read again.
 	const hasSubRows = $derived(table.getCanSomeRowsExpand());
 	// The date editors' label width, read from the first row's (the one that
@@ -1324,8 +1318,7 @@
 	// The highlight's last frame, to place the bands again when the table
 	// moves under them without the highlight moving in it (a scroll).
 	let lastHoverBox: { y: number; height: number; opacity: number } | null = null;
-	const bands = () =>
-		untrack(() => [hoverFadeRef, pinHoverRef, bottomHoverRef, pinMarkerRef]);
+	const bands = () => untrack(() => [hoverFadeRef, pinHoverRef, bottomHoverRef, pinMarkerRef]);
 	const placeHoverFade = (box: { y: number; height: number; opacity: number }) => {
 		lastHoverBox = box;
 		for (const band of bands()) {
@@ -1399,8 +1392,11 @@
 			const lastLeft = Array.from(box.querySelectorAll<HTMLElement>('thead th.ff-pin-l'))
 				.pop()
 				?.getBoundingClientRect();
-			const firstRight = box.querySelector<HTMLElement>('thead th.ff-pin-r')?.getBoundingClientRect();
-			if (lastLeft) box.style.setProperty('--pin-l', `${Math.max(0, lastLeft.right - rect.left)}px`);
+			const firstRight = box
+				.querySelector<HTMLElement>('thead th.ff-pin-r')
+				?.getBoundingClientRect();
+			if (lastLeft)
+				box.style.setProperty('--pin-l', `${Math.max(0, lastLeft.right - rect.left)}px`);
 			if (firstRight)
 				box.style.setProperty('--pin-r', `${Math.max(0, rect.right - firstRight.left)}px`);
 			// The selection's copies over the frozen columns. Each sits where
@@ -1631,11 +1627,7 @@
 			selectAllRows(table, true);
 			return;
 		}
-		if (
-			hasSelection &&
-			e.key === 'Escape' &&
-			Object.keys(table.getState().rowSelection).length
-		) {
+		if (hasSelection && e.key === 'Escape' && Object.keys(table.getState().rowSelection).length) {
 			e.preventDefault();
 			table.resetRowSelection();
 			selectionAnchors.delete(table.getState);
@@ -1778,7 +1770,9 @@
 		// Arrows keep one row ahead in view, so you see what's next before you
 		// reach it; Home / End just bring their row in.
 		const ahead =
-			e.key === 'ArrowUp' || e.key === 'ArrowDown' ? (order[order.indexOf(next) + 1] ?? next) : next;
+			e.key === 'ArrowUp' || e.key === 'ArrowDown'
+				? (order[order.indexOf(next) + 1] ?? next)
+				: next;
 		revealRow(ahead, fill ? (wrap()?.querySelector('thead')?.offsetHeight ?? 0) : 0);
 		if (hasSelection && e.shiftKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
 			extendTo(id, next.dataset.rowId!);
@@ -1842,10 +1836,7 @@
 			if (mod && !selectable) return;
 			// X selects; without a selection column it's the page's.
 			if ((e.key === 'x' || e.key === 'X') && !selectable) return;
-			if (
-				e.key === 'Escape' &&
-				!(selectable && Object.keys(table.getState().rowSelection).length)
-			)
+			if (e.key === 'Escape' && !(selectable && Object.keys(table.getState().rowSelection).length))
 				return;
 			const box = wrap();
 			if (!box) return;
@@ -2000,8 +1991,7 @@
 		// (the cell padding, the chevron's inset, how opaque a frozen cell is),
 		// since the copy lives outside it.
 		const rowCss = getComputedStyle(tr);
-		const scrollLeft =
-			wrap()?.querySelector('[data-slot=scroll-area-viewport]')?.scrollLeft ?? 0;
+		const scrollLeft = wrap()?.querySelector('[data-slot=scroll-area-viewport]')?.scrollLeft ?? 0;
 		const carried = draggedRows.length
 			? draggedRows
 			: [{ el: tr as HTMLElement, top: 0, height: tr.offsetHeight }];
@@ -2132,7 +2122,11 @@
 		let scroller: HTMLElement | null = fill
 			? box.querySelector<HTMLElement>('[data-slot=scroll-area-viewport]')
 			: null;
-		for (let el = box.parentElement; !scroller && el && el !== document.body; el = el.parentElement) {
+		for (
+			let el = box.parentElement;
+			!scroller && el && el !== document.body;
+			el = el.parentElement
+		) {
 			const overflow = getComputedStyle(el).overflowY;
 			if ((overflow === 'auto' || overflow === 'scroll') && el.scrollHeight > el.clientHeight)
 				scroller = el;
@@ -2200,8 +2194,7 @@
 		};
 		const marked: HTMLElement[] = [];
 		const onMove = (ev: PointerEvent) => {
-			if (!moved && Math.hypot(ev.clientX - startX, ev.clientY - startY) < DRAG_THRESHOLD)
-				return;
+			if (!moved && Math.hypot(ev.clientX - startX, ev.clientY - startY) < DRAG_THRESHOLD) return;
 			if (!moved) {
 				moved = true;
 				draggedRow = tr;
@@ -2862,7 +2855,10 @@
 		     columns, first: the fills below draw over it as they draw
 		     over a row's own box, and the bottom fade covers it as it
 		     covers the row. Cut off at the header's bottom. -->
-		<div data-pin-marker-band="" class="absolute inset-0 [clip-path:inset(var(--ff-head,0px)_0_0_0)]">
+		<div
+			data-pin-marker-band=""
+			class="absolute inset-0 [clip-path:inset(var(--ff-head,0px)_0_0_0)]"
+		>
 			<div class="ff-ride absolute inset-0">
 				<div bind:this={pinMarkerRef} class="absolute inset-x-0 top-0 opacity-0">
 					<div
@@ -2917,7 +2913,11 @@
 			class="ff-pinhover-r absolute bottom-0 right-(--ff-inset-r,0px) top-(--ff-head,0px) w-[calc(var(--pin-r,0px)-var(--ff-inset-r,0px))] overflow-hidden"
 		>
 			<div class="ff-ride absolute inset-0">
-				<div bind:this={mirrorRight} data-pin-mirror="right" class="absolute left-0 top-0 h-0"></div>
+				<div
+					bind:this={mirrorRight}
+					data-pin-mirror="right"
+					class="absolute left-0 top-0 h-0"
+				></div>
 			</div>
 		</div>
 		<!-- Cut off at the header's bottom, which the rows scroll under. -->

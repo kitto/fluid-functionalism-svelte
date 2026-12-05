@@ -173,9 +173,7 @@ describe('useUndoableRows undoTo', () => {
 	});
 
 	it('still takes back its own step once the history is at its limit', () => {
-		const { result } = renderHook(() =>
-			useUndoableRows(ROWS, { getId: (r) => r.id, limit: 3 }),
-		);
+		const { result } = renderHook(() => useUndoableRows(ROWS, { getId: (r) => r.id, limit: 3 }));
 		// Fill the history past its limit: older steps are trimmed away.
 		for (const name of ['one', 'two', 'three', 'four'])
 			act(() => result.current.apply(name, (rows) => [...rows]));

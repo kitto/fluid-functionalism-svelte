@@ -41,7 +41,11 @@
 	// glyph rides the fast tier, the leaving one its exit, with a touch of blur.
 	const SHOWN = { opacity: 1, scale: 1, filter: 'blur(0px)' };
 	const HIDDEN = { opacity: 0, scale: 0.6, filter: 'blur(4px)' };
-	const enter = { type: 'tween' as const, duration: spring.fast.duration, ease: 'easeOut' as const };
+	const enter = {
+		type: 'tween' as const,
+		duration: spring.fast.duration,
+		ease: 'easeOut' as const,
+	};
 	const leave = { type: 'tween' as const, ...spring.fast.exit, ease: 'easeIn' as const };
 
 	const icons = useIcons();

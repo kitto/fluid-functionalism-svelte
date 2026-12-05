@@ -70,9 +70,7 @@
 							transition: spring.moderate,
 						}))}
 						out:presence={{
-							exit: reduceMotion
-								? { opacity: 0, transition: { duration: 0 } }
-								: DIGIT.exit(dir),
+							exit: reduceMotion ? { opacity: 0, transition: { duration: 0 } } : DIGIT.exit(dir),
 							transition: spring.moderate,
 							pop: true,
 						}}

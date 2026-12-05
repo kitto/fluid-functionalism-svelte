@@ -272,8 +272,7 @@ export function useDataTable<TData>(
 					return { ...next, [id]: Math.min(old[id], MIN_COLUMN_WIDTH) };
 				};
 				if (rest.onColumnSizingChange) rest.onColumnSizingChange(clamp);
-				else
-					table.setState((state) => ({ ...state, columnSizing: clamp(state.columnSizing) }));
+				else table.setState((state) => ({ ...state, columnSizing: clamp(state.columnSizing) }));
 			},
 			// Every column filters the way DataTableFilters sets it, unless it
 			// brings its own filterFn; DataTableSearch has the global filter.
@@ -492,11 +491,7 @@ export function moveRows<TData>(data: readonly TData[], move: DataTableRowMove<T
 	const at = rest.indexOf(move.target.original);
 	if (at < 0) return [...data];
 	const index = move.place === 'before' ? at : at + 1;
-	return [
-		...rest.slice(0, index),
-		...data.filter((item) => moved.has(item)),
-		...rest.slice(index),
-	];
+	return [...rest.slice(0, index), ...data.filter((item) => moved.has(item)), ...rest.slice(index)];
 }
 
 /** How far the title and the toolbar step in to start where the first data
@@ -584,10 +579,7 @@ export function setOrderKeepingFrozen<TData>(table: TanStackTable<TData>, order:
 	const first = order
 		.filter(
 			(id) =>
-				isData(id) &&
-				!right.has(id) &&
-				byId.get(id)?.getIsVisible() &&
-				byId.get(id)?.getCanPin(),
+				isData(id) && !right.has(id) && byId.get(id)?.getIsVisible() && byId.get(id)?.getCanPin(),
 		)
 		.slice(0, frozen);
 	// Hidden frozen columns keep their pin for when they are shown again.
@@ -997,7 +989,6 @@ export function useFilters<TData>(table: () => TanStackTable<TData>) {
 	};
 }
 
-
 // ── DataTable ────────────────────────────────────────────
 
 export interface DataTableEmpty {
@@ -1200,14 +1191,7 @@ export function startDragSelect<TData>(
 	table: TanStackTable<TData>,
 	row: Row<TData>,
 ) {
-	if (
-		e.button !== 0 ||
-		e.shiftKey ||
-		e.ctrlKey ||
-		e.metaKey ||
-		e.altKey ||
-		!row.getCanSelect()
-	)
+	if (e.button !== 0 || e.shiftKey || e.ctrlKey || e.metaKey || e.altKey || !row.getCanSelect())
 		return;
 	const hit = e.currentTarget;
 	const tbody = hit.closest('tbody');
@@ -1938,5 +1922,74 @@ export const REST_CHIP_RADIUS = {
 	rounded: 'rounded-md',
 	sharp: 'rounded-[1px]',
 };
+
+// ── Filter chips ─────────────────────────────────────────
+
+/** What a revealed row tells the items in it as they mount. */
+export interface RowRevealContextValue {
+	/** The item mounts with its row, not into a row already there. */
+	withRow: () => boolean;
+	/** The page's first render: the row and its items are simply there. */
+	still: () => boolean;
+}
+const RowRevealContext = Symbol('RowRevealContext');
+export const setRowRevealContext = (value: RowRevealContextValue) =>
+	setContext(RowRevealContext, value);
+export const useRowRevealContext = () =>
+	getContext<RowRevealContextValue | undefined>(RowRevealContext) ?? null;
+/** How long a new item's own popup should wait: until the item is in.
+ *  Svelte: a getter. */
+const RevealWaitContext = Symbol('RevealWaitContext');
+export const setRevealWait = (wait: () => number) => setContext(RevealWaitContext, wait);
+export const useRevealWait = () =>
+	getContext<(() => number) | undefined>(RevealWaitContext) ?? (() => 0);
+
+// An item coming in: the library's enter (fade, a touch of blur clearing,
+// a slight scale up from its leading edge).
+export const ITEM_SHOWN = { opacity: 1, scale: 1, filter: 'blur(0px)' };
+export const ITEM_HIDDEN = { opacity: 0, scale: 0.96, filter: 'blur(4px)' };
+// Items that arrive with their row come in left to right, 40ms apart, the
+// last ones together: five take no longer than three.
+export const ITEM_STAGGER = 0.04;
+export const ITEM_STAGGER_CAP = 0.08;
+// Items that arrive with their row wait for it to open most of the way:
+// the row is not clipped, and an item showing sooner sat over the table's
+// header while that was still sliding out from under it. (Clipped
+// instead, the items were cut off by the row's edge as they came in.)
+export const ITEM_ROW_WAIT = 0.06;
+// A new item's popup opens once the item has landed.
+export const ITEM_POPUP_WAIT = 150;
+
+// A chip's field: the chip's own text on no fill, so the chip reads as one
+// phrase ("Name contains ada").
+export const CHIP_FIELD =
+	'min-w-0 bg-transparent text-foreground outline-none placeholder:text-muted-foreground [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none';
+
+/** Ranges a date filter offers beside its calendar, ending today. Made
+ *  when the chip renders (a chip only exists after a click, so never on
+ *  the server). */
+export function datePresets() {
+	const today = new Date();
+	today.setHours(0, 0, 0, 0);
+	const back = (days: number) =>
+		new Date(today.getFullYear(), today.getMonth(), today.getDate() - days);
+	return [
+		{ label: 'Today', range: { from: today, to: today } },
+		{ label: 'Last 7 days', range: { from: back(6), to: today } },
+		{ label: 'Last 30 days', range: { from: back(29), to: today } },
+		{
+			label: 'This month',
+			range: { from: new Date(today.getFullYear(), today.getMonth(), 1), to: today },
+		},
+		{
+			label: 'Last 3 months',
+			range: {
+				from: new Date(today.getFullYear(), today.getMonth() - 3, today.getDate()),
+				to: today,
+			},
+		},
+		{ label: 'This year', range: { from: new Date(today.getFullYear(), 0, 1), to: today } },
+	];
+}
 
 export type { ColumnDef, TableState } from '@tanstack/table-core';

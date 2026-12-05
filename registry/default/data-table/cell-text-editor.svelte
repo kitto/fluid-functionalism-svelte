@@ -138,5 +138,4 @@
 			: 'h-[1lh] w-full whitespace-nowrap bg-transparent p-0',
 		// The touch size keeps iOS from zooming into the field.
 		sizeClasses.field,
-	)}
-></textarea>
+	)}></textarea>

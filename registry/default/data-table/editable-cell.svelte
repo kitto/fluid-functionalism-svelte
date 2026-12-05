@@ -153,8 +153,7 @@
 					pick:
 						tag === undefined
 							? undefined
-							: (box) =>
-									box.querySelector<HTMLElement>(`[aria-label="Remove ${CSS.escape(tag)}"]`),
+							: (box) => box.querySelector<HTMLElement>(`[aria-label="Remove ${CSS.escape(tag)}"]`),
 				};
 				// The press's own mousedown follows, aimed at whatever is left
 				// where the stand-in was (an ancestor, as far out as the page),
@@ -280,7 +279,12 @@
 			onChange={commit}
 		/>
 	{:else if type === 'text'}
-		<div bind:this={boxRef} onfocusin={onFocus} onfocusout={onBlur} class="relative h-[1lh] min-w-0">
+		<div
+			bind:this={boxRef}
+			onfocusin={onFocus}
+			onfocusout={onBlur}
+			class="relative h-[1lh] min-w-0"
+		>
 			<PlainTextField {label} value={text} placeholder={options.placeholder} onChange={commit} />
 		</div>
 	{:else if type === 'select'}
@@ -441,7 +445,10 @@
 			</div>
 		{/if}
 	{:else if !live}
-		<div bind:this={restRef} class={cn(CELL_CONTROL, CELL_REACH.tags[step], tagsFit(lines === 'wrap'))}>
+		<div
+			bind:this={restRef}
+			class={cn(CELL_CONTROL, CELL_REACH.tags[step], tagsFit(lines === 'wrap'))}
+		>
 			<RestTags
 				tags={Array.isArray(value) ? (value as string[]) : []}
 				{label}

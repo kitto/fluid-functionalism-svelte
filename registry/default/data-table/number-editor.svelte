@@ -38,7 +38,9 @@
 	// The list: the column's options, plus the cell's own value when it's
 	// one of none of them, so the field can show it.
 	const items = $derived(
-		[...new Set([...options, ...(value === null ? [] : [value])])].sort((a, b) => a - b).map(String),
+		[...new Set([...options, ...(value === null ? [] : [value])])]
+			.sort((a, b) => a - b)
+			.map(String),
 	);
 </script>
 

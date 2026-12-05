@@ -7,11 +7,8 @@
 	 *  darker border or grip): the pointer on the box or the grip, or keyboard
 	 *  focus in the row. Read from the DOM on pointer and focus events, never
 	 *  from state: those fire far more often than the highlight moves. */
-	let {
-		index,
-		wrap,
-		children,
-	}: { index: number; wrap: HTMLElement | null; children: Snippet } = $props();
+	let { index, wrap, children }: { index: number; wrap: HTMLElement | null; children: Snippet } =
+		$props();
 	let ref = $state<HTMLSpanElement | null>(null);
 	$effect(() => {
 		const el = ref;

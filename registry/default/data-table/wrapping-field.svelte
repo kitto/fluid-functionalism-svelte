@@ -52,5 +52,4 @@
 			: 'overflow-hidden',
 		// The touch size keeps iOS from zooming into the field.
 		sizeClasses.field,
-	)}
-></textarea>
+	)}></textarea>
