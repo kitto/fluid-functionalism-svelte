@@ -269,6 +269,6 @@
 	</div>
 
 	{#if credit}
-		<Credit class={inset ? undefined : 'pl-0'} />
+		<Credit {inset} />
 	{/if}
 </div>

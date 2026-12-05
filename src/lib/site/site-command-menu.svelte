@@ -32,6 +32,7 @@
 	import { ACCENT_ORDER, ACCENT_PRESETS } from '#lib/accent.js';
 	import { useThemeContext } from './theme-context.svelte.js';
 	import { useSiteCommandMenu } from './site-command-menu.js';
+	import { useReleaseMarks } from '#lib/changelog/marks.svelte.js';
 	import {
 		ACCENT_SWATCHES,
 		BASES,
@@ -77,13 +78,16 @@
 		void goto(href);
 	};
 
+	// New and Updated follow the latest changelog release, like the sidebar.
+	const marks = useReleaseMarks();
+
 	const pathname = $derived(page.url.pathname.replace(/(.)\/$/, '$1'));
 	const currentComponent = $derived(componentList.find((c) => `/docs/${c.slug}` === pathname));
 	const pageIndex = $derived(PAGE_ORDER.indexOf(pathname));
 
 	const items = $derived.by<SiteItem[]>(() => {
-		// Svelte: no release marks yet, so no New or Updated descriptions.
-		const mark = (_slug: string): string | undefined => undefined;
+		const mark = (slug: string) =>
+			marks.isNew(slug) ? 'New' : marks.isUpdated(slug) ? 'Updated' : undefined;
 		const current = (on: boolean) => (on ? 'Current' : undefined);
 		const pages: SiteItem[] = [
 			...PAGES.map((p) => ({

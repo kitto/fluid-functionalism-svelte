@@ -4,7 +4,8 @@
 	// SettingsRestore hands them the visitor's saved cookies once the page is up. app.html's
 	// head script paints the theme, size, heading font and accent before that. There is no
 	// request to read the platform from, so no CommandMenuPlatform: key caps start as ⌘ and
-	// swap to Ctrl after hydration off a Mac. The release marks land with their parts.
+	// swap to Ctrl after hydration off a Mac. The release marks come from
+	// the server load and feed the sidebar's dots, the tiles' New badges and the site menu.
 	import '../app.css';
 	import { MotionConfig } from '#lib/motion/index.js';
 	import { ShapeProvider } from '#lib/shape-context/index.js';
@@ -26,12 +27,14 @@
 	import SettingsToast from '#lib/docs/settings-toast.svelte';
 	import { DEFAULT_HEADING_FONT, DEFAULT_SETTINGS } from '#lib/docs/site-settings.js';
 	import { setGitHubStars } from '#lib/site/github-stars.js';
+	import { setReleaseMarks } from '#lib/changelog/marks.svelte.js';
 	import SidebarLayout from '#lib/site/sidebar-layout.svelte';
 
 	let { children, data } = $props();
 
 	const settings = DEFAULT_SETTINGS;
 	setGitHubStars(() => data.stars);
+	setReleaseMarks(() => data.marks);
 </script>
 
 <!-- reducedMotion="user" makes every motion component honor the OS "reduce

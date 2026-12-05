@@ -1,8 +1,8 @@
 <!-- Ported from mickadesign/fluid-functionalism app/components/sidebar.tsx @ 6c7bfa59 (SiteSidebar) -->
 <script lang="ts">
 	// The site's own navigation rail — the Sidebar component, dogfooded.
-	// Svelte: the New dots (the changelog's release marks) and the mobile sheet's settings block
-	// land with the changelog and the right panel. Rows link only to pages this site has (nav.ts).
+	// Svelte: the mobile sheet's settings block lands with the right panel. Rows link only to
+	// pages this site has (nav.ts).
 	import { page } from '$app/state';
 	import {
 		Sidebar,
@@ -15,6 +15,7 @@
 	import { navComponents, navSystems } from '#lib/docs/nav.js';
 	import NavGroup from './nav-group.svelte';
 	import SiteCommandMenuTrigger from './site-command-menu-trigger.svelte';
+	import NewDot from './new-dot.svelte';
 
 	const pathname = $derived(page.url.pathname.replace(/(.)\/$/, '$1'));
 </script>
@@ -40,8 +41,15 @@
 					</SidebarMenuButton>
 				</SidebarMenuItem>
 				<SidebarMenuItem>
-					<SidebarMenuButton render="a" href="/changelog" isActive={pathname === '/changelog'}>
-						Changelog
+					<SidebarMenuButton
+						render="a"
+						href="/changelog"
+						isActive={pathname === '/changelog'}
+						label="Changelog"
+					>
+						<!-- The page itself is new: dotted by hand, unlike the docs
+						     rows, which follow the changelog. -->
+						<NewDot />
 					</SidebarMenuButton>
 				</SidebarMenuItem>
 			</SidebarMenu>
