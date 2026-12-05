@@ -1,7 +1,7 @@
 // Ported from mickadesign/fluid-functionalism app/components/site-command-menu.tsx @ 6c7bfa59 (data)
 // Svelte: the rows' data and helpers; the menu is site-command-menu.svelte.
-// What this port leaves out for now, each waiting on a part it doesn't have yet: the Demo and
-// Compare pages and the Radix primitive row (not ported).
+// What this port leaves out for now, each waiting on a part it doesn't have yet: the Compare
+// page and the Radix primitive row (not ported).
 import type { CommandMenuItemData } from '#lib/components/ui/command-menu/index.js';
 import type { IconComponent, IconName } from '#lib/icon-context/index.js';
 import type { ShapeVariant } from '#lib/shape-context/index.js';
@@ -52,6 +52,7 @@ export const PAGES: { href: string; label: string; icon: IconName; keywords: str
 		icon: 'clock',
 		keywords: ['releases', "what's new", 'updates', 'breaking'],
 	},
+	{ href: '/demo', label: 'Demo', icon: 'play', keywords: ['slides', 'playground'] },
 ];
 
 // Svelte: the pages this site has (nav.ts), in the sidebar's order.

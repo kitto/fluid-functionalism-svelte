@@ -1,9 +1,8 @@
 <!-- Ported from mickadesign/fluid-functionalism app/page.tsx @ 6c7bfa59 (Page) -->
 <script lang="ts">
 	/**
-	 * Svelte: no Copy prompt (StarterPromptButton) and no See demo yet. The starter prompt
-	 * installs upstream's Next.js starter, which this port has no Svelte twin for, and the
-	 * /demo stage waits for the playgrounds.
+	 * Svelte: no Copy install prompt (StarterPromptButton) yet: the starter prompt installs
+	 * upstream's Next.js starter, which this port has no SvelteKit twin for yet.
 	 */
 	import { componentList } from '#lib/docs/components.js';
 	import BentoGrid from '#lib/site/bento-grid.svelte';
@@ -68,6 +67,10 @@
 		     never breaks (Button is whitespace-nowrap). -->
 		<div class="mt-4 flex flex-wrap items-center gap-2">
 			<Button render="a" href="/docs" variant="secondary" size="sm">Learn more</Button>
+			<!-- The demo is a desktop stage: phones skip the button. -->
+			<Button render="a" href="/demo" variant="ghost" size="sm" class="max-sm:hidden"
+				>See demo</Button
+			>
 		</div>
 	</div>
 	<div class="w-full max-w-[1200px] mx-auto px-6 pb-16">
