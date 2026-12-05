@@ -134,6 +134,7 @@ const PAGES = [
 	'/docs/date-picker',
 	'/docs/data-table',
 	'/docs/sizes',
+	'/docs/surfaces',
 ];
 
 // Upstream's sections this site leaves out for now, as "<path> <heading>".
