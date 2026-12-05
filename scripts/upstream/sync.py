@@ -66,7 +66,7 @@ CHANGELOG = re.compile(r'^content/changelog/(\d{4}-\d{2})\.md$')
 
 # Unit kinds, in the order a port works through them (libs and hooks before what imports them).
 KINDS = [
-    ('changelog', 'Copied by `repin`'),
+    ('changelog', 'Copied (or removed) by `repin`'),
     ('copied', 'Copied by `repin`'),
     ('registry', 'Re-run `scripts/upstream/registry.py` and `map.py`'),
     ('component', 'Port, tests first'),
@@ -364,6 +364,15 @@ def cmd_repin(args):
         data = git('show', f'{new}:content/changelog/{m}.md')
         copies.append(f'content/changelog/{m}.md')
         open(os.path.join(ROOT, copies[-1]), 'w', encoding='utf-8').write(data)
+    # content/changelog mirrors upstream's: a month upstream deleted or renamed goes here too,
+    # or the site would keep listing that release.
+    kept_months = set(months(new))
+    log_dir = os.path.join(ROOT, 'content', 'changelog')
+    for name in sorted(os.listdir(log_dir)):
+        m = CHANGELOG.match(f'content/changelog/{name}')
+        if m and m.group(1) not in kept_months:
+            os.remove(os.path.join(log_dir, name))
+            print(f'removed content/changelog/{name}: upstream no longer has it')
     # The copies are kept in our formatting, so only upstream's content shows in the diff.
     if subprocess.run(['pnpm', 'exec', 'oxfmt', *copies], cwd=ROOT, capture_output=True).returncode:
         print(f'oxfmt failed: run `pnpm exec oxfmt {" ".join(copies)}` after `pnpm install`')
