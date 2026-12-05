@@ -30,7 +30,7 @@
 		// Read at keypress time: the context is a live view.
 		const next = ctx.fonts[(ctx.fonts.indexOf(ctx.font) + 1) % ctx.fonts.length];
 		ctx.setFont(next);
-		showShortcutToast('F', `Heading font set to ${headingFontLabel(next, null)}`);
+		showShortcutToast('F', `Heading font set to ${headingFontLabel(next, ctx.custom)}`);
 	}
 </script>
 
