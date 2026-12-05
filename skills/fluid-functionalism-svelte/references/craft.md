@@ -8,7 +8,7 @@ exact behaviors, exact values, and the why. Read the relevant section
 before composing with, wrapping, extending, or imitating that component:
 these are constraints to compose around, not suggestions. The installed
 source (and its comments) remains the final word; the live demos are at
-`<site>/docs/<slug>`, where `<site>` is the docs site the registry is served from.
+`https://fluidfunctionalismsvelte.com/docs/<slug>`.
 
 Systems first — their craft applies across every component below.
 
