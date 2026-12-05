@@ -7,4 +7,6 @@
 	"name": "fluid-functionalism-svelte",
 	"compatibility_date": "2026-11-23",
 	"compatibility_flags": ["nodejs_als"],
+	// Branch builds deploy with `wrangler preview`, which needs this block (it can be empty).
+	"previews": {},
 }
