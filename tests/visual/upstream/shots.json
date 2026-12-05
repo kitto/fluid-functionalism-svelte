@@ -48,7 +48,7 @@
 		"Grid: 2-D fluid hover 0",
 		"Outlined group 0",
 		"Separated tiles 0",
-		"Fully yours — compose anything 0",
+		"Fully yours \u2014 compose anything 0",
 		"Selected 0"
 	],
 	"/docs/carousel-dots": ["Static 0", "Autoplay 0"],
@@ -150,9 +150,9 @@
 		"Format 0",
 		"Disabled 0",
 		"Default 0",
-		"Default — Scrubber 0",
-		"Default — Format 0",
-		"Default — Disabled 0"
+		"Default \u2014 Scrubber 0",
+		"Default \u2014 Format 0",
+		"Default \u2014 Disabled 0"
 	],
 	"/docs/breadcrumb": [
 		"Playground 0",
@@ -204,5 +204,20 @@
 		"Date and time 0",
 		"Date and time 1",
 		"Booked days 0"
+	],
+	"/docs/data-table": [
+		"Playground 0",
+		"Selection and actions 0",
+		"Filters 0",
+		"Saved views 0",
+		"Editable cells 0",
+		"Resizing and reordering columns 0",
+		"Frozen columns 0",
+		"Reordering rows 0",
+		"Sub-rows 0",
+		"Wrapped text 0",
+		"Sorting 0",
+		"Search and empty 0",
+		"Loading 0"
 	]
 }

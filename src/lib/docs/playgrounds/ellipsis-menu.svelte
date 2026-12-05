@@ -12,7 +12,7 @@
 	} from '#lib/components/ui/dropdown/index.js';
 	import { MenuItem } from '#lib/components/ui/menu-item/index.js';
 	import { Tooltip } from '#lib/components/ui/tooltip/index.js';
-	import { BREADCRUMB_MENU_CLASS, hiddenLabel } from './demo.js';
+	import { BREADCRUMB_MENU_CLASS, hiddenLabel } from './breadcrumb.js';
 
 	let { hidden, openOnHover = true }: { hidden: string[]; openOnHover?: boolean } = $props();
 	let open = $state(false);

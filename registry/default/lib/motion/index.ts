@@ -1,6 +1,7 @@
 export { default as MotionConfig } from './motion-config.svelte';
 export {
 	animationControls,
+	dragControls,
 	layoutCorrect,
 	layoutId,
 	layoutPosition,
@@ -10,6 +11,7 @@ export {
 	presenceList,
 	reorderGroup,
 	useReducedMotion,
+	type DragControls,
 	type LayoutIdProps,
 	type LayoutProps,
 	type MotionProps,

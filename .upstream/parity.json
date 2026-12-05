@@ -14,5 +14,9 @@
 	},
 	"registry/default/breadcrumb.tsx": {
 		"default:enabled=true": "useBreadcrumbCollapse takes its options as a getter (PORTING.md, Hooks), so `enabled` defaults to true where the getter is read, not in a destructured parameter."
+	},
+	"registry/default/data-table.tsx": {
+		"default:pageSize=10": "useDataTable takes its options as a getter (DIVERGENCES.md, data-table), so `pageSize` defaults to 10 where the getter is read, not in a destructured parameter.",
+		"default:filtersHidden=false": "useDataTable takes its options as a getter (DIVERGENCES.md, data-table), so `filtersHidden` defaults to false (`?? false`) where the getter is first read."
 	}
 }

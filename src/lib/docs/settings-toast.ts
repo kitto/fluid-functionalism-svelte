@@ -39,3 +39,7 @@ export function showSuccessToast(message: string) {
 		style: 'width: 100%',
 	});
 }
+
+// An action that can be taken back (a delete) has its own toast, shared
+// with the DataTable preset's install: see undo-toast.ts.
+export { showUndoToast } from './undo-toast.js';

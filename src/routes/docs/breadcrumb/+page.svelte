@@ -15,7 +15,7 @@
 	import DocPage from '#lib/docs/doc-page.svelte';
 	import DocSection from '#lib/docs/doc-section.svelte';
 	import { apiReference } from '#lib/docs/api/breadcrumb.js';
-	import EllipsisMenu from './ellipsis-menu.svelte';
+	import EllipsisMenu from '#lib/docs/playgrounds/ellipsis-menu.svelte';
 	import SectionMenu from './section-menu.svelte';
 	import OverflowDemo from './overflow-demo.svelte';
 	import ExpandDemo from './expand-demo.svelte';

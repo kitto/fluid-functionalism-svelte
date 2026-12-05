@@ -131,6 +131,7 @@ const PAGES = [
 	'/docs/input-message',
 	'/docs/calendar',
 	'/docs/date-picker',
+	'/docs/data-table',
 ];
 
 // Upstream's sections this site leaves out for now, as "<path> <heading>".
@@ -148,6 +149,7 @@ const PENDING = [
 	'/docs/calendar Playground',
 	'/docs/date-picker Playground',
 	'/docs/command-menu Playground',
+	'/docs/data-table Playground',
 	// PENDING(highlight): the site has no Shiki highlighter yet.
 	'/docs/code-block Highlighted',
 ];

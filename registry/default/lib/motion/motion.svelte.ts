@@ -690,6 +690,37 @@ export interface ReorderItemProps<T> {
 	value: T;
 	/** The slide's transition when the item moves because the order changed (its `layout`). */
 	transition?: AnimationOptions;
+	/** `dragListener`: false, and a press on the item itself no longer starts a drag (only `dragControls` does). */
+	dragListener?: boolean;
+	/** `dragControls`: start the drag from another element, such as a grip. */
+	dragControls?: DragControls;
+	/** `dragConstraints` with `dragElastic={0}`: the element the dragged item can't leave. */
+	dragConstraints?: () => HTMLElement | null | undefined;
+	/**
+	 * The spring the item settles home on once released, in place of motion's drag inertia: an
+	 * `onDragEnd` that runs `animate(y, 0, transition)` on a `dragMomentum={false}` item.
+	 */
+	release?: AnimationOptions;
+	/** Called once a drag that moved the item ends. */
+	onDragEnd?: () => void;
+}
+
+/** `useDragControls()` from motion/react: `start(e)` begins the drag of the item it's passed to. */
+export interface DragControls {
+	start(e: PointerEvent): void;
+	/** @internal The item the controls drive. */
+	_bind(start: ((e: PointerEvent) => void) | undefined): void;
+}
+
+/** `useDragControls()` from motion/react. Pass it to an item's `dragControls`. */
+export function dragControls(): DragControls {
+	let begin: ((e: PointerEvent) => void) | undefined;
+	return {
+		start: (e) => begin?.(e),
+		_bind(start) {
+			begin = start;
+		},
+	};
 }
 
 /**
@@ -845,6 +876,15 @@ export function reorderGroup<T>(props: () => ReorderGroupProps<T>): {
 				drag.lastPoint = p;
 				drag.lastTime = now;
 				drag.offset = drag.base + (p - drag.start) - drag.shift;
+				const bounds = untrack(itemProps).dragConstraints?.();
+				if (bounds) {
+					const a = axis();
+					const own = layoutBox(node, a);
+					const rect = bounds.getBoundingClientRect();
+					const box =
+						a === 'y' ? { min: rect.top, max: rect.bottom } : { min: rect.left, max: rect.right };
+					drag.offset = Math.min(Math.max(drag.offset, box.min - own.min), box.max - own.max);
+				}
 				place(drag.offset);
 				if (p !== drag.start) updateOrder(read(), drag.offset, drag.velocity);
 			};
@@ -857,11 +897,12 @@ export function reorderGroup<T>(props: () => ReorderGroupProps<T>): {
 				// dragSnapToOrigin: motion/react's inertia with both bounds at 0, which springs
 				// home carrying the release velocity.
 				const a = axis();
+				const { release, onDragEnd } = untrack(itemProps);
 				controls?.stop();
 				controls = animate(
 					node,
 					{ [a]: [offset, 0] },
-					{
+					release ?? {
 						type: 'inertia',
 						velocity,
 						min: 0,
@@ -876,11 +917,12 @@ export function reorderGroup<T>(props: () => ReorderGroupProps<T>): {
 				void controls.then(() => {
 					if (!drag) node.style.zIndex = '';
 				});
+				onDragEnd?.();
 			};
 			let stopListening = () => {};
 			// Svelte's `on`, so a child's declarative onpointerdown that stops propagation (a
 			// remove button) keeps the drag from starting, as in React.
-			const offDown = on(node, 'pointerdown', (e: PointerEvent) => {
+			const begin = (e: PointerEvent) => {
 				if (e.button !== 0 || drag) return;
 				const p = point(e);
 				drag = {
@@ -902,12 +944,18 @@ export function reorderGroup<T>(props: () => ReorderGroupProps<T>): {
 					offUp();
 					offCancel();
 				};
+			};
+			const offDown = on(node, 'pointerdown', (e: PointerEvent) => {
+				if (untrack(itemProps).dragListener !== false) begin(e);
 			});
+			const own = untrack(itemProps).dragControls;
+			own?._bind(begin);
 			// motion/react leaves the cross axis to the browser while dragging one axis.
 			node.style.touchAction = axis() === 'y' ? 'pan-x' : 'pan-y';
 
 			return () => {
 				items.delete(node);
+				own?._bind(undefined);
 				offDown();
 				stopListening();
 				unlisten();
