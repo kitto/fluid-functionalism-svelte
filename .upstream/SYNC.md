@@ -21,7 +21,7 @@ primitives release come first (step 5).
 ## Steps
 
 1. Read the open `upstream-sync` issue. Clone upstream beside this repo and branch
-   `sync/upstream-<head>` from `main`:
+   `sync/upstream-<head>` from `main` (or the branch your session is told to push to):
 
    ```bash
    git clone -q --filter=blob:none https://github.com/mickadesign/fluid-functionalism ../fluid-functionalism
