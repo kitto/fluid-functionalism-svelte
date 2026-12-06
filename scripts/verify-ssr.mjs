@@ -422,7 +422,10 @@ if (opts.record) {
 	console.log(`Recorded upstream at ${sha} into ${opts.baseline}.`);
 	process.exit(0);
 }
-if (opts.json) writeFileSync(opts.json, JSON.stringify(report, null, 2));
+if (opts.json) {
+	mkdirSync(dirname(opts.json), { recursive: true });
+	writeFileSync(opts.json, JSON.stringify(report, null, 2));
+}
 console.log(
 	failures
 		? `\n${failures} unexpected change(s) on hydration.`
