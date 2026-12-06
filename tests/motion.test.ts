@@ -10,6 +10,7 @@ import MotionExit from './fixtures/MotionExit.svelte';
 import MotionInitial from './fixtures/MotionInitial.svelte';
 import MotionKeys from './fixtures/MotionKeys.svelte';
 import MotionLayoutId from './fixtures/MotionLayoutId.svelte';
+import MotionLayoutMount from './fixtures/MotionLayoutMount.svelte';
 import MotionNoInitial from './fixtures/MotionNoInitial.svelte';
 import MotionReduced from './fixtures/MotionReduced.svelte';
 import MotionReorder from './fixtures/MotionReorder.svelte';
@@ -308,5 +309,14 @@ describe.skipIf(isJSDOM)('motion adapter', () => {
 		expect(box.style.opacity).toBe('1');
 		expect(box.style.color).toBe('');
 		expect(box.style.backgroundColor).toBe('blue');
+	});
+
+	it('does not slide a layoutPosition element for a move made in the update that mounts it', async () => {
+		const { component } = render(MotionLayoutMount);
+		component.show();
+		flushSync();
+		await wait(50);
+		const tile = screen.getByTestId('tile');
+		expect(getComputedStyle(tile).transform).toBe('none');
 	});
 });

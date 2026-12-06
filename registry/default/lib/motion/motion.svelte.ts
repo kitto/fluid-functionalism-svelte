@@ -614,11 +614,21 @@ export function layoutPosition(
 		const parent = node.parentElement;
 		if (!parent) return;
 		let controls: ReturnType<typeof animate> | undefined;
-		let last = measureLayout(node);
+		// Svelte: the first place is read once the update that mounts the element is done, as
+		// motion/react's projection measures after the commit: a parent restyled in that same
+		// update (a region's first-frame height, PORTING.md, Motion) is not a move.
+		let last: ReturnType<typeof measureLayout> | undefined;
+		queueMicrotask(() => {
+			if (!last && node.isConnected) last = measureLayout(node);
+		});
 
 		const check = () => {
 			if (!node.isConnected) return;
 			const next = measureLayout(node);
+			if (!last) {
+				last = next;
+				return;
+			}
 			const dx = last.x - next.x;
 			const dy = last.y - next.y;
 			last = next;
