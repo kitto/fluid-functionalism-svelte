@@ -4,7 +4,7 @@
 	import type { Attachment } from 'svelte/attachments';
 	import { cn } from '#lib/utils.js';
 	import { spring } from '#lib/springs.js';
-	import { motion } from '#lib/motion/index.js';
+	import { motion, motionStyle, type MotionProps } from '#lib/motion/index.js';
 	import { useRegisterFluidHoverItem } from '#lib/hooks/use-fluid-hover.svelte.js';
 	import { DOT_PX, FILL_COLOR, PILL_PX, TRACK_COLOR } from './carousel-dots.js';
 
@@ -37,6 +37,11 @@
 
 	// Svelte: `style={{ transform: fillTransform }}` on a motion.span.
 	const fill: Attachment<HTMLElement> = (node) => styleEffect(node, { transform: fillTransform });
+	const dotMotion = (): MotionProps => ({
+		initial: false,
+		animate: { width: current ? PILL_PX : DOT_PX },
+		transition: reduced ? { duration: 0 } : spring.moderate,
+	});
 </script>
 
 <!-- Equal padding on every side: an 18px round click area per dot, and
@@ -58,11 +63,8 @@
 		class={cn('relative block overflow-hidden', round)}
 		style:height="{DOT_PX}px"
 		style:background-color={TRACK_COLOR}
-		{@attach motion(() => ({
-			initial: false,
-			animate: { width: current ? PILL_PX : DOT_PX },
-			transition: reduced ? { duration: 0 } : spring.moderate,
-		}))}
+		style={motionStyle(dotMotion)}
+		{@attach motion(dotMotion)}
 	>
 		{#if current}
 			<span

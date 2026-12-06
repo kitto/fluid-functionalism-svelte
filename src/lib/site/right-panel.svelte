@@ -6,7 +6,13 @@
 	import { page } from '$app/state';
 	import { inKeyboardScope } from '#lib/keyboard-scope.js';
 	import { spring } from '#lib/springs.js';
-	import { motion, presence, useReducedMotion } from '#lib/motion/index.js';
+	import {
+		motion,
+		motionStyle,
+		presence,
+		useReducedMotion,
+		type MotionProps,
+	} from '#lib/motion/index.js';
 	import { useIcons } from '#lib/icon-context/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { Tooltip } from '#lib/components/ui/tooltip/index.js';
@@ -60,6 +66,31 @@
 	// The changelog's rail holds its Releases index alone: nothing on that
 	// page reacts to the settings, which stay a ⌘K or a shortcut away.
 	const showSettings = $derived(page.url.pathname.replace(/(.)\/$/, '$1') !== '/changelog');
+	const reopenMotion = (): MotionProps => ({
+		initial: reduceMotion ? false : { opacity: 0, scale: 0.95 },
+		animate: { opacity: 1, scale: 1 },
+		transition: reduceMotion ? { duration: 0 } : spring.fast,
+	});
+	const railMotion = (): MotionProps => ({
+		initial: false,
+		animate: {
+			// 256px of panel plus 4px either side, which the negative left
+			// margin and the trimmed right one give back: the clip (here and
+			// the scroll area's) sits 4px out, so focus rings drawn 2px outside
+			// the controls flush with the panel's edges aren't cut off.
+			width: shown ? 264 : 0,
+			marginLeft: shown ? -4 : 0,
+			// 16px on the right, matching the 16px top (sticky top-4) and the
+			// 16px the max-h calc leaves at the bottom — one even inset.
+			marginRight: shown ? 12 : 0,
+		},
+		transition: reduceMotion ? { duration: 0 } : shown ? spring.slow : spring.slow.exit,
+	});
+	const panelMotion = (): MotionProps => ({
+		initial: false,
+		animate: { opacity: open ? 1 : 0 },
+		transition: reduceMotion ? { duration: 0 } : open ? spring.slow : spring.slow.exit,
+	});
 </script>
 
 <svelte:document onkeydown={onKeyDown} />
@@ -71,11 +102,8 @@
 	     its edge, same default trigger size. -->
 	<div
 		class="fixed top-4 right-4 z-[calc(var(--z-sticky,30)+1)] max-xl:hidden"
-		{@attach motion(() => ({
-			initial: reduceMotion ? false : { opacity: 0, scale: 0.95 },
-			animate: { opacity: 1, scale: 1 },
-			transition: reduceMotion ? { duration: 0 } : spring.fast,
-		}))}
+		style={motionStyle(reopenMotion)}
+		{@attach motion(reopenMotion)}
 		out:presence={{
 			exit: { opacity: 0, transition: reduceMotion ? { duration: 0 } : spring.fast.exit },
 		}}
@@ -117,30 +145,10 @@
 	data-ready={isClient || undefined}
 	style:pointer-events={open ? undefined : 'none'}
 	inert={open ? undefined : true}
-	{@attach motion(() => ({
-		initial: false,
-		animate: {
-			// 256px of panel plus 4px either side, which the negative left
-			// margin and the trimmed right one give back: the clip (here and
-			// the scroll area's) sits 4px out, so focus rings drawn 2px outside
-			// the controls flush with the panel's edges aren't cut off.
-			width: shown ? 264 : 0,
-			marginLeft: shown ? -4 : 0,
-			// 16px on the right, matching the 16px top (sticky top-4) and the
-			// 16px the max-h calc leaves at the bottom — one even inset.
-			marginRight: shown ? 12 : 0,
-		},
-		transition: reduceMotion ? { duration: 0 } : shown ? spring.slow : spring.slow.exit,
-	}))}
+	style={motionStyle(railMotion)}
+	{@attach motion(railMotion)}
 >
-	<div
-		class="w-[264px]"
-		{@attach motion(() => ({
-			initial: false,
-			animate: { opacity: open ? 1 : 0 },
-			transition: reduceMotion ? { duration: 0 } : open ? spring.slow : spring.slow.exit,
-		}))}
-	>
+	<div class="w-[264px]" style={motionStyle(panelMotion)} {@attach motion(panelMotion)}>
 		<!-- Taller stacks (settings + playground controls) scroll within the
 		     viewport instead of running past it — the house ScrollArea (quiet
 		     thumb on the overlay ramp), scroll-fade dissolving the clipped

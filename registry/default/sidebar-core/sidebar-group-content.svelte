@@ -6,7 +6,7 @@
 	import { untrack } from 'svelte';
 	import { cn } from '#lib/utils.js';
 	import { spring } from '#lib/springs.js';
-	import { motion } from '#lib/motion/index.js';
+	import { motion, motionStyle, type MotionProps } from '#lib/motion/index.js';
 	import { useSidebarGroup, type SidebarSectionProps } from './sidebar-core.svelte.js';
 
 	let {
@@ -59,6 +59,21 @@
 			}
 		});
 	});
+	const foldMotion = (): MotionProps => ({
+		initial: false,
+		animate: measured
+			? { height: open ? contentHeight! : 0, opacity: open ? 1 : 0 }
+			: { opacity: open ? 1 : 0 },
+		// Do NOT simplify this to `open ? spring.moderate : …`. The
+		// toggling arm is what stops a re-measure from springing —
+		// without it a nested collapse makes this wrapper chase its own
+		// child and everything below the group moves late.
+		transition: toggling ? (open ? spring.moderate : spring.moderate.exit) : { duration: 0 },
+		onAnimationComplete: () => {
+			toggling = false;
+			if (open) settled = true;
+		},
+	});
 </script>
 
 {#snippet content()}
@@ -75,21 +90,8 @@
 			open && settled ? 'overflow-visible' : 'overflow-hidden',
 			!measured && !open && 'h-0',
 		)}
-		{@attach motion(() => ({
-			initial: false,
-			animate: measured
-				? { height: open ? contentHeight! : 0, opacity: open ? 1 : 0 }
-				: { opacity: open ? 1 : 0 },
-			// Do NOT simplify this to `open ? spring.moderate : …`. The
-			// toggling arm is what stops a re-measure from springing —
-			// without it a nested collapse makes this wrapper chase its own
-			// child and everything below the group moves late.
-			transition: toggling ? (open ? spring.moderate : spring.moderate.exit) : { duration: 0 },
-			onAnimationComplete: () => {
-				toggling = false;
-				if (open) settled = true;
-			},
-		}))}
+		style={motionStyle(foldMotion)}
+		{@attach motion(foldMotion)}
 	>
 		<div bind:this={contentEl} class="flex w-full min-w-0 flex-col">
 			{@render content()}

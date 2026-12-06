@@ -7,11 +7,22 @@
 	// once the rail is open again — the mirror of the right panel's
 	// "Properties panel" reopen button.
 	import { spring } from '#lib/springs.js';
-	import { motion, presence, useReducedMotion } from '#lib/motion/index.js';
+	import {
+		motion,
+		motionStyle,
+		presence,
+		useReducedMotion,
+		type MotionProps,
+	} from '#lib/motion/index.js';
 	import { SidebarTrigger, useSidebar } from '#lib/components/ui/sidebar/index.js';
 
 	const sidebar = useSidebar();
 	const reduceMotion = $derived.by(useReducedMotion());
+	const triggerMotion = (): MotionProps => ({
+		initial: reduceMotion ? false : { opacity: 0, scale: 0.95 },
+		animate: { opacity: 1, scale: 1 },
+		transition: reduceMotion ? { duration: 0 } : spring.fast,
+	});
 </script>
 
 {#if !sidebar.open}
@@ -19,11 +30,8 @@
 	     corner never ties with the trigger; still under a dialog's scrim. -->
 	<div
 		class="max-xl:hidden fixed top-4 left-4 z-[calc(var(--z-sticky,30)+1)]"
-		{@attach motion(() => ({
-			initial: reduceMotion ? false : { opacity: 0, scale: 0.95 },
-			animate: { opacity: 1, scale: 1 },
-			transition: reduceMotion ? { duration: 0 } : spring.fast,
-		}))}
+		style={motionStyle(triggerMotion)}
+		{@attach motion(triggerMotion)}
 		out:presence={{
 			exit: { opacity: 0, transition: reduceMotion ? { duration: 0 } : spring.fast.exit },
 		}}

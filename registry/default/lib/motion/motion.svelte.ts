@@ -309,35 +309,78 @@ function styleName(key: string) {
 	return cssName(key);
 }
 
-/** Writes resolved values straight to the element's style, for the frame before motion runs. */
-function applyInstant(
-	node: HTMLElement | SVGElement,
+const pathProps = new Set(['pathLength', 'pathOffset', 'pathSpacing']);
+
+/**
+ * Resolves a target to the inline properties Motion writes for it: `px` on lengths, `deg` on
+ * angles, transforms in one `transform` and origins in one `transform-origin`.
+ */
+function resolveStyles(
 	values: Record<string, unknown>,
 	// `initial` is where an entrance starts, so its first keyframe; an `animate` target applied
 	// without an entrance (`initial: false`) is where it ends, so its last.
 	keyframe: 'first' | 'last' = 'first',
 ) {
-	const style = node.style;
+	const styles: [string, string][] = [];
 	const transform: Record<string, string | number> = {};
 	const origin: Partial<Record<(typeof originProps)[number], string>> = {};
 	for (const [key, raw] of Object.entries(values)) {
 		const value = Array.isArray(raw) ? (keyframe === 'last' ? raw.at(-1) : raw[0]) : raw;
 		if (typeof value !== 'string' && typeof value !== 'number') continue;
+		// SVG path drawing is written as attributes, not styles; the animation sets them.
+		if (pathProps.has(key)) continue;
 		if (transformProps.has(key)) {
 			transform[key] = value;
 		} else if (isOrigin(key)) {
 			origin[key] = String(getValueAsType(value, numberValueTypes[key]));
 		} else {
 			// Motion's own value types: `px` on lengths, `deg` on angles, nothing on the rest.
-			style.setProperty(cssName(key), String(getValueAsType(value, numberValueTypes[key])));
+			styles.push([cssName(key), String(getValueAsType(value, numberValueTypes[key]))]);
 		}
 	}
 	// Motion's own serializer, so every transform it supports comes out in its order and units.
-	if (Object.keys(transform).length) style.transform = buildTransform(transform, {});
+	if (Object.keys(transform).length) styles.push(['transform', buildTransform(transform, {})]);
 	// Motion's defaults for the parts not given.
 	if (Object.keys(origin).length) {
-		style.transformOrigin = `${origin.originX ?? '50%'} ${origin.originY ?? '50%'} ${origin.originZ ?? '0px'}`;
+		styles.push([
+			'transform-origin',
+			`${origin.originX ?? '50%'} ${origin.originY ?? '50%'} ${origin.originZ ?? '0px'}`,
+		]);
 	}
+	return styles;
+}
+
+/** Writes resolved values straight to the element's style, for the frame before motion runs. */
+function applyInstant(
+	node: HTMLElement | SVGElement,
+	values: Record<string, unknown>,
+	keyframe: 'first' | 'last' = 'first',
+) {
+	for (const [name, value] of resolveStyles(values, keyframe)) node.style.setProperty(name, value);
+}
+
+/**
+ * The inline style a `motion.*` element is server-rendered with: its `initial` values, or its
+ * `animate` values under `initial: false` (and in an AnimatePresence group mounting with
+ * `initial={false}`), as motion/react writes them into the HTML. Without it the server draws the
+ * element as its classes alone have it, and the first paint snaps when the attachment runs.
+ *
+ *   const panel = () => ({ initial: false, animate: { width: open ? '16rem' : 0 } });
+ *   <div style={motionStyle(panel)} {@attach motion(panel)}>
+ *
+ * `props` is read once, untracked, so the attribute never changes after the element is created
+ * and never writes over a value motion is animating. Other inline styles go in `style:`
+ * directives, which Svelte sets one property at a time, or in `extra`, which must not change
+ * while the element is mounted (a new value rewrites the whole attribute).
+ */
+export function motionStyle(props: () => MotionProps, extra?: string | null): string | undefined {
+	const { initial, animate: target } = untrack(props);
+	const first =
+		initial === false
+			? target && resolveStyles(split(target).values as Record<string, unknown>, 'last')
+			: initial && resolveStyles(split(initial).values as Record<string, unknown>);
+	const own = first?.map(([name, value]) => `${name}: ${value}`).join('; ');
+	return [own, extra].filter(Boolean).join('; ') || undefined;
 }
 
 export interface PresenceProps {

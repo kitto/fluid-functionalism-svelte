@@ -3,7 +3,7 @@
 	/** The month name. The one sliding out stays visible for the crossfade but
 	 *  leaves the live region, so a month change is announced once. */
 	import { fontWeights } from '#lib/font-weight.js';
-	import { motion } from '#lib/motion/index.js';
+	import { motion, motionStyle, type MotionProps } from '#lib/motion/index.js';
 	import { typeClass } from '#lib/size-context/index.js';
 	import { cn } from '#lib/utils.js';
 	import { useDayPicker } from '#lib/day-picker/index.js';
@@ -46,6 +46,10 @@
 	const variants = $derived(
 		slideVariants(offset, stride, grid.stacked ? 'y' : 'x', cal.numberOfMonths === 1),
 	);
+	const captionMotion = (): MotionProps =>
+		present
+			? { initial: initial(variants.enter(grid.direction)), animate: variants.center }
+			: { animate: variants.exit(grid.direction), onAnimationComplete: onExitComplete };
 </script>
 
 <span
@@ -61,12 +65,9 @@
 		hidden && 'invisible',
 		typeClass('body', compact ? 'compact' : 'default'),
 	)}
-	style={`font-variation-settings: ${fontWeights.semibold}`}
-	{@attach motion(() =>
-		present
-			? { initial: initial(variants.enter(grid.direction)), animate: variants.center }
-			: { animate: variants.exit(grid.direction), onAnimationComplete: onExitComplete },
-	)}
+	style:font-variation-settings={fontWeights.semibold}
+	style={motionStyle(captionMotion)}
+	{@attach motion(captionMotion)}
 >
 	{shown}
 </span>

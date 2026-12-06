@@ -17,7 +17,7 @@
 	import { spring } from '#lib/springs.js';
 	import { fontWeights } from '#lib/font-weight.js';
 	import { useShape } from '#lib/shape-context/index.js';
-	import { motion, presence } from '#lib/motion/index.js';
+	import { motion, motionStyle, presence, type MotionProps } from '#lib/motion/index.js';
 	import ValueDisplay from './value-display.svelte';
 	import TooltipValue from './tooltip-value.svelte';
 	import StepHoverValue from './step-hover-value.svelte';
@@ -496,6 +496,11 @@
 	const onThumbBlur = (index: number) => () => {
 		if (focusedThumb === index) focusedThumb = null;
 	};
+	const hoverLineMotion = (): MotionProps => ({
+		initial: false,
+		animate: { opacity: hoverPreview && !isPressed ? 1 : 0 },
+		transition: { opacity: { duration: 0.15 } },
+	});
 </script>
 
 <!-- --- Value display component ---
@@ -524,6 +529,15 @@
      pointer-events-none lets presses fall through to the track handlers. A
      20px box centered on the track, holding the 16px knob. -->
 {#snippet renderVisualThumb(index: number)}
+	{@const focusRingMotion = (): MotionProps => ({
+		initial: false,
+		animate: {
+			opacity: focusedThumb === index ? 1 : 0,
+			width: THUMB_SIZE + 4,
+			height: THUMB_SIZE + 4,
+		},
+		transition: spring.fast,
+	})}
 	<span
 		class="flex items-center justify-center pointer-events-none"
 		style:width="{THUMB_SIZE}px"
@@ -554,15 +568,8 @@
 				'absolute border border-[color:var(--focus-ring,#6B97FF)] pointer-events-none',
 				sharp ? 'rounded-none' : 'rounded-full',
 			)}
-			{@attach motion(() => ({
-				initial: false,
-				animate: {
-					opacity: focusedThumb === index ? 1 : 0,
-					width: THUMB_SIZE + 4,
-					height: THUMB_SIZE + 4,
-				},
-				transition: spring.fast,
-			}))}
+			style={motionStyle(focusRingMotion)}
+			{@attach motion(focusRingMotion)}
 		></span>
 	</span>
 {/snippet}
@@ -765,11 +772,8 @@
 				     this lives in the pill. -->
 				<div
 					class="absolute h-full pointer-events-none z-[2]"
-					{@attach motion(() => ({
-						initial: false,
-						animate: { opacity: hoverPreview && !isPressed ? 1 : 0 },
-						transition: { opacity: { duration: 0.15 } },
-					}))}
+					style={motionStyle(hoverLineMotion)}
+					{@attach motion(hoverLineMotion)}
 					style:left="{hoverPreview ? hoverPreview.left - TRACK_INSET : 0}px"
 					style:width="{hoverPreview ? hoverPreview.width : 0}px"
 					style:border-radius={sharp
@@ -791,6 +795,14 @@
 					{@attach dotsMask}
 				>
 					{#each stepDots as { value: v, percent } (v)}
+						{@const stepDotMotion = (): MotionProps => ({
+							initial: false,
+							animate: {
+								width: isHovered ? DOT_SIZE * 1.25 : DOT_SIZE,
+								height: isHovered ? DOT_SIZE * 1.25 : DOT_SIZE,
+							},
+							transition: spring.moderate,
+						})}
 						<div
 							class="absolute pointer-events-none flex items-center justify-center"
 							style:left="calc({THUMB_SIZE / 2}px + {percent} * (100% - {THUMB_SIZE}px))"
@@ -800,14 +812,8 @@
 						>
 							<div
 								class="rounded-full flex-shrink-0"
-								{@attach motion(() => ({
-									initial: false,
-									animate: {
-										width: isHovered ? DOT_SIZE * 1.25 : DOT_SIZE,
-										height: isHovered ? DOT_SIZE * 1.25 : DOT_SIZE,
-									},
-									transition: spring.moderate,
-								}))}
+								style={motionStyle(stepDotMotion)}
+								{@attach motion(stepDotMotion)}
 								style:background-color="var(--muted-foreground)"
 								style:opacity="0.3"
 							></div>

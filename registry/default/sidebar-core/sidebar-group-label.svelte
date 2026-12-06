@@ -35,13 +35,11 @@
 	// trailing controls) stay flex siblings so the row's gap keeps spacing
 	// them — same split MenuRowLabel does for menu rows.
 	// Svelte: the leading text is `label`, or `children` given as a string. Without `label`, a
-	// snippet that renders only text is the leading text, read from the DOM once it mounts.
+	// snippet that renders only text is the leading text (useSnippetText reads the DOM to tell).
 	const snippet = $derived(typeof children === 'function' ? children : undefined);
 	const probe = useSnippetText();
 	const probing = $derived(label === undefined && !!snippet);
-	const leadingText = $derived(
-		label ?? (typeof children === 'string' ? children : probing ? probe.text : undefined),
-	);
+	const leadingText = $derived(label ?? (typeof children === 'string' ? children : undefined));
 	const rest = $derived(probing ? undefined : snippet);
 
 	function attachRef(node: HTMLElement) {
@@ -54,15 +52,18 @@
 
 {#snippet labelContent()}
 	{#if probing}
-		<!-- Svelte: the snippet renders here once; while it is text alone it only feeds the
-		     truncating span. -->
+		<!-- Svelte: a snippet that renders text alone is the leading text, in the truncating
+		     span. The server can't tell, so it draws every snippet there, and the span is
+		     `contents` when it holds an element, as it is once the page is up. -->
 		<span
 			{@attach probe.attach}
-			hidden={leadingText ? true : undefined}
-			class={leadingText ? 'hidden' : 'contents'}>{@render snippet?.()}</span
+			class={probe.mounted
+				? probe.textOnly
+					? 'min-w-0 truncate'
+					: 'contents'
+				: 'min-w-0 truncate has-[>*]:contents'}>{@render snippet?.()}</span
 		>
-	{/if}
-	{#if leadingText}<span class="min-w-0 truncate">{leadingText}</span>{/if}{@render rest?.()}
+	{:else if leadingText}<span class="min-w-0 truncate">{leadingText}</span>{/if}{@render rest?.()}
 {/snippet}
 
 {#snippet toggleContent()}

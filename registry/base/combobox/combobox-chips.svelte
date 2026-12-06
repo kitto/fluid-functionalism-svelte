@@ -7,7 +7,14 @@
 	import { Combobox as ComboboxPrimitive } from '@mattpilott/base-ui-svelte/combobox';
 	import { cn } from '#lib/utils.js';
 	import { spring } from '#lib/springs.js';
-	import { layoutPosition, motion, presence, presenceGroup } from '#lib/motion/index.js';
+	import {
+		layoutPosition,
+		motion,
+		motionStyle,
+		presence,
+		presenceGroup,
+		type MotionProps,
+	} from '#lib/motion/index.js';
 	import { useIcons } from '#lib/icon-context/index.js';
 	import { useShape } from '#lib/shape-context/index.js';
 	import { typeClass, useSize } from '#lib/size-context/index.js';
@@ -163,16 +170,17 @@
 					     set as the outro starts. -->
 					{#each selected ?? [] as item (itemValue(item))}
 						{@const label = itemLabel(item)}
+						{@const chipMotion = (): MotionProps => ({
+							initial: chipsPresence.initial({ opacity: 0, scale: 0.9 }),
+							animate: { opacity: 1, scale: 1 },
+							transition: spring.fast,
+						})}
 						<!-- Grow from the left edge, where the typed text
 						     just was — not from the middle of the chip. -->
 						<span
 							class="inline-flex max-w-full shrink-0"
-							style="transform-origin: 0% 50% 0px"
-							{@attach motion(() => ({
-								initial: chipsPresence.initial({ opacity: 0, scale: 0.9 }),
-								animate: { opacity: 1, scale: 1 },
-								transition: spring.fast,
-							}))}
+							style={motionStyle(chipMotion, 'transform-origin: 0% 50% 0px')}
+							{@attach motion(chipMotion)}
 							{@attach layoutPosition(() => ({ transition: spring.fast }))}
 							onoutrostart={(e) => (e.currentTarget.style.pointerEvents = 'none')}
 							out:presence={{

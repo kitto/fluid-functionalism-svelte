@@ -3,7 +3,7 @@
 	/** Back to the end. Mounted only while there is somewhere to go. */
 	import { cn } from '#lib/utils.js';
 	import { spring } from '#lib/springs.js';
-	import { motion, presence } from '#lib/motion/index.js';
+	import { motion, motionStyle, presence, type MotionProps } from '#lib/motion/index.js';
 	import { useIcons } from '#lib/icon-context/index.js';
 	import { useSize } from '#lib/size-context/index.js';
 	import {
@@ -29,16 +29,18 @@
 	$effect(() => {
 		mounted = true;
 	});
+	const buttonMotion = (): MotionProps => ({
+		initial: mounted ? { opacity: 0, scale: 0.9, y: 4 } : false,
+		animate: { opacity: 1, scale: 1, y: 0 },
+		transition: spring.moderate,
+	});
 </script>
 
 {#if !ctx.atEnd}
 	<div
 		class="pointer-events-none absolute inset-x-0 bottom-3 z-10 flex justify-center"
-		{@attach motion(() => ({
-			initial: mounted ? { opacity: 0, scale: 0.9, y: 4 } : false,
-			animate: { opacity: 1, scale: 1, y: 0 },
-			transition: spring.moderate,
-		}))}
+		style={motionStyle(buttonMotion)}
+		{@attach motion(buttonMotion)}
 		out:presence={{
 			exit: { opacity: 0, scale: 0.9, y: 4, transition: spring.moderate.exit },
 		}}

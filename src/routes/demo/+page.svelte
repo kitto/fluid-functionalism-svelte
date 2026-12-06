@@ -22,7 +22,7 @@
 	import { ColorPickerPortalContainer } from '#lib/components/ui/color-picker/index.js';
 	import { fontWeights } from '#lib/font-weight.js';
 	import { spring } from '#lib/springs.js';
-	import { motion } from '#lib/motion/index.js';
+	import { motion, motionStyle, type MotionProps } from '#lib/motion/index.js';
 	import { useIcon } from '#lib/icon-context/index.js';
 	import { useSizeVariant } from '#lib/size-context/index.js';
 
@@ -171,6 +171,11 @@
 
 <!-- The scaling stage, shared by every slide type. -->
 {#snippet stage(content: import('svelte').Snippet, maxWidth = 420)}
+	{@const scaleMotion = (): MotionProps => ({
+		initial: false,
+		animate: { scale: scaleOn ? scale : 1 },
+		transition: spring.moderate,
+	})}
 	<!-- Keys typed in the slide reach its component, not the site's shortcuts.
 	     Springs between the two scales on toggle instead of snapping, and
 	     chases the resize-driven scale closely enough to feel immediate.
@@ -182,11 +187,8 @@
 		class="w-full mx-auto flex justify-center relative"
 		style:transform-origin="center"
 		style:max-width="{maxWidth}px"
-		{@attach motion(() => ({
-			initial: false,
-			animate: { scale: scaleOn ? scale : 1 },
-			transition: spring.moderate,
-		}))}
+		style={motionStyle(scaleMotion)}
+		{@attach motion(scaleMotion)}
 	>
 		<TooltipPortalContainer value={scaleEl}>
 			<ColorPickerPortalContainer value={scaleEl}>

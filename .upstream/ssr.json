@@ -1,0 +1,51 @@
+{
+	"expected": [
+		{
+			"page": "/docs/banner",
+			"match": "[data-slot=banner-",
+			"reason": "DIVERGENCES.md, banner: a BannerDescription tells its Banner it is there as it initializes, after the server has written the banner's own tag, so data-described (and the layout it switches) arrives at hydration."
+		},
+		{
+			"page": "/docs/data-table",
+			"match": "> th.cursor-pointer.duration-80 \"",
+			"reason": "Column widths are fitted to the measured content once the page is up, as upstream fits them. Ours and upstream's start and end at slightly different widths, so the same headers resize by other amounts."
+		},
+		{
+			"page": "/docs/data-table",
+			"match": "> span.block.whitespace-normal \"",
+			"reason": "The API table's description column follows the fitted widths above; its text names Svelte where upstream names React, so it can't match upstream's line."
+		},
+		{
+			"page": "/docs/typography",
+			"match": "div.ProseMirror",
+			"reason": "The Typeset editor mounts once the page is up on both sides; upstream server-renders a placeholder that hydration replaces, ours adds the editor."
+		},
+		{
+			"page": "*",
+			"match": "span.absolute.flex > svg > g > circle",
+			"reason": "Button's loading spinner turns on a CSS animation, so its box differs between any two readings."
+		},
+		{
+			"page": "/",
+			"match": "div.max-w-[680px].mx-auto >",
+			"reason": "The hero fades in on the reveal animation, as upstream's does; which reading lands mid-fade (resized or shown) depends on timing."
+		},
+		{
+			"page": "/",
+			"match": "div.bento-grid.gap-3 > div.col-span-1.flex \"Thinking…",
+			"reason": "The ThinkingIndicator tile cycles its words, so its text differs from upstream's recording at any moment; upstream reveals the same tile."
+		},
+		{
+			"page": "/docs/sidebar",
+			"viewport": "mobile",
+			"match": "span.inline-grid.leading-[var(--lh-body,20px)] \"A",
+			"reason": "The avatar rows (a sidebar row whose children render elements) are drawn by the server as the row they become, and swapped for it in place at hydration (desktop passes). On mobile the sheet narrows every row at hydration, as upstream's does, so the swapped-in row lands at the new width."
+		},
+		{
+			"page": "/docs/sidebar",
+			"viewport": "mobile",
+			"match": "> span.duration-80.flex \"A",
+			"reason": "The avatar rows (a sidebar row whose children render elements) are drawn by the server as the row they become, and swapped for it in place at hydration (desktop passes). On mobile the sheet narrows every row at hydration, as upstream's does, so the swapped-in row lands at the new width."
+		}
+	]
+}

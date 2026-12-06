@@ -2,7 +2,7 @@
 <script lang="ts">
 	import { cn } from '#lib/utils.js';
 	import { spring } from '#lib/springs.js';
-	import { layoutPosition, motion } from '#lib/motion/index.js';
+	import { layoutPosition, motion, motionStyle, type MotionProps } from '#lib/motion/index.js';
 	import { useShape } from '#lib/shape-context/index.js';
 	import { typeClass, useSize } from '#lib/size-context/index.js';
 	import { useTouchPrimary } from '#lib/hooks/use-touch-primary.svelte.js';
@@ -47,18 +47,19 @@
 	// mid-entrance would glide sideways on top of its own rise.
 	let entered = $state(false);
 	const slide = layoutPosition(() => ({ transition: transition ?? spring.moderate }));
-</script>
-
-<div
-	bind:this={ref}
-	{@attach motion(() => ({
+	const bubbleMotion = (): MotionProps => ({
 		initial: initial ?? { opacity: 0, y: 8, scale: 0.96 },
 		animate: animate ?? { opacity: 1, y: 0, scale: 1 },
 		transition: transition ?? spring.moderate,
 		onAnimationComplete: () => (entered = true),
-	}))}
+	});
+</script>
+
+<div
+	bind:this={ref}
+	style={motionStyle(bubbleMotion, style)}
+	{@attach motion(bubbleMotion)}
 	{@attach entered && slide}
-	{style}
 	style:transform-origin={isUser ? 'bottom right' : 'bottom left'}
 	class={cn(
 		'group flex max-w-[80%] flex-col gap-1.5',

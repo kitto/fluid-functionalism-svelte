@@ -2,7 +2,7 @@
 <script lang="ts">
 	import { cn } from '#lib/utils.js';
 	import { nestedRadius, useShape } from '#lib/shape-context/index.js';
-	import { motion } from '#lib/motion/index.js';
+	import { motion, motionStyle, type MotionProps } from '#lib/motion/index.js';
 	import { clamp01, hsvToRgb, SQUARE_HEIGHT } from './color-picker.svelte.js';
 
 	interface SaturationSquareProps {
@@ -98,6 +98,16 @@
 		const { r, g, b } = hsvToRgb(h, s, v);
 		return `rgb(${Math.round(r)}, ${Math.round(g)}, ${Math.round(b)})`;
 	});
+	const thumbMotion = (): MotionProps => ({
+		initial: false,
+		animate: {
+			left: `${s * 100}%`,
+			top: `${(1 - v) * 100}%`,
+			width: 18,
+			height: 18,
+		},
+		transition: { duration: 0 },
+	});
 </script>
 
 <!-- role="application" hands the arrow keys to this widget. The 2px focus
@@ -141,16 +151,8 @@
 	     Duration 0 so it never lags the pointer. -->
 	<div
 		class={cn('absolute pointer-events-none', thumbRadius)}
-		{@attach motion(() => ({
-			initial: false,
-			animate: {
-				left: `${s * 100}%`,
-				top: `${(1 - v) * 100}%`,
-				width: 18,
-				height: 18,
-			},
-			transition: { duration: 0 },
-		}))}
+		style={motionStyle(thumbMotion)}
+		{@attach motion(thumbMotion)}
 		style:transform="translate(-50%, -50%)"
 		style:border="1px solid white"
 		style:box-shadow="0 0 0 1px rgba(0,0,0,1)"

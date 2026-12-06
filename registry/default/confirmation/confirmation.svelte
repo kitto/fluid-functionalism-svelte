@@ -11,7 +11,7 @@
 	import { spring } from '#lib/springs.js';
 	import { useSize, typeClass } from '#lib/size-context/index.js';
 	import { useIcons } from '#lib/icon-context/index.js';
-	import { motion } from '#lib/motion/index.js';
+	import { motion, motionStyle, type MotionProps } from '#lib/motion/index.js';
 	import {
 		Banner,
 		BannerAction,
@@ -44,6 +44,11 @@
 	const X = $derived(icons.x);
 	const titleId = $props.id();
 	const descriptionId = `${titleId}-description`;
+	const cardMotion = (): MotionProps => ({
+		initial: { opacity: 0, scale: 0.96 },
+		animate: { opacity: 1, scale: 1 },
+		transition: spring.fast,
+	});
 </script>
 
 <!-- A question to answer, not a status to announce: the answer below is
@@ -81,11 +86,8 @@
 						'flex h-7 items-center gap-1.5 text-foreground',
 						typeClass('body', compact ? 'compact' : 'default'),
 					)}
-					{@attach motion(() => ({
-						initial: { opacity: 0, scale: 0.96 },
-						animate: { opacity: 1, scale: 1 },
-						transition: spring.fast,
-					}))}
+					style={motionStyle(cardMotion)}
+					{@attach motion(cardMotion)}
 				>
 					{#if state === 'approved'}
 						<Check size={14} strokeWidth={1.5} />

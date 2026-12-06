@@ -68,8 +68,10 @@ export function useSelectContentContext() {
 // Svelte: upstream walks the children tree for SelectItem `{ value, label }` pairs, passed to
 // Base UI's `items` so the trigger can show the label of an initial value before the popup has
 // ever mounted (items only render while open). A Svelte component can't read its children, so
-// SelectContent renders its children once more, outside the popup, in a collecting pass: there
-// each SelectItem hands its value and label to the Select and draws nothing.
+// the Select renders its children once more, before the primitive's Root, in a collecting pass:
+// there each SelectItem hands its value and label to the Select, SelectContent renders only its
+// children, and every other Select part draws nothing. Running before the Root, the pass also
+// gives the server-rendered trigger its label.
 export interface SelectCollector {
 	/** The item's pair reads its props through getters, so it stays current. */
 	add: (item: { value: string; label: Snippet }) => () => void;

@@ -3,7 +3,14 @@
 	import { animate } from 'motion';
 	import { untrack } from 'svelte';
 	import { spring } from '#lib/springs.js';
-	import { motion, presence, presenceGroup, useReducedMotion } from '#lib/motion/index.js';
+	import {
+		motion,
+		motionStyle,
+		presence,
+		presenceGroup,
+		useReducedMotion,
+		type MotionProps,
+	} from '#lib/motion/index.js';
 
 	/** A count whose digits roll when it changes: the ones that changed slide
 	 *  out and the new ones in, upward as the count grows and downward as it
@@ -60,15 +67,17 @@
 		<!-- Keyed from the right: the units stay the units when a digit
 		     is added in front. -->
 		{#each text.split('') as char, i (text.length - i)}
+			{@const digitMotion = (): MotionProps => ({
+				initial: reduceMotion ? false : group.initial(DIGIT.enter(untrack(() => dir))),
+				animate: DIGIT.shown,
+				transition: spring.moderate,
+			})}
 			<span class="relative inline-flex">
 				{#key char}
 					<span
 						class="inline-block"
-						{@attach motion(() => ({
-							initial: reduceMotion ? false : group.initial(DIGIT.enter(untrack(() => dir))),
-							animate: DIGIT.shown,
-							transition: spring.moderate,
-						}))}
+						style={motionStyle(digitMotion)}
+						{@attach motion(digitMotion)}
 						out:presence={{
 							exit: reduceMotion ? { opacity: 0, transition: { duration: 0 } } : DIGIT.exit(dir),
 							transition: spring.moderate,

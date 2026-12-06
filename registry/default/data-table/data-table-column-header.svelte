@@ -14,7 +14,7 @@
 	import { spring } from '#lib/springs.js';
 	import { useShape } from '#lib/shape-context/index.js';
 	import { useIcons, type IconComponent } from '#lib/icon-context/index.js';
-	import { motion } from '#lib/motion/index.js';
+	import { motion, motionStyle, type MotionProps } from '#lib/motion/index.js';
 	import { MenuItem } from '#lib/components/ui/menu-item/index.js';
 	import {
 		DropdownContent,
@@ -176,6 +176,11 @@
 			});
 		return items;
 	});
+	const arrowMotion = (): MotionProps => ({
+		initial: false,
+		animate: sorted ? { ...SHOWN, rotate: sorted === 'desc' ? 180 : 0 } : { ...HIDDEN, rotate: 0 },
+		transition: sorted ? { ...enter, rotate: spring.moderate } : leave,
+	});
 </script>
 
 {#snippet label()}
@@ -225,13 +230,8 @@
 			<span aria-hidden="true" class="grid size-3.5 shrink-0 text-foreground">
 				<span
 					class="col-start-1 row-start-1 flex"
-					{@attach motion(() => ({
-						initial: false,
-						animate: sorted
-							? { ...SHOWN, rotate: sorted === 'desc' ? 180 : 0 }
-							: { ...HIDDEN, rotate: 0 },
-						transition: sorted ? { ...enter, rotate: spring.moderate } : leave,
-					}))}
+					style={motionStyle(arrowMotion)}
+					{@attach motion(arrowMotion)}
 				>
 					<Arrow size={14} />
 				</span>

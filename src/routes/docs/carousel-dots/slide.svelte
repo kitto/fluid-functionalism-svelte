@@ -2,7 +2,13 @@
 <script lang="ts">
 	import { useShape } from '#lib/shape-context/index.js';
 	import { cn } from '#lib/utils.js';
-	import { motion, presence, presenceGroup } from '#lib/motion/index.js';
+	import {
+		motion,
+		motionStyle,
+		presence,
+		presenceGroup,
+		type MotionProps,
+	} from '#lib/motion/index.js';
 	import { slideVariants } from '#lib/docs/slide-direction.svelte.js';
 
 	/** The slide both demos page through: a label that slides sideways. */
@@ -13,6 +19,10 @@
 	// Svelte: AnimatePresence's `initial={false}` for the first label. The labels share one grid
 	// cell, so a leaving one takes no space of its own, as popLayout arranges upstream.
 	const group = presenceGroup();
+	const slideMotion = (): MotionProps => ({
+		initial: group.initial(slideVariants.enter(direction)),
+		animate: slideVariants.center,
+	});
 </script>
 
 <div
@@ -25,10 +35,8 @@
 	{#key index}
 		<span
 			class="col-start-1 row-start-1 text-site-body text-foreground"
-			{@attach motion(() => ({
-				initial: group.initial(slideVariants.enter(direction)),
-				animate: slideVariants.center,
-			}))}
+			style={motionStyle(slideMotion)}
+			{@attach motion(slideMotion)}
 			out:presence={{ exit: slideVariants.exit(direction) }}
 		>
 			{slides[index]}

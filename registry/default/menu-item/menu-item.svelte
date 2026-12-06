@@ -6,7 +6,7 @@
 	import { KeyCaps } from '#lib/key-cap/index.js';
 	import { cn } from '#lib/utils.js';
 	import { fontWeights } from '#lib/font-weight.js';
-	import { motion } from '#lib/motion/index.js';
+	import { motion, motionStyle, type MotionProps } from '#lib/motion/index.js';
 	import { usePopupShape } from '#lib/shape-context/index.js';
 	import { useSize } from '#lib/size-context/index.js';
 	import {
@@ -95,6 +95,13 @@
 		if (path) animate(path, { pathLength: 0 }, { duration: 0.04, ease: 'easeIn' });
 		return { duration: 40 };
 	}
+	const checkMotion = (): MotionProps => ({
+		initial: drawCheck(),
+		animate: {
+			pathLength: 1,
+			transition: { duration: 0.08, ease: 'easeOut' },
+		},
+	});
 </script>
 
 {#snippet content()}
@@ -168,16 +175,7 @@
 			class="text-foreground shrink-0"
 			out:undrawCheck
 		>
-			<path
-				d="M4 12L9 17L20 6"
-				{@attach motion(() => ({
-					initial: drawCheck(),
-					animate: {
-						pathLength: 1,
-						transition: { duration: 0.08, ease: 'easeOut' },
-					},
-				}))}
-			/>
+			<path d="M4 12L9 17L20 6" style={motionStyle(checkMotion)} {@attach motion(checkMotion)} />
 		</svg>
 	{/if}
 	{#if shortcut && shortcut.length > 0}

@@ -17,7 +17,7 @@
 	import { spring } from '#lib/springs.js';
 	import { fontWeights } from '#lib/font-weight.js';
 	import { useShape } from '#lib/shape-context/index.js';
-	import { motion, presence } from '#lib/motion/index.js';
+	import { motion, motionStyle, presence, type MotionProps } from '#lib/motion/index.js';
 	import { PIP_SIZE, STEP_GLIDE_MIN_GAP, type SliderComfortableProps } from './slider.js';
 	import StepHoverValue from './step-hover-value.svelte';
 
@@ -310,7 +310,68 @@
 			}
 			return styleEffect(node, styles);
 		};
+	// Svelte: and the server draws the same first values, as motion/react writes a motion value's
+	// current value into the markup.
+	const first = (mv: MotionValue<string>) => untrack(() => mv.get());
 	const textColor = $derived(isActive ? 'var(--foreground)' : 'var(--muted-foreground)');
+	const outlineMotion = (): MotionProps => ({
+		initial: false,
+		animate: {
+			outline: isFocused ? '1px solid var(--focus-ring, #6B97FF)' : '1px solid transparent',
+		},
+		transition: spring.fast,
+	});
+	const hoverLineMotion = (): MotionProps => ({
+		initial: false,
+		animate: { opacity: hoverPreview && !isPressed ? 1 : 0 },
+		transition: { opacity: { duration: 0.15 } },
+	});
+	const pipsHandleMotion = (): MotionProps => ({
+		initial: false,
+		animate: {
+			top: isActive ? 7 : 8,
+			bottom: isActive ? 7 : 8,
+			backgroundColor: isFocused
+				? 'var(--foreground)'
+				: isHovered
+					? 'color-mix(in srgb, var(--foreground) 50%, transparent)'
+					: 'color-mix(in srgb, var(--foreground) 25%, transparent)',
+		},
+		transition: spring.fast,
+	});
+	const pipsLabelMotion = (): MotionProps => ({
+		initial: false,
+		animate: { color: textColor },
+		transition: spring.fast,
+	});
+	const pipsValueMotion = (): MotionProps => ({
+		initial: false,
+		animate: { color: textColor },
+		transition: spring.fast,
+	});
+	const scrubberHandleMotion = (): MotionProps => ({
+		initial: false,
+		animate: {
+			top: isActive ? 7 : 8,
+			bottom: isActive ? 7 : 8,
+			backgroundColor: isFocused
+				? 'var(--foreground)'
+				: isHovered
+					? 'color-mix(in srgb, var(--foreground) 50%, transparent)'
+					: 'color-mix(in srgb, var(--foreground) 25%, transparent)',
+		},
+		transition: spring.fast,
+	});
+	const scrubberLabelMotion = (): MotionProps => ({
+		initial: false,
+		animate: { color: textColor },
+		transition: spring.fast,
+	});
+	const scrubberValueMotion = (): MotionProps => ({
+		initial: false,
+		animate: { color: textColor },
+		transition: spring.fast,
+	});
 </script>
 
 <!-- Hover state and the preview live on this wrapper, so the 8px gutters
@@ -390,18 +451,13 @@
 			disabled && 'opacity-50 pointer-events-none',
 			className,
 		)}
-		{@attach motion(() => ({
-			initial: false,
-			animate: {
-				outline: isFocused ? '1px solid var(--focus-ring, #6B97FF)' : '1px solid transparent',
-			},
-			transition: spring.fast,
-		}))}
+		{@attach motion(outlineMotion)}
 		onpointerdown={handlePointerDown}
 		onpointermove={handlePointerMove}
 		onpointerup={handlePointerUp}
 		onpointercancel={handlePointerUp}
 		{...props}
+		style={motionStyle(outlineMotion, props.style as string | undefined)}
 	>
 		<!-- Invisible Base UI Slider for keyboard nav + a11y -->
 		<!-- [&_*]:pointer-events-none keeps its thumb off the hit path too, so
@@ -437,11 +493,8 @@
 		     rounds its outer end. -->
 		<div
 			class="absolute inset-y-0 pointer-events-none z-[3]"
-			{@attach motion(() => ({
-				initial: false,
-				animate: { opacity: hoverPreview && !isPressed ? 1 : 0 },
-				transition: { opacity: { duration: 0.15 } },
-			}))}
+			style={motionStyle(hoverLineMotion)}
+			{@attach motion(hoverLineMotion)}
 			style:left="{hoverPreview ? hoverPreview.left : 0}px"
 			style:width="{hoverPreview ? hoverPreview.width : 0}px"
 			style:background-color="color-mix(in srgb, var(--color-accent) 40%, transparent)"
@@ -451,12 +504,22 @@
 		{#if variant === 'pips'}
 			<div
 				class="absolute inset-0 flex justify-between items-center px-3 pointer-events-none z-[1]"
+				style:-webkit-mask-image={first(pipsMaskStyle)}
+				style:mask-image={first(pipsMaskStyle)}
 				{@attach bind({ WebkitMaskImage: pipsMaskStyle, maskImage: pipsMaskStyle })}
 			>
 				{#each pipSteps as pipValue (pipValue)}
 					<!-- The active pip goes full foreground. At rest it only shows at
 					     min; elsewhere the mask hides it behind the handle line. -->
 					{@const isActivePip = pipValue === value}
+					{@const pipMotion = (): MotionProps => ({
+						initial: false,
+						animate: {
+							backgroundColor: isActivePip ? 'var(--foreground)' : 'var(--muted-foreground)',
+							opacity: isActivePip ? 1 : 0.3,
+						},
+						transition: spring.fast,
+					})}
 					<div
 						class="relative flex items-center justify-center"
 						style:width="{PIP_SIZE}px"
@@ -464,14 +527,8 @@
 					>
 						<div
 							class="rounded-full"
-							{@attach motion(() => ({
-								initial: false,
-								animate: {
-									backgroundColor: isActivePip ? 'var(--foreground)' : 'var(--muted-foreground)',
-									opacity: isActivePip ? 1 : 0.3,
-								},
-								transition: spring.fast,
-							}))}
+							style={motionStyle(pipMotion)}
+							{@attach motion(pipMotion)}
 							style:width="{PIP_SIZE}px"
 							style:height="{PIP_SIZE}px"
 						></div>
@@ -509,6 +566,7 @@
 			<div
 				class="absolute left-0 top-0 bottom-0 pointer-events-none z-[3]"
 				style:background-color="var(--active)"
+				style:width={first(pipsFillWidthStyle)}
 				{@attach bind({ width: pipsFillWidthStyle })}
 			></div>
 		{/if}
@@ -520,20 +578,10 @@
 		{#if variant === 'pips'}
 			<div
 				class="absolute rounded-full pointer-events-none z-[3]"
-				{@attach motion(() => ({
-					initial: false,
-					animate: {
-						top: isActive ? 7 : 8,
-						bottom: isActive ? 7 : 8,
-						backgroundColor: isFocused
-							? 'var(--foreground)'
-							: isHovered
-								? 'color-mix(in srgb, var(--foreground) 50%, transparent)'
-								: 'color-mix(in srgb, var(--foreground) 25%, transparent)',
-					},
-					transition: spring.fast,
-				}))}
+				style={motionStyle(pipsHandleMotion)}
+				{@attach motion(pipsHandleMotion)}
 				style:width="2px"
+				style:left={first(pipsHandleLineLeftStyle)}
 				{@attach bind({ left: pipsHandleLineLeftStyle })}
 			></div>
 		{/if}
@@ -544,11 +592,8 @@
 				{#if label}
 					<span
 						class="text-[length:var(--fs-body,13px)] leading-[var(--lh-body,20px)] px-2"
-						{@attach motion(() => ({
-							initial: false,
-							animate: { color: textColor },
-							transition: spring.fast,
-						}))}
+						style={motionStyle(pipsLabelMotion)}
+						{@attach motion(pipsLabelMotion)}
 					>
 						{label}
 					</span>
@@ -557,11 +602,8 @@
 				     slot keeps its width as the number changes. -->
 				<span
 					class="text-[length:var(--fs-body,13px)] leading-[var(--lh-body,20px)] tabular-nums ml-auto px-2"
-					{@attach motion(() => ({
-						initial: false,
-						animate: { color: textColor },
-						transition: spring.fast,
-					}))}
+					style={motionStyle(pipsValueMotion)}
+					{@attach motion(pipsValueMotion)}
 					style:min-width="{valueCh}ch"
 					style:text-align="right"
 				>
@@ -576,6 +618,7 @@
 			<div
 				class="absolute left-0 top-0 bottom-0 pointer-events-none"
 				style:background-color="var(--active)"
+				style:width={first(fillWidthStyle)}
 				{@attach bind({ width: fillWidthStyle })}
 			></div>
 		{/if}
@@ -585,20 +628,10 @@
 		{#if variant === 'scrubber'}
 			<div
 				class="absolute rounded-full pointer-events-none z-10"
-				{@attach motion(() => ({
-					initial: false,
-					animate: {
-						top: isActive ? 7 : 8,
-						bottom: isActive ? 7 : 8,
-						backgroundColor: isFocused
-							? 'var(--foreground)'
-							: isHovered
-								? 'color-mix(in srgb, var(--foreground) 50%, transparent)'
-								: 'color-mix(in srgb, var(--foreground) 25%, transparent)',
-					},
-					transition: spring.fast,
-				}))}
+				style={motionStyle(scrubberHandleMotion)}
+				{@attach motion(scrubberHandleMotion)}
 				style:width="2px"
+				style:left={first(handleLineLeftStyle)}
 				{@attach bind({ left: handleLineLeftStyle })}
 			></div>
 		{/if}
@@ -607,11 +640,8 @@
 		{#if variant === 'scrubber' && label}
 			<span
 				class="text-[length:var(--fs-body,13px)] leading-[var(--lh-body,20px)] shrink-0 z-10"
-				{@attach motion(() => ({
-					initial: false,
-					animate: { color: textColor },
-					transition: spring.fast,
-				}))}
+				style={motionStyle(scrubberLabelMotion)}
+				{@attach motion(scrubberLabelMotion)}
 			>
 				{label}
 			</span>
@@ -622,11 +652,8 @@
 			<div class="flex-1"></div>
 			<span
 				class="text-[length:var(--fs-body,13px)] leading-[var(--lh-body,20px)] shrink-0 tabular-nums text-right z-10"
-				{@attach motion(() => ({
-					initial: false,
-					animate: { color: textColor },
-					transition: spring.fast,
-				}))}
+				style={motionStyle(scrubberValueMotion)}
+				{@attach motion(scrubberValueMotion)}
 				style:min-width="{valueCh}ch"
 			>
 				{formatValue(value)}
@@ -639,6 +666,7 @@
 			<!-- svelte-ignore a11y_no_static_element_interactions -->
 			<div
 				class="absolute top-0 bottom-0 w-2 cursor-ew-resize z-20"
+				style:left={first(handleLeftStyle)}
 				{@attach bind({ left: handleLeftStyle })}
 				onpointerdown={handleResizePointerDown}
 				onpointermove={handleResizePointerMove}

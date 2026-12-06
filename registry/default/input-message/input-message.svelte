@@ -8,10 +8,12 @@
 	import { omit } from '#lib/omit.js';
 	import {
 		motion,
+		motionStyle,
 		presence,
 		presenceGroup,
 		reorderGroup,
 		useReducedMotion,
+		type MotionProps,
 	} from '#lib/motion/index.js';
 	import { useShape } from '#lib/shape-context/index.js';
 	import { SizeProvider, useSize, fieldTouchClass } from '#lib/size-context/index.js';
@@ -563,6 +565,42 @@
 	let shownGlyph = $state(untrack(() => glyphKey));
 	const glyphLeaving = $derived(shownGlyph !== glyphKey);
 	let glyphSwapped = false;
+	const filesMotion = (): MotionProps => ({
+		initial: regions.initial({ height: 0, opacity: 0 }),
+		animate: { height: filesRegion.height ?? 0, opacity: 1 },
+		transition: regionTransition,
+	});
+	const queueMotion = (): MotionProps => ({
+		initial: regions.initial({ height: 0, opacity: 0 }),
+		animate: { height: queueRegion.height ?? 0, opacity: 1 },
+		transition: regionTransition,
+	});
+	const glyphMotion = (): MotionProps =>
+		glyphLeaving
+			? {
+					animate: reduceMotion
+						? { opacity: 0 }
+						: { opacity: 0, scale: 0.6, transition: spring.fast.exit },
+					transition: spring.fast,
+					onAnimationComplete: () => {
+						glyphSwapped = true;
+						shownGlyph = glyphKey;
+					},
+				}
+			: {
+					initial: glyphSwapped
+						? reduceMotion
+							? { opacity: 0 }
+							: { opacity: 0, scale: 0.6 }
+						: false,
+					animate: { opacity: 1, scale: 1 },
+					transition: spring.fast,
+				};
+	const suggestionsMotion = (): MotionProps => ({
+		initial: regions.initial({ height: 0, opacity: 0 }),
+		animate: { height: suggestionsRegion.height ?? 0, opacity: 1 },
+		transition: regionTransition,
+	});
 </script>
 
 {#snippet composer()}
@@ -614,11 +652,8 @@
 			     remount — every surviving sibling. -->
 			{#if filesArr.length > 0}
 				<div
-					{@attach motion(() => ({
-						initial: regions.initial({ height: 0, opacity: 0 }),
-						animate: { height: filesRegion.height ?? 0, opacity: 1 },
-						transition: regionTransition,
-					}))}
+					style={motionStyle(filesMotion)}
+					{@attach motion(filesMotion)}
 					out:presence={{ exit: { height: 0, opacity: 0 }, transition: regionTransition }}
 					class="overflow-hidden"
 				>
@@ -646,11 +681,8 @@
 			{#if supportsQueue && showQueue}
 				{#if queueArr.length > 0}
 					<div
-						{@attach motion(() => ({
-							initial: regions.initial({ height: 0, opacity: 0 }),
-							animate: { height: queueRegion.height ?? 0, opacity: 1 },
-							transition: regionTransition,
-						}))}
+						style={motionStyle(queueMotion)}
+						{@attach motion(queueMotion)}
 						out:presence={{ exit: { height: 0, opacity: 0 }, transition: regionTransition }}
 						class="overflow-hidden"
 					>
@@ -790,28 +822,8 @@
 					>
 						{#key shownGlyph}
 							<span
-								{@attach motion(() =>
-									glyphLeaving
-										? {
-												animate: reduceMotion
-													? { opacity: 0 }
-													: { opacity: 0, scale: 0.6, transition: spring.fast.exit },
-												transition: spring.fast,
-												onAnimationComplete: () => {
-													glyphSwapped = true;
-													shownGlyph = glyphKey;
-												},
-											}
-										: {
-												initial: glyphSwapped
-													? reduceMotion
-														? { opacity: 0 }
-														: { opacity: 0, scale: 0.6 }
-													: false,
-												animate: { opacity: 1, scale: 1 },
-												transition: spring.fast,
-											},
-								)}
+								style={motionStyle(glyphMotion)}
+								{@attach motion(glyphMotion)}
 								class="flex items-center justify-center leading-none"
 							>
 								{#if shownGlyph === 'stop'}
@@ -850,11 +862,8 @@
 					     area — otherwise that 4px gap sits outside the height
 					     animation and snaps away only at unmount. -->
 					<div
-						{@attach motion(() => ({
-							initial: regions.initial({ height: 0, opacity: 0 }),
-							animate: { height: suggestionsRegion.height ?? 0, opacity: 1 },
-							transition: regionTransition,
-						}))}
+						style={motionStyle(suggestionsMotion)}
+						{@attach motion(suggestionsMotion)}
 						out:presence={{ exit: { height: 0 }, transition: regionTransition }}
 						class="-mx-2 -mt-1 overflow-hidden"
 					>

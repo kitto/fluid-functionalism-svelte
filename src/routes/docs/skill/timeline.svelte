@@ -13,7 +13,7 @@
 	import { animate, motionValue, type AnimationPlaybackControls, type MotionValue } from 'motion';
 	import type { Attachment } from 'svelte/attachments';
 	import { spring } from '#lib/springs.js';
-	import { motion } from '#lib/motion/index.js';
+	import { motion, motionStyle, type MotionProps } from '#lib/motion/index.js';
 	import { useFluidHover } from '#lib/hooks/use-fluid-hover.svelte.js';
 	import TimelineStep from './timeline-step.svelte';
 
@@ -128,6 +128,24 @@
 				offS?.();
 			};
 		};
+	const dotMotion = (): MotionProps => ({
+		initial: { opacity: 0, scale: DOT_HIDDEN_SCALE },
+		animate: { opacity: shown ? 1 : 0, scale: shown ? 1 : DOT_HIDDEN_SCALE },
+		transition: {
+			scale: spring.fast,
+			opacity: shown ? spring.fast : { ...spring.fast, delay: spring.fast.duration / 2 },
+		},
+	});
+	const lineAboveMotion = (): MotionProps => ({
+		initial: { opacity: 0 },
+		animate: { opacity: shown && above ? 1 : 0 },
+		transition: spring.fast,
+	});
+	const lineBelowMotion = (): MotionProps => ({
+		initial: { opacity: 0 },
+		animate: { opacity: shown && below ? 1 : 0 },
+		transition: spring.fast,
+	});
 </script>
 
 <!-- mt-2: 16px under the section title instead of the usual 8px, so the
@@ -158,14 +176,8 @@
 		     the spring so the shrink reads before the dot goes transparent. -->
 		<span
 			class="block size-full rounded-full bg-foreground"
-			{@attach motion(() => ({
-				initial: { opacity: 0, scale: DOT_HIDDEN_SCALE },
-				animate: { opacity: shown ? 1 : 0, scale: shown ? 1 : DOT_HIDDEN_SCALE },
-				transition: {
-					scale: spring.fast,
-					opacity: shown ? spring.fast : { ...spring.fast, delay: spring.fast.duration / 2 },
-				},
-			}))}
+			style={motionStyle(dotMotion)}
+			{@attach motion(dotMotion)}
 		></span>
 	</span>
 	<span
@@ -174,11 +186,8 @@
 		style:left="{LINE_LEFT}px"
 		style:height="{LINE_BASE}px"
 		{@attach follow(aboveYMv, aboveSMv)}
-		{@attach motion(() => ({
-			initial: { opacity: 0 },
-			animate: { opacity: shown && above ? 1 : 0 },
-			transition: spring.fast,
-		}))}
+		style={motionStyle(lineAboveMotion)}
+		{@attach motion(lineAboveMotion)}
 	></span>
 	<span
 		aria-hidden="true"
@@ -186,11 +195,8 @@
 		style:left="{LINE_LEFT}px"
 		style:height="{LINE_BASE}px"
 		{@attach follow(belowYMv, belowSMv)}
-		{@attach motion(() => ({
-			initial: { opacity: 0 },
-			animate: { opacity: shown && below ? 1 : 0 },
-			transition: spring.fast,
-		}))}
+		style={motionStyle(lineBelowMotion)}
+		{@attach motion(lineBelowMotion)}
 	></span>
 	{#each steps as step, index (step.title)}
 		<TimelineStep

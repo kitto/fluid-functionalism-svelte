@@ -5,7 +5,13 @@
 	import { cn } from '#lib/utils.js';
 	import { spring } from '#lib/springs.js';
 	import { fontWeights } from '#lib/font-weight.js';
-	import { motion, presence, presenceGroup } from '#lib/motion/index.js';
+	import {
+		motion,
+		motionStyle,
+		presence,
+		presenceGroup,
+		type MotionProps,
+	} from '#lib/motion/index.js';
 	import { useRegisterFluidHoverItem } from '#lib/hooks/use-fluid-hover.svelte.js';
 	import { useShape } from '#lib/shape-context/index.js';
 	import { useSize } from '#lib/size-context/index.js';
@@ -77,6 +83,14 @@
 
 	// Svelte: AnimatePresence's `initial={false}` for the dot.
 	const dots = presenceGroup();
+	const dotMotion = (): MotionProps => ({
+		initial: dots.initial({
+			opacity: 0,
+			scale: 0.3,
+		}),
+		animate: { opacity: 1, scale: 1 },
+		transition: spring.fast,
+	});
 </script>
 
 <!-- Roving tabindex: selected item is the tab stop; with no selection the
@@ -155,14 +169,8 @@
 		{#if isSelected}
 			<div
 				class="absolute inset-0 flex items-center justify-center"
-				{@attach motion(() => ({
-					initial: dots.initial({
-						opacity: 0,
-						scale: 0.3,
-					}),
-					animate: { opacity: 1, scale: 1 },
-					transition: spring.fast,
-				}))}
+				style={motionStyle(dotMotion)}
+				{@attach motion(dotMotion)}
 				out:presence={{ exit: { opacity: 0, scale: 0.3, transition: { duration: 0.04 } } }}
 			>
 				<div

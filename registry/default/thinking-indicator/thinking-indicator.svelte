@@ -3,7 +3,14 @@
 	import { cn } from '#lib/utils.js';
 	import { fontWeights } from '#lib/font-weight.js';
 	import { useSize, typeClass } from '#lib/size-context/index.js';
-	import { motion, presence, presenceGroup, useReducedMotion } from '#lib/motion/index.js';
+	import {
+		motion,
+		motionStyle,
+		presence,
+		presenceGroup,
+		useReducedMotion,
+		type MotionProps,
+	} from '#lib/motion/index.js';
 	import {
 		circleA,
 		circleB,
@@ -39,6 +46,10 @@
 	// Svelte: AnimatePresence's `initial={false}` for the first word.
 	const cycle = presenceGroup();
 	const ease = [0.4, 0, 0.2, 1] as const;
+	const wordMotion = (): MotionProps => ({
+		initial: cycle.initial({ y: '80%', opacity: 0 }),
+		animate: { y: 0, opacity: 1, transition: { duration: 0.24, ease } },
+	});
 </script>
 
 <div
@@ -120,10 +131,8 @@
 			{#key words[index]}
 				<span
 					class="col-start-1 row-start-1 shimmer-text"
-					{@attach motion(() => ({
-						initial: cycle.initial({ y: '80%', opacity: 0 }),
-						animate: { y: 0, opacity: 1, transition: { duration: 0.24, ease } },
-					}))}
+					style={motionStyle(wordMotion)}
+					{@attach motion(wordMotion)}
 					out:presence={{
 						exit: { y: '-80%', opacity: 0, transition: { duration: 0.16, ease } },
 					}}

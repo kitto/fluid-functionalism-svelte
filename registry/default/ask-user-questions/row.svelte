@@ -4,7 +4,7 @@
 	import { cn } from '#lib/utils.js';
 	import { spring } from '#lib/springs.js';
 	import { fontWeights } from '#lib/font-weight.js';
-	import { motion, presence } from '#lib/motion/index.js';
+	import { motion, motionStyle, presence, type MotionProps } from '#lib/motion/index.js';
 	import type { useShape } from '#lib/shape-context/index.js';
 	import { useSize } from '#lib/size-context/index.js';
 	import { useRegisterFluidHoverItem } from '#lib/hooks/use-fluid-hover.svelte.js';
@@ -83,6 +83,14 @@
 		() => index,
 		() => rowRef,
 	);
+	const arrowMotion = (): MotionProps => ({
+		initial: { opacity: 0, scale: 0.6 },
+		animate: { opacity: 1, scale: 1 },
+		transition: {
+			...spring.fast,
+			opacity: { duration: 0.08 },
+		},
+	});
 </script>
 
 <!-- The arrow keeps the same animation regardless of which slot it lands
@@ -104,14 +112,8 @@
 				shape.bg,
 				onArrowClick && 'cursor-pointer',
 			)}
-			{@attach motion(() => ({
-				initial: { opacity: 0, scale: 0.6 },
-				animate: { opacity: 1, scale: 1 },
-				transition: {
-					...spring.fast,
-					opacity: { duration: 0.08 },
-				},
-			}))}
+			style={motionStyle(arrowMotion)}
+			{@attach motion(arrowMotion)}
 			out:presence={{
 				exit: {
 					opacity: 0,

@@ -2331,6 +2331,11 @@
 					"target": "select/select-collect.svelte"
 				},
 				{
+					"path": "registry/base/select/select-content-popup.svelte",
+					"type": "registry:ui",
+					"target": "select/select-content-popup.svelte"
+				},
+				{
 					"path": "registry/base/select/select-content.svelte",
 					"type": "registry:ui",
 					"target": "select/select-content.svelte"

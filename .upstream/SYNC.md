@@ -57,7 +57,8 @@ primitives release come first (step 5).
    - Pages upstream marks ahead of release: mirror its `AHEAD_OF_RELEASE` in
      `src/lib/changelog/load.server.ts`.
 
-4. Re-record the visual baseline at the new pin (`scripts/visual-check.mjs`, top), and run every
+4. Re-record the visual baseline and the server-render recording at the new pin
+   (`scripts/visual-check.mjs` and `scripts/verify-ssr.mjs`, top), and run every
    check in `CLAUDE.md` "Done means" on the whole branch. `git grep "@ <old sha>"` must come back
    empty except for units listed as needs-human.
 

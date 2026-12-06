@@ -68,7 +68,13 @@
 	import { surfaceClasses } from '#lib/surface-classes.js';
 	import { fontWeights } from '#lib/font-weight.js';
 	import { spring } from '#lib/springs.js';
-	import { motion, presence, useReducedMotion } from '#lib/motion/index.js';
+	import {
+		motion,
+		motionStyle,
+		presence,
+		useReducedMotion,
+		type MotionProps,
+	} from '#lib/motion/index.js';
 	import ComponentPreview from '#lib/docs/component-preview.svelte';
 	import { AI_WORKSPACE } from './example-data.js';
 	import { noIconRailCode } from './code.js';
@@ -141,10 +147,16 @@
 {/snippet}
 
 {#snippet fakeCursor(x: number, y: number)}
+	{@const cursorMotion = (): MotionProps => ({
+		initial: false,
+		animate: { x, y },
+		transition: spring.slow,
+	})}
 	<span
 		aria-hidden="true"
 		class="pointer-events-none absolute left-0 top-0 z-30"
-		{@attach motion(() => ({ initial: false, animate: { x, y }, transition: spring.slow }))}
+		style={motionStyle(cursorMotion)}
+		{@attach motion(cursorMotion)}
 	>
 		<svg width="18" height="18" viewBox="0 0 24 24">
 			<path

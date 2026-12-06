@@ -24,7 +24,14 @@
 	import { accentHexOf, accentSwatches, useAccent } from '#lib/docs/accent.svelte.js';
 	import { headingFontLabel, useHeadingFont } from '#lib/docs/heading-font.svelte.js';
 	import HeadingWeightSelect from '#lib/docs/heading-weight-select.svelte';
-	import { motion, presence, presenceGroup, useReducedMotion } from '#lib/motion/index.js';
+	import {
+		motion,
+		motionStyle,
+		presence,
+		presenceGroup,
+		useReducedMotion,
+		type MotionProps,
+	} from '#lib/motion/index.js';
 	import { spring } from '#lib/springs.js';
 	import {
 		iconLibraryLabels,
@@ -122,6 +129,14 @@
 	const baseOptions: { label: string; value: Base; icon: IconComponent }[] = $derived([
 		{ label: 'Base UI', value: 'base', icon: icons['square-library'] },
 	]);
+	const customFontMotion = (): MotionProps => ({
+		initial: group.initial({ gridTemplateRows: '0fr', opacity: 0 }),
+		animate: { gridTemplateRows: '1fr', opacity: 1 },
+		// Reduced motion: the row snaps open or shut, and only fades.
+		transition: reduceMotion
+			? { duration: 0, opacity: { duration: spring.moderate.duration } }
+			: spring.moderate,
+	});
 </script>
 
 <div class="flex flex-col gap-2">
@@ -211,14 +226,8 @@
 			<div
 				class="grid"
 				style:overflow="hidden"
-				{@attach motion(() => ({
-					initial: group.initial({ gridTemplateRows: '0fr', opacity: 0 }),
-					animate: { gridTemplateRows: '1fr', opacity: 1 },
-					// Reduced motion: the row snaps open or shut, and only fades.
-					transition: reduceMotion
-						? { duration: 0, opacity: { duration: spring.moderate.duration } }
-						: spring.moderate,
-				}))}
+				style={motionStyle(customFontMotion)}
+				{@attach motion(customFontMotion)}
 				{@attach (node) => {
 					// framer's transitionEnd: overflow goes visible once the row is open.
 					const id = setTimeout(

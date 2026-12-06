@@ -6,7 +6,14 @@
 	import { cn } from '#lib/utils.js';
 	import { spring } from '#lib/springs.js';
 	import { fontWeights } from '#lib/font-weight.js';
-	import { motion, presence, type MotionTarget, type ReorderItemProps } from '#lib/motion/index.js';
+	import {
+		motion,
+		motionStyle,
+		presence,
+		type MotionTarget,
+		type ReorderItemProps,
+		type MotionProps,
+	} from '#lib/motion/index.js';
 	import { useIcons } from '#lib/icon-context/index.js';
 	import { useSize } from '#lib/size-context/index.js';
 	import { Tooltip } from '#lib/components/ui/tooltip/index.js';
@@ -52,6 +59,11 @@
 	const compactStep = $derived(sizeClasses.variant === 'compact');
 	const fileCount = $derived(item.files.length);
 	const label = $derived(item.text || `${fileCount} attachment${fileCount === 1 ? '' : 's'}`);
+	const rowMotion = (): MotionProps => ({
+		initial: initial(reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97 }),
+		animate: { opacity: 1, scale: 1 },
+		transition: spring.fast,
+	});
 </script>
 
 <!-- Enter: spring-fast chip category. Exit slightly faster (0.06s linear),
@@ -59,11 +71,8 @@
 <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_no_noninteractive_element_interactions (upstream's Reorder.Item: a focusable li whose keys edit, remove and move it) -->
 <li
 	{@attach reorderItem(() => ({ value: item, transition: spring.fast }))}
-	{@attach motion(() => ({
-		initial: initial(reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97 }),
-		animate: { opacity: 1, scale: 1 },
-		transition: spring.fast,
-	}))}
+	style={motionStyle(rowMotion)}
+	{@attach motion(rowMotion)}
 	out:presence={{
 		exit: reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97, transition: spring.fast.exit },
 		transition: spring.fast,

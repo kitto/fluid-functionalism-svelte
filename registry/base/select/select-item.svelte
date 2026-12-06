@@ -31,7 +31,7 @@
 		...props
 	}: SelectItemProps = $props();
 
-	// Svelte: in SelectContent's collecting pass the item only hands its value and label to the
+	// Svelte: in the Select's collecting pass the item only hands its value and label to the
 	// Select, and draws nothing (see SelectCollector in select.ts).
 	type ElementProps = { children?: Snippet } & Record<string, unknown>;
 

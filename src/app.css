@@ -1985,3 +1985,11 @@ html.transitioning *::after {
 [data-preview-moving] [data-slot='scroll-area-viewport'] table {
 	min-width: var(--preview-table-w) !important;
 }
+
+/* Svelte: the prerendered site draws the desktop sidebar open; app.html's head script marks
+   <html> when the visitor left it collapsed, and this holds the rail at zero width until the
+   page hydrates from the same cookie (SidebarLayout drops the mark). Upstream renders the
+   collapsed rail from the cookie on the server. */
+:root[data-sidebar='collapsed'] [data-slot='sidebar-wrapper'] > [data-slot='sidebar'] {
+	width: 0 !important;
+}

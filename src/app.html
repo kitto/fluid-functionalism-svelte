@@ -36,6 +36,10 @@
 						? custom
 						: presets[c.ff_accent] || presets.blue;
 					root.style.setProperty('--fluid-accent', accent);
+					// The desktop sidebar's saved state (SidebarProvider writes sidebar_state): a
+					// collapsed one stays collapsed from the first paint, as upstream's layout
+					// renders it from the cookie. SidebarLayout drops the mark once it hydrates.
+					if (c.sidebar_state === 'false') root.dataset.sidebar = 'collapsed';
 				} catch (e) {}
 			})();
 		</script>

@@ -6,6 +6,7 @@ export {
 	layoutId,
 	layoutPosition,
 	motion,
+	motionStyle,
 	presence,
 	presenceGroup,
 	presenceList,

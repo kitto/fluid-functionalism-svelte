@@ -13,7 +13,14 @@
 	import { cn } from '#lib/utils.js';
 	import { spring } from '#lib/springs.js';
 	import { fontWeights } from '#lib/font-weight.js';
-	import { layoutPosition, motion, presence, presenceGroup } from '#lib/motion/index.js';
+	import {
+		layoutPosition,
+		motion,
+		motionStyle,
+		presence,
+		presenceGroup,
+		type MotionProps,
+	} from '#lib/motion/index.js';
 	import { useShape } from '#lib/shape-context/index.js';
 	import { SizeProvider, useSize, typeClass } from '#lib/size-context/index.js';
 	import { useIcons } from '#lib/icon-context/index.js';
@@ -700,6 +707,31 @@
 		focusedIndex = null;
 		hover.setActiveIndex(null);
 	}
+	const errorMotion = (): MotionProps => ({
+		initial: { opacity: 0, y: -2 },
+		animate: { opacity: 1, y: 0 },
+		transition: {
+			...spring.fast,
+			opacity: { duration: 0.12 },
+		},
+	});
+	const heightMotion = (): MotionProps => ({
+		animate: { height: contentHeight },
+		initial: false,
+		transition: spring.slow,
+	});
+	const backMotion = (): MotionProps => ({
+		...footerButtonMotion,
+		initial: backPresence.initial({ opacity: 0, scale: 0.85 }),
+	});
+	const skipMotion = (): MotionProps => ({
+		...footerButtonMotion,
+		initial: actionsPresence.initial({ opacity: 0, scale: 0.85 }),
+	});
+	const submitMotion = (): MotionProps => ({
+		...footerButtonMotion,
+		initial: actionsPresence.initial({ opacity: 0, scale: 0.85 }),
+	});
 </script>
 
 <!-- ── Option rows ──────────────────────────────────────────────
@@ -1032,14 +1064,8 @@
 		{...errorProps as HTMLAttributes<HTMLParagraphElement>}
 		role="alert"
 		class="min-w-0 px-2 sm:px-3 text-left text-[length:var(--fs-caption,12px)] leading-[var(--lh-caption,16px)] text-destructive"
-		{@attach motion(() => ({
-			initial: { opacity: 0, y: -2 },
-			animate: { opacity: 1, y: 0 },
-			transition: {
-				...spring.fast,
-				opacity: { duration: 0.12 },
-			},
-		}))}
+		style={motionStyle(errorMotion, errorProps.style as string | undefined)}
+		{@attach motion(errorMotion)}
 	>
 		{@render (errorProps.children as import('svelte').Snippet | undefined)?.()}
 	</p>
@@ -1104,14 +1130,7 @@
 			     footer reflow in lockstep with the spring. overflow-hidden clips
 			     the instantly-swapped content, revealing it as the height opens.
 			     Header and footer sit outside, so neither is clipped or yanked. -->
-			<div
-				{@attach motion(() => ({
-					animate: { height: contentHeight },
-					initial: false,
-					transition: spring.slow,
-				}))}
-				class="overflow-hidden"
-			>
+			<div style={motionStyle(heightMotion)} {@attach motion(heightMotion)} class="overflow-hidden">
 				<div
 					bind:this={contentMeasureRef}
 					class={cn(
@@ -1239,10 +1258,8 @@
 						>
 							{#if showBack}
 								<div
-									{@attach motion(() => ({
-										...footerButtonMotion,
-										initial: backPresence.initial({ opacity: 0, scale: 0.85 }),
-									}))}
+									style={motionStyle(backMotion)}
+									{@attach motion(backMotion)}
 									{@attach layoutPosition(() => ({ transition: footerButtonMotion.transition }))}
 									out:presence={footerButtonExit}
 								>
@@ -1277,10 +1294,8 @@
 						<div class="relative flex items-center gap-2" {@attach actionsPresence.attach}>
 							{#if showSkip}
 								<div
-									{@attach motion(() => ({
-										...footerButtonMotion,
-										initial: actionsPresence.initial({ opacity: 0, scale: 0.85 }),
-									}))}
+									style={motionStyle(skipMotion)}
+									{@attach motion(skipMotion)}
 									{@attach layoutPosition(() => ({ transition: footerButtonMotion.transition }))}
 									out:presence={footerButtonExit}
 								>
@@ -1298,10 +1313,8 @@
 							{/if}
 							{#if showSubmit}
 								<div
-									{@attach motion(() => ({
-										...footerButtonMotion,
-										initial: actionsPresence.initial({ opacity: 0, scale: 0.85 }),
-									}))}
+									style={motionStyle(submitMotion)}
+									{@attach motion(submitMotion)}
 									{@attach layoutPosition(() => ({ transition: footerButtonMotion.transition }))}
 									out:presence={footerButtonExit}
 								>
