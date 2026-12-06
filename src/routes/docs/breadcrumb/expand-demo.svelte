@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/breadcrumb/page.tsx @ 6c7bfa59 (ExpandDemo) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/breadcrumb/page.tsx @ 033f95e7 (ExpandDemo) -->
 <script lang="ts">
 	import {
 		Breadcrumb,

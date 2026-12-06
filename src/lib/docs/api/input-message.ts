@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/api/input-message.ts @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism lib/docs/api/input-message.ts @ 033f95e7
 // The API reference of /docs/input-message: its PropsTables and the API section
 // of /docs/input-message.md both read these, so the two cannot drift.
 // Svelte: snippets for ReactNode, `class` for className, bindable value and ref.

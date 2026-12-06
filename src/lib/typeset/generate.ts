@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/typeset/generate.ts @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism lib/typeset/generate.ts @ 033f95e7
 // Svelte: site code, as upstream's lib/; the type scale generator and the typography page read it.
 // The prose stylesheet (`.typeset`) as data, then as CSS or as the registry
 // item's `css` object. One path for every consumer: the registry build and

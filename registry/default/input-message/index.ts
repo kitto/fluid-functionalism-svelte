@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/input-message.tsx @ 6c7bfa59 (exports)
+// Ported from mickadesign/fluid-functionalism registry/default/input-message.tsx @ 033f95e7 (exports)
 export { default as InputMessage, default } from './input-message.svelte';
 export type {
 	InputMessageProps,

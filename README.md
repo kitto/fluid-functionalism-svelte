@@ -43,10 +43,13 @@ names the Worker; the SvelteKit adapter fills in the rest at build time.
 One-time setup in the Cloudflare dashboard (Workers & Pages > Create > Import a repository, pick
 `kitto/fluid-functionalism-svelte`), then under the Worker's Settings > Build:
 
-| Setting        | Value                 |
-| -------------- | --------------------- |
-| Build command  | `pnpm build`          |
-| Deploy command | `npx wrangler deploy` |
+| Setting                          | Value                  |
+| -------------------------------- | ---------------------- |
+| Build command                    | `pnpm build`           |
+| Deploy command                   | `npx wrangler deploy`  |
+| Non-production branch deploy cmd | `npx wrangler preview` |
+
+`wrangler preview` needs the `previews` block in `wrangler.jsonc` (it can stay empty).
 
 Workers Builds installs the dependencies itself. A Worker set up with the older command
 (`node scripts/primitives.mjs && pnpm install --frozen-lockfile && pnpm build`, with

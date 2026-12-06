@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/sidebar/page.tsx @ 6c7bfa59 -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/sidebar/page.tsx @ 033f95e7 -->
 <script lang="ts">
 	// Svelte: the code samples are Svelte. A collapsible group's rows sit in
 	// SidebarGroupContent, which is what folds (DIVERGENCES.md, sidebar).

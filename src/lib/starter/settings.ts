@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/starter/settings.ts @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism lib/starter/settings.ts @ 033f95e7
 // ---------------------------------------------------------------------------
 // The starter's settings travel in its URL as a readable slug: one word per
 // setting that differs from the default, in a fixed order, joined by dashes.

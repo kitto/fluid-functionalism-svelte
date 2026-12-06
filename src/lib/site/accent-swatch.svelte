@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/components/site-command-menu.tsx @ 6c7bfa59 (AccentSwatch) -->
+<!-- Ported from mickadesign/fluid-functionalism app/components/site-command-menu.tsx @ 033f95e7 (AccentSwatch) -->
 <script lang="ts">
 	/** Each accent preset's own color in place of an icon: a round swatch in
 	 *  the icon's box, three quarters of it across so it sits level with the

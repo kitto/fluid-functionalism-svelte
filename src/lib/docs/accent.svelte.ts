@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/accent.tsx @ 6c7bfa59 (context, swatches, useDarkScheme)
+// Ported from mickadesign/fluid-functionalism lib/docs/accent.tsx @ 033f95e7 (context, swatches, useDarkScheme)
 import { getContext, setContext } from 'svelte';
 import { createSubscriber } from 'svelte/reactivity';
 import { ACCENT_ORDER, ACCENT_PRESETS, type AccentPreset } from '#lib/accent.js';

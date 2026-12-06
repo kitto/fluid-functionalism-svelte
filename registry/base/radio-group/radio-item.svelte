@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/radio-group.tsx @ 6c7bfa59 (RadioItem) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/radio-group.tsx @ 033f95e7 (RadioItem) -->
 <script lang="ts">
 	import { untrack } from 'svelte';
 	import { Radio as RadioPrimitive } from '@mattpilott/base-ui-svelte/radio';

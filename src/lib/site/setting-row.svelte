@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/components/right-panel.tsx @ 6c7bfa59 (SettingRow) -->
+<!-- Ported from mickadesign/fluid-functionalism app/components/right-panel.tsx @ 033f95e7 (SettingRow) -->
 <script lang="ts" module>
 	import { spring } from '#lib/springs.js';
 

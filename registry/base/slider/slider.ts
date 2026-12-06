@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/base/slider.tsx @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism registry/base/slider.tsx @ 033f95e7
 // Svelte: one component per file in this folder; this file keeps the types, the constants and
 // the pure helpers.
 import type { HTMLAttributes } from 'svelte/elements';
@@ -109,6 +109,18 @@ export const DOT_SIZE = 4;
 export const PIP_SIZE = 5;
 // Inset track BG so its rounded-end centers align with thumb centers at min/max
 export const TRACK_INSET = (THUMB_SIZE - TRACK_BG_HEIGHT) / 2;
+
+// Steps closer than this on average, in px, keep the bubble that follows the
+// pointer: a glide between them would trail a moving pointer and mount a
+// tooltip per px.
+export const STEP_GLIDE_MIN_GAP = 16;
+
+/** A step under the pointer, for StepHoverValue. */
+export interface HoverStep {
+	value: number;
+	/** The step's center, in the px of the element the bubble is placed in. */
+	x: number;
+}
 
 // ---------------------------------------------------------------------------
 // Helpers

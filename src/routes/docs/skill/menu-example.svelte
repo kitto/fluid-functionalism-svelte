@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/skill/menu-example.tsx @ 6c7bfa59 (GenericList, SkillList, MenuExample) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/skill/menu-example.tsx @ 033f95e7 (GenericList, SkillList, MenuExample) -->
 <script lang="ts">
 	// ---------------------------------------------------------------------------
 	// Menu example for /docs/skill: the same menu twice. Left is what

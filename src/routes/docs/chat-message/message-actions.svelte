@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/chat-message/page.tsx @ 6c7bfa59 (MessageActions) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/chat-message/page.tsx @ 033f95e7 (MessageActions) -->
 <script lang="ts">
 	// Icon-only action buttons for the hover-revealed meta row. Assistant replies
 	// get copy + regenerate; user messages get copy + edit. Illustrative only —

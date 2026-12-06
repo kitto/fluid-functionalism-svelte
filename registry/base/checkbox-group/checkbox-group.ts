@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/base/checkbox-group.tsx @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism registry/base/checkbox-group.tsx @ 033f95e7
 // Svelte: the components are `checkbox-group.svelte` and `checkbox-item.svelte`; this file keeps
 // the types, the group context and the pointer-focus flag they share.
 import { getContext, setContext, type Snippet } from 'svelte';

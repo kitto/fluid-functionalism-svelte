@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism app/docs/scrollbars/page.tsx @ 6c7bfa59 (the code samples)
+// Ported from mickadesign/fluid-functionalism app/docs/scrollbars/page.tsx @ 033f95e7 (the code samples)
 // Svelte: the samples are Svelte, kept out of the page where Vite's dependency scan would read
 // their imports.
 

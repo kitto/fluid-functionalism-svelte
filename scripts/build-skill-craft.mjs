@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism scripts/build-skill-craft.mjs @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism scripts/build-skill-craft.mjs @ 033f95e7
 // @ts-nocheck: a standalone Node script, checked by its tests, not the app types.
 // Svelte: reads the craft arrays by importing src/lib/docs/prompt-entries.ts (Node strips its
 // types), where upstream matches them with a regex, and writes the Svelte skill's craft.md.

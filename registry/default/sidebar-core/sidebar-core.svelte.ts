@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/sidebar-core.tsx @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism registry/default/sidebar-core.tsx @ 033f95e7
 // Svelte: the components are one .svelte file each; this file keeps the constants, the types,
 // the contexts and the hooks they share.
 import { getContext, setContext, type Snippet } from 'svelte';

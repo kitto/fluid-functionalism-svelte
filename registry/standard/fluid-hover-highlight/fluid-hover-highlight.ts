@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/standard/fluid-hover-highlight.tsx @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism registry/standard/fluid-hover-highlight.tsx @ 033f95e7
 // Svelte: the component is `fluid-hover-highlight.svelte`; this file keeps the types and the
 // helper, at the same paths as fluid hover's highlight so either installs over the other.
 import type { Snippet } from 'svelte';

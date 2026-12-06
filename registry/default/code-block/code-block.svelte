@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/code-block.tsx @ 6c7bfa59 (CodeBlock) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/code-block.tsx @ 033f95e7 (CodeBlock) -->
 <script lang="ts">
 	import { cn } from '#lib/utils.js';
 	import { useShape } from '#lib/shape-context/index.js';

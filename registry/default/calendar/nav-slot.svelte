@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/calendar.tsx @ 6c7bfa59 (NavSlot) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/calendar.tsx @ 033f95e7 (NavSlot) -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import {

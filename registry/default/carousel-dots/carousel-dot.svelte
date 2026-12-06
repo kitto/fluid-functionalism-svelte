@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/carousel-dots.tsx @ 6c7bfa59 (Dot) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/carousel-dots.tsx @ 033f95e7 (Dot) -->
 <script lang="ts">
 	import { styleEffect, type MotionValue } from 'motion';
 	import type { Attachment } from 'svelte/attachments';

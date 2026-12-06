@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ 6c7bfa59 (RowHandle) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ 033f95e7 (RowHandle) -->
 <script lang="ts">
 	import { cn } from '#lib/utils.js';
 	import { useSize } from '#lib/size-context/index.js';

@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/color-picker/page.tsx @ 6c7bfa59 -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/color-picker/page.tsx @ 033f95e7 -->
 <script lang="ts">
 	// Svelte: the code samples are Svelte.
 	import { ColorPicker, ColorPickerPopover } from '#lib/components/ui/color-picker/index.js';

@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism lib/docs/settings-persistence.tsx @ 6c7bfa59 (SettingsPersistence) -->
+<!-- Ported from mickadesign/fluid-functionalism lib/docs/settings-persistence.tsx @ 033f95e7 (SettingsPersistence) -->
 <script lang="ts">
 	/**
 	 * Docs-site-only: writes each "Make them yours" setting to its cookie when it

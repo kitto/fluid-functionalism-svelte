@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/data-table/capability-demos.tsx @ 6c7bfa59 (TasksTable) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/data-table/capability-demos.tsx @ 033f95e7 (TasksTable) -->
 <script lang="ts">
 	import {
 		useDataTable,
@@ -11,6 +11,7 @@
 		renderSnippet,
 		type ColumnDef,
 	} from '#lib/components/ui/data-table/index.js';
+	import { useFiltersPreference } from '#lib/docs/filters-preference.svelte.js';
 	import { useFontsReady } from '#lib/docs/use-fonts-ready.svelte.js';
 	import {
 		clickStep,
@@ -92,7 +93,10 @@
 		(a, b) => a.every((t, i) => t.title === b[i]?.title),
 	);
 	const ready = useFontsReady();
+	// The chips row, shown or hidden as the reader last left it.
+	const filtersPreference = useFiltersPreference(false, () => table);
 	const table = useDataTable(() => ({
+		...filtersPreference,
 		data: script.rows,
 		columns: taskColumns,
 		getRowId: (t) => t.id,

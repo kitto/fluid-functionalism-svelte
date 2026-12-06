@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/input-group.tsx @ 6c7bfa59 (InputField) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/input-group.tsx @ 033f95e7 (InputField) -->
 <script lang="ts">
 	import { Field } from '@mattpilott/base-ui-svelte/field';
 	import { useIcons } from '#lib/icon-context/index.js';

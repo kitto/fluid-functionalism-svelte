@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/input-copy.tsx @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism registry/default/input-copy.tsx @ 033f95e7
 import InputCopy from './input-copy.svelte';
 
 export { InputCopy };

@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/blocks/dialog-sidebar/settings-dialog.tsx @ 6c7bfa59 (SettingRow) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/blocks/dialog-sidebar/settings-dialog.tsx @ 033f95e7 (SettingRow) -->
 <script lang="ts">
 	// ---------------------------------------------------------------------------
 	// Section panels — placeholder settings built from the library's controls.

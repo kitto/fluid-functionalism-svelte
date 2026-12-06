@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/message-scroller.tsx @ 6c7bfa59 (context, types)
+// Ported from mickadesign/fluid-functionalism registry/default/message-scroller.tsx @ 033f95e7 (context, types)
 import { getContext, setContext, type Snippet } from 'svelte';
 import type { HTMLAttributes, HTMLButtonAttributes } from 'svelte/elements';
 

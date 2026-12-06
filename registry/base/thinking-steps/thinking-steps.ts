@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/base/thinking-steps.tsx @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism registry/base/thinking-steps.tsx @ 033f95e7
 // Svelte: one component per file in this folder; this file keeps the types and the root's contexts.
 import { getContext, setContext, type Snippet } from 'svelte';
 import type { HTMLAttributes, HTMLButtonAttributes } from 'svelte/elements';

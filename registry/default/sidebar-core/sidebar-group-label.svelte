@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/sidebar-core.tsx @ 6c7bfa59 (SidebarGroupLabel) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/sidebar-core.tsx @ 033f95e7 (SidebarGroupLabel) -->
 <script lang="ts">
 	import { cn } from '#lib/utils.js';
 	import { spring } from '#lib/springs.js';

@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/select.tsx @ 6c7bfa59 (SelectGroup) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/select.tsx @ 033f95e7 (SelectGroup) -->
 <script lang="ts">
 	import { useSelectCollector, type SelectGroupProps } from './select.js';
 

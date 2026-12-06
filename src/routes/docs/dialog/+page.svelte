@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/dialog/page.tsx @ 6c7bfa59 -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/dialog/page.tsx @ 033f95e7 -->
 <script lang="ts">
 	// Svelte: the code samples are Svelte.
 	import { Button } from '#lib/components/ui/button/index.js';

@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/components.ts @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism lib/docs/components.ts @ 033f95e7
 // Svelte: site code, as upstream's lib/. The sidebar order note points at our docs layout.
 export interface ComponentEntry {
 	slug: string;

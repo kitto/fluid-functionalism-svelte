@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/table.tsx @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism registry/default/table.tsx @ 033f95e7
 export { default as Table } from './table.svelte';
 export { default as TableHeader } from './table-header.svelte';
 export { default as TableBody } from './table-body.svelte';

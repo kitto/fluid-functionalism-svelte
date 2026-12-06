@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/blocks/sidebar-app/page.tsx @ 6c7bfa59 -->
+<!-- Ported from mickadesign/fluid-functionalism registry/blocks/sidebar-app/page.tsx @ 033f95e7 -->
 <script lang="ts">
 	// ---------------------------------------------------------------------------
 	// Paste-and-run app shell. peek="hover" floats the collapsed rail back out

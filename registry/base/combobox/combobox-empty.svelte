@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/combobox.tsx @ 6c7bfa59 (ComboboxEmpty) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/combobox.tsx @ 033f95e7 (ComboboxEmpty) -->
 <script lang="ts">
 	import { Combobox as ComboboxPrimitive } from '@mattpilott/base-ui-svelte/combobox';
 	import { cn } from '#lib/utils.js';

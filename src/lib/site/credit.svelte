@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/components/right-panel.tsx @ 6c7bfa59 (Credit) -->
+<!-- Ported from mickadesign/fluid-functionalism app/components/right-panel.tsx @ 033f95e7 (Credit) -->
 <script lang="ts">
 	/**
 	 * "Created by" on the left, the author on the right as a ghost button (the

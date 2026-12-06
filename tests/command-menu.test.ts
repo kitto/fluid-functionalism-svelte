@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism tests/command-menu.test.tsx @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism tests/command-menu.test.tsx @ 033f95e7
 /**
  * Command menu: the shortcut syntax both the trigger and the caps read, the
  * default filter, the sectioning with suggestions first, and the keyboard

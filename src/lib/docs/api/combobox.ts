@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/api/combobox.ts @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism lib/docs/api/combobox.ts @ 033f95e7
 // Svelte: React's types read as Svelte's (Snippet for ReactNode), as .upstream/DIVERGENCES.md
 // says.
 // The API reference of /docs/combobox: its PropsTables and the API section

@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism app/docs/data-table/demo-data.tsx @ 6c7bfa59 (sortOnlyColumns)
+// Ported from mickadesign/fluid-functionalism app/docs/data-table/demo-data.tsx @ 033f95e7 (sortOnlyColumns)
 import {
 	DataTableColumnHeader,
 	renderComponent,

@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/color-picker.tsx @ 6c7bfa59 (ColorInputsRow) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/color-picker.tsx @ 033f95e7 (ColorInputsRow) -->
 <script lang="ts">
 	// ---------------------------------------------------------------------------
 	// ColorInputsRow — adapts inputs to format

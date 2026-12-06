@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/dialog.tsx @ 6c7bfa59 (DialogDescription) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/dialog.tsx @ 033f95e7 (DialogDescription) -->
 <script lang="ts">
 	import type { HTMLAttributes } from 'svelte/elements';
 	import { Dialog as DialogPrimitive } from '@mattpilott/base-ui-svelte/dialog';

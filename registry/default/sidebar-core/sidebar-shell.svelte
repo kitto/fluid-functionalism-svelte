@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/sidebar-core.tsx @ 6c7bfa59 (SidebarShell) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/sidebar-core.tsx @ 033f95e7 (SidebarShell) -->
 <script lang="ts" module>
 	// Literal map so Tailwind's scanner emits the utilities: for the standard
 	// breakpoints the shell is also hidden by CSS, avoiding a pre-hydration flash

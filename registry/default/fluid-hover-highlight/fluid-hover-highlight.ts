@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/fluid-hover-highlight.tsx @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism registry/default/fluid-hover-highlight.tsx @ 033f95e7
 // Svelte: the component is `fluid-hover-highlight.svelte`; this file keeps the types and the
 // pure helpers the unit test imports.
 import type { Snippet } from 'svelte';

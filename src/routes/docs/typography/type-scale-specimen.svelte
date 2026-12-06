@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/typography/demos.tsx @ 6c7bfa59 (TypeScaleSpecimen, SPEC, measure) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/typography/demos.tsx @ 033f95e7 (TypeScaleSpecimen, SPEC, measure) -->
 <script lang="ts" module>
 	import type { TypeScaleRole } from '#lib/type-scale.js';
 

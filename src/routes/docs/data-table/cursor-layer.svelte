@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/data-table/scripted.tsx @ 6c7bfa59 (CursorLayer) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/data-table/scripted.tsx @ 033f95e7 (CursorLayer) -->
 <script lang="ts">
 	import FakeCursor from '#lib/docs/hero-fake-cursor.svelte';
 	import type { Cursor, RootRef } from '#lib/docs/hero-shared.svelte.js';

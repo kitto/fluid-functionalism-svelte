@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/base/accordion.tsx @ 6c7bfa59 (exports)
+// Ported from mickadesign/fluid-functionalism registry/base/accordion.tsx @ 033f95e7 (exports)
 import Accordion from './accordion.svelte';
 
 export { Accordion };

@@ -1,5 +1,5 @@
 <script lang="ts">
-	// Ported from mickadesign/fluid-functionalism app/layout.tsx @ 6c7bfa59 (RootLayout's providers)
+	// Ported from mickadesign/fluid-functionalism app/layout.tsx @ 033f95e7 (RootLayout's providers)
 	// Svelte: the site is prerendered, so the providers start at the first-visit defaults and
 	// SettingsRestore hands them the visitor's saved cookies once the page is up. app.html's
 	// head script paints the theme, size, heading font and accent before that. There is no
@@ -21,6 +21,7 @@
 	import SizeShortcut from '#lib/docs/size-shortcut.svelte';
 	import HoverModeProvider from '#lib/docs/hover-mode-provider.svelte';
 	import HoverModeShortcut from '#lib/docs/hover-mode-shortcut.svelte';
+	import FiltersPreferenceProvider from '#lib/docs/filters-preference-provider.svelte';
 	import SizeAttribute from '#lib/docs/size-attribute.svelte';
 	import SettingsPersistence from '#lib/docs/settings-persistence.svelte';
 	import SettingsRestore from '#lib/docs/settings-restore.svelte';
@@ -66,9 +67,12 @@
 									<HoverModeShortcut />
 									<SettingsPersistence initial={settings} />
 									<SettingsRestore />
-									<SidebarLayout>
-										{@render children()}
-									</SidebarLayout>
+									<!-- The tables' filter chips, shown or hidden as the reader left them. -->
+									<FiltersPreferenceProvider defaultHidden={null}>
+										<SidebarLayout>
+											{@render children()}
+										</SidebarLayout>
+									</FiltersPreferenceProvider>
 									<SettingsToast />
 								</HoverModeProvider>
 							</HeadingFontProvider>

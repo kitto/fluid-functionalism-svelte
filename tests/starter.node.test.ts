@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism tests/starter.test.mjs @ 6c7bfa59, with the starter
+// Ported from mickadesign/fluid-functionalism tests/starter.test.mjs @ 033f95e7, with the starter
 // parts of tests/install-prompt.test.ts and tests/accent.test.ts
 // Starter guards: the settings slug round-trips for every combination, the
 // item lists every component once (one icon set), and the generated files compile.

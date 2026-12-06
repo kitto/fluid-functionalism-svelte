@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/input-message/page.tsx @ 6c7bfa59 -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/input-message/page.tsx @ 033f95e7 -->
 <script lang="ts">
 	// Svelte: the code samples are Svelte, and the With the AI SDK sample uses @ai-sdk/svelte's
 	// Chat. The Attachments and Queued messages demos show our own picture and PDFs (art.ts),

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // @ts-nocheck: a standalone Node script the skill ships, checked by its tests, not the app types.
-// Ported from mickadesign/fluid-functionalism skills/fluid-functionalism/scripts/stack.mjs @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism skills/fluid-functionalism/scripts/stack.mjs @ 033f95e7
 // Svelte: reads a SvelteKit project. There is no flavor verdict (this port ships the Base UI
 // flavor only); installed files are known by the `Ported from mickadesign/fluid-functionalism`
 // line each one starts with, or by importing a module only FF ships; ui items are folders

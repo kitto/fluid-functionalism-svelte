@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/components/sidebar-layout.tsx @ 6c7bfa59 (SidebarLayout) -->
+<!-- Ported from mickadesign/fluid-functionalism app/components/sidebar-layout.tsx @ 033f95e7 (SidebarLayout) -->
 <script lang="ts">
 	// Svelte: the release marks land in a later step of the site port.
 	// pageOrder holds the pages this site has (nav.ts).

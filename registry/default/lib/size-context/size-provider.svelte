@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/lib/size-context.tsx @ 6c7bfa59 (SizeProvider) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/lib/size-context.tsx @ 033f95e7 (SizeProvider) -->
 <script lang="ts">
 	import { untrack, type Snippet } from 'svelte';
 	import { setSizeContext, sizeMap, type SizeVariant } from './size-context.js';

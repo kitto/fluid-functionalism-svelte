@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/calendar.tsx @ 6c7bfa59 (WeekdayCell) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/calendar.tsx @ 033f95e7 (WeekdayCell) -->
 <script lang="ts">
 	// The weekday row's height is rounded to whole pixels: the hover layers are
 	// placed from offsetTop, which rounds, so a fractional row (36 x 0.8 = 28.8)

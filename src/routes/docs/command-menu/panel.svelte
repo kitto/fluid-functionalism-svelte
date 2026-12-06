@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/command-menu/page.tsx @ 6c7bfa59 (Panel) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/command-menu/page.tsx @ 033f95e7 (Panel) -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { Elevated } from '#lib/elevated/index.js';

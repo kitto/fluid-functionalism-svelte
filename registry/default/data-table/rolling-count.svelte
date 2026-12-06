@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ 6c7bfa59 (RollingCount) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ 033f95e7 (RollingCount) -->
 <script lang="ts">
 	import { animate } from 'motion';
 	import { untrack } from 'svelte';

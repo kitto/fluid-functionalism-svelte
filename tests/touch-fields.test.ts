@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism tests/touch-fields.test.tsx @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism tests/touch-fields.test.tsx @ 033f95e7
 /**
  * Fields on touch screens and iOS Safari: the copy fallbacks select the
  * whole value even where select() only moves the caret, at 16px so iOS

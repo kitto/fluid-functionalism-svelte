@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/lib/shape-context.tsx @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism registry/default/lib/shape-context.tsx @ 033f95e7
 // Svelte: the provider is `shape-provider.svelte`. Hooks return live views (see `live.ts`).
 import { getContext, setContext } from 'svelte';
 import { live } from '#lib/live.js';

@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism app/docs/typography/demos.tsx @ 6c7bfa59 (tabular numbers)
+// Ported from mickadesign/fluid-functionalism app/docs/typography/demos.tsx @ 033f95e7 (tabular numbers)
 // Measured at 13px: Inter's default "1" is 5.3px wide and its "0" 8.2px, so
 // the line drifts 6.2px as the count climbs from 10 to 48. Tabular digits are
 // all 8.4px, and the line holds still.

@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism app/r/starter/[slug]/route.ts @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism app/r/starter/[slug]/route.ts @ 033f95e7
 import { starterRoute } from '#lib/starter/route.js';
 
 export const prerender = false;

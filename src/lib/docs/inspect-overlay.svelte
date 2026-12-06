@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism lib/docs/InspectOverlay.tsx @ 6c7bfa59 (InspectOverlay) -->
+<!-- Ported from mickadesign/fluid-functionalism lib/docs/InspectOverlay.tsx @ 033f95e7 (InspectOverlay) -->
 <script lang="ts">
 	// ---------------------------------------------------------------------------
 	// Inspect overlay — a design-inspector layer for ComponentPreview. It sits

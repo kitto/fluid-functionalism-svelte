@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/changelog/kind-style.ts @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism lib/changelog/kind-style.ts @ 033f95e7
 import type { ChangeKind } from './releases.js';
 
 /** One color per kind, shared by the changelog's entry dots and the

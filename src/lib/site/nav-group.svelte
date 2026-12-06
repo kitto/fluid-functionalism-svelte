@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/components/sidebar.tsx @ 6c7bfa59 (NavGroup) -->
+<!-- Ported from mickadesign/fluid-functionalism app/components/sidebar.tsx @ 033f95e7 (NavGroup) -->
 <script lang="ts">
 	import {
 		SidebarGroup,

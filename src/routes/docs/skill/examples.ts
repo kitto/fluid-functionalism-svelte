@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism app/docs/skill/examples.tsx @ 6c7bfa59 (TABS, COMMAND, actionClass, clickWithoutClipboard, button, SIZES)
+// Ported from mickadesign/fluid-functionalism app/docs/skill/examples.tsx @ 033f95e7 (TABS, COMMAND, actionClass, clickWithoutClipboard, button, SIZES)
 // Svelte: the shared constants and the clipboard stand-in; each example is its own component
 // beside this file. COMMAND installs this port's skill, not upstream's.
 

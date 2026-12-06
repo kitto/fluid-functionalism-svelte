@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/api/context-menu.ts @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism lib/docs/api/context-menu.ts @ 033f95e7
 // Svelte: React's types read as Svelte's (Snippet for ReactNode and for the render element,
 // oncontextmenu for onContextMenu, class for className), as .upstream/DIVERGENCES.md says.
 // The API reference of /docs/context-menu: its PropsTables and the API

@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/select.tsx @ 6c7bfa59 (Select) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/select.tsx @ 033f95e7 (Select) -->
 <script lang="ts">
 	import { onDestroy, type Snippet } from 'svelte';
 	import { Select as SelectPrimitive } from '@mattpilott/base-ui-svelte/select';

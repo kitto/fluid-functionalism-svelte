@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/blocks/sidebar-workspace-header.tsx @ 6c7bfa59 (SidebarWorkspaceHeader) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/blocks/sidebar-workspace-header.tsx @ 033f95e7 (SidebarWorkspaceHeader) -->
 <script lang="ts">
 	// ---------------------------------------------------------------------------
 	// Workspace brand row for a sidebar header.

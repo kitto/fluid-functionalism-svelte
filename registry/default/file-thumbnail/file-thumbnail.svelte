@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/file-thumbnail.tsx @ 6c7bfa59 (FileThumbnail) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/file-thumbnail.tsx @ 033f95e7 (FileThumbnail) -->
 <script lang="ts">
 	import { untrack } from 'svelte';
 	import { cn } from '#lib/utils.js';

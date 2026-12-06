@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism tests/ui-polish.test.tsx @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism tests/ui-polish.test.tsx @ 033f95e7
 /**
  * UI polish guards (the emil-ui-polish audit, 2026-11-02):
  * - a loading Button is busy, not dimmed like a disabled one;

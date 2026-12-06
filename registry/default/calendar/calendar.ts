@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/calendar.tsx @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism registry/default/calendar.tsx @ 033f95e7
 // Svelte: the parts are one `.svelte` file each; this file keeps the pure helpers, the constants
 // and the contexts they share.
 import { getContext, setContext, type Snippet } from 'svelte';

@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism lib/docs/PropsTable.tsx @ 6c7bfa59 (PropRow) -->
+<!-- Ported from mickadesign/fluid-functionalism lib/docs/PropsTable.tsx @ 033f95e7 (PropRow) -->
 <script lang="ts">
 	import Description from './description.svelte';
 	import type { PropDef } from './api/types.js';

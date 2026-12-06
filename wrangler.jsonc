@@ -18,4 +18,6 @@
 	// per-version preview URLs, for branch builds and links already shared.
 	"workers_dev": true,
 	"preview_urls": true,
+	// Branch builds deploy with `wrangler preview`, which needs this block (it can be empty).
+	"previews": {},
 }

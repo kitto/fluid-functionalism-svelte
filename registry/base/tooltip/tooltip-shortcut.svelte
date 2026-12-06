@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/tooltip.tsx @ 6c7bfa59 (TooltipShortcut) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/tooltip.tsx @ 033f95e7 (TooltipShortcut) -->
 <script lang="ts">
 	import { cn } from '#lib/utils.js';
 	import { KeyCaps } from '#lib/key-cap/index.js';

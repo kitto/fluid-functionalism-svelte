@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/select.tsx @ 6c7bfa59 (SelectContent) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/select.tsx @ 033f95e7 (SelectContent) -->
 <script lang="ts">
 	import { untrack } from 'svelte';
 	import { mergeProps } from '@mattpilott/base-ui-svelte';

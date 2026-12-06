@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/api/types.ts @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism lib/docs/api/types.ts @ 033f95e7
 /** One row of a doc page's API reference. Plain strings, so the same data
  *  renders as a PropsTable on the page and as a Markdown table in
  *  /docs/<slug>.md (see lib/docs/markdown.ts). */

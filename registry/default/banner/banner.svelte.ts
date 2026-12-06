@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/banner.tsx @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism registry/default/banner.tsx @ 033f95e7
 // Svelte: the parts are `banner*.svelte`; this file keeps the types, the tokens, the motion
 // config, the focus hand-off and the context through which a BannerDescription tells its
 // Banner it is there.

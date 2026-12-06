@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/skill/hero-shared.tsx @ 6c7bfa59 (FakeCursor) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/skill/hero-shared.tsx @ 033f95e7 (FakeCursor) -->
 <script lang="ts">
 	import type { MotionValue } from 'motion';
 	import { cn } from '#lib/utils.js';

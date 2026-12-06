@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism app/components/bento-previews.tsx @ 6c7bfa59 (previewMap)
+// Ported from mickadesign/fluid-functionalism app/components/bento-previews.tsx @ 033f95e7 (previewMap)
 // Svelte: one component per preview.
 import type { Component } from 'svelte';
 import AccordionPreview from './accordion-preview.svelte';

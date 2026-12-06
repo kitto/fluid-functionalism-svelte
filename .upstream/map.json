@@ -13,7 +13,7 @@
 			],
 			"item": "accordion-base",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/base/button.tsx": {
 			"svelte": [
@@ -23,7 +23,7 @@
 			],
 			"item": "button-base",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/base/checkbox-group.tsx": {
 			"svelte": [
@@ -34,7 +34,7 @@
 			],
 			"item": "checkbox-group-base",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/base/checkbox.tsx": {
 			"svelte": [
@@ -44,7 +44,7 @@
 			],
 			"item": "checkbox-base",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/base/combobox.tsx": {
 			"svelte": [
@@ -62,7 +62,7 @@
 			],
 			"item": "combobox-base",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/base/date-picker.tsx": {
 			"svelte": [
@@ -73,7 +73,7 @@
 			],
 			"item": "date-picker-base",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/base/dialog.tsx": {
 			"svelte": [
@@ -91,7 +91,7 @@
 			],
 			"item": "dialog-base",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/base/dropdown.tsx": {
 			"svelte": [
@@ -109,7 +109,7 @@
 			],
 			"item": "dropdown-base",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/base/mobile-drawer.tsx": {
 			"svelte": [
@@ -120,7 +120,7 @@
 			],
 			"item": "mobile-drawer-base",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/base/radio-group.tsx": {
 			"svelte": [
@@ -131,7 +131,7 @@
 			],
 			"item": "radio-group-base",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/base/scroll-area.tsx": {
 			"svelte": [
@@ -142,7 +142,7 @@
 			],
 			"item": "scroll-area-base",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/base/select.tsx": {
 			"svelte": [
@@ -159,7 +159,7 @@
 			],
 			"item": "select-base",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/base/sidebar.tsx": {
 			"svelte": [
@@ -171,7 +171,7 @@
 			],
 			"item": "sidebar-base",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/base/slider.tsx": {
 			"svelte": [
@@ -180,12 +180,13 @@
 				"registry/base/slider/index.ts",
 				"registry/base/slider/slider.svelte",
 				"registry/base/slider/slider.ts",
+				"registry/base/slider/step-hover-value.svelte",
 				"registry/base/slider/tooltip-value.svelte",
 				"registry/base/slider/value-display.svelte"
 			],
 			"item": "slider-base",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/base/switch.tsx": {
 			"svelte": [
@@ -195,7 +196,7 @@
 			],
 			"item": "switch-base",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/base/tabs.tsx": {
 			"svelte": [
@@ -207,7 +208,7 @@
 			],
 			"item": "tabs-base",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/base/thinking-steps.tsx": {
 			"svelte": [
@@ -226,7 +227,7 @@
 			],
 			"item": "thinking-steps-base",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/base/tooltip.tsx": {
 			"svelte": [
@@ -242,7 +243,7 @@
 			],
 			"item": "tooltip-base",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/blocks/dialog-sidebar/settings-dialog.tsx": {
 			"svelte": [
@@ -258,7 +259,7 @@
 			],
 			"item": "dialog-sidebar",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/blocks/queued-stack.tsx": {
 			"svelte": [
@@ -268,7 +269,7 @@
 			],
 			"item": "queued-stack",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/blocks/sidebar-app/app-sidebar.tsx": {
 			"svelte": [
@@ -277,7 +278,7 @@
 			],
 			"item": "sidebar-app",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/blocks/sidebar-app/inset-topbar.tsx": {
 			"svelte": [
@@ -286,19 +287,19 @@
 			],
 			"item": "sidebar-inset-topbar",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/blocks/sidebar-app/nav-data.ts": {
 			"svelte": ["registry/blocks/sidebar-app/nav-data.ts"],
 			"item": "sidebar-app",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/blocks/sidebar-app/page.tsx": {
 			"svelte": ["registry/blocks/sidebar-app/+page.svelte"],
 			"item": "sidebar-app",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/blocks/sidebar-app/search-field.tsx": {
 			"svelte": [
@@ -308,7 +309,7 @@
 			],
 			"item": "sidebar-search-field",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/blocks/sidebar-user-footer.tsx": {
 			"svelte": [
@@ -318,7 +319,7 @@
 			],
 			"item": "sidebar-user-footer",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/blocks/sidebar-workspace-header.tsx": {
 			"svelte": [
@@ -329,7 +330,7 @@
 			],
 			"item": "sidebar-workspace-header",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/ask-user-questions.tsx": {
 			"svelte": [
@@ -343,7 +344,7 @@
 			],
 			"item": "ask-user-questions",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/badge.tsx": {
 			"svelte": [
@@ -353,7 +354,7 @@
 			],
 			"item": "badge",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/banner.tsx": {
 			"svelte": [
@@ -369,7 +370,7 @@
 			],
 			"item": "banner",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/breadcrumb.tsx": {
 			"svelte": [
@@ -388,7 +389,7 @@
 			],
 			"item": "breadcrumb",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/calendar.tsx": {
 			"svelte": [
@@ -416,7 +417,7 @@
 			],
 			"item": "calendar",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/card.tsx": {
 			"svelte": [
@@ -439,7 +440,7 @@
 			],
 			"item": "card",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/carousel-dots.tsx": {
 			"svelte": [
@@ -450,7 +451,7 @@
 			],
 			"item": "carousel-dots",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/chat-message.tsx": {
 			"svelte": [
@@ -460,7 +461,7 @@
 			],
 			"item": "chat-message",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/code-block.tsx": {
 			"svelte": [
@@ -471,7 +472,7 @@
 			],
 			"item": "code-block",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/color-picker.tsx": {
 			"svelte": [
@@ -500,7 +501,7 @@
 			],
 			"item": "color-picker",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/command-menu.tsx": {
 			"svelte": [
@@ -522,7 +523,7 @@
 			],
 			"item": "command-menu",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/confirmation.tsx": {
 			"svelte": [
@@ -532,7 +533,7 @@
 			],
 			"item": "confirmation",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/context-menu.tsx": {
 			"svelte": [
@@ -544,7 +545,7 @@
 			],
 			"item": "context-menu",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/data-table.tsx": {
 			"svelte": [
@@ -598,7 +599,7 @@
 			],
 			"item": "data-table",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/date-picker-core.tsx": {
 			"svelte": [
@@ -613,7 +614,7 @@
 			],
 			"item": "date-picker",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/dropdown-search.tsx": {
 			"svelte": [
@@ -624,7 +625,7 @@
 			],
 			"item": "dropdown",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/dropdown-sub.tsx": {
 			"svelte": [
@@ -634,7 +635,7 @@
 			],
 			"item": "dropdown",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/field.tsx": {
 			"svelte": [
@@ -653,7 +654,7 @@
 			],
 			"item": "field",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/file-thumbnail.tsx": {
 			"svelte": [
@@ -663,7 +664,7 @@
 			],
 			"item": "file-thumbnail",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/fluid-hover-highlight.tsx": {
 			"svelte": [
@@ -673,19 +674,19 @@
 			],
 			"item": "use-fluid-hover",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/hooks/use-fluid-hover.ts": {
 			"svelte": ["registry/default/hooks/use-fluid-hover.svelte.ts"],
 			"item": "use-fluid-hover",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/hooks/use-keyboard-nav-gate.ts": {
 			"svelte": ["registry/default/hooks/use-keyboard-nav-gate.svelte.ts"],
 			"item": "use-keyboard-nav-gate",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/hooks/use-merge-split.tsx": {
 			"svelte": [
@@ -695,13 +696,13 @@
 			],
 			"item": "use-merge-split",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/hooks/use-touch-primary.tsx": {
 			"svelte": ["registry/default/hooks/use-touch-primary.svelte.ts"],
 			"item": "use-touch-primary",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/input-copy.tsx": {
 			"svelte": [
@@ -711,7 +712,7 @@
 			],
 			"item": "input-copy",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/input-group.tsx": {
 			"svelte": [
@@ -722,7 +723,7 @@
 			],
 			"item": "input-group",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/input-message.tsx": {
 			"svelte": [
@@ -735,7 +736,7 @@
 			],
 			"item": "input-message",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/input.tsx": {
 			"svelte": [
@@ -745,7 +746,7 @@
 			],
 			"item": "input",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/lib/elevated.tsx": {
 			"svelte": [
@@ -754,7 +755,7 @@
 			],
 			"item": "elevated",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/lib/fluid-provider.tsx": {
 			"svelte": [
@@ -764,13 +765,13 @@
 			],
 			"item": "fluid-provider",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/lib/font-weight.ts": {
 			"svelte": ["registry/default/lib/font-weight.ts"],
 			"item": "font-weight",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/lib/icon-context.tsx": {
 			"svelte": [
@@ -780,7 +781,7 @@
 			],
 			"item": "icon-context",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/lib/icons-hugeicons.tsx": {
 			"svelte": [
@@ -789,7 +790,7 @@
 			],
 			"item": "icons-hugeicons",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/lib/icons-phosphor.tsx": {
 			"svelte": [
@@ -798,7 +799,7 @@
 			],
 			"item": "icons-phosphor",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/lib/icons-tabler.tsx": {
 			"svelte": [
@@ -807,7 +808,7 @@
 			],
 			"item": "icons-tabler",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/lib/icons-untitledui.tsx": {
 			"svelte": [],
@@ -824,13 +825,13 @@
 			],
 			"item": "key-cap",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/lib/omit.ts": {
 			"svelte": ["registry/default/lib/omit.ts"],
 			"item": "omit",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/lib/popup.ts": {
 			"svelte": [
@@ -840,7 +841,7 @@
 			],
 			"item": "popup",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/lib/shape-context.tsx": {
 			"svelte": [
@@ -850,13 +851,13 @@
 			],
 			"item": "shape-context",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/lib/sidebar-menu-grid.ts": {
 			"svelte": ["registry/default/lib/sidebar-menu-grid.ts"],
 			"item": "sidebar-menu-grid",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/lib/size-context.tsx": {
 			"svelte": [
@@ -866,19 +867,19 @@
 			],
 			"item": "size-context",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/lib/springs.ts": {
 			"svelte": ["registry/default/lib/springs.ts"],
 			"item": "springs",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/lib/surface-classes.ts": {
 			"svelte": ["registry/default/lib/surface-classes.ts"],
 			"item": "surface-classes",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/lib/surface-context.tsx": {
 			"svelte": [
@@ -888,19 +889,19 @@
 			],
 			"item": "surface-context",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/lib/type-scale.ts": {
 			"svelte": ["registry/default/lib/type-scale.ts"],
 			"item": "size-context",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/lib/utils.ts": {
 			"svelte": ["registry/default/lib/utils.ts"],
 			"item": "utils",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/menu-item.tsx": {
 			"svelte": [
@@ -910,7 +911,7 @@
 			],
 			"item": "dropdown",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/message-scroller.tsx": {
 			"svelte": [
@@ -923,7 +924,7 @@
 			],
 			"item": "message-scroller",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/sidebar-core.tsx": {
 			"svelte": [
@@ -948,7 +949,7 @@
 			],
 			"item": "sidebar",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/sidebar-menu.tsx": {
 			"svelte": [
@@ -968,7 +969,7 @@
 			],
 			"item": "sidebar",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/table.tsx": {
 			"svelte": [
@@ -984,7 +985,7 @@
 			],
 			"item": "table",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/textarea.tsx": {
 			"svelte": [
@@ -994,7 +995,7 @@
 			],
 			"item": "textarea",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/default/thinking-indicator.tsx": {
 			"svelte": [
@@ -1004,7 +1005,7 @@
 			],
 			"item": "thinking-indicator",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/radix/accordion.tsx": {
 			"svelte": [],
@@ -1122,13 +1123,13 @@
 			],
 			"item": "use-fluid-hover-standard",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		},
 		"registry/standard/hooks/use-fluid-hover.ts": {
 			"svelte": ["registry/standard/hooks/use-fluid-hover.svelte.ts"],
 			"item": "use-fluid-hover-standard",
 			"status": "ported",
-			"sha": "6c7bfa59"
+			"sha": "033f95e7"
 		}
 	}
 }

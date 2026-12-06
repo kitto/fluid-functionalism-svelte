@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/surfaces/page.tsx @ 6c7bfa59 (ElevationStackDemo) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/surfaces/page.tsx @ 033f95e7 (ElevationStackDemo) -->
 <script lang="ts">
 	// Elevation stack — stepped slider walks up the surface ladder, nesting
 	// one Elevated layer per level (like the Elevated demo, but interactive).

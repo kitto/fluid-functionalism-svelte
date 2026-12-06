@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism lib/docs/PropsTable.tsx @ 6c7bfa59 (PropsTable) -->
+<!-- Ported from mickadesign/fluid-functionalism lib/docs/PropsTable.tsx @ 033f95e7 (PropsTable) -->
 <script lang="ts">
 	import { fontWeights } from '#lib/font-weight.js';
 	import { ScrollArea } from '#lib/components/ui/scroll-area/index.js';

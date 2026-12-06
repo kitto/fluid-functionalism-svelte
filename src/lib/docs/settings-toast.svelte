@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism lib/docs/settings-toast.tsx @ 6c7bfa59 (SettingsToast) -->
+<!-- Ported from mickadesign/fluid-functionalism lib/docs/settings-toast.tsx @ 033f95e7 (SettingsToast) -->
 <script lang="ts">
 	/**
 	 * Docs-site-only confirmation toast (Sonner): when one of the global settings

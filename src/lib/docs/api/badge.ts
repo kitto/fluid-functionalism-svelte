@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/api/badge.ts @ 6c7bfa59
+// Ported from mickadesign/fluid-functionalism lib/docs/api/badge.ts @ 033f95e7
 // The API reference of /docs/badge: its PropsTables and the API section
 // of /docs/badge.md both read these, so the two cannot drift.
 import type { ApiTable, PropDef } from './types.js';

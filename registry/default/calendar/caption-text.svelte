@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/calendar.tsx @ 6c7bfa59 (CaptionText) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/calendar.tsx @ 033f95e7 (CaptionText) -->
 <script lang="ts">
 	/** The month name. The one sliding out stays visible for the crossfade but
 	 *  leaves the live region, so a month change is announced once. */

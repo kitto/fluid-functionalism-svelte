@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism lib/docs/google-font-picker.tsx @ 6c7bfa59 -->
+<!-- Ported from mickadesign/fluid-functionalism lib/docs/google-font-picker.tsx @ 033f95e7 -->
 <script lang="ts" module>
 	import type { GoogleFont } from './google-fonts.js';
 

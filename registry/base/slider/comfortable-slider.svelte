@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/slider.tsx @ 6c7bfa59 (ComfortableSlider) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/slider.tsx @ 033f95e7 (ComfortableSlider) -->
 <script lang="ts">
 	// ---------------------------------------------------------------------------
 	// ComfortableSlider — the default-step design (pips / scrubber layouts).
@@ -18,7 +18,8 @@
 	import { fontWeights } from '#lib/font-weight.js';
 	import { useShape } from '#lib/shape-context/index.js';
 	import { motion, presence } from '#lib/motion/index.js';
-	import { PIP_SIZE, type SliderComfortableProps } from './slider.js';
+	import { PIP_SIZE, STEP_GLIDE_MIN_GAP, type SliderComfortableProps } from './slider.js';
+	import StepHoverValue from './step-hover-value.svelte';
 
 	let {
 		value = $bindable(),
@@ -57,6 +58,7 @@
 		width: number;
 		snappedValue: number;
 		cursorX: number;
+		glide: boolean;
 	} | null>(null);
 	// Set 100ms into a hover; reset as soon as the hover ends.
 	let hoverDelayDone = $state(false);
@@ -169,7 +171,14 @@
 		const edgeX = snappedVal === min ? 0 : snappedVal === max ? w : snappedX;
 		const left = Math.min(handleX, edgeX);
 		const width = Math.abs(edgeX - handleX);
-		hoverPreview = { left, width, snappedValue: snappedVal, cursorX: snappedX };
+		const gapPx = max === min ? 0 : (step / (max - min)) * w;
+		hoverPreview = {
+			left,
+			width,
+			snappedValue: snappedVal,
+			cursorX: snappedX,
+			glide: gapPx >= STEP_GLIDE_MIN_GAP,
+		};
 	};
 
 	// Sync fill on programmatic value change
@@ -335,8 +344,17 @@
 		onpointerup={handlePointerUp}
 		onpointercancel={handlePointerUp}
 	></div>
-	<!-- Hover value tooltip — outside overflow-hidden container -->
-	{#if hoverPreview && showHoverTooltip && !isPressed}
+	<!-- Hover value tooltip — outside overflow-hidden container. Between
+	     steps far enough apart it glides from one to the next. -->
+	<StepHoverValue
+		open={!!hoverPreview?.glide && showHoverTooltip && !isPressed}
+		step={hoverPreview?.glide
+			? { value: hoverPreview.snappedValue, x: hoverPreview.cursorX }
+			: null}
+		inset={-6}
+		{formatValue}
+	/>
+	{#if hoverPreview && showHoverTooltip && !isPressed && !hoverPreview.glide}
 		<div
 			class="absolute -translate-x-1/2 pointer-events-none z-20"
 			style:left="{hoverPreview.cursorX}px"

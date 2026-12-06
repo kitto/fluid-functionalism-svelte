@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/fluid-hover/demos.tsx @ 6c7bfa59 (CostDemo) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/fluid-hover/demos.tsx @ 033f95e7 (CostDemo) -->
 <script lang="ts">
 	// Svelte: Stat is the snippet below.
 	import { cn } from '#lib/utils.js';

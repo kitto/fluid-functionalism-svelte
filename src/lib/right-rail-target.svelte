@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism lib/right-rail.tsx @ 6c7bfa59 (RightRailTarget) -->
+<!-- Ported from mickadesign/fluid-functionalism lib/right-rail.tsx @ 033f95e7 (RightRailTarget) -->
 <script lang="ts">
 	// Rendered inside the right panel. `display: contents` so it adds no box (and
 	// no stray flex gap) until a page portals content into it.

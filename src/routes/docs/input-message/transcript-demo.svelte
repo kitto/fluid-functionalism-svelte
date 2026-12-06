@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/input-message/transcript-demo.tsx @ 6c7bfa59 (TranscriptDemo) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/input-message/transcript-demo.tsx @ 033f95e7 (TranscriptDemo) -->
 <script lang="ts">
 	/** A transcript with a scripted reply: every send streams the same answer
 	 *  word by word, so the follow and anchor behaviors can be tried by hand. */

@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/settings-toast.tsx @ 6c7bfa59 (showShortcutToast, showSuccessToast)
+// Ported from mickadesign/fluid-functionalism lib/docs/settings-toast.tsx @ 033f95e7 (showShortcutToast, showSuccessToast)
 // Svelte: svelte-sonner for sonner, the same toast library's Svelte port. The toast bodies
 // are shortcut-toast.svelte and success-toast.svelte; the watcher is settings-toast.svelte.
 import { toast } from 'svelte-sonner';

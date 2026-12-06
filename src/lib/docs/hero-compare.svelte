@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/skill/hero-shared.tsx @ 6c7bfa59 (Compare) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/skill/hero-shared.tsx @ 033f95e7 (Compare) -->
 <script lang="ts">
 	/** The two-up frame every example shares: generic on the left, the skill on
 	 *  the right, each captioned. */

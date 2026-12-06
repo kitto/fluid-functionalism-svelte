@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism lib/docs/typeset-sample.tsx @ 6c7bfa59 (TypesetEditor, useInverseTheme) -->
+<!-- Ported from mickadesign/fluid-functionalism lib/docs/typeset-sample.tsx @ 033f95e7 (TypesetEditor, useInverseTheme) -->
 <script lang="ts">
 	/** An editable `.typeset` document, like a Notion page: no source pane,
 	 *  markdown shortcuts format in place. It follows the page's size step (S).

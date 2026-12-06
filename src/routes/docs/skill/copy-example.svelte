@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/skill/examples.tsx @ 6c7bfa59 (CopyField, GenericCopy, CopyExample) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/skill/examples.tsx @ 033f95e7 (CopyField, GenericCopy, CopyExample) -->
 <script lang="ts">
 	// ---------------------------------------------------------------------------
 	// Copy field: the action swaps in place, the field never reflows

@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/color-picker.tsx @ 6c7bfa59 (ColorPickerPopover) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/color-picker.tsx @ 033f95e7 (ColorPickerPopover) -->
 <script lang="ts">
 	// ---------------------------------------------------------------------------
 	// ColorPickerPopover (trigger button + popover panel)
