@@ -287,9 +287,9 @@ const allowed = (() => {
  */
 const looseKey = (line) => {
 	const m = /^(\w+): (.*?)(?: "([^"]*)")?$/.exec(normalize(line));
-	// Numbers in text are often measured (a label that reads "2.4px wider"), so they vary with the
-	// machine's font rendering.
-	const text = (m?.[3] ?? '').replace(/\d+(?:\.\d+)?/g, '#');
+	// Text after a colon is often a measured readout ("Weight only: 2.4px wider", "same width"),
+	// which varies with the machine's font rendering, and so are numbers elsewhere in text.
+	const text = (m?.[3] ?? '').replace(/:.*/, ':').replace(/\d+(?:\.\d+)?/g, '#');
 	return m ? `${m[1]}: ${m[2].split(' > ').at(-1)} "${text}"` : line;
 };
 
