@@ -117,6 +117,7 @@
 			defaultOpen={defaultOpen && savedOpen}
 			mobileBreakpoint={1280}
 			class="min-h-screen"
+			data-site-sidebar
 		>
 			<SiteSidebar />
 			<CloseSheetOnNavigate />
