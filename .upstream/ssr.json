@@ -13,7 +13,12 @@
 		{
 			"page": "/docs/data-table",
 			"match": "> span.block.whitespace-normal \"",
-			"reason": "The API table's description column follows the fitted widths above; its text names Svelte where upstream names React, so it can't match upstream's line."
+			"reason": "The API table's rows follow the fitted widths above (on other machines its cells and row rules too); its text names Svelte where upstream names React, so it can't match upstream's line."
+		},
+		{
+			"page": "/docs/data-table",
+			"match": "> td.align-top.duration-80",
+			"reason": "The API table's cells and row rules follow the fitted widths above; how far they move depends on the machine's font metrics."
 		},
 		{
 			"page": "/docs/typography",

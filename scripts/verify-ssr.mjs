@@ -280,13 +280,17 @@ const allowed = (() => {
 })();
 
 /**
- * A change named by its kind, its own node and its text, without the nodes around it: the
- * docs pages around a component are ours, so their classes can differ from upstream's.
+ * A change named by its kind, its own node and its text (numbers aside), without the nodes
+ * around it: the docs pages around a component are ours, so their classes can differ from
+ * upstream's.
  * @param {string} line
  */
 const looseKey = (line) => {
 	const m = /^(\w+): (.*?)(?: "([^"]*)")?$/.exec(normalize(line));
-	return m ? `${m[1]}: ${m[2].split(' > ').at(-1)} "${m[3] ?? ''}"` : line;
+	// Numbers in text are often measured (a label that reads "2.4px wider"), so they vary with the
+	// machine's font rendering.
+	const text = (m?.[3] ?? '').replace(/\d+(?:\.\d+)?/g, '#');
+	return m ? `${m[1]}: ${m[2].split(' > ').at(-1)} "${text}"` : line;
 };
 
 /**
