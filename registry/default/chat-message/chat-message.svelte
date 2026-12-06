@@ -2,7 +2,13 @@
 <script lang="ts">
 	import { cn } from '#lib/utils.js';
 	import { spring } from '#lib/springs.js';
-	import { layoutPosition, motion, motionStyle, type MotionProps } from '#lib/motion/index.js';
+	import {
+		layoutPosition,
+		motion,
+		inlineStyle,
+		motionStyle,
+		type MotionProps,
+	} from '#lib/motion/index.js';
 	import { useShape } from '#lib/shape-context/index.js';
 	import { typeClass, useSize } from '#lib/size-context/index.js';
 	import { useTouchPrimary } from '#lib/hooks/use-touch-primary.svelte.js';
@@ -53,11 +59,15 @@
 		transition: transition ?? spring.moderate,
 		onAnimationComplete: () => (entered = true),
 	});
+	// Svelte: the server's first frame, made once (PORTING.md, Motion); later changes to the
+	// caller's `style` go through inlineStyle.
+	const bubbleMotionStyle = motionStyle(bubbleMotion, () => style);
 </script>
 
 <div
 	bind:this={ref}
-	style={motionStyle(bubbleMotion, style)}
+	style={bubbleMotionStyle}
+	{@attach inlineStyle(() => style)}
 	{@attach motion(bubbleMotion)}
 	{@attach entered && slide}
 	style:transform-origin={isUser ? 'bottom right' : 'bottom left'}

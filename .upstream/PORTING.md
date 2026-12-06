@@ -107,7 +107,10 @@ that frame as its `style`: name the props once and pass them to both,
 
 `motionStyle` reads the props once, untracked, so the attribute never changes while motion
 animates. Other inline styles go in `style:` directives (a changing `style` string rewrites the
-whole attribute). A motion value bound by `styleEffect` gets `style:width={untrack(() => mv.get())}`.
+whole attribute). A caller's own `style` prop goes in as a getter, `motionStyle(m, () => style)`,
+made once in the script, with `{@attach inlineStyle(() => style)}` for its later changes: a
+template expression that reads the prop would re-run and put the first frame back over the
+animated values. An element that spreads its props takes the style from that same const. A motion value bound by `styleEffect` gets `style:width={untrack(() => mv.get())}`.
 A `{@const}` that a motion closure reads must come before it: on the client the closure can read
 a later one unset, and the NaN transform it builds is dropped. Popups and other elements that only
 mount in the browser need none of this. `pnpm ssr` catches a missed one.

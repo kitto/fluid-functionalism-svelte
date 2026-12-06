@@ -40,6 +40,7 @@
 	import { spring, exitFallbackMs } from '#lib/springs.js';
 	import {
 		motion,
+		inlineStyle,
 		motionStyle,
 		presence,
 		useReducedMotion,
@@ -204,6 +205,9 @@
 		animate: { width: shown ? sidebar.width : '0rem' },
 		transition: widthTransition,
 	});
+	// Svelte: the server's first frame, made once (PORTING.md, Motion); later changes to the
+	// caller's `style` go through inlineStyle.
+	const shellMotionStyle = motionStyle(shellMotion, () => style);
 	const peekMotion = (): MotionProps => ({
 		initial: reduceMotion ? false : { x: offscreen },
 		animate: { x: 0 },
@@ -246,7 +250,8 @@
 		!BREAKPOINT_HIDDEN[sidebar.mobileBreakpoint] && sidebar.isMobile && 'hidden',
 		className,
 	)}
-	style={motionStyle(shellMotion, style)}
+	style={shellMotionStyle}
+	{@attach inlineStyle(() => style)}
 	{@attach motion(shellMotion)}
 	onpointerenter={peekEnabled && sidebar.peek === 'hover' ? sidebar.cancelPeekTimer : undefined}
 	onpointerleave={peekEnabled && sidebar.peek === 'hover'

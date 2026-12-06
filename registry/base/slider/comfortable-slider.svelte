@@ -17,7 +17,13 @@
 	import { spring } from '#lib/springs.js';
 	import { fontWeights } from '#lib/font-weight.js';
 	import { useShape } from '#lib/shape-context/index.js';
-	import { motion, motionStyle, presence, type MotionProps } from '#lib/motion/index.js';
+	import {
+		motion,
+		inlineStyle,
+		motionStyle,
+		presence,
+		type MotionProps,
+	} from '#lib/motion/index.js';
 	import { PIP_SIZE, STEP_GLIDE_MIN_GAP, type SliderComfortableProps } from './slider.js';
 	import StepHoverValue from './step-hover-value.svelte';
 
@@ -321,6 +327,9 @@
 		},
 		transition: spring.fast,
 	});
+	// Svelte: the server's first frame, made once (PORTING.md, Motion); later changes to the
+	// caller's `style` go through inlineStyle.
+	const outlineMotionStyle = motionStyle(outlineMotion, () => props.style as string | undefined);
 	const hoverLineMotion = (): MotionProps => ({
 		initial: false,
 		animate: { opacity: hoverPreview && !isPressed ? 1 : 0 },
@@ -457,7 +466,8 @@
 		onpointerup={handlePointerUp}
 		onpointercancel={handlePointerUp}
 		{...props}
-		style={motionStyle(outlineMotion, props.style as string | undefined)}
+		style={outlineMotionStyle}
+		{@attach inlineStyle(() => props.style as string | undefined)}
 	>
 		<!-- Invisible Base UI Slider for keyboard nav + a11y -->
 		<!-- [&_*]:pointer-events-none keeps its thumb off the hit path too, so

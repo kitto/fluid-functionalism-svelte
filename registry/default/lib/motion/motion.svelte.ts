@@ -370,17 +370,77 @@ function applyInstant(
  *
  * `props` is read once, untracked, so the attribute never changes after the element is created
  * and never writes over a value motion is animating. Other inline styles go in `style:`
- * directives, which Svelte sets one property at a time, or in `extra`, which must not change
- * while the element is mounted (a new value rewrites the whole attribute).
+ * directives, which Svelte sets one property at a time, or in a fixed `extra`. A caller's `style`
+ * prop goes in `extra` as a getter, also read once, with `{@attach inlineStyle(() => style)}` to apply its later
+ * changes; an element that spreads props takes the result from a `const` made once, since a
+ * spread computes its attributes again whenever one of them changes.
  */
-export function motionStyle(props: () => MotionProps, extra?: string | null): string | undefined {
+export function motionStyle(
+	props: () => MotionProps,
+	extra?: string | null | (() => string | null | undefined),
+): string | undefined {
 	const { initial, animate: target } = untrack(props);
 	const first =
 		initial === false
 			? target && resolveStyles(split(target).values as Record<string, unknown>, 'last')
 			: initial && resolveStyles(split(initial).values as Record<string, unknown>);
 	const own = first?.map(([name, value]) => `${name}: ${value}`).join('; ');
-	return [own, extra].filter(Boolean).join('; ') || undefined;
+	const more = typeof extra === 'function' ? untrack(extra) : extra;
+	return [own, more].filter(Boolean).join('; ') || undefined;
+}
+
+/** A style string's declarations, by property name. */
+function declarations(style: string | null | undefined) {
+	const out = new Map<string, string>();
+	if (!style) return out;
+	let depth = 0;
+	let quote = '';
+	let start = 0;
+	const take = (end: number) => {
+		const part = style.slice(start, end);
+		const colon = part.indexOf(':');
+		if (colon > 0) out.set(part.slice(0, colon).trim(), part.slice(colon + 1).trim());
+		start = end + 1;
+	};
+	for (let i = 0; i < style.length; i++) {
+		const c = style[i];
+		if (quote) {
+			if (c === quote) quote = '';
+		} else if (c === '"' || c === "'") quote = c;
+		else if (c === '(') depth++;
+		else if (c === ')') depth--;
+		else if (c === ';' && depth === 0) take(i);
+	}
+	take(style.length);
+	return out;
+}
+
+/**
+ * Applies later changes of a caller's `style` string one declaration at a time, beside a style
+ * attribute that `motionStyle` wrote once (a new attribute would rewrite what motion animates).
+ */
+export function inlineStyle(
+	style: () => string | null | undefined,
+): Attachment<HTMLElement | SVGElement> {
+	return (node) => {
+		let prev = declarations(untrack(style));
+		$effect(() => {
+			const next = declarations(style());
+			untrack(() => {
+				for (const name of prev.keys()) if (!next.has(name)) node.style.removeProperty(name);
+				for (const [name, value] of next) {
+					if (prev.get(name) === value) continue;
+					const important = /\s*!important$/i;
+					node.style.setProperty(
+						name,
+						value.replace(important, ''),
+						important.test(value) ? 'important' : '',
+					);
+				}
+				prev = next;
+			});
+		});
+	};
 }
 
 export interface PresenceProps {

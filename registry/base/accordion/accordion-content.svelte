@@ -7,7 +7,13 @@
 	import { spring } from '#lib/springs.js';
 	import { omit } from '#lib/omit.js';
 	import { useSize } from '#lib/size-context/index.js';
-	import { motion, motionStyle, useReducedMotion, type MotionProps } from '#lib/motion/index.js';
+	import {
+		motion,
+		inlineStyle,
+		motionStyle,
+		useReducedMotion,
+		type MotionProps,
+	} from '#lib/motion/index.js';
 	import {
 		useAccordionGroup,
 		useAccordionItemContext,
@@ -137,6 +143,9 @@
 			if (!isOpen) exitComplete = true;
 		},
 	});
+	// Svelte: the server's first frame, made once (PORTING.md, Motion); later changes to the
+	// caller's `style` go through inlineStyle.
+	const panelMotionStyle = motionStyle(panelMotion, () => props.style as string | undefined);
 </script>
 
 <!-- Render through `<AccordionPrimitive.Panel keepMounted>` so the panel
@@ -166,7 +175,8 @@
 				class={cn('overflow-hidden', className)}
 				{@attach motion(panelMotion)}
 				{...props}
-				style={motionStyle(panelMotion, props.style as string | undefined)}
+				style={panelMotionStyle}
+				{@attach inlineStyle(() => props.style as string | undefined)}
 			>
 				<div
 					{@attach measureRef}

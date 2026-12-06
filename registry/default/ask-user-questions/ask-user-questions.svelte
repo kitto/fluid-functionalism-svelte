@@ -16,6 +16,7 @@
 	import {
 		layoutPosition,
 		motion,
+		inlineStyle,
 		motionStyle,
 		presence,
 		presenceGroup,
@@ -1060,11 +1061,13 @@
 {/snippet}
 
 {#snippet errorText(errorProps: Record<string, unknown>)}
+	{@const errorStyle = motionStyle(errorMotion, () => errorProps.style as string | undefined)}
 	<p
 		{...errorProps as HTMLAttributes<HTMLParagraphElement>}
 		role="alert"
 		class="min-w-0 px-2 sm:px-3 text-left text-[length:var(--fs-caption,12px)] leading-[var(--lh-caption,16px)] text-destructive"
-		style={motionStyle(errorMotion, errorProps.style as string | undefined)}
+		style={errorStyle}
+		{@attach inlineStyle(() => errorProps.style as string | undefined)}
 		{@attach motion(errorMotion)}
 	>
 		{@render (errorProps.children as import('svelte').Snippet | undefined)?.()}
