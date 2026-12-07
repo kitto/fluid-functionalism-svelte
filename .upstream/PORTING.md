@@ -119,6 +119,12 @@ As in motion/react, a new `animate` target animates only the values whose target
 others keep their running animation. Each value animates in its own call, and
 `onAnimationComplete` fires once every value a re-target started has finished.
 
+Svelte makes an element inert as its `out:` transition starts. AnimatePresence leaves an exiting
+element live: it keeps its hover until the pointer moves, and stays under the pointer until an
+exit says `pointerEvents: "none"`. `presence` undoes the `inert`; a hand-written `out:` function
+sets `node.inert = false` first (`row-reveal.svelte`). An exit's `pointerEvents` lands a frame
+after the exit starts, as motion applies an instant value on its next frame.
+
 Svelte transitions are local: `out:` plays when the element's own `{#if}` or `{#each}` row is
 removed, not when an outer block is. That matches AnimatePresence, which only animates its direct
 children.
@@ -128,6 +134,15 @@ its `out:` transition, so the leaving row paints on top. AnimatePresence keeps t
 place and puts the entering one after it. `presenceList` keeps that order: render every entry, give
 `present` entries their `animate`, give leaving ones the `exit` target and call `done(key)` from
 `onAnimationComplete`. `fluid-hover-highlight.svelte` is the worked example.
+
+## Portals and pointer events
+
+React bubbles events through the component tree, so a popup portalled out of a container is still
+inside it for `onMouseEnter`/`onMouseLeave`: the pointer moving onto a crumb's menu, or onto the
+shield laid over the page under it, is no leave. The DOM fires `mouseleave` there.
+`useFluidHover` holds such a leave while a popup opened from inside the container is open, and
+lets it go once the pointer reaches anything else; coming back is no enter. Moves inside a
+portalled child reach React's `onMouseMove` too, and `isOwnEvent` drops them, as upstream does.
 
 ## Effect order
 

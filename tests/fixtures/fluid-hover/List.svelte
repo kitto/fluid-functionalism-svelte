@@ -50,8 +50,12 @@
 	});
 	const RowKind = $derived(boxed ? BoxedRow : Row);
 
-	/** The portal: the node moves to document.body, outside the list. */
+	const PORTAL_ORIGIN = Symbol.for('fluid-functionalism.portal-origin');
+
+	/** The portal: the node moves to document.body, outside the list, and remembers that it was
+	 *  rendered in it, as PopupShield does. */
 	function toBody(node: HTMLElement) {
+		(node as HTMLElement & Record<symbol, unknown>)[PORTAL_ORIGIN] = node.parentElement;
 		document.body.appendChild(node);
 		return () => node.remove();
 	}
@@ -64,6 +68,7 @@
 	{/each}
 	<span data-testid="gap">gap</span>
 	{#if portal}
-		<span data-testid="portal" {@attach toBody}>layer</span>
+		<!-- data-slot: the hook finds a PopupShield by it. -->
+		<span data-testid="portal" data-slot="popup-shield" {@attach toBody}>layer</span>
 	{/if}
 </div>

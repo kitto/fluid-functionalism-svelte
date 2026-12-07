@@ -29,8 +29,10 @@ pnpm build                                   # then, in a second terminal:
 pnpm preview --port 4173 --strictPort        # and once it prints its URL:
 pnpm popups --url http://localhost:4173      # popup close animations (cut / stuck) on the built site
 pnpm visual --url http://localhost:4173      # probe screenshots + motion traces vs the upstream recording
+pnpm motion --url http://localhost:3100 --record   # sweep every control on upstream (next start at the pin)
+pnpm motion --url http://localhost:4173      # replay that sweep here, motion compared frame by frame
 pnpm ssr --url http://localhost:4173 --jobs 3   # hydration must not snap what the server drew (vs tests/ssr/upstream.json)
-node scripts/plant-{check,popup,visual,ssr}-faults.mjs   # CI's planted faults; a check that misses one fails
+node scripts/plant-{check,popup,visual,ssr,motion}-faults.mjs   # CI's planted faults; a check that misses one fails
 ```
 
 `@mattpilott/base-ui-svelte` comes from npm. After `pnpm install`,
@@ -67,7 +69,7 @@ node scripts/plant-{check,popup,visual,ssr}-faults.mjs   # CI's planted faults; 
    `pnpm parity` pass. An intended difference goes in `.upstream/parity.json` with its reason.
 3. The registry builds, and the item installs (once the install test exists). A popup that has a
    docs page gets its case in `scripts/verify-popups.mjs` (moved out of `PENDING`), and `pnpm popups` passes.
-   `pnpm visual` and `pnpm ssr` pass. After a re-pin, record upstream again first (`scripts/visual-check.mjs`
+   `pnpm visual`, `pnpm motion` and `pnpm ssr` pass. After a re-pin, record upstream again first (`scripts/visual-check.mjs`
    and `scripts/verify-ssr.mjs`, top). A motion element that the server renders gets
    `style={motionStyle(m)}` beside `{@attach motion(m)}` (PORTING.md, Motion).
 4. `.upstream/map.json` is updated with the upstream sha.

@@ -35,6 +35,9 @@ import { mkdirSync, readFileSync, writeFileSync, existsSync, rmSync } from 'node
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { chromium } from 'playwright';
+import { compareFrames } from './lib/trace-compare.mjs';
+import { DATED, LIVE, PENDING } from './lib/visual-pages.mjs';
+/** @typedef {import('./lib/trace-compare.mjs').Frames} Frames */
 
 const { values: opts } = parseArgs({
 	options: {
@@ -91,10 +94,6 @@ const VIEWPORT = { width: 1440, height: 900 };
 const SIZE_PX = 2;
 const PIXEL_DELTA = 48;
 const SHOT_RATIO = 0.005;
-const TIME_SLACK_MS = 20;
-const EDGE_OPACITY = 0.3;
-const START_SLACK_MS = 250;
-const TOL = { o: 0.06, x: 3, y: 3, w: 3, h: 3, bg: 16 };
 
 const PAGES = [
 	'/docs/button',
@@ -139,58 +138,11 @@ const PAGES = [
 	'/docs/typography',
 ];
 
-// Upstream's sections this site leaves out for now, as "<path> <heading>".
-const PENDING = [
-	// The playgrounds are not in version 1.
-	'/docs/button Playground',
-	'/docs/dropdown Playground',
-	'/docs/ask-user-questions Playground',
-	'/docs/card Playground',
-	'/docs/banner Playground',
-	'/docs/breadcrumb Playground',
-	'/docs/accordion Playground',
-	'/docs/combobox Playground',
-	'/docs/input-message Playground',
-	'/docs/calendar Playground',
-	'/docs/date-picker Playground',
-	'/docs/command-menu Playground',
-	'/docs/data-table Playground',
-	// PENDING(highlight): the site has no Shiki highlighter yet.
-	'/docs/code-block Highlighted',
-];
-
-// Previews that keep moving on their own, so no two screenshots of one agree, on either site:
-// a scripted cursor that loops while the preview is on screen, the thinking glyph's
-// endless morph, and the carousel pill filling on autoplay.
-const LIVE = [
-	'/docs/fluid-hover Blink or glide',
-	'/docs/thinking-indicator Basic',
-	'/docs/carousel-dots Autoplay',
-	// Streamed steps that play while the preview is on screen.
-	'/docs/thinking-steps Streaming',
-	'/docs/thinking-steps Streaming Text',
-	'/docs/thinking-steps With Images',
-	'/docs/thinking-steps Full Example',
-	// A reply paused mid-think: its ThinkingIndicator cycles through its words.
-	'/docs/input-message Queued messages',
-	// One preview of a section, by its index: the weight demo's scripted cursor loops, and the
-	// steady-numbers count climbs and starts over, while each is on screen.
-	'/docs/typography 5 tweaks 0',
-	'/docs/typography 5 tweaks 1',
-	// Each example's scripted cursor plays the generic side, then the skill side, on a loop.
-	'/docs/skill Examples',
-];
-
 // Previews that show a picture of this site's own in place of upstream's (upstream's sample
 // photo is not ours to ship). Their images are masked in both screenshots, on record too, so
 // everything around them is still compared.
 const OWN_ART = ['/docs/chat-message Attachments', '/docs/input-message Attachments'];
 
-// Pages whose previews draw today's month (calendars), so a recording matches only on the day
-// it was made: both sites prerender today at build time, and a faked clock would fail their
-// hydration. CI records and compares on one day; a local recording from another day reports
-// these previews as DATED instead of comparing them.
-const DATED = ['/docs/calendar', '/docs/date-picker'];
 const today = new Date().toISOString().slice(0, 10);
 
 // ---------------------------------------------------------------------------
@@ -752,166 +704,8 @@ const TRACES = [
 ];
 
 // ---------------------------------------------------------------------------
-// Compare
+// Compare (traces: scripts/lib/trace-compare.mjs)
 // ---------------------------------------------------------------------------
-
-/** @typedef {Array<[number, Array<null | Record<string, any>>]>} Frames */
-
-/**
- * The opacity of element `i` on its last frame before it first leaves, and on its first frame
- * after it first arrives (null where it does neither).
- * @param {Frames} frames
- * @param {number} i
- */
-function edges(frames, i) {
-	/** @type {{ exit: number | null, enter: number | null }} */
-	const out = { exit: null, enter: null };
-	for (let k = 1; k < frames.length; k++) {
-		const prev = frames[k - 1][1][i] ?? null;
-		const cur = frames[k][1][i] ?? null;
-		if (out.exit === null && prev !== null && cur === null) out.exit = prev.o;
-		if (out.enter === null && prev === null && cur !== null) out.enter = cur.o;
-	}
-	return out;
-}
-
-/**
- * When the motion starts: the first frame at or after the action where a shown element moved,
- * changed opacity or colour, or went away. An element that only appeared does not start it,
- * since how long a click takes to mount a popup is the machine's speed, not the animation.
- * @param {Frames} frames
- */
-function motionStart(frames) {
-	for (let k = 1; k < frames.length; k++) {
-		const [t, cur] = frames[k];
-		if (t < 0) continue;
-		const prev = frames[k - 1][1];
-		const moved = cur.some((c, i) => {
-			const p = prev[i] ?? null;
-			if (p === null) return false;
-			if (c === null) return true;
-			return Object.keys(c).some((key) =>
-				key === 'bg'
-					? c.bg.some((/** @type {number} */ v, /** @type {number} */ j) => v !== p.bg[j])
-					: Math.abs(c[key] - p[key]) > 0.01,
-			);
-		});
-		// The frame before the first change is where the motion began.
-		if (moved) return Math.max(frames[k - 1][0], 0);
-	}
-	return 0;
-}
-
-/**
- * Both traces timed from their own motion start.
- * @param {Frames} frames
- * @returns {Frames}
- */
-const fromMotionStart = (frames) => {
-	const t0 = motionStart(frames);
-	return frames.map(([t, els]) => [t - t0, els]);
-};
-
-/**
- * For each of our frames, the best upstream frame within TIME_SLACK_MS. Returns the worst
- * miss per channel and where it happened.
- * @param {Frames} oursRaw
- * @param {Frames} theirsRaw
- */
-function compareFrames(oursRaw, theirsRaw) {
-	/** @type {string[]} */
-	const problems = [];
-	const lag = motionStart(oursRaw) - motionStart(theirsRaw);
-	if (Math.abs(lag) > START_SLACK_MS)
-		problems.push(
-			`starts ${Math.round(Math.abs(lag))}ms ${lag > 0 ? 'later' : 'sooner'} than upstream`,
-		);
-	const ours = fromMotionStart(oursRaw);
-	const theirs = fromMotionStart(theirsRaw);
-	const lastT = Math.min(ours.at(-1)?.[0] ?? 0, theirs.at(-1)?.[0] ?? 0);
-	/** @type {Record<string, { miss: number, at: number, el: number }>} */
-	const worst = {};
-	let presenceMisses = 0;
-	/** @type {number | null} */
-	let firstPresenceMiss = null;
-	for (const [t, els] of ours) {
-		if (t < 0) continue;
-		if (t > lastT) break;
-		// Upstream's frames within TIME_SLACK_MS of this one, plus the frame on either side of
-		// that window, so a dropped frame on a slow machine still leaves a bracket.
-		const lo = theirs.findLastIndex(([u]) => u < t - TIME_SLACK_MS);
-		const hi = theirs.findIndex(([u]) => u > t + TIME_SLACK_MS);
-		const near = theirs.slice(Math.max(lo, 0), hi < 0 ? theirs.length : hi + 1);
-		if (!near.length) continue;
-		const count = Math.max(els.length, ...near.map(([, e]) => e.length));
-		for (let i = 0; i < count; i++) {
-			const mine = els[i] ?? null;
-			const cands = near.map(([, e]) => e[i] ?? null);
-			if (mine === null) {
-				if (cands.every((c) => c !== null)) {
-					presenceMisses++;
-					firstPresenceMiss ??= t;
-				}
-				continue;
-			}
-			const present = /** @type {Array<Record<string, any>>} */ (cands.filter((c) => c !== null));
-			if (!present.length) {
-				presenceMisses++;
-				firstPresenceMiss ??= t;
-				continue;
-			}
-			// The curve passes through every value between the bracketing frames, so ours is
-			// on it when it lies within their range.
-			/** @param {number} v @param {number[]} vs */
-			const outside = (v, vs) => Math.max(0, Math.min(...vs) - v, v - Math.max(...vs));
-			for (const key of Object.keys(mine)) {
-				const tol = TOL[/** @type {keyof typeof TOL} */ (key)];
-				const off =
-					key === 'bg'
-						? Math.max(
-								...mine.bg.map((/** @type {number} */ v, /** @type {number} */ j) =>
-									outside(
-										v,
-										present.map((c) => c.bg[j]),
-									),
-								),
-							)
-						: outside(
-								mine[key],
-								present.map((c) => c[key]),
-							);
-				const miss = off / tol;
-				if (!worst[key] || miss > worst[key].miss) worst[key] = { miss, at: Math.round(t), el: i };
-			}
-		}
-	}
-	// The popup-exit test, on both curves: the opacity an element had on its last frame before
-	// it went (or its first frame after it came) should match upstream's. A cut exit leaves at
-	// full opacity where upstream faded out first.
-	const count = Math.max(...ours.map(([, e]) => e.length), ...theirs.map(([, e]) => e.length), 0);
-	for (let i = 0; i < count; i++) {
-		const a = edges(ours, i);
-		const b = edges(theirs, i);
-		if (b.exit !== null && a.exit !== null && a.exit - b.exit > EDGE_OPACITY)
-			problems.push(
-				`cut: element ${i} vanished at opacity ${a.exit.toFixed(2)}, upstream faded to ${b.exit.toFixed(2)} first`,
-			);
-		if (b.enter !== null && a.enter !== null && a.enter - b.enter > EDGE_OPACITY)
-			problems.push(
-				`popped: element ${i} appeared at opacity ${a.enter.toFixed(2)}, upstream faded in from ${b.enter.toFixed(2)}`,
-			);
-	}
-	if (presenceMisses > 2)
-		problems.push(
-			`shown/hidden differs on ${presenceMisses} frames, first at ${Math.round(firstPresenceMiss ?? 0)}ms`,
-		);
-	for (const [key, w] of Object.entries(worst))
-		if (w.miss > 1)
-			problems.push(
-				`${key} off by ${(w.miss * TOL[/** @type {keyof typeof TOL} */ (key)]).toFixed(key === 'o' ? 2 : 1)} at ${w.at}ms (element ${w.el}, tolerance ${TOL[/** @type {keyof typeof TOL} */ (key)]})`,
-			);
-	return problems;
-}
 
 /**
  * Compares two PNGs in the page with a canvas, so the check needs no image library.

@@ -90,6 +90,25 @@ export function isOwnEvent(e: { currentTarget?: EventTarget | null; target?: Eve
 
 /** Set on the highlighted item (boolean attribute). */
 export const ACTIVE_ATTR = 'data-fluid-hover-active';
+/** Svelte: where a layer moved to `body` was rendered (PopupShield sets it). */
+const PORTAL_ORIGIN = Symbol.for('fluid-functionalism.portal-origin');
+
+/** The element's top-level layer: its ancestor right under `body`. */
+function layerOf(node: Element): Element {
+	let layer = node;
+	while (layer.parentElement && layer.parentElement !== document.body) layer = layer.parentElement;
+	return layer;
+}
+
+/** A PopupShield that is up and was rendered inside `el`. */
+function ownShield(el: Element): Element | null {
+	for (const shield of document.querySelectorAll('body > [data-slot="popup-shield"]')) {
+		const origin = (shield as { [PORTAL_ORIGIN]?: Element })[PORTAL_ORIGIN];
+		if (origin && el.contains(origin)) return shield;
+	}
+	return null;
+}
+
 /** Set on the container: the highlighted index, or absent. */
 export const ACTIVE_INDEX_ATTR = 'data-fluid-hover-active-index';
 
@@ -313,12 +332,67 @@ export function useFluidHover<T extends HTMLElement>(
 		};
 	});
 
+	// Svelte: a popup portalled out of the container is still inside it for
+	// React's pointer events. While a PopupShield rendered inside the
+	// container is up, a leave onto another top-level layer is held, as in
+	// registry/default's hook.
+	let leftTo: EventTarget | null = null;
+	let held: (() => void) | null = null;
+	let skipEnter = false;
+	$effect(() => {
+		const el = container();
+		if (!el) return;
+		const onOut = (e: MouseEvent) => (leftTo = e.relatedTarget);
+		el.addEventListener('mouseout', onOut);
+		return () => {
+			el.removeEventListener('mouseout', onOut);
+			held?.();
+		};
+	});
+
+	function hold(el: HTMLElement, shield: Element) {
+		const onOver = (e: MouseEvent) => {
+			const target = e.target;
+			if (target instanceof Node && el.contains(target)) {
+				release();
+				skipEnter = true;
+				return;
+			}
+			if (shield.isConnected && target instanceof Element && !layerOf(target).contains(el)) return;
+			release();
+			leave();
+		};
+		const release = () => {
+			document.removeEventListener('mouseover', onOver, true);
+			held = null;
+		};
+		document.addEventListener('mouseover', onOver, true);
+		held = release;
+	}
+
 	function handleMouseEnter() {
+		if (skipEnter) {
+			skipEnter = false;
+			return;
+		}
 		sessionRef.current += 1;
 		session = sessionRef.current;
 	}
 
 	function handleMouseLeave() {
+		const el = untrack(container);
+		skipEnter = false;
+		// Onto another layer (not the app's) while a shield rendered inside is
+		// up: the shield, or the popup above it.
+		const shield = el && !held ? ownShield(el) : null;
+		if (el && shield && leftTo instanceof Element && !layerOf(leftTo).contains(el)) {
+			hold(el, shield);
+			return;
+		}
+		leave();
+	}
+
+	function leave() {
 		point = null;
 		activeIndex = null;
 	}

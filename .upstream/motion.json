@@ -1,0 +1,556 @@
+{
+	"$comment": "Motion sweep differences that are known (scripts/motion-sweep.mjs). `case` is a regular expression over the sweep's case names, `<page> <preview> <n>: <step>`; with `element`, a regular expression over the element names its report prints, only those elements' differences are set apart and the rest of the step is still compared. A failing step an entry explains is reported KNOWN, not failed; an entry that explains nothing any more is reported STALE, to take out. Site-only entries name why upstream's site draws something else. TODO(needs-fix) entries are divergences found by the first full sweep and not fixed yet: fix one, and its entry goes STALE. TODO(flaky) entries failed in some local runs only.",
+	"expected": [
+		{
+			"case": "^/docs/(combobox|command-menu|dropdown|select|date-picker|data-table|sidebar|code-block) ",
+			"element": "\\[data-slot=scroll-area-thumb\\]",
+			"reason": "Site-only: upstream's site renders the Radix ScrollArea for these items (its components/ui/scroll-area re-exports registry/radix), whose thumb element is 0px wide and drawn by a pseudo-element; the Base UI ScrollArea these items install with draws a 4px thumb."
+		},
+		{
+			"case": "^/docs/(breadcrumb|slider|sidebar|calendar|date-picker|data-table|code-block|color-picker|surfaces|input-copy|input-message) ",
+			"element": "bg-foreground\\.leading-\\[var\\(--lh-caption|div\\.absolute\\.bg-foreground\\.rounded-\\[1px\\]",
+			"reason": "Site-only: upstream's site renders the Radix Tooltip for these items (components/ui/tooltip re-exports registry/radix; color-picker, input-copy and input-message import it directly), which opens, places and closes on its own timing; this port has the Base UI Tooltip only (DIVERGENCES: input-copy, color-picker)."
+		},
+		{
+			"case": "^/docs/(color-picker|surfaces) ",
+			"element": "span\\.block\\.rounded-none",
+			"reason": "Site-only: upstream's color picker imports the Radix Slider; this port builds it on the Base UI Slider (DIVERGENCES: color-picker), whose thumb follows a press on the rail on its own timing."
+		},
+		{
+			"case": "^/docs/accordion Single Expand 0 5: press button \"AccessibilityAccessibility\"$",
+			"reason": "TODO(needs-fix): y off by 5.9 at 21ms (span.col-start-1.duration-80.row-start-1 #2, tolerance 3)"
+		},
+		{
+			"case": "^/docs/calendar Booked and unavailable 0 1: press button \"GotothePreviousMonth\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 12 frames, first at 0ms (span.[text-box:trim-both_cap_alphabetic] #4)"
+		},
+		{
+			"case": "^/docs/calendar Booked and unavailable 0 3: press button \"GototheNextMonth\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 12 frames, first at 0ms (span.[text-box:trim-both_cap_alphabetic] #3)"
+		},
+		{
+			"case": "^/docs/calendar Booked and unavailable 0 9: press button \"Wednesday,December9th,2026\"$",
+			"reason": "TODO(needs-fix): fg off by 34.0 at 45ms (span.[text-box:trim-both_cap_alphabetic] #8, tolerance 16)"
+		},
+		{
+			"case": "^/docs/calendar Booked and unavailable 1 1: press button \"GotothePreviousMonth\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 11 frames, first at 0ms (span.[text-box:trim-both_cap_alphabetic])"
+		},
+		{
+			"case": "^/docs/calendar Booked and unavailable 1 3: press button \"GototheNextMonth\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 12 frames, first at 0ms (span.[text-box:trim-both_cap_alphabetic])"
+		},
+		{
+			"case": "^/docs/calendar Cell size 0 1: press button \"GotothePreviousMonth\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 32 frames, first at 0ms (span.[text-box:trim-both_cap_alphabetic])"
+		},
+		{
+			"case": "^/docs/calendar Cell size 0 3: press button \"GototheNextMonth\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 21 frames, first at 0ms (span.[text-box:trim-both_cap_alphabetic] #1)"
+		},
+		{
+			"case": "^/docs/calendar Range 0 1: press button \"GotothePreviousMonth\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 38 frames, first at 293ms ([role=columnheader].flex.h-[calc(var(--cell-size)*0.8)].items-center #1)"
+		},
+		{
+			"case": "^/docs/calendar Single 0 1: press button \"GotothePreviousMonth\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 14 frames, first at 0ms (span.[text-box:trim-both_cap_alphabetic] #1)"
+		},
+		{
+			"case": "^/docs/calendar Single 0 3: press button \"GototheNextMonth\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 18 frames, first at 0ms ([role=status].[text-box:trim-both_cap_alphabetic].col-start-1.justify-self-start)"
+		},
+		{
+			"case": "^/docs/calendar Week numbers 0 1: press button \"GotothePreviousMonth\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 3 frames, first at 0ms (span.[text-box:trim-both_cap_alphabetic])"
+		},
+		{
+			"case": "^/docs/calendar Week numbers 0 3: press button \"GototheNextMonth\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 12 frames, first at 0ms (span.[text-box:trim-both_cap_alphabetic] #1)"
+		},
+		{
+			"case": "^/docs/color-picker Default 0 17: press textbox \"Alpha\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 48 frames, first at 40ms (popup svg)"
+		},
+		{
+			"case": "^/docs/color-picker Default 0 18: type \"ab\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 41 frames, first at 35ms (popup div.bg-foreground.flex.gap-2)"
+		},
+		{
+			"case": "^/docs/command-menu Basic 0 3: press option \"Newfile\"$",
+			"reason": "TODO(needs-fix): fg off by 92.0 at 133ms (svg.duration-80.group-focus-within/command-input:stroke-[2].group-focus-within/command-input:text-foreground, to..."
+		},
+		{
+			"case": "^/docs/command-menu Custom rows 0 3: press option \"NewfileActionsCtrlN\"$",
+			"reason": "TODO(needs-fix): fg off by 92.0 at 133ms (svg.duration-80.group-focus-within/command-input:stroke-[2].group-focus-within/command-input:text-foreground, to..."
+		},
+		{
+			"case": "^/docs/command-menu Descriptions, shortcuts, disabled rows 0 3: press option \"NewfileBlankdocumentCtrlN\"$",
+			"reason": "TODO(needs-fix): fg off by 92.0 at 133ms (svg.duration-80.group-focus-within/command-input:stroke-[2].group-focus-within/command-input:text-foreground, to..."
+		},
+		{
+			"case": "^/docs/command-menu Footer hints 0 12: press option \"CalendarToday\"$",
+			"reason": "TODO(needs-fix): fg off by 92.0 at 133ms (svg.duration-80.group-focus-within/command-input:stroke-[2].group-focus-within/command-input:text-foreground, to..."
+		},
+		{
+			"case": "^/docs/command-menu Suggestions 0 3: press option \"CalendarToday\"$",
+			"reason": "TODO(needs-fix): fg off by 92.0 at 133ms (svg.duration-80.group-focus-within/command-input:stroke-[2].group-focus-within/command-input:text-foreground, to..."
+		},
+		{
+			"case": "^/docs/context-menu Usage 0 1: context context-area \"Right-clickhere\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 42 frames, first at 124ms (popup [data-slot=fluid-hover-highlight])"
+		},
+		{
+			"case": "^/docs/data-table Editable cells 0 14: key ArrowDown$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 42 frames, first at 68ms ([data-slot=fluid-hover-highlight] #1)"
+		},
+		{
+			"case": "^/docs/data-table Editable cells 0 15: key Escape$",
+			"reason": "TODO(needs-fix): cut: popup [data-slot=fluid-hover-highlight] vanished at opacity 0.55, upstream faded to 0.02 first"
+		},
+		{
+			"case": "^/docs/data-table Editable cells 0 16: hover button \"Status\"$",
+			"reason": "TODO(needs-fix): cut: [data-slot=fluid-hover-highlight] vanished at opacity 1.00, upstream faded to 0.16 first"
+		},
+		{
+			"case": "^/docs/data-table Editable cells 0 17: press button \"Status\"$",
+			"reason": "TODO(needs-fix): o off by 0.34 at 116ms (popup [role=menu].bg-surface-3.flex.flex-col, tolerance 0.06)"
+		},
+		{
+			"case": "^/docs/data-table Editable cells 0 21: key ArrowDown$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 30 frames, first at 77ms ([data-slot=fluid-hover-highlight] #1)"
+		},
+		{
+			"case": "^/docs/data-table Editable cells 0 22: key Escape$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 110 frames, first at 52ms ([data-slot=fluid-hover-highlight])"
+		},
+		{
+			"case": "^/docs/data-table Editable cells 0 23: hover button \"Points\"$",
+			"reason": "TODO(needs-fix): cut: [data-slot=fluid-hover-highlight] vanished at opacity 1.00, upstream faded to 0.02 first"
+		},
+		{
+			"case": "^/docs/data-table Editable cells 0 28: key ArrowDown$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 28 frames, first at 61ms ([data-slot=fluid-hover-highlight] #1)"
+		},
+		{
+			"case": "^/docs/data-table Editable cells 0 29: key Escape$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 56 frames, first at 91ms ([data-slot=fluid-hover-highlight])"
+		},
+		{
+			"case": "^/docs/data-table Editable cells 0 30: hover checkbox \"Selectrow\"$",
+			"reason": "TODO(needs-fix): o off by 0.34 at 28ms (div.absolute.ff-fade-r.inset-y-0, tolerance 0.06)"
+		},
+		{
+			"case": "^/docs/data-table Editable cells 0 31: press checkbox \"Selectrow\"$",
+			"reason": "TODO(needs-fix): y off by 34.0 at 25ms (path, tolerance 3)"
+		},
+		{
+			"case": "^/docs/data-table Editable cells 0 6: key Escape$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 46 frames, first at 42ms ([role=combobox].flex-1.leading-6.min-w-0 #1)"
+		},
+		{
+			"case": "^/docs/data-table Filters 0 1: press button \"Filters\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 12 frames, first at 0ms ([data-slot=data-table-filter])"
+		},
+		{
+			"case": "^/docs/data-table Frozen columns 0 1: press checkbox \"Selectallrows\"$",
+			"reason": "TODO(needs-fix): popped: div.ff-fade-r appeared at opacity 1.00, upstream faded in from 0.29"
+		},
+		{
+			"case": "^/docs/data-table Frozen columns 0 10: press button \"Contact\"$",
+			"reason": "TODO(needs-fix): upstream left the page here, this site stayed"
+		},
+		{
+			"case": "^/docs/data-table Frozen columns 0 11: hover button \"Email\"$",
+			"reason": "TODO(needs-fix): x off by 173.0 at 1ms ([data-slot=fluid-hover-highlight], tolerance 3)"
+		},
+		{
+			"case": "^/docs/data-table Frozen columns 0 12: press button \"Email\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 381 frames, first at 0ms (popup [data-slot=fluid-hover-highlight])"
+		},
+		{
+			"case": "^/docs/data-table Frozen columns 0 16: key ArrowDown$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 277 frames, first at 0ms (popup [data-slot=fluid-hover-highlight])"
+		},
+		{
+			"case": "^/docs/data-table Frozen columns 0 17: key Escape$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 70 frames, first at 24ms (popup [role=menu].bg-surface-3.flex.flex-col)"
+		},
+		{
+			"case": "^/docs/data-table Frozen columns 0 18: hover checkbox \"Selectrow\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 56 frames, first at 0ms (span.border-[1.5px].border-border.border-solid)"
+		},
+		{
+			"case": "^/docs/data-table Frozen columns 0 19: press checkbox \"Selectrow\"$",
+			"reason": "TODO(needs-fix): x off by 39.0 at 26ms ([data-slot=selection-fill], tolerance 3)"
+		},
+		{
+			"case": "^/docs/data-table Frozen columns 0 2: hover button \"Company\"$",
+			"reason": "TODO(needs-fix): x off by 241.0 at 52ms ([data-slot=fluid-hover-highlight], tolerance 3)"
+		},
+		{
+			"case": "^/docs/data-table Frozen columns 0 21: press button \"Rowactions\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 162 frames, first at 90ms (popup [data-slot=fluid-hover-highlight])"
+		},
+		{
+			"case": "^/docs/data-table Frozen columns 0 24: key ArrowDown$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 40 frames, first at 0ms (div.absolute.ff-fade-l.inset-y-0)"
+		},
+		{
+			"case": "^/docs/data-table Frozen columns 0 25: key Escape$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 4 frames, first at 0ms ([data-slot=fluid-hover-highlight])"
+		},
+		{
+			"case": "^/docs/data-table Frozen columns 0 26: hover checkbox \"Selectrow\" #1$",
+			"reason": "TODO(needs-fix): x off by 39.0 at 0ms ([data-slot=fluid-hover-highlight], tolerance 3)"
+		},
+		{
+			"case": "^/docs/data-table Frozen columns 0 27: press checkbox \"Selectrow\" #1$",
+			"reason": "TODO(needs-fix): cut: popup span.[text-box:trim-both_cap_alphabetic] vanished at opacity 0.82, upstream faded to 0.02 first"
+		},
+		{
+			"case": "^/docs/data-table Frozen columns 0 29: press button \"Rowactions\" #1$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 152 frames, first at 201ms (div.absolute.ff-fade-l.inset-y-0)"
+		},
+		{
+			"case": "^/docs/data-table Frozen columns 0 3: press button \"Company\"$",
+			"reason": "TODO(needs-fix): x off by 241.0 at 0ms ([data-slot=fluid-hover-highlight], tolerance 3)"
+		},
+		{
+			"case": "^/docs/data-table Frozen columns 0 7: key ArrowDown$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 210 frames, first at 103ms ([data-slot=fluid-hover-highlight] #1)"
+		},
+		{
+			"case": "^/docs/data-table Frozen columns 0 8: key Escape$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 47 frames, first at 0ms ([data-slot=fluid-hover-highlight])"
+		},
+		{
+			"case": "^/docs/data-table Frozen columns 0 9: hover button \"Contact\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 76 frames, first at 1ms ([data-slot=fluid-hover-highlight])"
+		},
+		{
+			"case": "^/docs/data-table Reordering rows 0 1: press checkbox \"Selectallrows\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 498 frames, first at 0ms (path)"
+		},
+		{
+			"case": "^/docs/data-table Reordering rows 0 11: key Escape$",
+			"reason": "TODO(needs-fix): cut: popup [role=menu].bg-surface-3.flex.flex-col vanished at opacity 0.44, upstream faded to 0.07 first"
+		},
+		{
+			"case": "^/docs/data-table Reordering rows 0 17: hover checkbox \"Selectrow\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 94 frames, first at 0ms (popup span.[text-box:trim-both_cap_alphabetic] #1)"
+		},
+		{
+			"case": "^/docs/data-table Reordering rows 0 18: press checkbox \"Selectrow\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 535 frames, first at 22ms (path)"
+		},
+		{
+			"case": "^/docs/data-table Reordering rows 0 19: hover checkbox \"Selectrow\" #1$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 119 frames, first at 0ms (popup kbd.bg-background/15.font-mono.h-[18px])"
+		},
+		{
+			"case": "^/docs/data-table Reordering rows 0 20: press checkbox \"Selectrow\" #1$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 134 frames, first at 19ms ([data-slot=selection-fill] #3)"
+		},
+		{
+			"case": "^/docs/data-table Reordering rows 0 21: leave$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 54 frames, first at 0ms ([data-slot=checkbox] #4)"
+		},
+		{
+			"case": "^/docs/data-table Reordering rows 0 6: key Escape$",
+			"reason": "TODO(needs-fix): fg off by 82.0 at 67ms (popup svg.col-start-1.duration-80.row-start-1, tolerance 16)"
+		},
+		{
+			"case": "^/docs/data-table Resizing and reordering columns 0 0: hover button \"Columns\"$",
+			"reason": "TODO(needs-fix): x off by 48.9 at 0ms (td.duration-80.group-[.is-active]/row:text-foreground.has-[[data-cell-expanded]]:overflow-visible, tolerance 3)"
+		},
+		{
+			"case": "^/docs/data-table Saved views 0 1: press button \"Filters\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 102 frames, first at 107ms ([data-slot=data-table-filter])"
+		},
+		{
+			"case": "^/docs/data-table Saved views 0 12: press tab \"RecentlyactiveRecentlyactive\"$",
+			"reason": "TODO(needs-fix): cut: button[aria-label=\"Role: is any of\"].aria-expanded:bg-active.cursor-pointer.duration-80 vanished at opacity 1.00, upstream faded to ..."
+		},
+		{
+			"case": "^/docs/data-table Saved views 0 20: key Escape$",
+			"reason": "TODO(needs-fix): cut: popup [role=menu].bg-surface-3.flex.flex-col vanished at opacity 0.41, upstream faded to 0.04 first"
+		},
+		{
+			"case": "^/docs/data-table Saved views 0 3: press tab \"EveryoneEveryone\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 6 frames, first at 0ms ([data-slot=data-table-filter])"
+		},
+		{
+			"case": "^/docs/data-table Saved views 0 6: press tab \"PendinginvitesPendinginvites\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 101 frames, first at 73ms ([data-slot=data-table-filter])"
+		},
+		{
+			"case": "^/docs/data-table Saved views 0 9: press tab \"AdminsAdmins\"$",
+			"reason": "TODO(needs-fix): cut: button[aria-label=\"Status: is\"].aria-expanded:bg-active.cursor-pointer.duration-80 vanished at opacity 1.00, upstream faded to 0.10 ..."
+		},
+		{
+			"case": "^/docs/data-table Selection and actions 0 13: key Escape$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 5 frames, first at 0ms (popup div.[text-box:trim-both_cap_alphabetic].leading-[var(--lh-caption,16px)].px-2)"
+		},
+		{
+			"case": "^/docs/data-table Selection and actions 0 17: press checkbox \"Selectallrows\"$",
+			"reason": "TODO(needs-fix): x off by 40.0 at 20ms (span.[transition-duration:180ms,80ms].[transition-timing-function:cubic-bezier(0.23,1,0.32,1),ease].absolute #12, ..."
+		},
+		{
+			"case": "^/docs/data-table Selection and actions 0 23: key ArrowDown$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 132 frames, first at 75ms ([data-slot=fluid-hover-highlight] #1)"
+		},
+		{
+			"case": "^/docs/data-table Selection and actions 0 24: key Escape$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 41 frames, first at 0ms ([data-slot=fluid-hover-highlight])"
+		},
+		{
+			"case": "^/docs/data-table Selection and actions 0 25: hover button \"Email\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 6 frames, first at 1ms ([data-slot=fluid-hover-highlight])"
+		},
+		{
+			"case": "^/docs/data-table Selection and actions 0 30: key ArrowDown$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 111 frames, first at 67ms ([data-slot=fluid-hover-highlight] #1)"
+		},
+		{
+			"case": "^/docs/data-table Selection and actions 0 31: key Escape$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 48 frames, first at 0ms ([data-slot=fluid-hover-highlight])"
+		},
+		{
+			"case": "^/docs/data-table Selection and actions 0 7: hover button \"Columns\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 3 frames, first at 94ms (popup div.[text-box:trim-both_cap_alphabetic].leading-[var(--lh-caption,16px)].px-2)"
+		},
+		{
+			"case": "^/docs/data-table Sub-rows 0 10: key Escape$",
+			"reason": "TODO(needs-fix): cut: popup [role=menu].bg-surface-3.flex.flex-col vanished at opacity 0.37, upstream faded to 0.02 first"
+		},
+		{
+			"case": "^/docs/data-table Sub-rows 0 17: key Escape$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 49 frames, first at 0ms ([data-slot=fluid-hover-highlight] #1)"
+		},
+		{
+			"case": "^/docs/data-table Sub-rows 0 24: key Escape$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 48 frames, first at 0ms ([data-slot=fluid-hover-highlight] #1)"
+		},
+		{
+			"case": "^/docs/data-table Sub-rows 0 26: press checkbox \"Selectrow\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 105 frames, first at 24ms (path)"
+		},
+		{
+			"case": "^/docs/data-table Sub-rows 0 27: hover button \"Collapse3sub-rows\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 116 frames, first at 0ms ([data-slot=checkbox] #7)"
+		},
+		{
+			"case": "^/docs/data-table Sub-rows 0 28: press button \"Collapse3sub-rows\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 39 frames, first at 0ms (td.[--ff-frozen:1].[--ff-pin:0].[background-image:linear-gradient(var(--background),var(..."
+		},
+		{
+			"case": "^/docs/data-table Sub-rows 0 3: press checkbox \"Selectallrows\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 96 frames, first at 108ms ([data-slot=checkbox] #7)"
+		},
+		{
+			"case": "^/docs/data-table Wrapped text 0 1: press button \"Kind\"$",
+			"reason": "TODO(needs-fix): o off by 0.32 at 119ms (popup [data-slot=fluid-hover-highlight], tolerance 0.06)"
+		},
+		{
+			"case": "^/docs/date-picker Date and time 0 20: key Escape$",
+			"reason": "TODO(needs-fix): y off by 30.4 at 36ms (popup span.[text-box:trim-both_cap_alphabetic].opacity-60.text-muted-foreground #38, tolerance 3)"
+		},
+		{
+			"case": "^/docs/date-picker Date and time 1 13: key Escape$",
+			"reason": "TODO(needs-fix): y off by 111.2 at 36ms (popup span.[text-box:trim-both_cap_alphabetic].col-start-1.duration-80 #47, tolerance 3)"
+		},
+		{
+			"case": "^/docs/date-picker Date and time 1 8: press combobox \"Time\"$",
+			"reason": "TODO(needs-fix): y off by 1938.0 at 149ms (popup span.[text-box:trim-both_cap_alphabetic].col-start-1.duration-80 #47, tolerance 3)"
+		},
+		{
+			"case": "^/docs/date-picker Date and time 1 9: hover popup option \"12:00AM12:00AM12:00PM12:00AM\"$",
+			"reason": "TODO(needs-fix): y off by 152.0 at 0ms (popup [data-slot=fluid-hover-highlight], tolerance 3)"
+		},
+		{
+			"case": "^/docs/reveal Product 0 5: key ArrowRight$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 5 frames, first at 449ms (div.flex.gap-3.items-center #6)"
+		},
+		{
+			"case": "^/docs/select With Icons 0 6: key Escape$",
+			"reason": "TODO(needs-fix): fg off by 60.0 at 44ms (popup svg.duration-80.shrink-0.transition-[color,stroke-width] #2, tolerance 16)"
+		},
+		{
+			"case": "^/docs/sidebar Actions & badges 0 12: hover button \"Newthread\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 93 frames, first at 246ms (popup div.[text-box:trim-both_cap_alphabetic].leading-[var(--lh-caption,16px)].px-2)"
+		},
+		{
+			"case": "^/docs/sidebar Actions & badges 0 13: press button \"Newthread\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 6 frames, first at 0ms (div.[text-box:trim-both_cap_alphabetic].leading-[var(--lh-caption,16px)].px-2)"
+		},
+		{
+			"case": "^/docs/sidebar Actions & badges 0 14: hover button \"Filterthreads\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 93 frames, first at 232ms (popup div.[text-box:trim-both_cap_alphabetic].leading-[var(--lh-caption,16px)].px-2)"
+		},
+		{
+			"case": "^/docs/sidebar Actions & badges 0 15: press button \"Filterthreads\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 5 frames, first at 0ms (div.[text-box:trim-both_cap_alphabetic].leading-[var(--lh-caption,16px)].px-2)"
+		},
+		{
+			"case": "^/docs/sidebar Callouts 0 18: hover link \"500stars—Findthehiddenmosaic\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 5 frames, first at 1ms (svg #2)"
+		},
+		{
+			"case": "^/docs/sidebar Callouts 0 20: hover link \"Motionguidelines—Threespringtiers,onepag\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 92 frames, first at 15ms (svg #2)"
+		},
+		{
+			"case": "^/docs/sidebar Callouts 0 22: leave$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 6 frames, first at 0ms (svg #1)"
+		},
+		{
+			"case": "^/docs/sidebar Callouts 1 22: leave$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 10 frames, first at 0ms (button[aria-label=\"Dismiss\"].absolute.backdrop-blur-sm.bg-card/70)"
+		},
+		{
+			"case": "^/docs/sidebar Callouts 1 6: key Escape$",
+			"reason": "TODO(needs-fix): fg off by 60.0 at 38ms (popup svg.col-start-1.duration-80.row-start-1, tolerance 16)"
+		},
+		{
+			"case": "^/docs/sidebar Functional and perfectly aligned 0 1: press button \"Switchworkspace\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 197 frames, first at 0ms (button.bg-hover.cursor-pointer.data-[action-open]:pr-[var(--row-gutter-hover)])"
+		},
+		{
+			"case": "^/docs/sidebar Functional and perfectly aligned 0 6: key Escape$",
+			"reason": "TODO(needs-fix): o off by 0.35 at 0ms (svg #9, tolerance 0.06)"
+		},
+		{
+			"case": "^/docs/sidebar Header & footer 0 6: key Escape$",
+			"reason": "TODO(needs-fix): fg off by 46.0 at 34ms (popup svg.col-start-1.duration-80.row-start-1, tolerance 16)"
+		},
+		{
+			"case": "^/docs/sidebar Header & footer 1 19: hover button \"Settings\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 5 frames, first at 1ms (svg #4)"
+		},
+		{
+			"case": "^/docs/sidebar Header & footer 1 6: key Escape$",
+			"reason": "TODO(needs-fix): fg off by 60.0 at 41ms (popup svg.col-start-1.duration-80.row-start-1, tolerance 16)"
+		},
+		{
+			"case": "^/docs/sidebar Layouts 0 6: key Escape$",
+			"reason": "TODO(needs-fix): fg off by 45.0 at 36ms (popup svg.col-start-1.duration-80.row-start-1, tolerance 16)"
+		},
+		{
+			"case": "^/docs/sidebar Layouts 1 21: press button \"ToggleSidebar\"$",
+			"reason": "TODO(needs-fix): x off by 18.0 at 49ms (popup span.[text-box:trim-both_cap_alphabetic], tolerance 3)"
+		},
+		{
+			"case": "^/docs/sidebar Layouts 1 6: key Escape$",
+			"reason": "TODO(needs-fix): fg off by 59.0 at 28ms (popup svg.col-start-1.duration-80.row-start-1, tolerance 16)"
+		},
+		{
+			"case": "^/docs/sidebar Layouts 2 19: press button \"Resizeorcollapsesidebar\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 216 frames, first at 0ms (img.-ml-0.5.-mr-0.5.-outline-offset-1)"
+		},
+		{
+			"case": "^/docs/sidebar Layouts 2 21: press button \"ToggleSidebar\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 240 frames, first at 0ms (img.-ml-0.5.-mr-0.5.-outline-offset-1)"
+		},
+		{
+			"case": "^/docs/sidebar Layouts 2 6: key Escape$",
+			"reason": "TODO(needs-fix): fg off by 59.0 at 34ms (popup svg.col-start-1.duration-80.row-start-1, tolerance 16)"
+		},
+		{
+			"case": "^/docs/sidebar Nesting 0 11: press button \"Private\"$",
+			"reason": "TODO(needs-fix): x off by 24.0 at 0ms (svg.duration-80.shrink-0.text-muted-foreground #2, tolerance 3)"
+		},
+		{
+			"case": "^/docs/sidebar Nesting 0 13: press button \"Shared\"$",
+			"reason": "TODO(needs-fix): y off by 20.2 at 11ms (svg.duration-80.shrink-0.text-muted-foreground #5, tolerance 3)"
+		},
+		{
+			"case": "^/docs/sidebar No icon rail version\\? 0 0: leave$",
+			"reason": "TODO(needs-fix): starts 300ms sooner than upstream"
+		},
+		{
+			"case": "^/docs/sidebar Resize, collapse & peek 0 19: press button \"ToggleSidebar\"$",
+			"reason": "TODO(needs-fix): w off by 28.0 at 50ms (span.-mb-[0.25em].-mt-[0.25em].[text-box:trim-both_cap_alphabetic] #1, tolerance 3)"
+		},
+		{
+			"case": "^/docs/sidebar Resize, collapse & peek 1 3: press button \"ToggleSidebar\"$",
+			"reason": "TODO(needs-fix): w off by 23.9 at 35ms (span.-mb-[0.25em].-mt-[0.25em].[text-box:trim-both_cap_alphabetic] #1, tolerance 3)"
+		},
+		{
+			"case": "^/docs/slider Compact 0 0: hover slider \"\"$",
+			"reason": "TODO(needs-fix): x off by 7.0 at 0ms (div.absolute.h-full.pointer-events-none, tolerance 3)"
+		},
+		{
+			"case": "^/docs/slider Compact 0 1: drag slider \"\"$",
+			"reason": "TODO(needs-fix): x off by 67.7 at 116ms (div.absolute.h-full.pointer-events-none, tolerance 3)"
+		},
+		{
+			"case": "^/docs/slider Disabled 0 2: key ArrowRight$",
+			"reason": "TODO(needs-fix): left the page, upstream stays"
+		},
+		{
+			"case": "^/docs/slider Format 0 0: hover slider \"Opacity\"$",
+			"reason": "TODO(needs-fix): w off by 5.0 at 0ms (div.absolute.h-full.pointer-events-none, tolerance 3)"
+		},
+		{
+			"case": "^/docs/slider Format 0 1: drag slider \"Opacity\"$",
+			"reason": "TODO(needs-fix): x off by 134.2 at 116ms (div.absolute.h-full.pointer-events-none, tolerance 3)"
+		},
+		{
+			"case": "^/docs/slider Range 0 0: hover slider \"Minimum\"$",
+			"reason": "TODO(needs-fix): x off by 5.8 at 0ms (div.absolute.h-full.pointer-events-none, tolerance 3)"
+		},
+		{
+			"case": "^/docs/slider Range 0 1: drag slider \"Minimum\"$",
+			"reason": "TODO(needs-fix): x off by 57.7 at 116ms (div.absolute.h-full.pointer-events-none, tolerance 3)"
+		},
+		{
+			"case": "^/docs/slider Range 0 2: hover slider \"Maximum\"$",
+			"reason": "TODO(needs-fix): w off by 3.9 at 0ms (div.absolute.h-full.pointer-events-none, tolerance 3)"
+		},
+		{
+			"case": "^/docs/slider Range 0 3: drag slider \"Maximum\"$",
+			"reason": "TODO(needs-fix): x off by 155.2 at 115ms (div.absolute.h-full.pointer-events-none, tolerance 3)"
+		},
+		{
+			"case": "^/docs/surfaces Examples 1 0: hover slider \"\"$",
+			"reason": "TODO(needs-fix): bg off by 148.0 at 0ms (div.absolute.h-full.pointer-events-none, tolerance 16)"
+		},
+		{
+			"case": "^/docs/surfaces Examples 1 1: drag slider \"\"$",
+			"reason": "TODO(needs-fix): bg off by 148.0 at 16ms (div.absolute.h-full.pointer-events-none, tolerance 16)"
+		},
+		{
+			"case": "^/docs/surfaces Examples 1 15: press menuitemradio \"HEXHEX\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 41 frames, first at 64ms (div.absolute.border.border-[color:var(--focus-ring,#6B97FF)])"
+		},
+		{
+			"case": "^/docs/surfaces Examples 1 16: hover menuitemradio \"RGBRGB\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 49 frames, first at 0ms (div.absolute.border.border-[color:var(--focus-ring,#6B97FF)])"
+		},
+		{
+			"case": "^/docs/surfaces Examples 1 2: hover slider \"\" #1$",
+			"reason": "TODO(needs-fix): bg off by 148.0 at 0ms (div.absolute.h-full.pointer-events-none, tolerance 16)"
+		},
+		{
+			"case": "^/docs/surfaces Examples 1 3: drag slider \"\" #1$",
+			"reason": "TODO(needs-fix): bg off by 148.0 at 0ms (div.absolute.h-full.pointer-events-none, tolerance 16)"
+		},
+		{
+			"case": "^/docs/surfaces The solution 3 0: hover slider \"Minimum\"$",
+			"reason": "TODO(needs-fix): bg off by 148.0 at 0ms (div.absolute.h-full.pointer-events-none, tolerance 16)"
+		},
+		{
+			"case": "^/docs/surfaces The solution 3 1: drag slider \"Minimum\"$",
+			"reason": "TODO(needs-fix): bg off by 148.0 at 0ms (div.absolute.h-full.pointer-events-none, tolerance 16)"
+		},
+		{
+			"case": "^/docs/surfaces The solution 3 2: hover slider \"Maximum\"$",
+			"reason": "TODO(needs-fix): bg off by 148.0 at 0ms (div.absolute.h-full.pointer-events-none, tolerance 16)"
+		},
+		{
+			"case": "^/docs/surfaces The solution 3 3: drag slider \"Maximum\"$",
+			"reason": "TODO(needs-fix): bg off by 148.0 at 0ms (div.absolute.h-full.pointer-events-none, tolerance 16)"
+		}
+	]
+}

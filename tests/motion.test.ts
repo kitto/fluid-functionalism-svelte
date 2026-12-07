@@ -158,6 +158,20 @@ describe.skipIf(isJSDOM)('motion adapter', () => {
 		expect(onExitComplete).toHaveBeenCalledTimes(1);
 	});
 
+	it('leaves an exiting element live, as AnimatePresence does (Svelte makes it inert)', async () => {
+		const { rerender } = render(MotionExit, { show: true });
+		await wait(300);
+		await rerender({ show: false });
+		const box = screen.getByTestId('box');
+		expect(box.inert).toBe(false);
+		expect(
+			document.elementFromPoint(
+				box.getBoundingClientRect().x + 2,
+				box.getBoundingClientRect().y + 2,
+			),
+		).toBe(box);
+	});
+
 	it('drops the exit when the element is shown again before it finishes', async () => {
 		const onExitComplete = vi.fn();
 		const { rerender } = render(MotionExit, { show: true, onExitComplete });

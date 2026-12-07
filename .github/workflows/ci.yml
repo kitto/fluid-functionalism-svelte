@@ -258,6 +258,137 @@ jobs:
           kill $PREVIEW; wait $PREVIEW || true
           node scripts/plant-visual-faults.mjs expect planted.json
 
+  # Upstream's site at the pin, built once for the motion sweep's shards.
+  motion-upstream:
+    name: Motion sweep (build upstream)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build upstream at the pinned sha
+        run: |
+          sha=$(node -p "require('./.upstream/state.json').sha")
+          git clone --quiet --filter=blob:none "$(node -p "require('./.upstream/state.json').upstream")" ../upstream
+          git -C ../upstream checkout --quiet "$sha"
+          (cd ../upstream && npm ci --no-audit --no-fund && npx next build)
+          tar -C ../upstream --exclude=.next/cache -czf upstream-next.tgz .next
+      - uses: actions/upload-artifact@v4
+        with:
+          name: upstream-next
+          path: upstream-next.tgz
+          retention-days: 1
+
+  # Every control in every preview, driven on upstream's site and on ours, with the motion
+  # that follows compared frame by frame (scripts/motion-sweep.mjs). Each shard records its
+  # share of upstream's pages and compares ours on the same runner: a recording from another
+  # machine would differ in its frame timing.
+  motion:
+    name: Motion sweep (${{ matrix.shard }}/4)
+    needs: motion-upstream
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - uses: actions/download-artifact@v5
+        with:
+          name: upstream-next
+      - name: Upstream at the pinned sha
+        run: |
+          sha=$(node -p "require('./.upstream/state.json').sha")
+          git clone --quiet --filter=blob:none "$(node -p "require('./.upstream/state.json').upstream")" ../upstream
+          git -C ../upstream checkout --quiet "$sha"
+          (cd ../upstream && npm ci --no-audit --no-fund)
+          tar -C ../upstream -xzf upstream-next.tgz
+      - name: Record upstream on this runner
+        run: |
+          (cd ../upstream && npx next start -p 3100) &
+          UPSTREAM=$!
+          for i in $(seq 90); do curl -sf -o /dev/null http://localhost:3100/docs && break; sleep 1; done
+          node scripts/motion-sweep.mjs --url http://localhost:3100 --record --shard ${{ matrix.shard }}/4 --baseline test-results/motion-upstream
+          kill $UPSTREAM; wait $UPSTREAM || true
+      - run: pnpm build
+      - name: Compare with the upstream recording
+        run: |
+          ./node_modules/.bin/vite preview --port 4173 --strictPort &
+          PREVIEW=$!
+          for i in $(seq 60); do curl -sf -o /dev/null http://localhost:4173/docs && break; sleep 1; done
+          status=0
+          node scripts/motion-sweep.mjs --url http://localhost:4173 --shard ${{ matrix.shard }}/4 --baseline test-results/motion-upstream --json test-results/motion.json >> "$GITHUB_STEP_SUMMARY" || status=$?
+          kill $PREVIEW; wait $PREVIEW || true
+          exit $status
+      - name: Keep what was taken
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: motion-${{ matrix.shard }}
+          path: |
+            test-results/motion.json
+            test-results/motion
+            test-results/motion-upstream
+          retention-days: 7
+
+  # The sweep has to catch faults planted to test it, or a pass above means nothing. Only
+  # the pages the faults are on are swept.
+  motion-faults:
+    name: Motion sweep (planted faults)
+    needs: motion-upstream
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - uses: actions/download-artifact@v5
+        with:
+          name: upstream-next
+      - name: Record upstream's planted pages on this runner
+        run: |
+          sha=$(node -p "require('./.upstream/state.json').sha")
+          git clone --quiet --filter=blob:none "$(node -p "require('./.upstream/state.json').upstream")" ../upstream
+          git -C ../upstream checkout --quiet "$sha"
+          (cd ../upstream && npm ci --no-audit --no-fund)
+          tar -C ../upstream -xzf upstream-next.tgz
+          (cd ../upstream && npx next start -p 3100) &
+          UPSTREAM=$!
+          for i in $(seq 90); do curl -sf -o /dev/null http://localhost:3100/docs && break; sleep 1; done
+          node scripts/motion-sweep.mjs --url http://localhost:3100 --record --pages "$(node scripts/plant-motion-faults.mjs pages)" --baseline test-results/motion-upstream
+          kill $UPSTREAM; wait $UPSTREAM || true
+      # Once as it is, so a catch counts only where the step passed before the fault.
+      - name: Sweep those pages as they are
+        run: |
+          pnpm build
+          ./node_modules/.bin/vite preview --port 4173 --strictPort &
+          PREVIEW=$!
+          for i in $(seq 60); do curl -sf -o /dev/null http://localhost:4173/docs && break; sleep 1; done
+          node scripts/motion-sweep.mjs --url http://localhost:4173 --pages "$(node scripts/plant-motion-faults.mjs pages)" --baseline test-results/motion-upstream --out test-results/motion-clean --json clean.json || true
+          kill $PREVIEW; wait $PREVIEW || true
+      - name: Plant faults and expect them caught
+        run: |
+          node scripts/plant-motion-faults.mjs apply
+          pnpm build
+          ./node_modules/.bin/vite preview --port 4173 --strictPort &
+          PREVIEW=$!
+          for i in $(seq 60); do curl -sf -o /dev/null http://localhost:4173/docs && break; sleep 1; done
+          node scripts/motion-sweep.mjs --url http://localhost:4173 --pages "$(node scripts/plant-motion-faults.mjs pages)" --baseline test-results/motion-upstream --json planted.json || true
+          kill $PREVIEW; wait $PREVIEW || true
+          node scripts/plant-motion-faults.mjs expect planted.json clean.json
+
   install:
     name: Install into SvelteKit ${{ matrix.kit }}
     runs-on: ubuntu-latest
