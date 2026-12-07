@@ -70,20 +70,12 @@
 			"reason": "TODO(flaky): typing into the color picker's inputs shows and hides an icon in the popup a frame apart from upstream on some runs."
 		},
 		{
-			"case": "^/docs/accordion Single Expand 0 5: press button \"AccessibilityAccessibility\"$",
-			"reason": "TODO(needs-fix): y off by 5.9 at 21ms (span.col-start-1.duration-80.row-start-1 #2, tolerance 3)"
-		},
-		{
 			"case": "^/docs/calendar Booked and unavailable 0 1: press button \"GotothePreviousMonth\"$",
 			"reason": "TODO(needs-fix): shown/hidden differs on 12 frames, first at 0ms (span.[text-box:trim-both_cap_alphabetic] #4)"
 		},
 		{
 			"case": "^/docs/calendar Booked and unavailable 0 3: press button \"GototheNextMonth\"$",
 			"reason": "TODO(needs-fix): shown/hidden differs on 12 frames, first at 0ms (span.[text-box:trim-both_cap_alphabetic] #3)"
-		},
-		{
-			"case": "^/docs/calendar Booked and unavailable 0 9: press button \"Wednesday,December9th,2026\"$",
-			"reason": "TODO(needs-fix): fg off by 34.0 at 45ms (span.[text-box:trim-both_cap_alphabetic] #8, tolerance 16)"
 		},
 		{
 			"case": "^/docs/calendar Booked and unavailable 1 1: press button \"GotothePreviousMonth\"$",
@@ -166,10 +158,6 @@
 			"reason": "TODO(needs-fix): shown/hidden differs on 5 frames, first at 449ms (div.flex.gap-3.items-center #6)"
 		},
 		{
-			"case": "^/docs/select With Icons 0 6: key Escape$",
-			"reason": "TODO(needs-fix): fg off by 60.0 at 44ms (popup svg.duration-80.shrink-0.transition-[color,stroke-width] #2, tolerance 16)"
-		},
-		{
 			"case": "^/docs/sidebar Actions & badges 0 12: hover button \"Newthread\"$",
 			"reason": "TODO(needs-fix): shown/hidden differs on 93 frames, first at 246ms (popup div.[text-box:trim-both_cap_alphabetic].leading-[var(--lh-caption,16px)].px-2)"
 		},
@@ -214,10 +202,6 @@
 			"reason": "TODO(needs-fix): shown/hidden differs on 5 frames, first at 1ms (svg #4)"
 		},
 		{
-			"case": "^/docs/sidebar Layouts 1 21: press button \"ToggleSidebar\"$",
-			"reason": "TODO(needs-fix): x off by 18.0 at 49ms (popup span.[text-box:trim-both_cap_alphabetic], tolerance 3)"
-		},
-		{
 			"case": "^/docs/sidebar Layouts 2 19: press button \"Resizeorcollapsesidebar\"$",
 			"reason": "TODO(needs-fix): shown/hidden differs on 216 frames, first at 0ms (img.-ml-0.5.-mr-0.5.-outline-offset-1)"
 		},
@@ -228,10 +212,6 @@
 		{
 			"case": "^/docs/sidebar Nesting 0 11: press button \"Private\"$",
 			"reason": "TODO(needs-fix): x off by 24.0 at 0ms (svg.duration-80.shrink-0.text-muted-foreground #2, tolerance 3)"
-		},
-		{
-			"case": "^/docs/sidebar Nesting 0 13: press button \"Shared\"$",
-			"reason": "TODO(needs-fix): y off by 20.2 at 11ms (svg.duration-80.shrink-0.text-muted-foreground #5, tolerance 3)"
 		},
 		{
 			"case": "^/docs/sidebar No icon rail version\\? 0 0: leave$",
