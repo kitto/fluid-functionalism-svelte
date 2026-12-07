@@ -768,6 +768,29 @@ const judge = (name, ours, theirs, ambient) => {
 	report(name, 'KNOWN', `${explained.join('; ')} (${used.map((e) => e.reason).join('; ')})`);
 };
 /**
+ * Judges one step: a step that leaves the page has to leave on both sites, any other is
+ * compared frame by frame.
+ * @param {string} name
+ * @param {Trace} trace
+ * @param {Trace} theirs
+ * @param {Set<string>} ambient
+ */
+const judgeStep = (name, trace, theirs, ambient) => {
+	if (theirs.left || trace.left) {
+		if (theirs.left && trace.left) report(name, 'PASS', 'left the page, as upstream does');
+		else
+			report(
+				name,
+				'FAIL',
+				theirs.left
+					? 'upstream left the page here, this site stayed'
+					: 'left the page, upstream stays',
+			);
+		return;
+	}
+	judge(name, trace, theirs, ambient);
+};
+/**
  * Plays one preview's steps on this site and judges each against upstream's trace.
  * @param {string} path
  * @param {string} key
@@ -787,19 +810,7 @@ const playStage = async (path, key, n, steps, ambient) => {
 		try {
 			const trace = await play(path, n, { ...s.step }, [...ambient]);
 			played.push({ step: s.step, trace });
-			if (s.trace.left || trace.left) {
-				if (s.trace.left && trace.left) report(name, 'PASS', 'left the page, as upstream does');
-				else
-					report(
-						name,
-						'FAIL',
-						s.trace.left
-							? 'upstream left the page here, this site stayed'
-							: 'left the page, upstream stays',
-					);
-				continue;
-			}
-			judge(name, trace, s.trace, ambient);
+			judgeStep(name, trace, s.trace, ambient);
 		} catch (error) {
 			const message = error instanceof Error ? error.message : String(error);
 			report(name, 'FAIL', `script error: ${message.split('\n')[0]}`);
@@ -834,13 +845,23 @@ for (const path of pages) {
 			const mine = JSON.parse(readFileSync(join(outDir, file), 'utf8'));
 			for (const [key, st] of Object.entries(theirs.stages)) {
 				const ours = mine.stages[key];
-				if (st.live || !ours) continue;
+				if (st.live) continue;
+				// What the run reported stays reported: a preview it did not play, a step that
+				// broke.
+				if (!ours) {
+					if (PENDING.includes(`${path} ${key.replace(/ \d+$/, '')}`))
+						report(`${path} ${key}`, 'PENDING', 'section not ported yet');
+					else report(`${path} ${key}`, 'FAIL', 'not in this run: upstream has this preview');
+					continue;
+				}
 				const ambient = new Set([...(st.ambient ?? []), ...(ours.ambient ?? [])]);
 				for (const [i, s] of (st.steps ?? []).entries()) {
+					if (!s.trace) continue;
 					const o = ours.steps?.[i];
-					if (!s.trace || !o?.trace) continue;
 					const name = `${path} ${key} ${i}: ${describe(s.step)}`;
-					judge(name, o.trace, s.trace, ambient);
+					if (o?.trace) judgeStep(name, o.trace, s.trace, ambient);
+					else
+						report(name, 'FAIL', o?.error ? `script error: ${o.error}` : 'not played in this run');
 				}
 			}
 		} else if (opts.record) {
