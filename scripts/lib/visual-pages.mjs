@@ -45,6 +45,7 @@ export const PENDING = [
 	'/docs/date-picker Playground',
 	'/docs/command-menu Playground',
 	'/docs/data-table Playground',
+	'/docs/sidebar Playground',
 	// PENDING(highlight): the site has no Shiki highlighter yet.
 	'/docs/code-block Highlighted',
 ];

@@ -3,20 +3,28 @@
 	// Svelte: the scripted cursor runs on motion's vanilla `animate`, `interpolate` and `inView`
 	// in place of motion/react's motion values. The site has one primitive flavor and no
 	// keyboard shortcuts, so the sentences about the Primitive toggle and pressing R are left
-	// out. PENDING(table): the "Double overflow" example needs the Table component.
+	// out.
 	import { onDestroy } from 'svelte';
 	import { prefersReducedMotion } from 'svelte/motion';
 	import { animate, easeInOut, inView, interpolate } from 'motion';
 	import { useShape } from '#lib/shape-context/index.js';
 	import { fontWeights } from '#lib/font-weight.js';
 	import { ScrollArea } from '#lib/components/ui/scroll-area/index.js';
+	import {
+		Table,
+		TableBody,
+		TableCell,
+		TableHead,
+		TableHeader,
+		TableRow,
+	} from '#lib/components/ui/table/index.js';
 	import ComponentPreview from '#lib/docs/component-preview.svelte';
 	import FakeCursor from '#lib/docs/fake-cursor.svelte';
 	import PropsTable from '#lib/docs/props-table.svelte';
 	import DocPage from '#lib/docs/doc-page.svelte';
 	import DocSection from '#lib/docs/doc-section.svelte';
 	import { scrollAreaProps } from '#lib/docs/api/scrollbars.js';
-	import { PROBLEM_CODE, HORIZONTAL_CODE, FADE_CODE } from './code.js';
+	import { PROBLEM_CODE, HORIZONTAL_CODE, FADE_CODE, TABLE_CODE } from './code.js';
 
 	// ---------------------------------------------------------------------------
 	// Demo data
@@ -38,6 +46,29 @@
 		'November',
 		'December',
 	];
+
+	const CITIES = [
+		'Amsterdam',
+		'Berlin',
+		'Copenhagen',
+		'Dublin',
+		'Helsinki',
+		'Lisbon',
+		'London',
+		'Madrid',
+		'Oslo',
+		'Paris',
+		'Prague',
+		'Stockholm',
+		'Vienna',
+		'Warsaw',
+		'Zurich',
+	];
+
+	// Deterministic fake metric so the table renders identically on every pass.
+	function metric(row: number, col: number) {
+		return (((row + 3) * (col + 7) * 37) % 900) + 100;
+	}
 
 	const shape = useShape();
 
@@ -297,6 +328,42 @@
 						</div>
 					{/each}
 				</div>
+			</ScrollArea>
+		</ComponentPreview>
+
+		{@render h3('Double overflow')}
+		<p class="text-site-body text-muted-foreground">
+			A table taller and wider than its box. {@render inlineCode('orientation="both"')} adds both scrollbars
+			and the corner.
+		</p>
+		<ComponentPreview code={TABLE_CODE} padding="none">
+			<ScrollArea orientation="both" class="h-80 w-full">
+				<Table class="w-max">
+					<TableHeader>
+						<TableRow>
+							<TableHead class="whitespace-nowrap">City</TableHead>
+							{#each MONTHS as m (m)}
+								<TableHead class="text-right whitespace-nowrap">
+									{m}
+								</TableHead>
+							{/each}
+						</TableRow>
+					</TableHeader>
+					<TableBody>
+						{#each CITIES as city, r (city)}
+							<TableRow index={r}>
+								<TableCell class="text-foreground whitespace-nowrap">
+									{city}
+								</TableCell>
+								{#each MONTHS as m, c (m)}
+									<TableCell class="text-right tabular-nums whitespace-nowrap">
+										{metric(r, c)}
+									</TableCell>
+								{/each}
+							</TableRow>
+						{/each}
+					</TableBody>
+				</Table>
 			</ScrollArea>
 		</ComponentPreview>
 	</DocSection>

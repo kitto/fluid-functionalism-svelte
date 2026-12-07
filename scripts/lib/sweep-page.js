@@ -84,7 +84,9 @@ export function listTargets({ stage, scope, pick }) {
 				.join(' ');
 			if (text.trim()) return squash(text);
 		}
-		const text = squash(el.textContent);
+		// A textarea's text is its value as React wrote it (defaultValue); Svelte sets the value
+		// only. A value is no name either way.
+		const text = el.localName === 'textarea' ? '' : squash(el.textContent);
 		if (text) return text;
 		// Not a value: it changes as the control is used (a slider's number), and one site's
 		// slider is an input that has one where the other's is a span that has none.
@@ -103,6 +105,9 @@ export function listTargets({ stage, scope, pick }) {
 			if (el.closest('[inert], [aria-hidden="true"]')) continue;
 			if (/** @type {HTMLButtonElement} */ (el).disabled) continue;
 			if (el.getAttribute('aria-disabled') === 'true') continue;
+			// Radix marks a disabled slider thumb only with data-disabled (upstream's site renders
+			// the Radix slider on its Slider page); Base UI disables the thumb's input.
+			if (el.hasAttribute('data-disabled')) continue;
 			// A visually hidden input behind a styled control: the control is the target.
 			if (el.localName === 'input' && (r.width <= 2 || cs.opacity === '0')) continue;
 			const role = roleOf(el);

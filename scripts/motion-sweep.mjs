@@ -29,7 +29,8 @@
 // scripts/lib/visual-pages.mjs) are skipped, and elements that move before any action
 // (spinners, cycling text) are left out of the comparison.
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { createRequire } from 'node:module';
+import { dirname, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { chromium } from 'playwright';
 import { arm, collect, listTargets } from './lib/sweep-page.js';
@@ -192,18 +193,38 @@ const EVENT = {
 
 // --again compares the traces a run left in --out with the recording once more, without a
 // browser: for tuning the comparison, or reading a CI run's artifact.
-const browser = await chromium.launch({
-	executablePath: process.env.CHROMIUM_PATH || process.env.PLAYWRIGHT_CHROMIUM_PATH || undefined,
-	args: ['--disable-lcd-text', '--font-render-hinting=none'],
-});
-const context = await browser.newContext({
+const browser = opts.again
+	? undefined
+	: await chromium.launch({
+			executablePath:
+				process.env.CHROMIUM_PATH || process.env.PLAYWRIGHT_CHROMIUM_PATH || undefined,
+			args: ['--disable-lcd-text', '--font-render-hinting=none'],
+		});
+const context = await browser?.newContext({
 	viewport: VIEWPORT,
 	deviceScaleFactor: 1,
 	colorScheme: 'light',
 	reducedMotion: 'no-preference',
 	permissions: ['clipboard-read', 'clipboard-write'],
 });
-const page = await context.newPage();
+// pdf.js loads its worker from jsdelivr on both sites (file-thumbnail). It is served from
+// node_modules instead, at the same version, so how long a PDF thumbnail spins depends on
+// this machine and not on the network (and works where the CDN is out of reach).
+const pdfjs = dirname(createRequire(import.meta.url).resolve('pdfjs-dist/package.json'));
+const pdfjsVersion = JSON.parse(readFileSync(join(pdfjs, 'package.json'), 'utf8')).version;
+await context?.route(/^https:\/\/cdn\.jsdelivr\.net\/npm\/pdfjs-dist@/, (route) =>
+	route.request().url().endsWith(`@${pdfjsVersion}/build/pdf.worker.min.mjs`)
+		? route.fulfill({
+				path: join(pdfjs, 'build/pdf.worker.min.mjs'),
+				contentType: 'text/javascript',
+				headers: { 'access-control-allow-origin': '*' },
+			})
+		: route.continue(),
+);
+// --again drives no page: a stand-in takes the error listener the run loop adds.
+const page = /** @type {import('playwright').Page} */ (
+	context ? await context.newPage() : { on() {}, off() {} }
+);
 
 /** @param {string} path */
 const go = async (path) => {
@@ -921,7 +942,7 @@ for (const path of pages) {
 	console.error(`-- ${path} ${Math.round((Date.now() - started) / 1000)}s`);
 }
 
-await browser.close();
+await browser?.close();
 
 if (!opts.record)
 	for (const e of expected) {
