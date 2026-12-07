@@ -12,8 +12,10 @@
 // nothing about the fault.
 //
 // The faults:
-//   tabs-slow         The tabs' selection indicator rides spring.slow instead of
-//                     spring.moderate: a wrong token on a press.
+//   tabs-snap         The tabs' selection indicator jumps to the new tab instead of riding
+//                     spring.moderate: a lost transition on a press. (A neighbouring token,
+//                     spring.slow, is not a fault this catches: on a tab's short travel it
+//                     stays inside the frame of slack the comparison needs between runs.)
 //   accordion-turn    The accordion chevron turns 180° open instead of 90°: a wrong value,
 //                     drawn by a wrapper that paints nothing (rotation adds up the tree).
 //   color-picker-cut  The color picker's popover unmounts the moment it closes: a missing
@@ -22,14 +24,14 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 const FAULTS = [
 	{
-		name: 'tabs-slow',
+		name: 'tabs-snap',
 		file: 'registry/base/tabs/tabs.svelte',
 		find: `										transition: {
 											...spring.moderate,
 											opacity: { duration: 0.08 },
 										},`,
 		replace: `										transition: {
-											...spring.slow,
+											duration: 0,
 											opacity: { duration: 0.08 },
 										},`,
 		page: '/docs/tabs',

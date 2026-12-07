@@ -375,6 +375,13 @@ async function play(path, n, step, ambient) {
 		maxMs: MAX_MS,
 		ambient,
 	});
+	// The sampler takes its first frame on the next animation frame. Act only once it has:
+	// an action that lands first (a key that unmounts a popup at once) leaves no frame of
+	// the state before it, and an element that was there and went looks like one that never was.
+	await page.waitForFunction(() => /** @type {any} */ (window).__ms?.times.length > 0, null, {
+		timeout: 5000,
+		polling: 'raf',
+	});
 	const c = await corner(n);
 	switch (step.act) {
 		case 'hover':
@@ -835,6 +842,11 @@ const today = new Date().toISOString().slice(0, 10);
 const recordedOn = existsSync(join(baseDir, 'recorded-on.txt'))
 	? readFileSync(join(baseDir, 'recorded-on.txt'), 'utf8').trim()
 	: undefined;
+
+// A freshly started server and browser run the first page's script cold (compiling, caches
+// empty): its first motion lags by a frame or two, on one site and not the other. One load of
+// another page first, unswept, warms both.
+if (!opts.again) await go('/docs').catch(() => {});
 
 for (const path of pages) {
 	const file = `${slug(path)}.json`;
