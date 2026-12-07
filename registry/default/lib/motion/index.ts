@@ -2,10 +2,12 @@ export { default as MotionConfig } from './motion-config.svelte';
 export {
 	animationControls,
 	dragControls,
+	inlineStyle,
 	layoutCorrect,
 	layoutId,
 	layoutPosition,
 	motion,
+	motionStyle,
 	presence,
 	presenceGroup,
 	presenceList,

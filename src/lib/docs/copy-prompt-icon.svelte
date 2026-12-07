@@ -14,7 +14,7 @@
 	import type { IconComponentProps } from '#lib/icon-context/index.js';
 	import { useIcons } from '#lib/icon-context/index.js';
 	import { spring } from '#lib/springs.js';
-	import { motion, useReducedMotion } from '#lib/motion/index.js';
+	import { motion, motionStyle, useReducedMotion, type MotionProps } from '#lib/motion/index.js';
 	import { CopiedContext } from './copy-prompt.js';
 
 	let { size = 16, strokeWidth, class: className }: IconComponentProps = $props();
@@ -39,26 +39,30 @@
 			? { duration: 0 }
 			: { type: 'tween' as const, ...spring.fast.exit, ease: 'easeIn' as const },
 	);
+	const copyIconMotion = (): MotionProps => ({
+		initial: false,
+		animate: copied() ? HIDDEN : SHOWN,
+		transition: copied() ? leave : enter,
+	});
+	const checkIconMotion = (): MotionProps => ({
+		initial: false,
+		animate: copied() ? SHOWN : HIDDEN,
+		transition: copied() ? enter : leave,
+	});
 </script>
 
 <span class="grid shrink-0" style:width="{size}px" style:height="{size}px">
 	<span
 		class="col-start-1 row-start-1 flex"
-		{@attach motion(() => ({
-			initial: false,
-			animate: copied() ? HIDDEN : SHOWN,
-			transition: copied() ? leave : enter,
-		}))}
+		style={motionStyle(copyIconMotion)}
+		{@attach motion(copyIconMotion)}
 	>
 		<CopyIcon {size} {strokeWidth} class={className} />
 	</span>
 	<span
 		class="col-start-1 row-start-1 flex"
-		{@attach motion(() => ({
-			initial: false,
-			animate: copied() ? SHOWN : HIDDEN,
-			transition: copied() ? enter : leave,
-		}))}
+		style={motionStyle(checkIconMotion)}
+		{@attach motion(checkIconMotion)}
 	>
 		<CheckIcon {size} {strokeWidth} class={className} />
 	</span>

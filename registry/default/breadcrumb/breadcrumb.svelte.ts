@@ -116,11 +116,16 @@ export function useSeparator(): () => BreadcrumbSeparator | undefined {
 /** Svelte: upstream reads a crumb's text out of its children (`textOf`, `wrapLabels`). A
  *  snippet can't be read, so the crumb renders it into a span, attaches this, and treats it
  *  as its label when it rendered text and nothing else. `text` is null until the span mounts,
- *  or when the snippet renders an element. `ellipsis` is whether the snippet rendered a
+ *  or when the snippet renders an element. `textOnly` is true until the span mounts too: the
+ *  server can't read the snippet, so it draws it as the label, which is what text alone
+ *  hydrates to. `ellipsis` is whether the snippet rendered a
  *  BreadcrumbEllipsis and nothing else (upstream checks the child's type). Sidebar's
  *  useSnippetText does the same; a copy here keeps Breadcrumb installable on its own. */
 export interface CrumbProbe {
 	readonly text: string | null;
+	readonly textOnly: boolean;
+	/** Whether the span has mounted: before then the label is the server's guess. */
+	readonly mounted: boolean;
 	readonly ellipsis: boolean;
 	attach: Attachment<HTMLElement>;
 }
@@ -128,14 +133,22 @@ export interface CrumbProbe {
 export function useCrumbProbe(): CrumbProbe {
 	let text = $state<string | null>(null);
 	let ellipsis = $state(false);
+	let mounted = $state(false);
 	return {
 		get text() {
 			return text;
+		},
+		get textOnly() {
+			return !mounted || text !== null;
+		},
+		get mounted() {
+			return mounted;
 		},
 		get ellipsis() {
 			return ellipsis;
 		},
 		attach(node) {
+			mounted = true;
 			const read = () => {
 				const elements = Array.from(node.children);
 				const content = (node.textContent ?? '').trim();

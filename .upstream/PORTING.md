@@ -95,6 +95,26 @@ Upstream uses `motion/react`. We use the same `motion` package (vanilla), the sa
 | `useAnimationControls()`                  | `animationControls()`: `{@attach controls.attach}`, `controls.set/start`                         |
 | `layout` (size)                           | not in the adapter yet                                                                           |
 
+motion/react writes an element's first frame into the server HTML: `initial`, or `animate` under
+`initial={false}` (also inside `AnimatePresence initial={false}`), and a motion value's current
+value. An attachment only runs once the page is up, so an element the server renders also gets
+that frame as its `style`: name the props once and pass them to both,
+
+```svelte
+{@const m = (): MotionProps => ({ initial: false, animate: { width: open ? 256 : 0 } })}
+<div style={motionStyle(m)} {@attach motion(m)} style:z-index={z}>
+```
+
+`motionStyle` reads the props once, untracked, so the attribute never changes while motion
+animates. Other inline styles go in `style:` directives (a changing `style` string rewrites the
+whole attribute). A caller's own `style` prop goes in as a getter, `motionStyle(m, () => style)`,
+made once in the script, with `{@attach inlineStyle(() => style)}` for its later changes: a
+template expression that reads the prop would re-run and put the first frame back over the
+animated values. An element that spreads its props takes the style from that same const. A motion value bound by `styleEffect` gets `style:width={untrack(() => mv.get())}`.
+A `{@const}` that a motion closure reads must come before it: on the client the closure can read
+a later one unset, and the NaN transform it builds is dropped. Popups and other elements that only
+mount in the browser need none of this. `pnpm ssr` catches a missed one.
+
 As in motion/react, a new `animate` target animates only the values whose target changed; the
 others keep their running animation. Each value animates in its own call, and
 `onAnimationComplete` fires once every value a re-target started has finished.

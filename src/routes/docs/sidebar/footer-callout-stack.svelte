@@ -73,7 +73,13 @@
 	import { useIcons } from '#lib/icon-context/index.js';
 	import { surfaceClasses, surfaceHoverClasses } from '#lib/surface-classes.js';
 	import { spring } from '#lib/springs.js';
-	import { motion, presence, presenceGroup } from '#lib/motion/index.js';
+	import {
+		motion,
+		motionStyle,
+		presence,
+		presenceGroup,
+		type MotionProps,
+	} from '#lib/motion/index.js';
 	import { CARD_BANNER as BANNER } from '#lib/docs/card-art.js';
 
 	let { variant, onEmpty }: { variant: 'inline' | 'banner'; onEmpty: () => void } = $props();
@@ -144,6 +150,17 @@
 >
 	{#each cards as c, i (c.id)}
 		{@const peek = Math.min(i, CALLOUT_MAX_PEEK)}
+		{@const cardMotion = (): MotionProps => ({
+			initial: group.initial({ opacity: 0, y: 14, scale: 0.96 }),
+			animate: expanded
+				? { y: -i * (cardH + CALLOUT_GAP), scale: 1, opacity: 1 }
+				: {
+						y: -peek * CALLOUT_PEEK,
+						scale: 1 - peek * CALLOUT_SCALE,
+						opacity: i <= CALLOUT_MAX_PEEK ? 1 : 0,
+					},
+			transition: spring.moderate,
+		})}
 		<!-- The tint follows the CARD, not the slot — promotion keeps it. -->
 		{@const step = CALLOUT_STACK.findIndex((x) => x.id === c.id)}
 		{@const Icon = icons[c.icon]}
@@ -152,17 +169,8 @@
 			class="absolute inset-x-0 bottom-0"
 			style:transform-origin="bottom center"
 			style:z-index={100 - i}
-			{@attach motion(() => ({
-				initial: group.initial({ opacity: 0, y: 14, scale: 0.96 }),
-				animate: expanded
-					? { y: -i * (cardH + CALLOUT_GAP), scale: 1, opacity: 1 }
-					: {
-							y: -peek * CALLOUT_PEEK,
-							scale: 1 - peek * CALLOUT_SCALE,
-							opacity: i <= CALLOUT_MAX_PEEK ? 1 : 0,
-						},
-				transition: spring.moderate,
-			}))}
+			style={motionStyle(cardMotion)}
+			{@attach motion(cardMotion)}
 			out:presence={{ exit: { opacity: 0, scale: 0.9, transition: { duration: 0.12 } } }}
 		>
 			{#snippet card()}

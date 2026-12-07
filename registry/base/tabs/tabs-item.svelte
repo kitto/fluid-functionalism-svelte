@@ -5,7 +5,7 @@
 	import { cn } from '#lib/utils.js';
 	import { spring } from '#lib/springs.js';
 	import { fontWeights } from '#lib/font-weight.js';
-	import { motion, presence } from '#lib/motion/index.js';
+	import { motion, motionStyle, presence, type MotionProps } from '#lib/motion/index.js';
 	import { useShape } from '#lib/shape-context/index.js';
 	import { useSize } from '#lib/size-context/index.js';
 	import { useTabs, type TabsItemProps } from './tabs.js';
@@ -56,6 +56,20 @@
 	let mounted = false;
 	onMount(() => {
 		mounted = true;
+	});
+	const labelMotion = (): MotionProps => ({
+		initial: mounted ? { width: 0, opacity: 0, marginLeft: 0 } : false,
+		animate: {
+			...(labelWidth != null ? { width: labelWidth } : null),
+			opacity: 1,
+			// 8px matches the ladder's icon-to-label gap (gap-2); the
+			// compact 6px is its own value, 2px wider than gap-1.
+			marginLeft: sizeClasses.variant === 'compact' ? 6 : 8,
+		},
+		transition: {
+			...spring.fast,
+			opacity: { duration: 0.06 },
+		},
 	});
 </script>
 
@@ -135,20 +149,8 @@
 			<span
 				class="overflow-hidden"
 				style:width={labelWidth == null ? 'auto' : undefined}
-				{@attach motion(() => ({
-					initial: mounted ? { width: 0, opacity: 0, marginLeft: 0 } : false,
-					animate: {
-						...(labelWidth != null ? { width: labelWidth } : null),
-						opacity: 1,
-						// 8px matches the ladder's icon-to-label gap (gap-2); the
-						// compact 6px is its own value, 2px wider than gap-1.
-						marginLeft: sizeClasses.variant === 'compact' ? 6 : 8,
-					},
-					transition: {
-						...spring.fast,
-						opacity: { duration: 0.06 },
-					},
-				}))}
+				style={motionStyle(labelMotion)}
+				{@attach motion(labelMotion)}
 				out:presence={{
 					exit: { width: 0, opacity: 0, marginLeft: 0 },
 					transition: { ...spring.fast, opacity: { duration: 0.06 } },

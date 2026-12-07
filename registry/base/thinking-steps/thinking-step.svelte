@@ -6,7 +6,7 @@
 	import { useIcons } from '#lib/icon-context/index.js';
 	import { useShape } from '#lib/shape-context/index.js';
 	import { useSize } from '#lib/size-context/index.js';
-	import { motion } from '#lib/motion/index.js';
+	import { motion, motionStyle, type MotionProps } from '#lib/motion/index.js';
 	import type { ThinkingStepProps } from './thinking-steps.js';
 
 	let {
@@ -61,28 +61,28 @@
 		),
 	);
 	const labelWeight = $derived(isUpcoming ? fontWeights.normal : fontWeights.semibold);
+	const heightMotion = (): MotionProps => ({
+		initial: { height: 0 },
+		animate: { height: stepHeight ?? 0 },
+		transition: spring.slow,
+	});
+	const fadeMotion = (): MotionProps => ({
+		initial: { opacity: 0 },
+		animate: { opacity: 1 },
+		transition: { duration: 0.24, delay, ease: 'easeOut' },
+	});
 </script>
 
 {#if status !== 'pending'}
 	<!-- Outer: animates height to create space smoothly -->
 	<div
 		class={cn('relative z-10 overflow-hidden', className)}
-		{@attach motion(() => ({
-			initial: { height: 0 },
-			animate: { height: stepHeight ?? 0 },
-			transition: spring.slow,
-		}))}
+		style={motionStyle(heightMotion)}
+		{@attach motion(heightMotion)}
 	>
 		<!-- Inner: fades content in after space starts opening — and is the
 		     element measured for the height above. -->
-		<div
-			{@attach stepRef}
-			{@attach motion(() => ({
-				initial: { opacity: 0 },
-				animate: { opacity: 1 },
-				transition: { duration: 0.24, delay, ease: 'easeOut' },
-			}))}
-		>
+		<div {@attach stepRef} style={motionStyle(fadeMotion)} {@attach motion(fadeMotion)}>
 			<!-- Content row — this is the fluid hover target -->
 			<div class={cn('flex gap-2.5 px-2 py-1.5', shape.item)}>
 				<!-- Icon column with continuous connector line -->

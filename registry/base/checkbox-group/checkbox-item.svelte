@@ -4,7 +4,7 @@
 	import { Checkbox as CheckboxPrimitive } from '@mattpilott/base-ui-svelte/checkbox';
 	import { cn } from '#lib/utils.js';
 	import { fontWeights } from '#lib/font-weight.js';
-	import { motion } from '#lib/motion/index.js';
+	import { motion, motionStyle, type MotionProps } from '#lib/motion/index.js';
 	import { useRegisterFluidHoverItem } from '#lib/hooks/use-fluid-hover.svelte.js';
 	import { useShape } from '#lib/shape-context/index.js';
 	import { useSize } from '#lib/size-context/index.js';
@@ -60,6 +60,10 @@
 		if (path) animate(path, { pathLength: 0 }, { duration: 0.04, ease: 'easeIn' });
 		return { duration: 40 };
 	}
+	const checkMotion = (): MotionProps => ({
+		initial: draw(),
+		animate: { pathLength: 1, transition: { duration: 0.08, ease: 'easeOut' } },
+	});
 </script>
 
 <!-- Every row is its own tab stop: checkboxes toggle independently, so
@@ -173,10 +177,8 @@
 						     easeIn on uncheck. -->
 						<path
 							d="M6 12L10 16L18 8"
-							{@attach motion(() => ({
-								initial: draw(),
-								animate: { pathLength: 1, transition: { duration: 0.08, ease: 'easeOut' } },
-							}))}
+							style={motionStyle(checkMotion)}
+							{@attach motion(checkMotion)}
 						/>
 					</svg>
 				{/if}

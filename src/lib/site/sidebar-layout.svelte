@@ -23,6 +23,17 @@
 
 	let { children, defaultOpen = true }: { children: Snippet; defaultOpen?: boolean } = $props();
 
+	// Svelte: upstream's root layout reads the sidebar_state cookie on the server. This site is
+	// prerendered, so the server draws the rail open, app.html's head script marks <html>
+	// collapsed before the first paint (app.css holds the rail at zero width under the mark),
+	// and the client starts from the cookie, which hydration applies before the mark goes.
+	const savedOpen =
+		typeof document === 'undefined' ||
+		!/(?:^|;\s*)sidebar_state=false(?:;|$)/.test(document.cookie);
+	$effect(() => {
+		delete document.documentElement.dataset.sidebar;
+	});
+
 	// Svelte: RightRailProvider.
 	provideRightRail();
 
@@ -102,7 +113,12 @@
 		     collapse (⌘B + cookie persistence) and the mobile sheet. The site
 		     switches rail ↔ sheet at xl, so the breakpoint is 1280 instead of the
 		     component's 768 default. -->
-		<SidebarProvider {defaultOpen} mobileBreakpoint={1280} class="min-h-screen">
+		<SidebarProvider
+			defaultOpen={defaultOpen && savedOpen}
+			mobileBreakpoint={1280}
+			class="min-h-screen"
+			data-site-sidebar
+		>
 			<SiteSidebar />
 			<CloseSheetOnNavigate />
 

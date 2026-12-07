@@ -3,7 +3,7 @@
 	import { untrack } from 'svelte';
 	import { cn } from '#lib/utils.js';
 	import { spring } from '#lib/springs.js';
-	import { motion } from '#lib/motion/index.js';
+	import { motion, motionStyle, type MotionProps } from '#lib/motion/index.js';
 	import { useMenuScopeContext, type SidebarMenuSubProps } from './sidebar-menu.svelte.js';
 
 	let {
@@ -54,16 +54,7 @@
 			}
 		});
 	});
-</script>
-
-<!-- `animate` stays defined from the first render — framer ignores an
-     animate prop that appears later in the element's life. Until the
-     content is measured, a closed sub collapses via the h-0 class and
-     an open one keeps its natural height. -->
-<div
-	data-slot="sidebar-menu-sub-wrapper"
-	class={cn('overflow-hidden', !measured && !open && 'h-0')}
-	{@attach motion(() => ({
+	const foldMotion = (): MotionProps => ({
 		initial: false,
 		animate: measured
 			? { height: open ? contentHeight! : 0, opacity: open ? 1 : 0 }
@@ -75,7 +66,18 @@
 		onAnimationComplete: () => {
 			toggling = false;
 		},
-	}))}
+	});
+</script>
+
+<!-- `animate` stays defined from the first render — framer ignores an
+     animate prop that appears later in the element's life. Until the
+     content is measured, a closed sub collapses via the h-0 class and
+     an open one keeps its natural height. -->
+<div
+	data-slot="sidebar-menu-sub-wrapper"
+	class={cn('overflow-hidden', !measured && !open && 'h-0')}
+	style={motionStyle(foldMotion)}
+	{@attach motion(foldMotion)}
 >
 	<ul
 		bind:this={ref}

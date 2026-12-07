@@ -21,7 +21,7 @@
 	import { fontWeights } from '#lib/font-weight.js';
 	import { spring } from '#lib/springs.js';
 	import { useSizeVariant } from '#lib/size-context/index.js';
-	import { motion, presence } from '#lib/motion/index.js';
+	import { motion, motionStyle, presence } from '#lib/motion/index.js';
 	import { Tooltip } from '#lib/components/ui/tooltip/index.js';
 	import { ACCENT_VAR } from '#lib/accent.js';
 	import {
@@ -218,6 +218,8 @@
 		transition: spring.moderate,
 	});
 	const fadeOut = { exit: { opacity: 0, transition: spring.moderate.exit } };
+	const slideY = () => ({ initial: { y: -4 }, animate: { y: 0 }, transition: spring.moderate });
+	const slideX = () => ({ initial: { x: -4 }, animate: { x: 0 }, transition: spring.moderate });
 </script>
 
 <!-- Ruler layer — BELOW the demo content (z-10): an opaque demo masks the
@@ -228,6 +230,7 @@
 	<div
 		data-inspect-ui
 		class="absolute inset-0 z-10 pointer-events-none overflow-hidden"
+		style={motionStyle(fadeIn)}
 		{@attach motion(fadeIn)}
 		out:presence={fadeOut}
 	>
@@ -237,11 +240,8 @@
 		     room above them. overflow:visible lets the ticks bleed under. -->
 		<div
 			class="absolute inset-0"
-			{@attach motion(() => ({
-				initial: { y: -4 },
-				animate: { y: 0 },
-				transition: spring.moderate,
-			}))}
+			style={motionStyle(slideY)}
+			{@attach motion(slideY)}
 			out:presence={{ exit: { y: -4, transition: spring.moderate.exit } }}
 		>
 			<svg
@@ -293,11 +293,8 @@
 		     ruler where the numbers face the content. -->
 		<div
 			class="absolute inset-0"
-			{@attach motion(() => ({
-				initial: { x: -4 },
-				animate: { x: 0 },
-				transition: spring.moderate,
-			}))}
+			style={motionStyle(slideX)}
+			{@attach motion(slideX)}
 			out:presence={{ exit: { x: -4, transition: spring.moderate.exit } }}
 		>
 			<svg
@@ -356,6 +353,7 @@
 <div
 	data-inspect-ui
 	class="absolute inset-0 z-[60] pointer-events-none overflow-hidden"
+	style={motionStyle(fadeIn)}
 	{@attach motion(fadeIn)}
 	out:presence={fadeOut}
 >

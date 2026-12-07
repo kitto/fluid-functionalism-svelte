@@ -148,6 +148,7 @@
 			"svelte": [
 				"registry/base/select/index.ts",
 				"registry/base/select/select-collect.svelte",
+				"registry/base/select/select-content-popup.svelte",
 				"registry/base/select/select-content.svelte",
 				"registry/base/select/select-group.svelte",
 				"registry/base/select/select-item.svelte",

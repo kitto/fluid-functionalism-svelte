@@ -16,7 +16,7 @@
 	import { spring } from '#lib/springs.js';
 	import { cn } from '#lib/utils.js';
 	import { useShape } from '#lib/shape-context/index.js';
-	import { motion } from '#lib/motion/index.js';
+	import { motion, motionStyle, type MotionProps } from '#lib/motion/index.js';
 	import { useFluidHover } from '#lib/hooks/use-fluid-hover.svelte.js';
 	import { FluidHoverHighlight } from '#lib/components/ui/fluid-hover-highlight/index.js';
 	import HeroCompare from '#lib/docs/hero-compare.svelte';
@@ -56,6 +56,11 @@
 				),
 		),
 	);
+	const selectedMotion = (): MotionProps => ({
+		initial: false,
+		animate: { y: rowTop(skill) },
+		transition: spring.moderate,
+	});
 </script>
 
 <!-- Generic: :hover per row with no transition, font-weight bold that
@@ -102,11 +107,8 @@
 				'pointer-events-none absolute inset-x-2 top-0 h-9 bg-selected/50 dark:bg-accent/40',
 				shape.bg,
 			)}
-			{@attach motion(() => ({
-				initial: false,
-				animate: { y: rowTop(skill) },
-				transition: spring.moderate,
-			}))}
+			style={motionStyle(selectedMotion)}
+			{@attach motion(selectedMotion)}
 		></div>
 		<FluidHoverHighlight {hover} class={shape.bg} />
 		{#each ROWS as { label, count }, i (label)}

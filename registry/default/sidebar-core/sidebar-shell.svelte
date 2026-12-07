@@ -38,7 +38,14 @@
 	import { untrack } from 'svelte';
 	import { cn } from '#lib/utils.js';
 	import { spring, exitFallbackMs } from '#lib/springs.js';
-	import { motion, presence, useReducedMotion } from '#lib/motion/index.js';
+	import {
+		motion,
+		inlineStyle,
+		motionStyle,
+		presence,
+		useReducedMotion,
+		type MotionProps,
+	} from '#lib/motion/index.js';
 	import { useShape } from '#lib/shape-context/index.js';
 	import { SurfaceProvider, useSurface } from '#lib/surface-context/index.js';
 	import { surfaceClasses } from '#lib/surface-classes.js';
@@ -52,6 +59,7 @@
 		rail = true,
 		railTooltipOpen,
 		class: className,
+		style,
 		children,
 		ref = $bindable(null),
 		...props
@@ -190,6 +198,26 @@
 					: spring.slow.exit,
 	);
 	const offscreen = $derived(side === 'left' ? '-108%' : '108%');
+	// Svelte: each motion target is named once, for the attachment and for the server-rendered
+	// first frame (motionStyle), so the rail is drawn at its width before hydration.
+	const shellMotion = (): MotionProps => ({
+		initial: false,
+		animate: { width: shown ? sidebar.width : '0rem' },
+		transition: widthTransition,
+	});
+	// Svelte: the server's first frame, made once (PORTING.md, Motion); later changes to the
+	// caller's `style` go through inlineStyle.
+	const shellMotionStyle = motionStyle(shellMotion, () => style);
+	const peekMotion = (): MotionProps => ({
+		initial: reduceMotion ? false : { x: offscreen },
+		animate: { x: 0 },
+		transition: reduceMotion ? { duration: 0 } : spring.moderate,
+	});
+	const panelMotion = (): MotionProps => ({
+		initial: false,
+		animate: { x: sidebar.open ? '0%' : side === 'left' ? '-100%' : '100%' },
+		transition: widthTransition,
+	});
 </script>
 
 <div
@@ -222,11 +250,9 @@
 		!BREAKPOINT_HIDDEN[sidebar.mobileBreakpoint] && sidebar.isMobile && 'hidden',
 		className,
 	)}
-	{@attach motion(() => ({
-		initial: false,
-		animate: { width: shown ? sidebar.width : '0rem' },
-		transition: widthTransition,
-	}))}
+	style={shellMotionStyle}
+	{@attach inlineStyle(() => style)}
+	{@attach motion(shellMotion)}
 	onpointerenter={peekEnabled && sidebar.peek === 'hover' ? sidebar.cancelPeekTimer : undefined}
 	onpointerleave={peekEnabled && sidebar.peek === 'hover'
 		? () => {
@@ -289,11 +315,8 @@
 					surfaceClasses(floatingLevel, 3),
 				)}
 				style:width={`calc(${sidebar.width} - ${variant === 'floating' ? '1rem' : '0.5rem'})`}
-				{@attach motion(() => ({
-					initial: reduceMotion ? false : { x: offscreen },
-					animate: { x: 0 },
-					transition: reduceMotion ? { duration: 0 } : spring.moderate,
-				}))}
+				style={motionStyle(peekMotion)}
+				{@attach motion(peekMotion)}
 				out:presence={{
 					exit: {
 						x: offscreen,
@@ -315,11 +338,8 @@
 				variant === 'inset' && 'py-2',
 			)}
 			style:width={sidebar.width}
-			{@attach motion(() => ({
-				initial: false,
-				animate: { x: sidebar.open ? '0%' : side === 'left' ? '-100%' : '100%' },
-				transition: widthTransition,
-			}))}
+			style={motionStyle(panelMotion)}
+			{@attach motion(panelMotion)}
 		>
 			{#if variant === 'floating'}
 				<div

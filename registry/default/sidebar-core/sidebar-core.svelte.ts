@@ -294,19 +294,32 @@ export function chain<E extends Event>(
 }
 
 /** Svelte: upstream reads a label's leading text out of its children. A snippet can't be read,
- *  so a part renders it into a span, attaches this, and draws `text` as the label when the
- *  snippet rendered text and nothing else. `text` is null until the span mounts, or when the
- *  snippet renders an element. */
+ *  so a part renders it where the label goes, attaches this, and keeps it there while the
+ *  snippet renders text and nothing else. `text` is null until the span mounts, or when the
+ *  snippet renders an element. `textOnly` is true until the span mounts too: the server can't
+ *  read the snippet, so it draws it as the label, which is what a text-only snippet hydrates to;
+ *  a snippet that renders an element moves out of the label once the page is up. */
 export function useSnippetText(): {
 	readonly text: string | null;
+	readonly textOnly: boolean;
+	/** Whether the span has mounted: before then the label is the server's guess. */
+	readonly mounted: boolean;
 	attach: (node: HTMLElement) => () => void;
 } {
 	let text = $state<string | null>(null);
+	let mounted = $state(false);
 	return {
 		get text() {
 			return text;
 		},
+		get textOnly() {
+			return !mounted || text !== null;
+		},
+		get mounted() {
+			return mounted;
+		},
 		attach(node) {
+			mounted = true;
 			const read = () => {
 				let only = true;
 				for (const child of node.childNodes) {

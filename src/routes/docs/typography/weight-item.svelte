@@ -7,7 +7,7 @@
 	import { cn } from '#lib/utils.js';
 	import { useShape } from '#lib/shape-context/index.js';
 	import { typeClass } from '#lib/type-scale.js';
-	import { motion, presence } from '#lib/motion/index.js';
+	import { motion, motionStyle, presence, type MotionProps } from '#lib/motion/index.js';
 	import { FluidHoverHighlight } from '#lib/components/ui/fluid-hover-highlight/index.js';
 	import type { ItemRect } from '#lib/hooks/use-fluid-hover.svelte.js';
 	import FakeCursor from '#lib/docs/fake-cursor.svelte';
@@ -92,6 +92,11 @@
 			if (sizers[i] === el) sizers[i] = null;
 		};
 	};
+	const marksMotion = (): MotionProps => ({
+		initial: { opacity: 0 },
+		animate: { opacity: 1 },
+		transition: { duration: 0.08 },
+	});
 </script>
 
 <div bind:this={frameRef} role="presentation" class="relative p-1" onmouseenter={() => visit++}>
@@ -104,11 +109,8 @@
 			style:top="{marks.row.top}px"
 			style:width="{marks.row.width}px"
 			style:height="{marks.row.height}px"
-			{@attach motion(() => ({
-				initial: { opacity: 0 },
-				animate: { opacity: 1 },
-				transition: { duration: 0.08 },
-			}))}
+			style={motionStyle(marksMotion)}
+			{@attach motion(marksMotion)}
 			out:presence={{ exit: { opacity: 0, transition: { duration: 0.08 } } }}
 		></div>
 	{/if}

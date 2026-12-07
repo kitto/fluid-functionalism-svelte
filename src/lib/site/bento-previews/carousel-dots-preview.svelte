@@ -1,7 +1,13 @@
 <!-- Ported from mickadesign/fluid-functionalism app/components/bento-previews.tsx @ 033f95e7 (CarouselDotsPreview) -->
 <script lang="ts">
 	import { CarouselDots } from '#lib/components/ui/carousel-dots/index.js';
-	import { motion, presence, presenceGroup } from '#lib/motion/index.js';
+	import {
+		motion,
+		motionStyle,
+		presence,
+		presenceGroup,
+		type MotionProps,
+	} from '#lib/motion/index.js';
 	import { slideVariants, useSlideDirection } from '#lib/docs/slide-direction.svelte.js';
 	import { usePreviewPlayback } from '#lib/docs/preview-playback.js';
 
@@ -16,6 +22,10 @@
 	// Svelte: AnimatePresence's initial={false}; the labels share one grid cell, so a
 	// leaving one takes no space, as popLayout arranges upstream.
 	const group = presenceGroup();
+	const slideMotion = (): MotionProps => ({
+		initial: group.initial(slideVariants.enter(slides.direction)),
+		animate: slideVariants.center,
+	});
 </script>
 
 <div class="flex flex-col items-center gap-3">
@@ -29,10 +39,8 @@
 		{#key slides.slide}
 			<span
 				class="col-start-1 row-start-1 text-site-body text-foreground"
-				{@attach motion(() => ({
-					initial: group.initial(slideVariants.enter(slides.direction)),
-					animate: slideVariants.center,
-				}))}
+				style={motionStyle(slideMotion)}
+				{@attach motion(slideMotion)}
 				out:presence={{ exit: slideVariants.exit(slides.direction) }}
 			>
 				{CAROUSEL_SLIDES[slides.slide]}

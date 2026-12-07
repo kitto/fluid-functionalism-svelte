@@ -7,7 +7,13 @@
 	import { spring } from '#lib/springs.js';
 	import { omit } from '#lib/omit.js';
 	import { useSize } from '#lib/size-context/index.js';
-	import { motion, useReducedMotion } from '#lib/motion/index.js';
+	import {
+		motion,
+		inlineStyle,
+		motionStyle,
+		useReducedMotion,
+		type MotionProps,
+	} from '#lib/motion/index.js';
 	import {
 		useAccordionGroup,
 		useAccordionItemContext,
@@ -105,6 +111,41 @@
 	$effect.pre(() => {
 		if (isOpen && exitComplete) exitComplete = false;
 	});
+	const panelMotion = (): MotionProps => ({
+		initial: { height: isOpen ? 'auto' : 0 },
+		// Svelte: an open panel waits for its measured height before it
+		// targets one, so the first target is the snap to it.
+		animate:
+			isOpen && contentHeight === null
+				? undefined
+				: { height: isOpen ? (contentHeight ?? 0) : 0, opacity: isOpen ? 1 : 0 },
+		// spring.fast lands with the trigger's chevron, and its
+		// bounce: 0 keeps pure height from overshooting its content.
+		// A close is a decision already made, so it takes the quicker
+		// exit tier — the target flip has no `exit` prop to carry it.
+		// Opacity runs ahead of the height on its own timing: the
+		// body dissolves rather than being sliced by the clip edge,
+		// which is what stops the rows below reading as shoved.
+		transition:
+			reduceMotion || !toggling
+				? { duration: 0 }
+				: isOpen
+					? firstOpen
+						? { ...spring.fast, height: { duration: 0 }, opacity: { duration: 0.06 } }
+						: { ...spring.fast, opacity: { duration: 0.06 } }
+					: { ...spring.fast.exit, opacity: { duration: 0.04 } },
+		onUpdate: () => {
+			groupCtx?.remeasure();
+		},
+		onAnimationComplete: () => {
+			toggling = false;
+			groupCtx?.remeasure();
+			if (!isOpen) exitComplete = true;
+		},
+	});
+	// Svelte: the server's first frame, made once (PORTING.md, Motion); later changes to the
+	// caller's `style` go through inlineStyle.
+	const panelMotionStyle = motionStyle(panelMotion, () => props.style as string | undefined);
 </script>
 
 <!-- Render through `<AccordionPrimitive.Panel keepMounted>` so the panel
@@ -132,39 +173,10 @@
 			<div
 				bind:this={ref}
 				class={cn('overflow-hidden', className)}
-				{@attach motion(() => ({
-					initial: { height: isOpen ? 'auto' : 0 },
-					// Svelte: an open panel waits for its measured height before it
-					// targets one, so the first target is the snap to it.
-					animate:
-						isOpen && contentHeight === null
-							? undefined
-							: { height: isOpen ? (contentHeight ?? 0) : 0, opacity: isOpen ? 1 : 0 },
-					// spring.fast lands with the trigger's chevron, and its
-					// bounce: 0 keeps pure height from overshooting its content.
-					// A close is a decision already made, so it takes the quicker
-					// exit tier — the target flip has no `exit` prop to carry it.
-					// Opacity runs ahead of the height on its own timing: the
-					// body dissolves rather than being sliced by the clip edge,
-					// which is what stops the rows below reading as shoved.
-					transition:
-						reduceMotion || !toggling
-							? { duration: 0 }
-							: isOpen
-								? firstOpen
-									? { ...spring.fast, height: { duration: 0 }, opacity: { duration: 0.06 } }
-									: { ...spring.fast, opacity: { duration: 0.06 } }
-								: { ...spring.fast.exit, opacity: { duration: 0.04 } },
-					onUpdate: () => {
-						groupCtx?.remeasure();
-					},
-					onAnimationComplete: () => {
-						toggling = false;
-						groupCtx?.remeasure();
-						if (!isOpen) exitComplete = true;
-					},
-				}))}
+				{@attach motion(panelMotion)}
 				{...props}
+				style={panelMotionStyle}
+				{@attach inlineStyle(() => props.style as string | undefined)}
 			>
 				<div
 					{@attach measureRef}

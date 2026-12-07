@@ -4,7 +4,7 @@
 	// the modal exits with `out:presence`, and component chips link only to pages this site has.
 	// The code samples show the same tokens wired through the Svelte motion adapter.
 	import type { AnimationOptions } from 'motion';
-	import { motion, presence } from '#lib/motion/index.js';
+	import { motion, motionStyle, presence, type MotionProps } from '#lib/motion/index.js';
 	import { spring } from '#lib/springs.js';
 	import { fontWeights } from '#lib/font-weight.js';
 	import { cn } from '#lib/utils.js';
@@ -143,6 +143,16 @@
 	const MOTION_INSTALL = ['springs', 'motion'];
 	const MOTION_INSTALL_NOTE =
 		'Installs the springs lib — the fast / moderate / slow spring presets every component animates with — and the motion adapter the examples below import.';
+	const overlayMotion = (): MotionProps => ({
+		initial: { opacity: 0 },
+		animate: { opacity: 1 },
+		transition: spring.slow,
+	});
+	const modalMotion = (): MotionProps => ({
+		initial: { opacity: 0, scale: 0.95 },
+		animate: { opacity: 1, scale: 1 },
+		transition: spring.slow,
+	});
 </script>
 
 {#snippet modalFrame(open: boolean, exitTransition: AnimationOptions)}
@@ -154,21 +164,15 @@
 			<!-- subtle backdrop -->
 			<div
 				class="absolute inset-0 bg-foreground/5"
-				{@attach motion(() => ({
-					initial: { opacity: 0 },
-					animate: { opacity: 1 },
-					transition: spring.slow,
-				}))}
+				style={motionStyle(overlayMotion)}
+				{@attach motion(overlayMotion)}
 				out:presence={{ exit: { opacity: 0, transition: exitTransition } }}
 			></div>
 			<!-- modal card -->
 			<div
 				class="relative z-10 flex w-4/5 flex-col gap-2.5 rounded-xl border border-border bg-card p-4 shadow-xl"
-				{@attach motion(() => ({
-					initial: { opacity: 0, scale: 0.95 },
-					animate: { opacity: 1, scale: 1 },
-					transition: spring.slow,
-				}))}
+				style={motionStyle(modalMotion)}
+				{@attach motion(modalMotion)}
 				out:presence={{ exit: { opacity: 0, scale: 0.95, transition: exitTransition } }}
 			>
 				<!-- close affordance -->

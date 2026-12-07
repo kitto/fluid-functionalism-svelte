@@ -3,7 +3,14 @@
 	import { untrack, type Snippet } from 'svelte';
 	import { spring } from '#lib/springs.js';
 	import type { AnimationOptions } from 'motion';
-	import { motion, presence, useReducedMotion, type MotionTarget } from '#lib/motion/index.js';
+	import {
+		motion,
+		motionStyle,
+		presence,
+		useReducedMotion,
+		type MotionTarget,
+		type MotionProps,
+	} from '#lib/motion/index.js';
 	import {
 		ITEM_HIDDEN,
 		ITEM_POPUP_WAIT,
@@ -58,6 +65,12 @@
 	// the inner one's exit runs.
 	const hold = $derived({ opacity: 1, transition: exit?.transition ?? spring.moderate.exit });
 	const none = { exit: {}, transition: { duration: 0 } };
+	const itemMotion = (): MotionProps => ({
+		initial: start.still || reduceMotion() ? false : ITEM_HIDDEN,
+		animate: ITEM_SHOWN,
+		transition: { ...spring.moderate, delay },
+		onAnimationComplete: () => (landed = true),
+	});
 </script>
 
 <span
@@ -68,12 +81,8 @@
 >
 	<span
 		class="inline-flex min-w-0 max-w-full origin-left"
-		{@attach motion(() => ({
-			initial: start.still || reduceMotion() ? false : ITEM_HIDDEN,
-			animate: ITEM_SHOWN,
-			transition: { ...spring.moderate, delay },
-			onAnimationComplete: () => (landed = true),
-		}))}
+		style={motionStyle(itemMotion)}
+		{@attach motion(itemMotion)}
 		out:presence={exit ? { exit, transition: { ...spring.moderate } } : none}
 	>
 		{@render children()}

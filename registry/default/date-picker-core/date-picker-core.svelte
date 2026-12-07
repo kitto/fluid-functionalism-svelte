@@ -14,7 +14,13 @@
 	import { untrack, type Component } from 'svelte';
 	import { cn } from '#lib/utils.js';
 	import { spring } from '#lib/springs.js';
-	import { motion, presence, presenceGroup } from '#lib/motion/index.js';
+	import {
+		motion,
+		motionStyle,
+		presence,
+		presenceGroup,
+		type MotionProps,
+	} from '#lib/motion/index.js';
 	import { useShape, usePopupShape } from '#lib/shape-context/index.js';
 	import { SizeProvider, useSize } from '#lib/size-context/index.js';
 	import { useIcons } from '#lib/icon-context/index.js';
@@ -420,12 +426,21 @@
 	const rowStyle = $derived(
 		twoRows ? `height: ${sizeClasses.controlHeight - (field ? 6 : 0)}px` : undefined,
 	);
+	// Svelte: the clear button's height goes in a `style:` directive, so a change of row
+	// count doesn't rewrite the opacity motion is animating on it.
+	const rowHeight = $derived(
+		twoRows ? `${sizeClasses.controlHeight - (field ? 6 : 0)}px` : undefined,
+	);
 	const clearable_ = $derived(
 		field && clearable && (hasValue || (hasTime && !!time) || (hasTimeRange && !!timeRange)),
 	);
 
 	// Svelte: the calendar takes `selected` for one mode at a time, as the props' union says.
 	const CalendarAny = Calendar as unknown as Component<Record<string, unknown>>;
+	const clearMotion = (): MotionProps => ({
+		initial: clearPresence.initial({ opacity: 0 }),
+		animate: { opacity: 1, transition: spring.fast },
+	});
 </script>
 
 <!-- Time fields lead with a decorative icon, drawn like the date's calendar. -->
@@ -854,11 +869,9 @@
 					compact ? 'w-6' : 'w-7',
 					innerRadius,
 				)}
-				style={rowStyle}
-				{@attach motion(() => ({
-					initial: clearPresence.initial({ opacity: 0 }),
-					animate: { opacity: 1, transition: spring.fast },
-				}))}
+				style:height={rowHeight}
+				style={motionStyle(clearMotion)}
+				{@attach motion(clearMotion)}
 				out:presence={{ exit: { opacity: 0, transition: spring.fast.exit } }}
 				onclick={() => {
 					setValue(undefined);

@@ -8,8 +8,10 @@
 		animationControls,
 		layoutId,
 		motion,
+		motionStyle,
 		presence,
 		presenceGroup,
+		type MotionProps,
 	} from '#lib/motion/index.js';
 	import { FileThumbnail } from '#lib/components/ui/file-thumbnail/index.js';
 	import { Tooltip, TooltipGroup } from '#lib/components/ui/tooltip/index.js';
@@ -162,6 +164,16 @@
 
 	// Svelte: AnimatePresence initial={false} around the cards.
 	const cards = presenceGroup();
+	const stackMotion = (): MotionProps => ({
+		initial: { opacity: 0 },
+		animate: { opacity: 1, height: stackExpanded ? expandedStackH : collapsedStackH },
+		transition: { ...spring.moderate, bounce: 0 },
+	});
+	const countMotion = (): MotionProps => ({
+		initial: { opacity: 0, scale: 0.6 },
+		animate: { opacity: 1, scale: 1 },
+		transition: spring.fast,
+	});
 </script>
 
 <!-- Svelte: a Tooltip's trigger props come in as `triggerProps`; the button's own pointerdown
@@ -205,11 +217,8 @@
 		bind:this={stackEl}
 		class="absolute inset-x-0 z-10"
 		style:bottom="{bottom}px"
-		{@attach motion(() => ({
-			initial: { opacity: 0 },
-			animate: { opacity: 1, height: stackExpanded ? expandedStackH : collapsedStackH },
-			transition: { ...spring.moderate, bounce: 0 },
-		}))}
+		style={motionStyle(stackMotion)}
+		{@attach motion(stackMotion)}
 		out:presence={{ exit: { opacity: 0 }, transition: { ...spring.moderate, bounce: 0 } }}
 		onmouseenter={() => (stackHovered = true)}
 		onmouseleave={() => (stackHovered = false)}
@@ -268,11 +277,8 @@
 							     beside it without nudging it. -->
 							{#if hiddenCount > 0}
 								<span
-									{@attach motion(() => ({
-										initial: { opacity: 0, scale: 0.6 },
-										animate: { opacity: 1, scale: 1 },
-										transition: spring.fast,
-									}))}
+									style={motionStyle(countMotion)}
+									{@attach motion(countMotion)}
 									out:presence={{ exit: { opacity: 0, scale: 0.6 }, transition: spring.fast }}
 									class="pointer-events-none text-[length:var(--fs-micro-compact,10px)] leading-none tabular-nums text-muted-foreground"
 									style:font-variation-settings={fontWeights.semibold}>{stackCount}</span
@@ -297,6 +303,11 @@
 							scale: 1 - peek * STACK_SCALE,
 							opacity: i <= STACK_MAX_PEEK ? 1 : 0,
 						}}
+				{@const cardMotion = (): MotionProps => ({
+					initial: cards.initial({ opacity: 0, y: 14, scale: 0.96 }),
+					animate: target,
+					transition: isDragging ? { duration: 0 } : spring.moderate,
+				})}
 				<!-- Share a layoutId with the sent bubble to morph — but only
 				     for text-only messages. With attachments the layouts
 				     differ too much (inline vs stacked), so it dispatches
@@ -329,11 +340,8 @@
 						dragY = slotY(i);
 						pointerDownId = item.id;
 					}}
-					{@attach motion(() => ({
-						initial: cards.initial({ opacity: 0, y: 14, scale: 0.96 }),
-						animate: target,
-						transition: isDragging ? { duration: 0 } : spring.moderate,
-					}))}
+					style={motionStyle(cardMotion)}
+					{@attach motion(cardMotion)}
 					out:presence={{
 						exit: { opacity: 0, scale: 0.9, transition: { duration: 0.12 } },
 					}}

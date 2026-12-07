@@ -4,6 +4,7 @@
 	import { Select as SelectPrimitive } from '@mattpilott/base-ui-svelte/select';
 	import { SizeProvider } from '#lib/size-context/index.js';
 	import { PopupShield } from '#lib/popup/index.js';
+	import SelectCollect from './select-collect.svelte';
 	import {
 		selectionAckMs,
 		setSelectContext,
@@ -29,8 +30,9 @@
 	const actionsRef: { current: SelectActions | null } = { current: null };
 	const currentValue = $derived(value !== undefined ? value : internalValue);
 
-	// Svelte: the SelectItems hand their `{ value, label }` pairs over from SelectContent's
-	// collecting pass (see select.ts), for upstream's collectSelectItems. A label is the item's
+	// Svelte: the SelectItems hand their `{ value, label }` pairs over from the collecting pass
+	// below (see select.ts), for upstream's collectSelectItems. It runs before the primitive's Root,
+	// so the server-rendered trigger already shows an initial value's label. A label is the item's
 	// children snippet, which Base UI's Value renders.
 	// Each pair reads the item's props through getters, so a pair follows its item's `value` and
 	// children as they change, as upstream's walk of the children does on every render.
@@ -110,6 +112,8 @@
 	<!-- Always controlled; "" (no selection) maps to Base UI's null.
 	     Non-modal: the page keeps scrolling and the Positioner tracks the
 	     anchor, so the popup follows its trigger instead of detaching. -->
+	<!-- Svelte: the collecting pass (see SelectCollector in select.ts). -->
+	<SelectCollect>{@render children()}</SelectCollect>
 	<SelectPrimitive.Root
 		value={currentValue === '' ? null : currentValue}
 		onValueChange={handleValueChange}

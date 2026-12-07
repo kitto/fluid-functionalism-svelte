@@ -3,7 +3,7 @@
 	import { cn } from '#lib/utils.js';
 	import { spring } from '#lib/springs.js';
 	import { useIcons } from '#lib/icon-context/index.js';
-	import { motion } from '#lib/motion/index.js';
+	import { motion, motionStyle, type MotionProps } from '#lib/motion/index.js';
 	import { Tooltip } from '#lib/components/ui/tooltip/index.js';
 
 	/** The chevron that opens a row's sub-rows. Not a tab stop: from the row,
@@ -24,6 +24,15 @@
 	const icons = useIcons();
 	const Chevron = $derived(icons['chevron-right']);
 	const action = $derived(expanded ? 'Collapse' : 'Expand');
+	const chevronMotion = (): MotionProps => ({
+		initial: false,
+		animate: { transform: expanded ? 'rotate(90deg)' : 'rotate(0deg)' },
+		transition: {
+			type: 'tween',
+			ease: [0.22, 1, 0.36, 1],
+			duration: spring.moderate.duration,
+		},
+	});
 </script>
 
 <Tooltip content="{action} {count}" side="top" hoverable={false}>
@@ -54,18 +63,7 @@
 			     a JS-driven rotate stalled through it and jumped (0, 17, 67°). A
 			     tween, not the spring, so it lands on time instead of creeping
 			     the last degrees. -->
-			<span
-				class="flex"
-				{@attach motion(() => ({
-					initial: false,
-					animate: { transform: expanded ? 'rotate(90deg)' : 'rotate(0deg)' },
-					transition: {
-						type: 'tween',
-						ease: [0.22, 1, 0.36, 1],
-						duration: spring.moderate.duration,
-					},
-				}))}
-			>
+			<span class="flex" style={motionStyle(chevronMotion)} {@attach motion(chevronMotion)}>
 				<Chevron size={14} strokeWidth={1.75} />
 			</span>
 		</button>

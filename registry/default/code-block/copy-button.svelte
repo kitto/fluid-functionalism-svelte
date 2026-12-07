@@ -2,7 +2,7 @@
 <script lang="ts">
 	import { cn } from '#lib/utils.js';
 	import { useIcons } from '#lib/icon-context/index.js';
-	import { motion } from '#lib/motion/index.js';
+	import { motion, motionStyle, type MotionProps } from '#lib/motion/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { Tooltip } from '#lib/components/ui/tooltip/index.js';
 	import { ENTER, HIDDEN, LEAVE, SHOWN, copyText } from './code-block.js';
@@ -40,6 +40,16 @@
 	const idle = $derived(!shown);
 	const failed = $derived(result === 'error');
 	const outcome = $derived(failed ? 'Copy failed' : 'Copied');
+	const copyIconMotion = (): MotionProps => ({
+		initial: false,
+		animate: idle ? SHOWN : HIDDEN,
+		transition: idle ? ENTER : LEAVE,
+	});
+	const checkIconMotion = (): MotionProps => ({
+		initial: false,
+		animate: idle ? HIDDEN : SHOWN,
+		transition: idle ? LEAVE : ENTER,
+	});
 </script>
 
 <Tooltip content={idle ? 'Copy' : outcome}>
@@ -57,21 +67,15 @@
 			<span class="grid size-3.5 place-items-center">
 				<span
 					class="col-start-1 row-start-1 flex [&_svg]:transition-[stroke-width] [&_svg]:duration-80 group-hover/copy:[&_svg]:stroke-[2]"
-					{@attach motion(() => ({
-						initial: false,
-						animate: idle ? SHOWN : HIDDEN,
-						transition: idle ? ENTER : LEAVE,
-					}))}
+					style={motionStyle(copyIconMotion)}
+					{@attach motion(copyIconMotion)}
 				>
 					<CopyIcon size={14} strokeWidth={1.5} />
 				</span>
 				<span
 					class={cn('col-start-1 row-start-1 flex', failed && 'text-destructive')}
-					{@attach motion(() => ({
-						initial: false,
-						animate: idle ? HIDDEN : SHOWN,
-						transition: idle ? LEAVE : ENTER,
-					}))}
+					style={motionStyle(checkIconMotion)}
+					{@attach motion(checkIconMotion)}
 				>
 					<svg
 						width={14}

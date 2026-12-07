@@ -6,7 +6,7 @@
 	import { spring } from '#lib/springs.js';
 	import { omit } from '#lib/omit.js';
 	import { useSize, typeClass } from '#lib/size-context/index.js';
-	import { motion } from '#lib/motion/index.js';
+	import { motion, motionStyle, type MotionProps } from '#lib/motion/index.js';
 	import type { CollapsePanelProps } from './thinking-steps.js';
 
 	/**
@@ -76,6 +76,18 @@
 		if (open && exitComplete) exitComplete = false;
 	});
 	const hidden = $derived(!open && exitComplete);
+	const panelMotion = (): MotionProps => ({
+		initial: { height: open ? 'auto' : 0 },
+		// Svelte: an open panel waits for its measured height before it
+		// targets one, so the first target is the snap to it.
+		animate:
+			open && contentHeight === null ? undefined : { height: open ? (contentHeight ?? 0) : 0 },
+		// bounce: 0 — pure height looks better without overshoot.
+		transition: needsSnap ? { duration: 0 } : { ...spring.moderate, bounce: 0 },
+		onAnimationComplete: () => {
+			if (!open) exitComplete = true;
+		},
+	});
 </script>
 
 <Collapsible.Panel keepMounted>
@@ -91,23 +103,7 @@
 			'children',
 		])}
 		<div {...restPanel} {hidden}>
-			<div
-				class="overflow-hidden"
-				{@attach motion(() => ({
-					initial: { height: open ? 'auto' : 0 },
-					// Svelte: an open panel waits for its measured height before it
-					// targets one, so the first target is the snap to it.
-					animate:
-						open && contentHeight === null
-							? undefined
-							: { height: open ? (contentHeight ?? 0) : 0 },
-					// bounce: 0 — pure height looks better without overshoot.
-					transition: needsSnap ? { duration: 0 } : { ...spring.moderate, bounce: 0 },
-					onAnimationComplete: () => {
-						if (!open) exitComplete = true;
-					},
-				}))}
-			>
+			<div class="overflow-hidden" style={motionStyle(panelMotion)} {@attach motion(panelMotion)}>
 				<div
 					{@attach measureRef}
 					class={cn(

@@ -10,7 +10,7 @@
 	import { cn } from '#lib/utils.js';
 	import { useSize } from '#lib/size-context/index.js';
 	import { useShape } from '#lib/shape-context/index.js';
-	import { motion } from '#lib/motion/index.js';
+	import { motion, motionStyle, type MotionProps } from '#lib/motion/index.js';
 	import type { CheckboxProps } from './checkbox.js';
 
 	let {
@@ -50,6 +50,10 @@
 		if (path) animate(path, { pathLength: 0 }, { duration: 0.04, ease: 'easeIn' });
 		return { duration: 40 };
 	}
+	const checkMotion = (): MotionProps => ({
+		initial: draw(),
+		animate: { pathLength: 1, transition: { duration: 0.08, ease: 'easeOut' } },
+	});
 </script>
 
 <CheckboxPrimitive.Root
@@ -124,10 +128,8 @@
 					{#key glyph}
 						<path
 							d={glyph === 'dash' ? 'M7 12H17' : 'M6 12L10 16L18 8'}
-							{@attach motion(() => ({
-								initial: draw(),
-								animate: { pathLength: 1, transition: { duration: 0.08, ease: 'easeOut' } },
-							}))}
+							style={motionStyle(checkMotion)}
+							{@attach motion(checkMotion)}
 						/>
 					{/key}
 				</svg>

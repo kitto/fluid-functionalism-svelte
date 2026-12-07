@@ -21,7 +21,7 @@
 	import { useIcons } from '#lib/icon-context/index.js';
 	import { useShape } from '#lib/shape-context/index.js';
 	import { useSize } from '#lib/size-context/index.js';
-	import { motion, useReducedMotion } from '#lib/motion/index.js';
+	import { motion, motionStyle, useReducedMotion, type MotionProps } from '#lib/motion/index.js';
 	import { useFluidHover, useRegisterFluidHoverItem } from '#lib/hooks/use-fluid-hover.svelte.js';
 	import { FluidHoverHighlight } from '#lib/components/ui/fluid-hover-highlight/index.js';
 	import { Tooltip } from '#lib/components/ui/tooltip/index.js';
@@ -185,6 +185,11 @@
 		if (autoOpen) el.focus();
 	};
 	const presets = datePresets();
+	const widthMotion = (): MotionProps => ({
+		initial: false,
+		animate: contentWidth === null ? undefined : { width: contentWidth + 6 },
+		transition: reduceMotion() ? { duration: 0 } : spring.moderate,
+	});
 </script>
 
 {#snippet textControl()}
@@ -357,11 +362,8 @@
 		sizeClasses.text,
 		shape.input,
 	)}
-	{@attach motion(() => ({
-		initial: false,
-		animate: contentWidth === null ? undefined : { width: contentWidth + 6 },
-		transition: reduceMotion() ? { duration: 0 } : spring.moderate,
-	}))}
+	style={motionStyle(widthMotion)}
+	{@attach motion(widthMotion)}
 	data-typing={typing || undefined}
 	onfocusin={(e) => (typing = e.target instanceof HTMLInputElement)}
 	onfocusout={() => (typing = false)}

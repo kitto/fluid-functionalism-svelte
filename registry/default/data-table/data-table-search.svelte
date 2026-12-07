@@ -25,7 +25,7 @@
 	import { spring } from '#lib/springs.js';
 	import { useIcons } from '#lib/icon-context/index.js';
 	import { useSize } from '#lib/size-context/index.js';
-	import { motion, useReducedMotion } from '#lib/motion/index.js';
+	import { motion, motionStyle, useReducedMotion, type MotionProps } from '#lib/motion/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { Input } from '#lib/components/ui/input/index.js';
 	import { Tooltip } from '#lib/components/ui/tooltip/index.js';
@@ -85,17 +85,19 @@
 		// A search that shrinks the rows starts over on the first page.
 		table.setPageIndex(0);
 	};
+	const widthMotion = (): MotionProps => ({
+		initial: false,
+		animate: { width: expanded ? width : box },
+		transition: reduceMotion() ? { duration: 0 } : spring.moderate,
+	});
 </script>
 
 <span
 	data-slot="data-table-search"
 	class={cn('relative block min-w-0 shrink', className)}
 	style:max-width="100%"
-	{@attach motion(() => ({
-		initial: false,
-		animate: { width: expanded ? width : box },
-		transition: reduceMotion() ? { duration: 0 } : spring.moderate,
-	}))}
+	style={motionStyle(widthMotion)}
+	{@attach motion(widthMotion)}
 >
 	<!-- Centered in the button's square (16px in 36, 14px in 28). -->
 	<SearchIcon

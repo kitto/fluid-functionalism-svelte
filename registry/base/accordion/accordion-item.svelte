@@ -7,7 +7,7 @@
 	import { omit } from '#lib/omit.js';
 	import { useRegisterFluidHoverItem } from '#lib/hooks/use-fluid-hover.svelte.js';
 	import { useShape } from '#lib/shape-context/index.js';
-	import { motion, presence } from '#lib/motion/index.js';
+	import { motion, motionStyle, presence, type MotionProps } from '#lib/motion/index.js';
 	import {
 		setAccordionItemContext,
 		useAccordionGroup,
@@ -80,6 +80,11 @@
 			if (ref === node) ref = null;
 		};
 	}
+	const highlightMotion = (): MotionProps => ({
+		initial: { opacity: 0 },
+		animate: { opacity: 1 },
+		transition: { duration: 0.12 },
+	});
 </script>
 
 <AccordionPrimitive.Item {value} {disabled}>
@@ -99,11 +104,8 @@
 				{#if isOpen}
 					<div
 						class={`absolute inset-0 ${shape.bg} bg-accent/20 dark:bg-accent/12 pointer-events-none`}
-						{@attach motion(() => ({
-							initial: { opacity: 0 },
-							animate: { opacity: 1 },
-							transition: { duration: 0.12 },
-						}))}
+						style={motionStyle(highlightMotion)}
+						{@attach motion(highlightMotion)}
 						out:presence={{ exit: { opacity: 0, transition: spring.moderate.exit } }}
 					></div>
 				{/if}

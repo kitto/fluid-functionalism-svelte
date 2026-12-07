@@ -3,7 +3,14 @@
 	import type { HTMLButtonAttributes } from 'svelte/elements';
 	import { cn } from '#lib/utils.js';
 	import { spring } from '#lib/springs.js';
-	import { layoutPosition, motion, presence, type MotionTarget } from '#lib/motion/index.js';
+	import {
+		layoutPosition,
+		motion,
+		motionStyle,
+		presence,
+		type MotionTarget,
+		type MotionProps,
+	} from '#lib/motion/index.js';
 	import { useIcons } from '#lib/icon-context/index.js';
 	import { nestedRadius, useShape } from '#lib/shape-context/index.js';
 	import { FileThumbnail } from '#lib/components/ui/file-thumbnail/index.js';
@@ -29,6 +36,11 @@
 	// The tile sits 8px inside the composer's container edge. Derive its curve
 	// from that actual inset instead of reusing the popup-specific 4px pair.
 	const radius = $derived(nestedRadius(shape.containerRadius, 8));
+	const tileMotion = (): MotionProps => ({
+		initial: initial({ opacity: 0, scale: 0.9 }),
+		animate: { opacity: 1, scale: 1 },
+		transition: spring.fast,
+	});
 </script>
 
 <!-- `layout` animates sibling tiles into the gap when one is removed.
@@ -42,11 +54,8 @@
      FilePreviewTile takes none, so the leaving tile keeps its place until its exit ends and its
      siblings slide after. No `pop`, to match. -->
 <div
-	{@attach motion(() => ({
-		initial: initial({ opacity: 0, scale: 0.9 }),
-		animate: { opacity: 1, scale: 1 },
-		transition: spring.fast,
-	}))}
+	style={motionStyle(tileMotion)}
+	{@attach motion(tileMotion)}
 	{@attach layoutPosition(() => ({ transition: spring.fast }))}
 	out:presence={{ exit: { opacity: 0, scale: 0.9, transition: spring.fast.exit } }}
 	class="relative shrink-0 cursor-default group/tile"
