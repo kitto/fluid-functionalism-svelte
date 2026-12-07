@@ -167,7 +167,8 @@
 					     after the fade.
 					     Svelte: `layoutPosition` for `layout` (a chip never changes
 					     size), `pop` for popLayout, and the exit's pointerEvents is
-					     set as the outro starts. -->
+					     set a frame after the outro starts, as motion applies an
+					     instant exit value on its next frame. -->
 					{#each selected ?? [] as item (itemValue(item))}
 						{@const label = itemLabel(item)}
 						{@const chipMotion = (): MotionProps => ({
@@ -182,7 +183,10 @@
 							style={motionStyle(chipMotion, 'transform-origin: 0% 50% 0px')}
 							{@attach motion(chipMotion)}
 							{@attach layoutPosition(() => ({ transition: spring.fast }))}
-							onoutrostart={(e) => (e.currentTarget.style.pointerEvents = 'none')}
+							onoutrostart={(e) => {
+								const node = e.currentTarget;
+								requestAnimationFrame(() => (node.style.pointerEvents = 'none'));
+							}}
 							out:presence={{
 								exit: { opacity: 0, scale: 0.9, transition: spring.fast.exit },
 								pop: true,

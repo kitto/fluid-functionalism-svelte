@@ -16,7 +16,8 @@
 	 * underneath would hold still for as long as the popup is open.
 	 *
 	 * Svelte: `anchor` is a getter for the element (React: a ref). The layer
-	 * moves to `body` from an attachment, as React's portal puts it there.
+	 * moves to `body` from an attachment, as React's portal puts it there, and
+	 * remembers where it was rendered, as React's tree does for its events.
 	 */
 	let {
 		open,
@@ -82,7 +83,13 @@
 		return () => layer.removeEventListener('wheel', onWheel);
 	});
 
+	// Where React would have it in the tree: pointer events from the layer
+	// count as inside that place (use-fluid-hover reads it by this key).
+	const PORTAL_ORIGIN = Symbol.for('fluid-functionalism.portal-origin');
+
 	function portal(node: HTMLElement) {
+		(node as HTMLElement & { [PORTAL_ORIGIN]?: Element | null })[PORTAL_ORIGIN] =
+			node.parentElement;
 		document.body.appendChild(node);
 		return () => node.remove();
 	}

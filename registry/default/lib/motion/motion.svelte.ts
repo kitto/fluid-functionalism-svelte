@@ -468,6 +468,11 @@ export function presence(
 	{ exit, transition, onExitComplete, pop }: PresenceProps,
 ): TransitionConfig {
 	const { values, transition: exitTransition } = split(exit, transition);
+	// Svelte makes an element inert as its outro starts; AnimatePresence leaves an exiting element
+	// as live as it was. Inert, it drops out of hit-testing at once, so the hover it showed (a
+	// chip's ✕ tint) fades with nothing having moved. An exit that wants it off says so with
+	// `pointerEvents: 'none'`, as upstream's do.
+	if (node instanceof HTMLElement) node.inert = false;
 	// The inline properties the exit and `pop` write, as they were. Putting back only these keeps
 	// style changes made while the element was leaving.
 	const inline = (node as HTMLElement | SVGElement).style;
@@ -489,24 +494,30 @@ export function presence(
 	const options = exitTransition ?? {};
 	const delay = typeof options.delay === 'number' ? options.delay : 0;
 	const seconds = (options.duration ?? 0.3) + delay;
-	// The exit follows Svelte's progress instead of running on its own: Svelte runs an outro from
-	// t = 1 to t = 0, and when the branch comes back before the end it stops ticking and sets
-	// t = 1 again. A free-running exit would carry on to its end there, leaving the element hidden
-	// and calling `onExitComplete` for an element that stayed. Putting it back also undoes `pop`.
+	// The exit runs on its own from here, as motion/react starts it in the commit that removes the
+	// element: Svelte's own clock starts the outro a frame or two later (a microtask, then a
+	// zero-length placeholder animation that finishes on a later frame, then its first tick), and
+	// following it held every exit back that long. Svelte's ticks only say how the outro ends:
+	// t = 0 is the end, and t = 1 after the outro has moved is the branch coming back before the
+	// end (Svelte stops ticking and sets t = 1 again), where the element is put back as it was,
+	// which also undoes `pop`.
 	// Reduced motion applies transforms at once, as animateValues does for every animation.
 	let controls = animateValues(node, values, options);
-	controls.pause();
 	// A newer element with the same layoutId took this one over: the morph moves and sizes it, so
 	// its exit keeps only what isn't a transform (its fade), as motion/react's follower does.
 	let followed = false;
 	const follow = () => {
-		if (followed || !layoutFollowers.has(node)) return;
+		if (followed || settled || !layoutFollowers.has(node)) return;
 		followed = true;
+		const time = controls.time;
 		controls.cancel();
 		controls = animate(node, withoutTransforms(values).rest, options);
-		controls.pause();
+		controls.time = time;
 	};
+	// The follower mounts in the same update, its attachment in this flush's effects.
+	queueMicrotask(follow);
 	let settled = false;
+	let moved = false;
 	let pending: number | undefined;
 	const restore = () => {
 		settled = true;
@@ -526,17 +537,21 @@ export function presence(
 			}
 			if (settled) return;
 			follow();
-			controls.time = (1 - t) * seconds;
 			if (t === 0) {
 				settled = true;
+				controls.time = seconds;
 				controls.stop();
 				onExitComplete?.();
+			} else if (t === 1 && moved) {
+				restore();
 			} else if (t === 1) {
 				// t = 1 is also the outro's first frame. Only a reversed outro is followed by no
 				// further tick, so wait two frames before putting the element back.
 				pending = requestAnimationFrame(() => {
 					pending = requestAnimationFrame(restore);
 				});
+			} else {
+				moved = true;
 			}
 		},
 	};

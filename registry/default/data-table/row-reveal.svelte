@@ -68,6 +68,8 @@
 	/** Leaving: the room closes once the items have gone (their 60ms, below). */
 	const leave = (el: Element): TransitionConfig => {
 		const node = el as HTMLElement;
+		// Live while it leaves, as AnimatePresence leaves it (Svelte makes it inert).
+		node.inert = false;
 		if (reduceMotion()) {
 			animate(node, { opacity: 0 }, { duration: 0.12 });
 			return { duration: 120 };

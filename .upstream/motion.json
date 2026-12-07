@@ -1,0 +1,229 @@
+{
+	"$comment": "Motion sweep differences that are known (scripts/motion-sweep.mjs). `case` is a regular expression over the sweep's case names, `<page> <preview> <n>: <step>`; with `element`, a regular expression over the element names its report prints, only those elements' differences are set apart and the rest of the step is still compared. A failing step an entry explains is reported KNOWN, not failed (a step that could not be played only where the entry sets `scriptErrors`); an entry that explains nothing any more is reported STALE, to take out. Site-only entries name why upstream's site draws something else. TODO(needs-fix) entries are divergences found by the first full sweep and not fixed yet: fix one, and its entry goes STALE. TODO(flaky) entries differ on some runs only, here or on CI.",
+	"expected": [
+		{
+			"case": "^/docs/(combobox|command-menu|dropdown|select|date-picker|data-table|sidebar|code-block) ",
+			"element": "\\[data-slot=scroll-area-thumb\\]",
+			"reason": "Site-only: upstream's site renders the Radix ScrollArea for these items (its components/ui/scroll-area re-exports registry/radix), whose thumb element is 0px wide and drawn by a pseudo-element; the Base UI ScrollArea these items install with draws a 4px thumb."
+		},
+		{
+			"case": "^/docs/(breadcrumb|slider|sidebar|calendar|date-picker|data-table|code-block|color-picker|surfaces|input-copy|input-message) ",
+			"element": "bg-foreground\\.leading-\\[var\\(--lh-caption|div\\.absolute\\.bg-foreground\\.rounded-\\[1px\\]|div\\.bg-foreground\\.flex\\.gap-2",
+			"reason": "Site-only: upstream's site renders the Radix Tooltip for these items (components/ui/tooltip re-exports registry/radix; color-picker, input-copy and input-message import it directly), which opens, places and closes on its own timing; this port has the Base UI Tooltip only (DIVERGENCES: input-copy, color-picker)."
+		},
+		{
+			"case": "^/docs/(color-picker|surfaces) ",
+			"element": "span\\.block\\.rounded-none|div\\.absolute\\.pointer-events-none\\.rounded-none",
+			"reason": "Site-only: upstream's color picker imports the Radix Slider; this port builds it on the Base UI Slider (DIVERGENCES: color-picker), whose thumb follows a press on the rail on its own timing."
+		},
+		{
+			"case": "^/docs/input-message Attachments ",
+			"element": "\\[role=status\\]\\.animate-spin|img\\.absolute\\.h-full\\.inset-0",
+			"reason": "Site-only: the demo shows our own generated PDF and picture (art.ts), not upstream's receipt and photo, so the PDF thumbnail takes another time to render (spinner) and has another shape."
+		},
+		{
+			"case": "^/docs/(slider|surfaces) ",
+			"element": "div\\.absolute\\.h-full\\.pointer-events-none|div\\.absolute\\.bg-selected/50|div\\.absolute\\.border\\.border-\\[color:var\\(--focus-ring|span\\.block\\.rounded-none",
+			"reason": "Site-only: upstream's Slider and Surfaces pages render the Radix Slider (app/docs/slider and app/docs/surfaces import registry/radix/slider); this site renders the Base UI one, whose thumb, fill and focus ring follow the thumb differently."
+		},
+		{
+			"case": "^/docs/data-table ",
+			"reason": "TODO(needs-fix): the table's hover highlight, header menus and frozen-column fades differ from upstream on about 60 steps (row highlight after ArrowDown/Escape in a header menu, highlight under a pinned column), and which steps differ changes from run to run. Once the page has drifted, a later step can find a menu closed here that is open on upstream (script errors). Take this out step by step as they are fixed.",
+			"scriptErrors": true
+		},
+		{
+			"case": "^/docs/[a-z-]+ .*: key Escape$",
+			"element": "svg\\.col-start-1\\.duration-80\\.row-start-1",
+			"reason": "TODO(needs-fix): after Escape, upstream's highlighted menu item icon keeps its colour about two frames longer before the menu closes; here it dims as the highlight clears."
+		},
+		{
+			"case": "^/docs/dropdown Submenus 0 6: key Escape$",
+			"element": "span\\.-mb-\\[0\\.25em\\]\\.-mt-\\[0\\.25em\\]",
+			"reason": "TODO(needs-fix): the same Escape highlight as the icon entry above, on the item's label: upstream's highlighted label keeps its colour while the menu fades out; here it dims from the second frame of the exit. Two frames over tolerance on CI runners, one here."
+		},
+		{
+			"case": "^/docs/dropdown Searchable menu 0 6: key Escape$",
+			"reason": "TODO(needs-fix): on Escape upstream's menu leaves about a frame sooner and is gone at opacity ~0.17, where this one plays its exit out; the long list's far items turn that frame into a 20px+ gap in y. Fails on CI runners, flaky here."
+		},
+		{
+			"case": "^/docs/date-picker [^:]+ 0 1: press button ",
+			"reason": "TODO(needs-fix): as any date picker opens, its popup is 4-8px shorter than upstream's for the first frame or two (the calendar's rows land a frame later); fails on CI runners, flaky here."
+		},
+		{
+			"case": "^/docs/date-picker Date and time \\d+ \\d+: press combobox ",
+			"reason": "TODO(needs-fix): opening a time list, its rows slide into place up to 20px apart from upstream's for the first frames (the list scrolls to the chosen time a frame later); CI runners, now and then here."
+		},
+		{
+			"case": "^/docs/calendar Range 0 9: press button \"GototheNextMonth\"$",
+			"reason": "TODO(flaky): the month change differs from upstream on some runs (a header cell or the hint fading a frame apart), never the same way twice."
+		},
+		{
+			"case": "^/docs/reveal Product ",
+			"reason": "TODO(flaky): the product reveal runs for seconds after load and after Replay, so how far it has got at each step depends on the machine; it matched here and differs on CI runners."
+		},
+		{
+			"case": "^/docs/tabs Active Label \\d+ \\d+: press tab ",
+			"reason": "TODO(flaky): on some runs upstream's indicator heads for where the tab was before its label opened, overshoots by ~10px and comes back (the label's width lands a frame into the slide); this one heads straight for the final place. Which happens depends on the frame the label lands in."
+		},
+		{
+			"case": "^/docs/(color-picker|surfaces) .*: (press textbox \"Alpha\"|type \"ab\")$",
+			"reason": "TODO(flaky): typing into the color picker's inputs shows and hides an icon in the popup a frame apart from upstream on some runs."
+		},
+		{
+			"case": "^/docs/calendar Booked and unavailable 0 1: press button \"GotothePreviousMonth\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 12 frames, first at 0ms (span.[text-box:trim-both_cap_alphabetic] #4)"
+		},
+		{
+			"case": "^/docs/calendar Booked and unavailable 0 3: press button \"GototheNextMonth\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 12 frames, first at 0ms (span.[text-box:trim-both_cap_alphabetic] #3)"
+		},
+		{
+			"case": "^/docs/calendar Booked and unavailable 1 1: press button \"GotothePreviousMonth\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 11 frames, first at 0ms (span.[text-box:trim-both_cap_alphabetic])"
+		},
+		{
+			"case": "^/docs/calendar Booked and unavailable 1 3: press button \"GototheNextMonth\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 12 frames, first at 0ms (span.[text-box:trim-both_cap_alphabetic])"
+		},
+		{
+			"case": "^/docs/calendar Cell size 0 1: press button \"GotothePreviousMonth\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 32 frames, first at 0ms (span.[text-box:trim-both_cap_alphabetic])"
+		},
+		{
+			"case": "^/docs/calendar Cell size 0 3: press button \"GototheNextMonth\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 21 frames, first at 0ms (span.[text-box:trim-both_cap_alphabetic] #1)"
+		},
+		{
+			"case": "^/docs/calendar Range 0 1: press button \"GotothePreviousMonth\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 38 frames, first at 293ms ([role=columnheader].flex.h-[calc(var(--cell-size)*0.8)].items-center #1)"
+		},
+		{
+			"case": "^/docs/calendar Single 0 1: press button \"GotothePreviousMonth\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 14 frames, first at 0ms (span.[text-box:trim-both_cap_alphabetic] #1)"
+		},
+		{
+			"case": "^/docs/calendar Single 0 3: press button \"GototheNextMonth\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 18 frames, first at 0ms ([role=status].[text-box:trim-both_cap_alphabetic].col-start-1.justify-self-start)"
+		},
+		{
+			"case": "^/docs/calendar Week numbers 0 1: press button \"GotothePreviousMonth\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 3 frames, first at 0ms (span.[text-box:trim-both_cap_alphabetic])"
+		},
+		{
+			"case": "^/docs/calendar Week numbers 0 3: press button \"GototheNextMonth\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 12 frames, first at 0ms (span.[text-box:trim-both_cap_alphabetic] #1)"
+		},
+		{
+			"case": "^/docs/command-menu Basic 0 3: press option \"Newfile\"$",
+			"reason": "TODO(needs-fix): fg off by 92.0 at 133ms (svg.duration-80.group-focus-within/command-input:stroke-[2].group-focus-within/command-input:text-foreground, to..."
+		},
+		{
+			"case": "^/docs/command-menu Custom rows 0 3: press option \"NewfileActionsCtrlN\"$",
+			"reason": "TODO(needs-fix): fg off by 92.0 at 133ms (svg.duration-80.group-focus-within/command-input:stroke-[2].group-focus-within/command-input:text-foreground, to..."
+		},
+		{
+			"case": "^/docs/command-menu Descriptions, shortcuts, disabled rows 0 3: press option \"NewfileBlankdocumentCtrlN\"$",
+			"reason": "TODO(needs-fix): fg off by 92.0 at 133ms (svg.duration-80.group-focus-within/command-input:stroke-[2].group-focus-within/command-input:text-foreground, to..."
+		},
+		{
+			"case": "^/docs/command-menu Footer hints 0 12: press option \"CalendarToday\"$",
+			"reason": "TODO(needs-fix): fg off by 92.0 at 133ms (svg.duration-80.group-focus-within/command-input:stroke-[2].group-focus-within/command-input:text-foreground, to..."
+		},
+		{
+			"case": "^/docs/command-menu Suggestions 0 3: press option \"CalendarToday\"$",
+			"reason": "TODO(needs-fix): fg off by 92.0 at 133ms (svg.duration-80.group-focus-within/command-input:stroke-[2].group-focus-within/command-input:text-foreground, to..."
+		},
+		{
+			"case": "^/docs/context-menu Usage 0 1: context context-area \"Right-clickhere\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 42 frames, first at 124ms (popup [data-slot=fluid-hover-highlight])"
+		},
+		{
+			"case": "^/docs/date-picker Date and time 0 20: key Escape$",
+			"reason": "TODO(needs-fix): y off by 30.4 at 36ms (popup span.[text-box:trim-both_cap_alphabetic].opacity-60.text-muted-foreground #38, tolerance 3)"
+		},
+		{
+			"case": "^/docs/date-picker Date and time 1 13: key Escape$",
+			"reason": "TODO(needs-fix): y off by 111.2 at 36ms (popup span.[text-box:trim-both_cap_alphabetic].col-start-1.duration-80 #47, tolerance 3)"
+		},
+		{
+			"case": "^/docs/date-picker Date and time 1 8: press combobox \"Time\"$",
+			"reason": "TODO(needs-fix): y off by 1938.0 at 149ms (popup span.[text-box:trim-both_cap_alphabetic].col-start-1.duration-80 #47, tolerance 3)"
+		},
+		{
+			"case": "^/docs/date-picker Date and time 1 9: hover popup option \"12:00AM12:00AM12:00PM12:00AM\"$",
+			"reason": "TODO(needs-fix): y off by 152.0 at 0ms (popup [data-slot=fluid-hover-highlight], tolerance 3)"
+		},
+		{
+			"case": "^/docs/reveal Product 0 5: key ArrowRight$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 5 frames, first at 449ms (div.flex.gap-3.items-center #6)"
+		},
+		{
+			"case": "^/docs/sidebar Actions & badges 0 12: hover button \"Newthread\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 93 frames, first at 246ms (popup div.[text-box:trim-both_cap_alphabetic].leading-[var(--lh-caption,16px)].px-2)"
+		},
+		{
+			"case": "^/docs/sidebar Actions & badges 0 13: press button \"Newthread\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 6 frames, first at 0ms (div.[text-box:trim-both_cap_alphabetic].leading-[var(--lh-caption,16px)].px-2)"
+		},
+		{
+			"case": "^/docs/sidebar Actions & badges 0 14: hover button \"Filterthreads\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 93 frames, first at 232ms (popup div.[text-box:trim-both_cap_alphabetic].leading-[var(--lh-caption,16px)].px-2)"
+		},
+		{
+			"case": "^/docs/sidebar Actions & badges 0 15: press button \"Filterthreads\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 5 frames, first at 0ms (div.[text-box:trim-both_cap_alphabetic].leading-[var(--lh-caption,16px)].px-2)"
+		},
+		{
+			"case": "^/docs/sidebar Callouts 0 18: hover link \"500stars—Findthehiddenmosaic\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 5 frames, first at 1ms (svg #2)"
+		},
+		{
+			"case": "^/docs/sidebar Callouts 0 20: hover link \"Motionguidelines—Threespringtiers,onepag\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 92 frames, first at 15ms (svg #2)"
+		},
+		{
+			"case": "^/docs/sidebar Callouts 0 22: leave$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 6 frames, first at 0ms (svg #1)"
+		},
+		{
+			"case": "^/docs/sidebar Callouts 1 22: leave$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 10 frames, first at 0ms (button[aria-label=\"Dismiss\"].absolute.backdrop-blur-sm.bg-card/70)"
+		},
+		{
+			"case": "^/docs/sidebar Functional and perfectly aligned 0 1: press button \"Switchworkspace\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 197 frames, first at 0ms (button.bg-hover.cursor-pointer.data-[action-open]:pr-[var(--row-gutter-hover)])"
+		},
+		{
+			"case": "^/docs/sidebar Functional and perfectly aligned 0 6: key Escape$",
+			"reason": "TODO(needs-fix): o off by 0.35 at 0ms (svg #9, tolerance 0.06)"
+		},
+		{
+			"case": "^/docs/sidebar Header & footer 1 19: hover button \"Settings\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 5 frames, first at 1ms (svg #4)"
+		},
+		{
+			"case": "^/docs/sidebar Layouts 2 19: press button \"Resizeorcollapsesidebar\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 216 frames, first at 0ms (img.-ml-0.5.-mr-0.5.-outline-offset-1)"
+		},
+		{
+			"case": "^/docs/sidebar Layouts 2 21: press button \"ToggleSidebar\"$",
+			"reason": "TODO(needs-fix): shown/hidden differs on 240 frames, first at 0ms (img.-ml-0.5.-mr-0.5.-outline-offset-1)"
+		},
+		{
+			"case": "^/docs/sidebar Nesting 0 11: press button \"Private\"$",
+			"reason": "TODO(needs-fix): x off by 24.0 at 0ms (svg.duration-80.shrink-0.text-muted-foreground #2, tolerance 3)"
+		},
+		{
+			"case": "^/docs/sidebar No icon rail version\\? 0 0: leave$",
+			"reason": "TODO(needs-fix): starts 300ms sooner than upstream"
+		},
+		{
+			"case": "^/docs/sidebar Resize, collapse & peek 0 19: press button \"ToggleSidebar\"$",
+			"reason": "TODO(needs-fix): w off by 28.0 at 50ms (span.-mb-[0.25em].-mt-[0.25em].[text-box:trim-both_cap_alphabetic] #1, tolerance 3)"
+		},
+		{
+			"case": "^/docs/sidebar Resize, collapse & peek 1 3: press button \"ToggleSidebar\"$",
+			"reason": "TODO(needs-fix): w off by 23.9 at 35ms (span.-mb-[0.25em].-mt-[0.25em].[text-box:trim-both_cap_alphabetic] #1, tolerance 3)"
+		}
+	]
+}

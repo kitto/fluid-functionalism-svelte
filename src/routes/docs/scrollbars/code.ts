@@ -71,3 +71,37 @@ export const FADE_CODE = `/* app.css — vendored from shadcn's scroll-fade util
     {/each}
   </div>
 </ScrollArea>`;
+
+export const TABLE_CODE = `<script lang="ts">
+  import { ScrollArea } from '$lib/components/ui/scroll-area';
+  import {
+    Table, TableHeader, TableBody, TableRow, TableHead, TableCell,
+  } from '$lib/components/ui/table';
+</script>
+
+<!-- orientation="both" adds both scrollbars and the corner. w-max
+     lets the table grow past the viewport instead of squeezing in. -->
+<ScrollArea orientation="both" class="h-80 w-full">
+  <Table class="w-max">
+    <TableHeader>
+      <TableRow>
+        <TableHead class="whitespace-nowrap">City</TableHead>
+        {#each months as m (m)}
+          <TableHead class="text-right whitespace-nowrap">{m}</TableHead>
+        {/each}
+      </TableRow>
+    </TableHeader>
+    <TableBody>
+      {#each cities as city, r (city)}
+        <TableRow index={r}>
+          <TableCell class="text-foreground whitespace-nowrap">{city}</TableCell>
+          {#each months as m, c (m)}
+            <TableCell class="text-right tabular-nums whitespace-nowrap">
+              {metric(r, c)}
+            </TableCell>
+          {/each}
+        </TableRow>
+      {/each}
+    </TableBody>
+  </Table>
+</ScrollArea>`;
