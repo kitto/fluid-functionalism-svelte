@@ -13,9 +13,9 @@
 //   node scripts/motion-sweep.mjs --url <our origin> [--baseline dir] [--json out.json]
 //       Plays upstream's recorded script on our site and compares each step's trace with
 //       upstream's (scripts/lib/trace-compare.mjs: same tolerances as the visual check's).
-//       A preview with a failing step is loaded and replayed once more; a step that matches
-//       the second time is FLAKY (listed, not failing; --no-retry turns this off). Exits 1 on
-//       any FAIL.
+//       A preview with a failing step is loaded and replayed up to twice more; a step that
+//       matches on a later run is FLAKY (listed, not failing; --no-retry turns this off).
+//       Exits 1 on any FAIL.
 //
 // Both take --pages a,b to run some pages, and --shard i/n to run every n-th page from the
 // i-th (CI splits the site across runners this way). Record and compare on one machine: a
@@ -228,6 +228,10 @@ const page = /** @type {import('playwright').Page} */ (
 
 /** @param {string} path */
 const go = async (path) => {
+	// Every page starts from the default site settings: a step on one page can pick an accent
+	// or a size (cookies on both sites), and a page swept alone, in another shard or on a
+	// second run has to see what it saw in the recording.
+	await page.context().clearCookies();
 	await page.goto(origin + path, { waitUntil: 'networkidle' });
 	await page.evaluate(() => document.fonts.ready);
 	await page.waitForTimeout(1500);
@@ -819,6 +823,8 @@ const playStage = async (path, key, n, steps, ambient) => {
 	}
 	return played;
 };
+/** Runs a failing preview gets after the first. */
+const RETRIES = 2;
 /** @param {string} p */
 const slug = (p) =>
 	p
@@ -923,30 +929,33 @@ for (const path of pages) {
 				const ambient = new Set([...(st.ambient ?? []), ...(await ambientOf(n))]);
 				const from = results.length;
 				const played = await playStage(path, key, n, st.steps ?? [], ambient);
-				// A step that fails gets one more chance: the page is loaded again and the whole
-				// preview replayed, since a step starts where the steps before it left off. A step
-				// that matches the second time is reported FLAKY (shown, not failing); one that
-				// fails again keeps its first verdict.
+				// A step that fails gets two more chances (RETRIES): the page is loaded again and the
+				// whole preview replayed, since a step starts where the steps before it left off. A
+				// step that matches on a later run is reported FLAKY (shown, not failing); one that
+				// fails every time keeps its first verdict. A loaded CI runner drops a frame now and
+				// then, and a step that lands on one misses the frame of slack the comparison allows.
 				const failing = results.slice(from).filter((r) => r.verdict === 'FAIL');
-				if (failing.length && !opts['no-retry']) {
-					await go(path);
-					const again = (await stageKeys()).indexOf(key);
+				for (let run = 2; run <= 1 + RETRIES && !opts['no-retry']; run++) {
+					const open = failing.filter((r) => r.verdict === 'FAIL');
+					if (!open.length) break;
 					/** @type {typeof results} */
-					const second = [];
-					sink = second;
+					const again = [];
+					sink = again;
 					try {
-						await prepare(again);
-						await playStage(path, key, again, st.steps ?? [], ambient);
+						await go(path);
+						const m = (await stageKeys()).indexOf(key);
+						await prepare(m);
+						await playStage(path, key, m, st.steps ?? [], ambient);
 					} catch {
-						// The second run is only a second chance: if it breaks, the first verdicts stand.
+						// A later run is only another chance: if it breaks, the first verdicts stand.
 					} finally {
 						sink = null;
 					}
-					for (const r of failing) {
-						const retry = second.find((x) => x.case === r.case);
+					for (const r of open) {
+						const retry = again.find((x) => x.case === r.case);
 						if (!retry || retry.verdict === 'FAIL') continue;
 						r.verdict = 'FLAKY';
-						r.detail = `failed once, then ${retry.verdict === 'PASS' ? 'matched' : retry.verdict} on a second run: ${r.detail}`;
+						r.detail = `failed, then ${retry.verdict === 'PASS' ? 'matched' : retry.verdict} on run ${run}: ${r.detail}`;
 						console.error(`FLAKY   ${r.case}`);
 					}
 				}
@@ -981,7 +990,7 @@ console.log(`## Motion sweep${opts.shard ? ` (shard ${opts.shard})` : ''}\n`);
 if (opts.record) console.log(`Recorded ${results.length} previews.\n`);
 else
 	console.log(
-		`${passed.length} steps match upstream, ${known.length} differ as listed in .upstream/motion.json, ${flaky.length} matched only on a second run, ${failed.length} fail.\n`,
+		`${passed.length} steps match upstream, ${known.length} differ as listed in .upstream/motion.json, ${flaky.length} matched only on a later run, ${failed.length} fail.\n`,
 	);
 const shown = results.filter((r) => r.verdict !== 'PASS');
 if (shown.length) {

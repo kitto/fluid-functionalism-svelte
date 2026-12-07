@@ -13,7 +13,7 @@
 		},
 		{
 			"case": "^/docs/(color-picker|surfaces) ",
-			"element": "span\\.block\\.rounded-none",
+			"element": "span\\.block\\.rounded-none|div\\.absolute\\.pointer-events-none\\.rounded-none",
 			"reason": "Site-only: upstream's color picker imports the Radix Slider; this port builds it on the Base UI Slider (DIVERGENCES: color-picker), whose thumb follows a press on the rail on its own timing."
 		},
 		{
