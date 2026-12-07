@@ -288,8 +288,13 @@ const allowed = (() => {
 const looseKey = (line) => {
 	const m = /^(\w+): (.*?)(?: "([^"]*)")?$/.exec(normalize(line));
 	// Text after a colon is often a measured readout ("Weight only: 2.4px wider", "same width"),
-	// which varies with the machine's font rendering, and so are numbers elsewhere in text.
-	const text = (m?.[3] ?? '').replace(/:.*/, ':').replace(/\d+(?:\.\d+)?/g, '#');
+	// which varies with the machine's font rendering, and so are numbers elsewhere in text. Day
+	// and month names come from today's date (a date picker's trigger), so they go too.
+	const text = (m?.[3] ?? '')
+		.replace(/:.*/, ':')
+		.replace(/\d+(?:\.\d+)?/g, '#')
+		.replace(/Mon|Tue|Wed|Thu|Fri|Sat|Sun/g, 'D')
+		.replace(/Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec/g, 'M');
 	return m ? `${m[1]}: ${m[2].split(' > ').at(-1)} "${text}"` : line;
 };
 
