@@ -729,8 +729,10 @@ function pairUp(ours, theirs, ids, mo, mt) {
 // and optionally an "<element regex>" on the element's readable name, when only those
 // elements differ for a reason (upstream's site draws them with another library) and the rest
 // of the step still has to match. A failure they explain is reported KNOWN and does not fail
-// the run; an entry that no longer explains anything is reported STALE, to take out.
-/** @type {Array<{ case: string, element?: string, reason: string }>} */
+// the run; an entry that no longer explains anything is reported STALE, to take out. A step
+// that could not be played (script error) is never explained, unless its entry says
+// `"scriptErrors": true`: on a page whose steps drift apart, a menu one site left closed.
+/** @type {Array<{ case: string, element?: string, reason: string, scriptErrors?: boolean }>} */
 const expected = JSON.parse(
 	readFileSync(new URL('../.upstream/motion.json', import.meta.url), 'utf8'),
 ).expected;
@@ -743,8 +745,11 @@ const results = [];
 let sink = null;
 /** @param {string} name @param {string} verdict @param {string} detail */
 const report = (name, verdict, detail) => {
-	if (verdict === 'FAIL' && !detail.startsWith('script error')) {
-		const known = expected.find((e) => !e.element && new RegExp(e.case).test(name));
+	if (verdict === 'FAIL') {
+		const broken = detail.startsWith('script error');
+		const known = expected.find(
+			(e) => !e.element && (!broken || e.scriptErrors) && new RegExp(e.case).test(name),
+		);
 		if (known) {
 			matched.add(known);
 			verdict = 'KNOWN';

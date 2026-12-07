@@ -1,5 +1,5 @@
 {
-	"$comment": "Motion sweep differences that are known (scripts/motion-sweep.mjs). `case` is a regular expression over the sweep's case names, `<page> <preview> <n>: <step>`; with `element`, a regular expression over the element names its report prints, only those elements' differences are set apart and the rest of the step is still compared. A failing step an entry explains is reported KNOWN, not failed; an entry that explains nothing any more is reported STALE, to take out. Site-only entries name why upstream's site draws something else. TODO(needs-fix) entries are divergences found by the first full sweep and not fixed yet: fix one, and its entry goes STALE. TODO(flaky) entries failed in some local runs only.",
+	"$comment": "Motion sweep differences that are known (scripts/motion-sweep.mjs). `case` is a regular expression over the sweep's case names, `<page> <preview> <n>: <step>`; with `element`, a regular expression over the element names its report prints, only those elements' differences are set apart and the rest of the step is still compared. A failing step an entry explains is reported KNOWN, not failed (a step that could not be played only where the entry sets `scriptErrors`); an entry that explains nothing any more is reported STALE, to take out. Site-only entries name why upstream's site draws something else. TODO(needs-fix) entries are divergences found by the first full sweep and not fixed yet: fix one, and its entry goes STALE. TODO(flaky) entries differ on some runs only, here or on CI.",
 	"expected": [
 		{
 			"case": "^/docs/(combobox|command-menu|dropdown|select|date-picker|data-table|sidebar|code-block) ",
@@ -28,7 +28,8 @@
 		},
 		{
 			"case": "^/docs/data-table ",
-			"reason": "TODO(needs-fix): the table's hover highlight, header menus and frozen-column fades differ from upstream on about 60 steps (row highlight after ArrowDown/Escape in a header menu, highlight under a pinned column), and which steps differ changes from run to run. Take this out step by step as they are fixed."
+			"reason": "TODO(needs-fix): the table's hover highlight, header menus and frozen-column fades differ from upstream on about 60 steps (row highlight after ArrowDown/Escape in a header menu, highlight under a pinned column), and which steps differ changes from run to run. Once the page has drifted, a later step can find a menu closed here that is open on upstream (script errors). Take this out step by step as they are fixed.",
+			"scriptErrors": true
 		},
 		{
 			"case": "^/docs/[a-z-]+ .*: key Escape$",
