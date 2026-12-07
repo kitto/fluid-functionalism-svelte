@@ -847,8 +847,9 @@ for (const path of pages) {
 		if (opts.again) {
 			/** @type {{ stages: Record<string, { live?: boolean, steps?: Array<{ step: Step, trace?: Trace }> }> }} */
 			const theirs = JSON.parse(readFileSync(join(baseDir, file), 'utf8'));
-			/** @type {{ stages: Record<string, { ambient?: string[], steps?: Array<{ step: Step, trace?: Trace, error?: string }> }> }} */
+			/** @type {{ stages: Record<string, { ambient?: string[], steps?: Array<{ step: Step, trace?: Trace, error?: string }> }>, errors?: string[] }} */
 			const mine = JSON.parse(readFileSync(join(outDir, file), 'utf8'));
+			errors = mine.errors ?? [];
 			for (const [key, st] of Object.entries(theirs.stages)) {
 				const ours = mine.stages[key];
 				if (st.live) continue;
@@ -961,7 +962,8 @@ for (const path of pages) {
 				}
 				mine[key] = { ambient: [...ambient], steps: played };
 			}
-			writeFileSync(join(outDir, file), JSON.stringify({ path, stages: mine }));
+			// The page's own errors go with the traces, so --again reports them too.
+			writeFileSync(join(outDir, file), JSON.stringify({ path, stages: mine, errors }));
 		}
 	} catch (error) {
 		const message = error instanceof Error ? error.message : String(error);
