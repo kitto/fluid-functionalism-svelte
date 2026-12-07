@@ -210,7 +210,8 @@ export function compareFrames(
 			`shown/hidden differs on ${presenceMisses} frames, first at ${Math.round(firstPresenceMiss ?? 0)}ms (${label(firstPresenceEl ?? 0)})`,
 		);
 	for (const [key, w] of Object.entries(worst))
-		if (w.miss > 1 && (misses[key]?.length ?? 0) >= frames)
+		// Persistence counts frames, not misses: two elements off on one frame are one frame.
+		if (w.miss > 1 && new Set(misses[key]?.map((m) => m.at)).size >= frames)
 			problems.push(
 				`${key} off by ${(w.miss * TOL[key]).toFixed(key === 'o' ? 2 : 1)} at ${w.at}ms (${label(w.el)}, tolerance ${TOL[key]})`,
 			);
