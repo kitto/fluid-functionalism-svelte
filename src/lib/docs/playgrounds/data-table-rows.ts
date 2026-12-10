@@ -1,5 +1,5 @@
 // Ported from mickadesign/fluid-functionalism lib/docs/playgrounds/data-table-rows.ts @ d26eb157
-// Ported from mickadesign/fluid-functionalism lib/docs/playgrounds/data-table.tsx @ 033f95e7 (formatDay, PRIMITIVE_COLOR)
+// Ported from mickadesign/fluid-functionalism lib/docs/playgrounds/data-table.tsx @ d26eb157 (formatDay, PRIMITIVE_COLOR)
 // Ported from mickadesign/fluid-functionalism lib/preset/data-table-options.ts @ d26eb157 (TAGS, dataTableTagsFor)
 // The DataTable rows: the library describing itself, one row per component.
 // Svelte: only the home tile reads them (the playground is out of v1). This port ships the Base

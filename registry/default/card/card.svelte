@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/card.tsx @ 033f95e7 (Card) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/card.tsx @ d26eb157 (Card) -->
 <script lang="ts">
 	import { untrack } from 'svelte';
 	import { cn } from '#lib/utils.js';
@@ -115,10 +115,24 @@
 	const hasImage = $derived(!!image || images.length > 0);
 	const leadingImage = $derived(image ?? images[0]?.());
 	const inlineImage = $derived(isInline && hasImage);
+	// An inline card that opens with a media tile insets it from the left by
+	// what the row leaves above and below it at its minimum height: (60 − 32)
+	// / 2 = 14px, 1px less inside a frame, whose border the height includes.
+	// Text-led rows keep the wider text inset.
+	// Svelte: the card's own markup can't see its first child before it renders, so a `has-`
+	// variant finds a leading CardMedia in CSS and server-rendered HTML lays out right too.
+	const framed = $derived(!!group && separated && outlined);
+	const leadsWithMedia = $derived(
+		isInline &&
+			(framed
+				? 'has-[>div>[data-slot=card-media]:first-child]:pl-[13px]'
+				: 'has-[>div>[data-slot=card-media]:first-child]:pl-3.5'),
+	);
 	const clickable = $derived(!!href || !!onclick);
 	// Title weight follows the persistent selected state only — fluid hover
 	// previews via the highlight fill, not by bolding the label.
 	const emphasized = $derived(selected);
+	const hovers = $derived(clickable && !disabled && (group ? group.fluidHover : true));
 
 	// A standalone card (no group) is its own tile — always rounded + clipped.
 	// Inside a group, a separated tile carries its own rounding + clip only when
@@ -146,6 +160,9 @@
 		get hasImage() {
 			return hasImage;
 		},
+		get hovers() {
+			return hovers;
+		},
 		addImage: (entry) => {
 			images = [...images, entry];
 			return () => {
@@ -170,7 +187,12 @@
 					// column beside it (see the wrapper in the body below).
 					cn('flex flex-row items-center', compact ? 'gap-2.5' : 'gap-3')
 				: isInline
-					? cn('flex flex-row items-center', compact ? 'gap-2.5 pl-3' : 'gap-3 pl-4')
+					? cn(
+							'flex flex-row items-center',
+							compact ? 'gap-2.5' : 'gap-3',
+							compact ? 'pl-3' : 'pl-4',
+							leadsWithMedia,
+						)
 					: cn('flex flex-col', compact ? 'pb-3' : 'pb-4'),
 			// Standalone (no group) cards can't lean on the group highlight, so
 			// they carry their own hover tint when interactive.

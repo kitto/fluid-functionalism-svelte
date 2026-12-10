@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/slider.tsx @ 033f95e7 (CompactSlider, internal) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/slider.tsx @ d26eb157 (CompactSlider, internal) -->
 <script lang="ts">
 	// ---------------------------------------------------------------------------
 	// CompactSlider — the compact-step design (formerly the only `Slider`).
@@ -602,13 +602,18 @@
 			? THUMB_SIZE + 16
 			: THUMB_SIZE + (valuePosition === 'tooltip' ? 16 : 0)}px"
 		style:padding-top="{valuePosition === 'tooltip' ? 16 : 0}px"
-		onpointerenter={() => (isHovered = true)}
+		// Hover is the mouse's alone: a touch has none, and the mouse
+		// events a browser sends after a tap would leave the hover bar
+		// behind with nothing to clear it.
+		onpointerenter={(e) => {
+			if (e.pointerType === 'mouse') isHovered = true;
+		}}
 		onpointerleave={() => {
 			isHovered = false;
 			hoverPreview = null;
 		}}
-		onmousemove={(e) => {
-			if (dragging) return;
+		onpointermove={(e) => {
+			if (e.pointerType !== 'mouse' || dragging) return;
 			const trackEl = trackRef;
 			if (!trackEl) return;
 			const trackRect = trackEl.getBoundingClientRect();

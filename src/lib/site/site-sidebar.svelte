@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/components/sidebar.tsx @ 033f95e7 (SiteSidebar) -->
+<!-- Ported from mickadesign/fluid-functionalism app/components/sidebar.tsx @ d26eb157 (SiteSidebar) -->
 <script lang="ts">
 	// The site's own navigation rail — the Sidebar component, dogfooded.
 	// Svelte: the mobile sheet's settings block lands with the right panel. Rows link only to
@@ -13,6 +13,7 @@
 		SidebarMenuButton,
 	} from '#lib/components/ui/sidebar/index.js';
 	import { navComponents, navSystems } from '#lib/docs/nav.js';
+	import { systemSoonList } from '#lib/docs/components.js';
 	import NavGroup from './nav-group.svelte';
 	import SiteCommandMenuTrigger from './site-command-menu-trigger.svelte';
 	import NewDot from './new-dot.svelte';
@@ -55,7 +56,14 @@
 			</SidebarMenu>
 		</SidebarGroup>
 
-		<NavGroup label="System" entries={navSystems} {pathname} ariaLabel="System navigation" />
+		<NavGroup
+			label="System"
+			entries={[...navSystems, ...systemSoonList.map((e) => ({ ...e, soon: true }))].sort((a, b) =>
+				a.name.localeCompare(b.name),
+			)}
+			{pathname}
+			ariaLabel="System navigation"
+		/>
 		<NavGroup
 			label="Components"
 			entries={navComponents}

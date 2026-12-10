@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/base/slider.tsx @ 033f95e7
+// Ported from mickadesign/fluid-functionalism registry/base/slider.tsx @ d26eb157
 // Svelte: one component per file in this folder; this file keeps the types, the constants and
 // the pure helpers.
 import type { HTMLAttributes } from 'svelte/elements';
