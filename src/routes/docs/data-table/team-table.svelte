@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/data-table/capability-demos.tsx @ 033f95e7 (TeamTable) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/data-table/capability-demos.tsx @ d26eb157 (TeamTable) -->
 <script lang="ts">
 	import type { Row } from '@tanstack/table-core';
 	import {

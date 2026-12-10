@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/sidebar-core.tsx @ 033f95e7 (SidebarInset) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/sidebar-core.tsx @ d26eb157 (SidebarInset) -->
 <script lang="ts">
 	import { cn } from '#lib/utils.js';
 	import { useShape } from '#lib/shape-context/index.js';

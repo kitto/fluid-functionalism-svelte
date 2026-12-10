@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ 033f95e7 (FilterChip) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ d26eb157 (FilterChip) -->
 <script lang="ts" module>
 	import type { SizeVariant } from '#lib/size-context/index.js';
 	import type { DataTableFilterValue, ResolvedFilter } from './data-table.svelte.js';

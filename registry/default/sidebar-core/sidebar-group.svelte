@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/sidebar-core.tsx @ 033f95e7 (SidebarGroup) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/sidebar-core.tsx @ d26eb157 (SidebarGroup) -->
 <script lang="ts">
 	// Svelte: upstream finds the group's SidebarGroupLabel among its children and wraps
 	// everything after it (but the header actions) in the collapse wrapper. A Svelte component

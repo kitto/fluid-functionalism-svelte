@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/sidebar.tsx @ 033f95e7 (SidebarContent) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/sidebar.tsx @ d26eb157 (SidebarContent) -->
 <script lang="ts">
 	import { cn } from '#lib/utils.js';
 	import { ScrollArea } from '#lib/components/ui/scroll-area/index.js';

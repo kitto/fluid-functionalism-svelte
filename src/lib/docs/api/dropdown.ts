@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/api/dropdown.ts @ 033f95e7
+// Ported from mickadesign/fluid-functionalism lib/docs/api/dropdown.ts @ d26eb157
 // Svelte: React's types read as Svelte's (Snippet for ReactNode, a tag name or snippet for
 // render, class for className) and no asChild row, as .upstream/DIVERGENCES.md says.
 // The API reference of /docs/dropdown: its PropsTables and the API section

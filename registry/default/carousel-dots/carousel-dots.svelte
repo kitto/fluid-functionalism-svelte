@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/carousel-dots.tsx @ 033f95e7 (CarouselDots) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/carousel-dots.tsx @ d26eb157 (CarouselDots) -->
 <script lang="ts">
 	import { untrack } from 'svelte';
 	import { isMotionValue, motionValue, transformValue, type MotionValue } from 'motion';

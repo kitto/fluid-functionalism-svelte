@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/tooltip.tsx @ 033f95e7 (Tooltip) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/tooltip.tsx @ d26eb157 (Tooltip) -->
 <script lang="ts">
 	import { untrack } from 'svelte';
 	import type { HTMLAttributes } from 'svelte/elements';

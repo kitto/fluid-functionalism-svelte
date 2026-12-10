@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/calendar.tsx @ 033f95e7 (MonthCaption) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/calendar.tsx @ d26eb157 (MonthCaption) -->
 <script lang="ts">
 	import { presenceGroup, presenceList } from '#lib/motion/index.js';
 	import { omit } from '#lib/omit.js';

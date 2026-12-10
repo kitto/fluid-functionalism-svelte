@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ 033f95e7 (NumberEditor) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ d26eb157 (NumberEditor) -->
 <script lang="ts">
 	import { cn } from '#lib/utils.js';
 	import {

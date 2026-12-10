@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/skill/page.tsx @ 033f95e7 -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/skill/page.tsx @ d26eb157 -->
 <script lang="ts">
 	// Svelte: the skill is this port's, fluid-functionalism-svelte, so the title names it. No
 	// analytics: upstream's `track` call has no counterpart on this site.

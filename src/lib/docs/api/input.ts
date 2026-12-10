@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/api/input.ts @ 033f95e7
+// Ported from mickadesign/fluid-functionalism lib/docs/api/input.ts @ d26eb157
 // The API reference of /docs/input: its PropsTable and the API section of
 // /docs/input.md both read these, so the two cannot drift.
 import type { ApiTable, PropDef } from './types.js';

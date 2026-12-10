@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/api/textarea.ts @ 033f95e7
+// Ported from mickadesign/fluid-functionalism lib/docs/api/textarea.ts @ d26eb157
 // The API reference of /docs/textarea: its PropsTable and the API section of
 // /docs/textarea.md both read these, so the two cannot drift.
 import type { ApiTable, PropDef } from './types.js';

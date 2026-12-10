@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/input/page.tsx @ 033f95e7 -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/input/page.tsx @ d26eb157 -->
 <script lang="ts">
 	// Svelte: the code samples are Svelte.
 	import { Input } from '#lib/components/ui/input/index.js';

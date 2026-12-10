@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/components/bento-previews.tsx @ 033f95e7 (BreadcrumbPreview) -->
+<!-- Ported from mickadesign/fluid-functionalism app/components/bento-previews.tsx @ d26eb157 (BreadcrumbPreview) -->
 <script lang="ts">
 	import {
 		Breadcrumb,

@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/sidebar-menu.tsx @ 033f95e7 (MenuRowLabel) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/sidebar-menu.tsx @ d26eb157 (MenuRowLabel) -->
 <script lang="ts">
 	// Splits leading string children out as the label so it can get the
 	// ghost-span weight treatment; remaining element children (dots, trailing

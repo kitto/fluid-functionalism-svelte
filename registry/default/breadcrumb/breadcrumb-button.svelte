@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/breadcrumb.tsx @ 033f95e7 (BreadcrumbButton) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/breadcrumb.tsx @ d26eb157 (BreadcrumbButton) -->
 <script lang="ts">
 	// A crumb that acts instead of navigating: the trigger of a Dropdown on a
 	// step, or of the collapsed middle of the trail.

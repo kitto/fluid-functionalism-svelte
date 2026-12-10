@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/calendar.tsx @ 033f95e7 (Weeks, WeeksPanel) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/calendar.tsx @ d26eb157 (Weeks, WeeksPanel) -->
 <script lang="ts">
 	/**
 	 * The weeks of one month. Each month slides 10px in the direction of

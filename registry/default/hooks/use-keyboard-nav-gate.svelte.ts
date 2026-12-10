@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/hooks/use-keyboard-nav-gate.ts @ 033f95e7
+// Ported from mickadesign/fluid-functionalism registry/default/hooks/use-keyboard-nav-gate.ts @ d26eb157
 // Svelte: `open` is a getter, and `keyboardNavRef` is a `{ current }` object, as upstream's ref.
 import { POPUP_NAV_KEYS } from '#lib/popup/index.js';
 

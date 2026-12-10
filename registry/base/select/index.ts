@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/base/select.tsx @ 033f95e7 (exports)
+// Ported from mickadesign/fluid-functionalism registry/base/select.tsx @ d26eb157 (exports)
 export { default as Select, default } from './select.svelte';
 export { default as SelectTrigger } from './select-trigger.svelte';
 export { default as SelectContent } from './select-content.svelte';

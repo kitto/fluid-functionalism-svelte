@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/github-stars.ts @ 033f95e7
+// Ported from mickadesign/fluid-functionalism lib/github-stars.ts @ d26eb157
 // Svelte: the site is prerendered, so the count is read once per build (the root
 // +layout.server.ts), where upstream reads it per request with a 60s cache. The repo is
 // this port's: its registry is what the install prompt and the docs install.

@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism scripts/generate-reveal.mjs @ 033f95e7
+// Ported from mickadesign/fluid-functionalism scripts/generate-reveal.mjs @ d26eb157
 // @ts-nocheck -- upstream's plain JavaScript, kept as written.
 // Svelte: the site stylesheet is src/app.css, formatted by oxfmt, so the block is compared with
 // whitespace and quote style normalised and `oxfmt` runs after a write. The `reveal` item in

@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism app/docs/sizes/page.tsx @ 033f95e7 (TOOLBAR_CODE)
+// Ported from mickadesign/fluid-functionalism app/docs/sizes/page.tsx @ d26eb157 (TOOLBAR_CODE)
 // Svelte: the sample is Svelte. It lives outside the page because Vite's dependency scan reads
 // import lines out of a .svelte file's script as text, strings included.
 

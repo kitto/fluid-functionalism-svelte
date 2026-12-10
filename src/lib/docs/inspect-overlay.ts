@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/InspectOverlay.tsx @ 033f95e7 (measuring)
+// Ported from mickadesign/fluid-functionalism lib/docs/InspectOverlay.tsx @ d26eb157 (measuring)
 // Svelte: the overlay's measuring helpers, beside inspect-overlay.svelte, which draws it.
 
 /** Space reserved at the top/left of the frame for the rulers. */

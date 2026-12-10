@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/api/fluid-hover.ts @ 033f95e7
+// Ported from mickadesign/fluid-functionalism lib/docs/api/fluid-hover.ts @ d26eb157
 // Svelte: React's types read as Svelte's (Snippet for ReactNode, a tag name or snippet for
 // render, class for className) and no asChild row, as .upstream/DIVERGENCES.md says.
 // The API reference of /docs/fluid-hover: its PropsTables and the API section

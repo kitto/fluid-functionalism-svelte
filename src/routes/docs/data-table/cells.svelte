@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/data-table/capability-demos.tsx @ 033f95e7 (the badge cells) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/data-table/capability-demos.tsx @ d26eb157 (the badge cells) -->
 <!-- Svelte: the JSX the demos' columns return, as snippets the columns hand to renderSnippet. -->
 <script lang="ts" module>
 	import { Badge, type BadgeColor } from '#lib/components/ui/badge/index.js';

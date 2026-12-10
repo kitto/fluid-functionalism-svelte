@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/base/sidebar.tsx @ 033f95e7 (exports)
+// Ported from mickadesign/fluid-functionalism registry/base/sidebar.tsx @ d26eb157 (exports)
 export { default as Sidebar } from './sidebar.svelte';
 export { default as SidebarContent } from './sidebar-content.svelte';
 export type { SidebarProps, SidebarContentProps } from './sidebar.js';

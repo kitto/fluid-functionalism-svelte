@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/sidebar-core.tsx @ 033f95e7 (exports)
+// Ported from mickadesign/fluid-functionalism registry/default/sidebar-core.tsx @ d26eb157 (exports)
 // Svelte: `resolveSlotTemplate` has no counterpart (a part's `render` is a tag name or a snippet,
 // never an element to clone); SlotElement takes `render` itself. See DIVERGENCES.md.
 export { default as SidebarProvider } from './sidebar-provider.svelte';

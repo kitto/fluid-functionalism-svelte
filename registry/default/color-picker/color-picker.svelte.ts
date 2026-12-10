@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/color-picker.tsx @ 033f95e7
+// Ported from mickadesign/fluid-functionalism registry/default/color-picker.tsx @ d26eb157
 // Svelte: one component per file in this folder; this file keeps the types, the contexts, the
 // color math, the constants and the helpers they share.
 import { getContext, setContext, type Snippet } from 'svelte';

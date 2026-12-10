@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism app/sitemap.ts @ 033f95e7
+// Ported from mickadesign/fluid-functionalism app/sitemap.ts @ d26eb157
 // Svelte: src/routes/sitemap.xml/+server.ts serves this, prerendered, as the XML Next's
 // MetadataRoute.Sitemap renders. The pages come from the route files Vite sees (`+page.svelte`),
 // where upstream walks app/ for page.tsx; folders with a [param], (group) or leading _ are left

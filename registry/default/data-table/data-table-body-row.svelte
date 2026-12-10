@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ 033f95e7 (DataTableBodyRow, DataTableRowCells, RowTooltips) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ d26eb157 (DataTableBodyRow, DataTableRowCells, RowTooltips) -->
 <script lang="ts" module>
 	import type { Row, Table as TanStackTable } from '@tanstack/table-core';
 	import type { PinInfo, ShapeVariantKey } from './data-table.svelte.js';

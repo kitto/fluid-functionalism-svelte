@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/tooltip.tsx @ 033f95e7 (GroupBubble) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/tooltip.tsx @ d26eb157 (GroupBubble) -->
 <script lang="ts">
 	// A grouped tooltip's bubble. The first one in enters like any tooltip. One
 	// that opens while a neighbor's is still up starts from that bubble's shape

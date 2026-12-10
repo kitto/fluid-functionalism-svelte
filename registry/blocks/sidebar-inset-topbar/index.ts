@@ -1,2 +1,2 @@
-// Ported from mickadesign/fluid-functionalism registry/blocks/sidebar-app/inset-topbar.tsx @ 033f95e7
+// Ported from mickadesign/fluid-functionalism registry/blocks/sidebar-app/inset-topbar.tsx @ d26eb157
 export { default as SidebarInsetTopbar } from './sidebar-inset-topbar.svelte';

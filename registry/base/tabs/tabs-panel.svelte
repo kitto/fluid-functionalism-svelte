@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/tabs.tsx @ 033f95e7 (TabsPanel) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/tabs.tsx @ d26eb157 (TabsPanel) -->
 <script lang="ts">
 	// Rendered outside <Tabs> at every call site, so it cannot use Base UI's
 	// TabsPrimitive.Panel (which requires the TabsPrimitive.Root context). It stays a plain tabpanel

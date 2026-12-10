@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/skill/timeline.tsx @ 033f95e7 (Step) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/skill/timeline.tsx @ d26eb157 (Step) -->
 <script lang="ts">
 	/** One step: its resting dot (touch only), then a title and description
 	 *  that rest at 70% and come up to full strength while the step is active.

@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/calendar/page.tsx @ 033f95e7 -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/calendar/page.tsx @ d26eb157 -->
 <script lang="ts">
 	// Svelte: the code samples are Svelte; the pickers bind `selected` where upstream pairs it
 	// with onSelect, and the price is a `dayDetailContent` snippet for the node upstream returns.

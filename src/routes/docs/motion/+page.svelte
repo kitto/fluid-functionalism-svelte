@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/motion/page.tsx @ 033f95e7 -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/motion/page.tsx @ d26eb157 -->
 <script lang="ts">
 	// Svelte: `<motion.div layout>` balls slide with layoutSlide (src/lib/docs/layout-slide.ts),
 	// the modal exits with `out:presence`, and component chips link only to pages this site has.

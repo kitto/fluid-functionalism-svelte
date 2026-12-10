@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/api/field.ts @ 033f95e7
+// Ported from mickadesign/fluid-functionalism lib/docs/api/field.ts @ d26eb157
 // Svelte: React's names read as Svelte's (class, for, Snippet).
 // The API reference of /docs/field: its PropsTables and the API section of
 // /docs/field.md both read these, so the two cannot drift.

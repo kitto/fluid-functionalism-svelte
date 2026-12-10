@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/color-picker.tsx @ 033f95e7 (ChannelTooltip) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/color-picker.tsx @ d26eb157 (ChannelTooltip) -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { Tooltip } from '#lib/components/ui/tooltip/index.js';

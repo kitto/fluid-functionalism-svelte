@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/date-picker/page.tsx @ 033f95e7 -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/date-picker/page.tsx @ d26eb157 -->
 <script lang="ts">
 	// Svelte: the code samples are Svelte; the pickers bind their values where upstream pairs
 	// each with its change handler.

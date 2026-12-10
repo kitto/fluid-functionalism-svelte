@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/sizes/page.tsx @ 033f95e7 (TokenTable) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/sizes/page.tsx @ d26eb157 (TokenTable) -->
 <script lang="ts">
 	import { fontWeights } from '#lib/font-weight.js';
 	import { ScrollArea } from '#lib/components/ui/scroll-area/index.js';

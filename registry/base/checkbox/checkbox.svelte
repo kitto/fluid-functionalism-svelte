@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/checkbox.tsx @ 033f95e7 (Checkbox) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/checkbox.tsx @ d26eb157 (Checkbox) -->
 <script lang="ts">
 	// ---------------------------------------------------------------------------
 	// A single checkbox: the CheckboxGroup square on its own. A 1.5px --border

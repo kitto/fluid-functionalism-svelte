@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/sidebar-menu.tsx @ 033f95e7 (exports)
+// Ported from mickadesign/fluid-functionalism registry/default/sidebar-menu.tsx @ d26eb157 (exports)
 export { default as SidebarMenu } from './sidebar-menu.svelte';
 export { default as SidebarMenuItem } from './sidebar-menu-item.svelte';
 export { default as SidebarMenuButton } from './sidebar-menu-button.svelte';

@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/preset/card-options.ts @ 033f95e7 (CARD_BANNER, CARD_THUMB, tintCardArt)
+// Ported from mickadesign/fluid-functionalism lib/preset/card-options.ts @ d26eb157 (CARD_BANNER, CARD_THUMB, tintCardArt)
 // Svelte: only the two pictures and their tint; the playground's presets wait for the playgrounds.
 
 // An inline data-URI banner so the demo needs no asset files (CardImage

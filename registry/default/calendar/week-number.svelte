@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/calendar.tsx @ 033f95e7 (WeekNumber) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/calendar.tsx @ d26eb157 (WeekNumber) -->
 <script lang="ts">
 	import type { WeekNumberProps } from '#lib/day-picker/index.js';
 	import { cn } from '#lib/utils.js';

@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/message-scroller.tsx @ 033f95e7 (MessageScrollerButton) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/message-scroller.tsx @ d26eb157 (MessageScrollerButton) -->
 <script lang="ts">
 	/** Back to the end. Mounted only while there is somewhere to go. */
 	import { cn } from '#lib/utils.js';

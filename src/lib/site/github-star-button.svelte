@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/components/right-panel.tsx @ 033f95e7 (GitHubStarButton) -->
+<!-- Ported from mickadesign/fluid-functionalism app/components/right-panel.tsx @ d26eb157 (GitHubStarButton) -->
 <script lang="ts">
 	/** Standalone GitHub star-count button — rendered next to the "Make them yours" heading. */
 	import { Button } from '#lib/components/ui/button/index.js';

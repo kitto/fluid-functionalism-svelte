@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/skill/examples.tsx @ 033f95e7 (GenericTabs, TabsExample) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/skill/examples.tsx @ d26eb157 (GenericTabs, TabsExample) -->
 <script lang="ts">
 	// ---------------------------------------------------------------------------
 	// Tabs: weight without reflow and a sliding pill

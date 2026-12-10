@@ -19,7 +19,7 @@ description: >-
   read the stack fresh each run and write nothing.
 ---
 
-<!-- Ported from mickadesign/fluid-functionalism skills/fluid-functionalism/SKILL.md @ 033f95e7 -->
+<!-- Ported from mickadesign/fluid-functionalism skills/fluid-functionalism/SKILL.md @ d26eb157 -->
 
 # Fluid Functionalism for Svelte
 

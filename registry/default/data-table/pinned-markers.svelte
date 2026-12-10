@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ 033f95e7 (PinnedMarkers) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ d26eb157 (PinnedMarkers) -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 

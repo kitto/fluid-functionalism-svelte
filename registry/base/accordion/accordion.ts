@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/base/accordion.tsx @ 033f95e7
+// Ported from mickadesign/fluid-functionalism registry/base/accordion.tsx @ d26eb157
 // Svelte: one component per file in this folder; this file keeps the types and the contexts.
 import { getContext, setContext, type Snippet } from 'svelte';
 import type { HTMLAttributes, HTMLButtonAttributes } from 'svelte/elements';

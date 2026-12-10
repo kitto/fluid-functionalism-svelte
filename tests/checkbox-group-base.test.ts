@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism tests/checkbox-group-base.test.tsx @ 033f95e7
+// Ported from mickadesign/fluid-functionalism tests/checkbox-group-base.test.tsx @ d26eb157
 /**
  * Base UI checkbox group: a click on the square toggles its row exactly once.
  * Base UI replays a click on the square onto its hidden input, which sits

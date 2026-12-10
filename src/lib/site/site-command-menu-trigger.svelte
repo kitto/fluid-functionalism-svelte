@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/components/site-command-menu.tsx @ 033f95e7 (SiteCommandMenuTrigger) -->
+<!-- Ported from mickadesign/fluid-functionalism app/components/site-command-menu.tsx @ d26eb157 (SiteCommandMenuTrigger) -->
 <script lang="ts">
 	/** The "Search ⌘K" row at the top of the sidebar. */
 	import { KeyCaps } from '#lib/key-cap/index.js';

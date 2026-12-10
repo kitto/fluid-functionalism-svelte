@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/dropdown.tsx @ 033f95e7 (DropdownLabel) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/dropdown.tsx @ d26eb157 (DropdownLabel) -->
 <script lang="ts">
 	import type { HTMLAttributes } from 'svelte/elements';
 	import { cn } from '#lib/utils.js';

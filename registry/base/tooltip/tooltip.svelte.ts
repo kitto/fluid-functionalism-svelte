@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/base/tooltip.tsx @ 033f95e7
+// Ported from mickadesign/fluid-functionalism registry/base/tooltip.tsx @ d26eb157
 // Svelte: the components are `tooltip*.svelte` and `group-bubble.svelte`; this file keeps the
 // types, the contexts, the group store and the helpers they share.
 import { getContext, setContext, type Snippet } from 'svelte';

@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/typography/demos.tsx @ 033f95e7 (HeadingFontDemo, keepInPlace) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/typography/demos.tsx @ d26eb157 (HeadingFontDemo, keepInPlace) -->
 <script lang="ts" module>
 	/** Runs a change that resizes the page above `el` (a heading font swap
 	 *  grows the title and the scale specimen), then scrolls by however far

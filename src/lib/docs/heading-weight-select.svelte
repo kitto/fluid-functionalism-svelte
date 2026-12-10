@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism lib/docs/heading-font.tsx @ 033f95e7 (HeadingWeightSelect) -->
+<!-- Ported from mickadesign/fluid-functionalism lib/docs/heading-font.tsx @ d26eb157 (HeadingWeightSelect) -->
 <script lang="ts">
 	/**
 	 * Docs-site-only: the custom family's heading weight, Auto (the role

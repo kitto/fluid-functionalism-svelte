@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/data-table/demo-data.tsx @ 033f95e7 (SearchTable) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/data-table/demo-data.tsx @ d26eb157 (SearchTable) -->
 <script lang="ts">
 	import {
 		useDataTable,

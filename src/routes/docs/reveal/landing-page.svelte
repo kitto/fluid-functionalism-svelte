@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/reveal/demos.tsx @ 033f95e7 (LandingPage) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/reveal/demos.tsx @ d26eb157 (LandingPage) -->
 <script lang="ts">
 	/** The landing page. Nav and footer sit outside the preset, so they stay put. */
 	import { fontWeights } from '#lib/font-weight.js';

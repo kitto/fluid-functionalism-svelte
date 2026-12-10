@@ -1,6 +1,6 @@
 {
 	"upstream": "https://github.com/mickadesign/fluid-functionalism",
-	"sha": "033f95e7",
-	"month": "2026-10",
+	"sha": "d26eb157",
+	"month": "2026-11",
 	"$comment": "sha is the upstream commit every ported file is checked against. month is the last changelog month fully synced; it stays null until Phase 2 re-pins to the newest month."
 }

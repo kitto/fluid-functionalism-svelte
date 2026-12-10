@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism app/robots.ts @ 033f95e7
+// Ported from mickadesign/fluid-functionalism app/robots.ts @ d26eb157
 // Svelte: src/routes/robots.txt/+server.ts serves this, prerendered, as the file Next's
 // MetadataRoute.Robots renders, in the same order (rules, Host, Sitemap), on this port's domain.
 // The site runs on Cloudflare, so its bot rules stand in for Vercel Firewall below; there is no

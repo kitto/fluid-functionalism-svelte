@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism app/docs/surfaces/page.tsx @ 033f95e7 (helpers and data)
+// Ported from mickadesign/fluid-functionalism app/docs/surfaces/page.tsx @ d26eb157 (helpers and data)
 // Svelte: the page's plain helpers and data, shared by its demo components.
 import { shapeMap, type ShapeVariant } from '#lib/shape-context/index.js';
 import { ACCENT_VAR } from '#lib/accent.js';

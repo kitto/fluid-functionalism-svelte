@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/file-thumbnail.tsx @ 033f95e7
+// Ported from mickadesign/fluid-functionalism registry/default/file-thumbnail.tsx @ d26eb157
 // Svelte: the component is `file-thumbnail.svelte`; this file keeps the types, the pdf.js
 // loader and the object URL registry.
 

@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/typography/demos.tsx @ 033f95e7 (WeightOpszDemo) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/typography/demos.tsx @ d26eb157 (WeightOpszDemo) -->
 <script lang="ts">
 	import { animate, easeInOut, motionValue, transform } from 'motion';
 	import { fontWeights } from '#lib/font-weight.js';

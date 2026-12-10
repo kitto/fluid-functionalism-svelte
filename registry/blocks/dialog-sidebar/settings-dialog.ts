@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/blocks/dialog-sidebar/settings-dialog.tsx @ 033f95e7 (data and props)
+// Ported from mickadesign/fluid-functionalism registry/blocks/dialog-sidebar/settings-dialog.tsx @ d26eb157 (data and props)
 import type { IconName } from '#lib/icon-context/index.js';
 
 export interface SettingsSection {

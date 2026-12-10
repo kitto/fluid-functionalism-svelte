@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism tests/group-focus-ring.test.tsx @ 033f95e7
+// Ported from mickadesign/fluid-functionalism tests/group-focus-ring.test.tsx @ d26eb157
 // Svelte: upstream runs these for its Radix and Base UI flavors; the Radix flavor is out of this
 // port's scope, so only Base UI's run.
 /**
