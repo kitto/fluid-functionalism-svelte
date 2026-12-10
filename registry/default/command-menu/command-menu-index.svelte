@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/command-menu.tsx @ 033f95e7 (CommandMenuIndexContext.Provider) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/command-menu.tsx @ d26eb157 (CommandMenuIndexContext.Provider) -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { setCommandMenuIndexContext } from './command-menu.svelte.js';

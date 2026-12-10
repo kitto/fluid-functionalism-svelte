@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/blocks/sidebar-workspace-header.tsx @ 033f95e7
+// Ported from mickadesign/fluid-functionalism registry/blocks/sidebar-workspace-header.tsx @ d26eb157
 export { default as SidebarWorkspaceHeader } from './sidebar-workspace-header.svelte';
 export { default as WorkspaceTile } from './workspace-tile.svelte';
 export type {

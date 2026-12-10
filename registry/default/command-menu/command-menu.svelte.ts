@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/command-menu.tsx @ 033f95e7
+// Ported from mickadesign/fluid-functionalism registry/default/command-menu.tsx @ d26eb157
 // Svelte: each component is its own .svelte file; this file keeps the data types, the shortcut
 // and filter helpers, the contexts the parts share and the dialogs' peer list.
 import { getContext, setContext } from 'svelte';

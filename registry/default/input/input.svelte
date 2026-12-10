@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/input.tsx @ 033f95e7 (Input) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/input.tsx @ d26eb157 (Input) -->
 <script lang="ts">
 	import type { ChangeEventHandler } from 'svelte/elements';
 	import { cn } from '#lib/utils.js';

@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/heading-font.tsx @ 033f95e7 (context, labels)
+// Ported from mickadesign/fluid-functionalism lib/docs/heading-font.tsx @ d26eb157 (context, labels)
 // Svelte: the provider, the shortcut and the weight select are components beside this file
 // (heading-font-provider.svelte, heading-font-shortcut.svelte, heading-weight-select.svelte).
 import { getContext, setContext } from 'svelte';

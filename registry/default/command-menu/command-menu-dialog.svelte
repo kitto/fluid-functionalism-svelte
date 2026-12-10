@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/command-menu.tsx @ 033f95e7 (CommandMenuDialog) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/command-menu.tsx @ d26eb157 (CommandMenuDialog) -->
 <script lang="ts" module>
 	import type { Snippet } from 'svelte';
 

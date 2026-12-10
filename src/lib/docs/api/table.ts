@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/api/table.ts @ 033f95e7
+// Ported from mickadesign/fluid-functionalism lib/docs/api/table.ts @ d26eb157
 // The API reference of /docs/table: its PropsTables and the API section
 // of /docs/table.md both read these, so the two cannot drift.
 import type { ApiTable, PropDef } from './types.js';

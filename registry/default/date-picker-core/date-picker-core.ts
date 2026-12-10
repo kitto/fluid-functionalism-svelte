@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/date-picker-core.tsx @ 033f95e7
+// Ported from mickadesign/fluid-functionalism registry/default/date-picker-core.tsx @ d26eb157
 // Svelte: the parts are one `.svelte` file each; this file keeps the pure helpers, the types and
 // the constants they share.
 import type { Component, Snippet } from 'svelte';

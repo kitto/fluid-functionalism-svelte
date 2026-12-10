@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism lib/docs/fake-cursor.tsx @ 033f95e7 (FakeCursor) -->
+<!-- Ported from mickadesign/fluid-functionalism lib/docs/fake-cursor.tsx @ d26eb157 (FakeCursor) -->
 <script lang="ts">
 	/** A scripted pointer for demos, so a behaviour shows without the reader
 	 *  moving. The arrow's tip sits at (x, y) in the positioned parent. */

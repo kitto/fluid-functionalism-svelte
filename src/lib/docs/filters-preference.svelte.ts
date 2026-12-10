@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/filters-preference.tsx @ 033f95e7
+// Ported from mickadesign/fluid-functionalism lib/docs/filters-preference.tsx @ d26eb157
 // Svelte: the provider is filters-preference-provider.svelte; this file keeps the context and
 // the hook.
 import { getContext, onMount, setContext } from 'svelte';

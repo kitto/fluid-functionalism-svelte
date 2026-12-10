@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/tooltip.tsx @ 033f95e7 (TooltipPortalContainer) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/tooltip.tsx @ d26eb157 (TooltipPortalContainer) -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { setTooltipPortalContainer } from './tooltip.svelte.js';

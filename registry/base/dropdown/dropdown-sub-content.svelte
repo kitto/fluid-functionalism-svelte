@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/dropdown.tsx @ 033f95e7 (DropdownSubContent) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/dropdown.tsx @ d26eb157 (DropdownSubContent) -->
 <script lang="ts">
 	import { useDirection } from '@mattpilott/base-ui-svelte/direction-provider';
 	import {

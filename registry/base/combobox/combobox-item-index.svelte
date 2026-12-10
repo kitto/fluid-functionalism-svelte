@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/combobox.tsx @ 033f95e7 (ComboboxItemIndexContext.Provider) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/combobox.tsx @ d26eb157 (ComboboxItemIndexContext.Provider) -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { setComboboxItemIndex } from './combobox.js';

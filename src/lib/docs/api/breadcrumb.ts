@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/api/breadcrumb.ts @ 033f95e7
+// Ported from mickadesign/fluid-functionalism lib/docs/api/breadcrumb.ts @ d26eb157
 // Svelte: React's types read as Svelte's (Snippet for ReactNode, onclick for onClick, class
 // for className), as .upstream/DIVERGENCES.md says.
 // The API reference of /docs/breadcrumb: its PropsTables and the API section

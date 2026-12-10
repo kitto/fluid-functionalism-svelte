@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ 033f95e7 (DataTableColumnHeader) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ d26eb157 (DataTableColumnHeader) -->
 <script lang="ts" module>
 	import type { Column } from '@tanstack/table-core';
 	export interface DataTableColumnHeaderProps<TData, TValue> {

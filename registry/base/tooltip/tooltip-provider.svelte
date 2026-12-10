@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/tooltip.tsx @ 033f95e7 (TooltipProvider) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/tooltip.tsx @ d26eb157 (TooltipProvider) -->
 <script lang="ts">
 	import { Tooltip as TooltipPrimitive } from '@mattpilott/base-ui-svelte/tooltip';
 	import {

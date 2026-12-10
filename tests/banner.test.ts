@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism tests/banner.test.tsx @ 033f95e7
+// Ported from mickadesign/fluid-functionalism tests/banner.test.tsx @ d26eb157
 /**
  * Banner's appear and dismiss are hand-rolled on framer's presence API (the
  * row and the banner move separately). These pin the behaviours that are easy

@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism app/docs/thinking-steps/page.tsx @ 033f95e7 (the code samples)
+// Ported from mickadesign/fluid-functionalism app/docs/thinking-steps/page.tsx @ d26eb157 (the code samples)
 // Svelte: the samples are Svelte, and live outside the page because Vite's dependency scan
 // reads import lines out of a .svelte file's script as text, strings included.
 

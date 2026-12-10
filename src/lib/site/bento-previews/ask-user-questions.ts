@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism app/components/bento-previews.tsx @ 033f95e7 (askUserExampleQuestions)
+// Ported from mickadesign/fluid-functionalism app/components/bento-previews.tsx @ d26eb157 (askUserExampleQuestions)
 import type { AskUserQuestion } from '#lib/components/ui/ask-user-questions/index.js';
 
 // Same eight questions as the docs page's first "Example" section, so the

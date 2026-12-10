@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/reveal/page.tsx @ 033f95e7 -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/reveal/page.tsx @ d26eb157 -->
 <script lang="ts">
 	// The Reveal page is the source the rest follows. When its content, values,
 	// or classes change, update in the same change:

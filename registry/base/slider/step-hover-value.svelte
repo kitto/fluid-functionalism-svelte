@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/slider.tsx @ 033f95e7 (StepHoverValue, internal) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/slider.tsx @ d26eb157 (StepHoverValue, internal) -->
 <script lang="ts">
 	import { untrack } from 'svelte';
 	import { Tooltip, TooltipGroup } from '#lib/components/ui/tooltip/index.js';

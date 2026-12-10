@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/base/tooltip.tsx @ 033f95e7 (exports)
+// Ported from mickadesign/fluid-functionalism registry/base/tooltip.tsx @ d26eb157 (exports)
 export { default as Tooltip } from './tooltip.svelte';
 export { default as TooltipGroup } from './tooltip-group.svelte';
 export { default as TooltipPortalContainer } from './tooltip-portal-container.svelte';

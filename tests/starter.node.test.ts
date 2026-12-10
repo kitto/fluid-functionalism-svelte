@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism tests/starter.test.mjs @ 033f95e7, with the starter
+// Ported from mickadesign/fluid-functionalism tests/starter.test.mjs @ d26eb157, with the starter
 // parts of tests/install-prompt.test.ts and tests/accent.test.ts
 // Starter guards: the settings slug round-trips for every combination, the
 // item lists every component once (one icon set), and the generated files compile.
@@ -45,7 +45,7 @@ const SHELL: StarterFile[] = manifest.items
 		content: readFileSync(f.path, 'utf8'),
 	}));
 
-/** Every combination of the six settings (1 × 3 × 2 × 4 × 3 × 17 = 1224). */
+/** Every combination of the six settings (1 × 3 × 2 × 5 × 3 × 17 = 1530). */
 function allSettings(): StarterSettings[] {
 	let combos: Record<string, string>[] = [{}];
 	for (const [key, values] of Object.entries(SETTING_VALUES)) {
@@ -60,9 +60,9 @@ describe('starter slug', () => {
 		expect(parseStarterSlug(DEFAULT_SLUG)).toEqual({ ok: true, settings: STARTER_DEFAULTS });
 	});
 
-	it('round-trips all 1224 combinations', () => {
+	it('round-trips all 1530 combinations', () => {
 		const combos = allSettings();
-		expect(combos).toHaveLength(1224);
+		expect(combos).toHaveLength(1530);
 		for (const s of combos) {
 			expect(parseStarterSlug(starterSlug(s)), `${starterSlug(s)}`).toEqual({
 				ok: true,
@@ -117,6 +117,24 @@ describe('starter item', () => {
 				d.startsWith('icons-'),
 			),
 		).toBe(false);
+	});
+
+	it('installs icons-fluid alone for Fluid, and the providers pass its map', () => {
+		const s = { ...STARTER_DEFAULTS, icons: 'fluid' } as const;
+		const deps = starterRegistryDeps(manifest.items, s);
+		expect(deps.filter((d) => d.startsWith('icons-'))).toEqual(['icons-fluid']);
+		const providers = starterFiles(s, SHELL, SITE).find((f) =>
+			f.target.endsWith('providers.svelte'),
+		)!.content;
+		expect(providers).toContain(`import { fluidIcons } from '$LIB$/icons-fluid/index.js';`);
+		expect(providers).toContain('icons={fluidIcons}');
+		expect(
+			(
+				manifest.items.find((i) => i.name === 'icons-fluid') as unknown as {
+					registryDependencies: string[];
+				}
+			).registryDependencies,
+		).toEqual(['icon-context', 'shape-context']);
 	});
 
 	it('points every dependency at its served payload, relative to the starter', () => {

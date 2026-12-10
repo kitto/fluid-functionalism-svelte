@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/lib/icon-context.tsx @ 033f95e7
+// Ported from mickadesign/fluid-functionalism registry/default/lib/icon-context.tsx @ d26eb157
 // Svelte: icons come from @lucide/svelte, `className` is `class`, the provider is
 // `icon-provider.svelte`, and the hooks return live values (see `live.ts`).
 

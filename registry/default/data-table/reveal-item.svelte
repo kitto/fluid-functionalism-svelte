@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ 033f95e7 (RevealItem) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ d26eb157 (RevealItem) -->
 <script lang="ts">
 	import { untrack, type Snippet } from 'svelte';
 	import { spring } from '#lib/springs.js';

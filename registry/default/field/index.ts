@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/field.tsx @ 033f95e7 (the exports)
+// Ported from mickadesign/fluid-functionalism registry/default/field.tsx @ d26eb157 (the exports)
 export { default as Field } from './field.svelte';
 export { default as FieldContent } from './field-content.svelte';
 export { default as FieldDescription } from './field-description.svelte';

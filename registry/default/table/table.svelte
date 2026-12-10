@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/table.tsx @ 033f95e7 (Table) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/table.tsx @ d26eb157 (Table) -->
 <script lang="ts">
 	import { untrack } from 'svelte';
 	import { cn } from '#lib/utils.js';

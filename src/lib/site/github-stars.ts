@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism app/components/right-panel.tsx @ 033f95e7 (GitHubStarsContext, formatStars)
+// Ported from mickadesign/fluid-functionalism app/components/right-panel.tsx @ d26eb157 (GitHubStarsContext, formatStars)
 // Svelte: the count comes from the build (src/routes/+layout.server.ts). Upstream's client
 // fallback through /api/stars has no counterpart on a prerendered site: an empty count
 // stays empty until the next build.

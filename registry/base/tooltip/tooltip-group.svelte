@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/tooltip.tsx @ 033f95e7 (TooltipGroup) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/tooltip.tsx @ d26eb157 (TooltipGroup) -->
 <script lang="ts">
 	import TooltipProvider from './tooltip-provider.svelte';
 	import {

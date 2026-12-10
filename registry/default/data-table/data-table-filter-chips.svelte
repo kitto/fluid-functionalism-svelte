@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ 033f95e7 (DataTableFilterChips) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ d26eb157 (DataTableFilterChips) -->
 <script lang="ts" generics="TData">
 	import type { Snippet } from 'svelte';
 	import type { Column, Table as TanStackTable } from '@tanstack/table-core';

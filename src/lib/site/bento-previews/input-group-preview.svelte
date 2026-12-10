@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/components/bento-previews.tsx @ 033f95e7 (InputGroupPreview) -->
+<!-- Ported from mickadesign/fluid-functionalism app/components/bento-previews.tsx @ d26eb157 (InputGroupPreview) -->
 <script lang="ts">
 	import { InputGroup, InputField } from '#lib/components/ui/input-group/index.js';
 	import { useIcons } from '#lib/icon-context/index.js';

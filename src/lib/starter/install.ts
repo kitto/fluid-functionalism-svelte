@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/starter/install.ts @ 033f95e7
+// Ported from mickadesign/fluid-functionalism lib/starter/install.ts @ d26eb157
 // ---------------------------------------------------------------------------
 // The starter: one registry item that turns a fresh SvelteKit app (sv create, then
 // shadcn-svelte init) into a Fluid Functionalism app with every component installed and the
@@ -36,6 +36,7 @@ const ICON_SETS: Record<
 	tabler: { item: 'icons-tabler', exportName: 'tablerIcons' },
 	phosphor: { item: 'icons-phosphor', exportName: 'phosphorIcons' },
 	hugeicons: { item: 'icons-hugeicons', exportName: 'hugeiconsIcons' },
+	fluid: { item: 'icons-fluid', exportName: 'fluidIcons' },
 };
 
 /** A file the starter writes. Svelte: shadcn-svelte places a `registry:page` under
@@ -77,7 +78,13 @@ export const SETTING_LABELS = {
 	theme: { system: 'System', light: 'Light', dark: 'Dark' },
 	shape: { sharp: 'Sharp', rounded: 'Rounded', pill: 'Pill' },
 	size: { default: 'Default', compact: 'Compact' },
-	icons: { lucide: 'Lucide', tabler: 'Tabler', phosphor: 'Phosphor', hugeicons: 'HugeIcons' },
+	icons: {
+		lucide: 'Lucide',
+		tabler: 'Tabler',
+		phosphor: 'Phosphor',
+		hugeicons: 'HugeIcons',
+		fluid: 'Fluid Functionalism',
+	},
 	base: { radix: 'Radix', base: 'Base UI' },
 	accent: Object.fromEntries(Object.entries(ACCENT_PRESETS).map(([k, v]) => [k, v.label])) as {
 		[K in keyof typeof ACCENT_PRESETS]: string;

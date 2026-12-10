@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/card.tsx @ 033f95e7 (CardButton) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/card.tsx @ d26eb157 (CardButton) -->
 <script lang="ts">
 	import { cn } from '#lib/utils.js';
 	import { fontWeights } from '#lib/font-weight.js';

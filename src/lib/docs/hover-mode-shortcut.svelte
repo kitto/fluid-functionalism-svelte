@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism lib/docs/hover-mode.tsx @ 033f95e7 (HoverModeShortcut) -->
+<!-- Ported from mickadesign/fluid-functionalism lib/docs/hover-mode.tsx @ d26eb157 (HoverModeShortcut) -->
 <script lang="ts">
 	/**
 	 * Docs-site-only global shortcut: H flips the hover and toasts the result.

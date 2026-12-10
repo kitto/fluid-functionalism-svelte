@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/field.tsx @ 033f95e7 (FieldDescription) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/field.tsx @ d26eb157 (FieldDescription) -->
 <script lang="ts">
 	import { cn } from '#lib/utils.js';
 	import { fontWeights } from '#lib/font-weight.js';

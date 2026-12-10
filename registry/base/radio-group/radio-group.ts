@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/base/radio-group.tsx @ 033f95e7
+// Ported from mickadesign/fluid-functionalism registry/base/radio-group.tsx @ d26eb157
 // Svelte: the components are `radio-group.svelte` and `radio-item.svelte`; this file keeps the
 // types, the group context and the pointer-focus flag they share.
 import { getContext, setContext, type Snippet } from 'svelte';

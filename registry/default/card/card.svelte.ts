@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/card.tsx @ 033f95e7
+// Ported from mickadesign/fluid-functionalism registry/default/card.tsx @ d26eb157
 // Svelte: the parts are `card*.svelte`; this file keeps the types, the two contexts and the
 // button variants they share.
 import { getContext, setContext, type Snippet } from 'svelte';
@@ -47,6 +47,8 @@ export interface CardGroupContextValue {
 	/** Inner hairline dividers are drawn between adjacent cards. */
 	readonly divided: boolean;
 	readonly outlined: boolean;
+	/** The group's highlight glides over its clickable cards. */
+	readonly fluidHover: boolean;
 	/** Svelte: the group's element, so a card can tell it is a direct child. */
 	readonly element: HTMLElement | null;
 	/** Svelte: joins the group; the slot's place is `indexOf(slot)`. */
@@ -86,6 +88,9 @@ export interface CardContextValue {
 	 *  column beside the image, so the footer drops below the text (hugged and
 	 *  vertically centred) instead of trailing to the right. */
 	readonly hasImage: boolean;
+	/** The card takes a hover fill: the group's gliding highlight, or its own
+	 *  tint when it stands alone. */
+	readonly hovers: boolean;
 	/** Svelte: a CardImage announces itself here, for upstream's scan of the card's children. */
 	addImage?: (entry: () => CardImageEntry) => () => void;
 }
@@ -97,6 +102,7 @@ const defaultCardContext: CardContextValue = {
 	orientation: 'card',
 	clickable: false,
 	hasImage: false,
+	hovers: false,
 };
 
 export function setCardContext(value: CardContextValue) {
@@ -188,6 +194,11 @@ export interface CardMediaProps {
 	logoAlt?: string;
 	icon?: IconComponent;
 	size?: number;
+	/** Draws the icon in the app's accent on an accent-tinted tile. Only on a
+	 *  card with no hover fill (fluid hover off, or a card that isn't
+	 *  clickable): under the highlight a coloured tile would compete with it,
+	 *  so there the tile stays neutral. @default false */
+	accent?: boolean;
 	class?: string;
 }
 

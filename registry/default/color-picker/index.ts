@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/color-picker.tsx @ 033f95e7 (exports)
+// Ported from mickadesign/fluid-functionalism registry/default/color-picker.tsx @ d26eb157 (exports)
 // parseColor and buildParsed are exported so code outside the panel can read
 // a color string or build the same ParsedColor shape onValueChange hands out.
 export { default as ColorPicker } from './color-picker.svelte';

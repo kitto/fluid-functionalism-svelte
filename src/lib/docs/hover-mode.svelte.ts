@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/hover-mode.tsx @ 033f95e7
+// Ported from mickadesign/fluid-functionalism lib/docs/hover-mode.tsx @ d26eb157
 // Svelte: the provider, override and shortcut are hover-mode-provider.svelte,
 // hover-mode-override.svelte and hover-mode-shortcut.svelte; this file keeps the labels and the
 // context.

@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/components/site-command-menu.tsx @ 033f95e7 (SiteCommandMenu) -->
+<!-- Ported from mickadesign/fluid-functionalism app/components/site-command-menu.tsx @ d26eb157 (SiteCommandMenu) -->
 <script lang="ts">
 	// Svelte: the rows' data and what this port leaves out are in site-command-menu-items.ts.
 	import { goto } from '$app/navigation';

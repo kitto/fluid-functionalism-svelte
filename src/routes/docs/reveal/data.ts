@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism app/docs/reveal/demos.tsx @ 033f95e7 (the demo data)
+// Ported from mickadesign/fluid-functionalism app/docs/reveal/demos.tsx @ d26eb157 (the demo data)
 // Tidepool, a made-up shared inbox: its landing page and the app itself.
 import type { IconName } from '#lib/icon-context/index.js';
 

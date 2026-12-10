@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/banner.tsx @ 033f95e7 (Banner) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/banner.tsx @ d26eb157 (Banner) -->
 <script lang="ts">
 	import { untrack } from 'svelte';
 	import { cn } from '#lib/utils.js';

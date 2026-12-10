@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/typography/demos.tsx @ 033f95e7 (Specimen) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/typography/demos.tsx @ d26eb157 (Specimen) -->
 <script lang="ts">
 	/** One side of a before/after: a framed specimen with its verdict under it,
 	 *  as on the fluid hover page. */

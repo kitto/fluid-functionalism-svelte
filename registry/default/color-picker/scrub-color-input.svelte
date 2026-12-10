@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/color-picker.tsx @ 033f95e7 (ScrubColorInput) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/color-picker.tsx @ d26eb157 (ScrubColorInput) -->
 <script lang="ts">
 	import { NumberField } from '@mattpilott/base-ui-svelte/number-field';
 	import { cn } from '#lib/utils.js';

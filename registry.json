@@ -1646,6 +1646,32 @@
 			"categories": ["lib"]
 		},
 		{
+			"name": "icons-fluid",
+			"type": "registry:lib",
+			"title": "Fluid Icon Set",
+			"description": "Fluid glyphs for every icon slot the components look up, with corners that follow the radius (sharp, rounded or pill). Pass the map to IconProvider (or FluidProvider's icons prop) and every component draws Fluid.",
+			"registryDependencies": ["icon-context", "shape-context"],
+			"files": [
+				{
+					"path": "registry/default/lib/icons-fluid/fluid-icon.svelte",
+					"type": "registry:lib",
+					"target": "icons-fluid/fluid-icon.svelte"
+				},
+				{
+					"path": "registry/default/lib/icons-fluid/icons-fluid.ts",
+					"type": "registry:lib",
+					"target": "icons-fluid/icons-fluid.ts"
+				},
+				{
+					"path": "registry/default/lib/icons-fluid/index.ts",
+					"type": "registry:lib",
+					"target": "icons-fluid/index.ts"
+				}
+			],
+			"docs": "Docs: https://fluidfunctionalismsvelte.com/docs (Icons). Part of Fluid Functionalism — https://fluidfunctionalismsvelte.com",
+			"categories": ["lib"]
+		},
+		{
 			"name": "reveal",
 			"type": "registry:theme",
 			"title": "Reveal",

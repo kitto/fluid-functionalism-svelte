@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/command-menu/page.tsx @ 033f95e7 -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/command-menu/page.tsx @ d26eb157 -->
 <script lang="ts">
 	// Svelte: the code samples are Svelte. The Playground section waits for the playgrounds
 	// (not in version 1), so the dialog section's ⌘K opens the site's own menu.

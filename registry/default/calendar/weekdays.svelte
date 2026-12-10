@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/calendar.tsx @ 033f95e7 (Weekdays) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/calendar.tsx @ d26eb157 (Weekdays) -->
 <script lang="ts">
 	// DayPicker's own weekday row never renders. Stacked months show one row,
 	// pinned above both grids; sliding sideways (1 month or 2), each month's row

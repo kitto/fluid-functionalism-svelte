@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/sidebar-menu.tsx @ 033f95e7 (SidebarMenuSkeleton) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/sidebar-menu.tsx @ d26eb157 (SidebarMenuSkeleton) -->
 <script lang="ts" module>
 	// Deterministic width cycle (not Math.random) so server and client render the
 	// same markup — a random width per render is a hydration mismatch.

@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/accent.ts @ 033f95e7
+// Ported from mickadesign/fluid-functionalism lib/accent.ts @ d26eb157
 // ---------------------------------------------------------------------------
 // The accent: the one brand color of the system, read by every focus ring,
 // the switch track, the drop and swatch rings and the copy highlight through

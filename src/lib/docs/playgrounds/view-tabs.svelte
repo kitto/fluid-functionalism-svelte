@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism lib/docs/playgrounds/view-tabs.tsx @ 033f95e7 (ViewTabs) -->
+<!-- Ported from mickadesign/fluid-functionalism lib/docs/playgrounds/view-tabs.tsx @ d26eb157 (ViewTabs) -->
 <script lang="ts" module>
 	// Saved views as tabs you can rename, delete and reorder: the Saved views
 	// demo's. Docs code, built from the library's Tabs.

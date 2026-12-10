@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism tests/changelog.test.ts @ 033f95e7 (latestMarks)
+// Ported from mickadesign/fluid-functionalism tests/changelog.test.ts @ d26eb157 (latestMarks)
 // Svelte: only the release marks are ported; the parser's format checks, /changelog.md and the
 // migration prompts port with the changelog page. Releases are passed as a map of file contents
 // (load.server.ts reads them through Vite) instead of a temp directory.
@@ -110,16 +110,18 @@ describe('latestMarks', () => {
 				'breadcrumb',
 				'calendar',
 				'checkbox',
+				'code-block',
 				'context-menu',
 				'data-table',
 				'date-picker',
 				'field',
+				'icons',
 				'input',
 				'reveal',
 				'textarea',
 				'typography',
 			].sort(),
 		);
-		expect(latestMarks().ahead).toEqual(AHEAD_OF_RELEASE[1].slugs);
+		expect(latestMarks().ahead).toEqual(AHEAD_OF_RELEASE[2].slugs);
 	});
 });

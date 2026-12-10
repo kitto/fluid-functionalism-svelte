@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/typography/demos.tsx @ 033f95e7 (NumbersDemo) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/typography/demos.tsx @ d26eb157 (NumbersDemo) -->
 <script lang="ts">
 	import { useReducedMotion } from '#lib/motion/index.js';
 	import ComponentPreview from '#lib/docs/component-preview.svelte';

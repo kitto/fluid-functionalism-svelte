@@ -1,7 +1,12 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/lib/shape-context.tsx @ 033f95e7 (ShapeProvider) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/lib/shape-context.tsx @ d26eb157 (ShapeProvider) -->
 <script lang="ts">
 	import { untrack, type Snippet } from 'svelte';
-	import { setShapeContext, shapeMap, type ShapeVariant } from './shape-context.js';
+	import {
+		hasShapeProvider,
+		setShapeContext,
+		shapeMap,
+		type ShapeVariant,
+	} from './shape-context.js';
 
 	let {
 		children,
@@ -12,6 +17,9 @@
 	} = $props();
 
 	let shape = $state<ShapeVariant>(untrack(() => defaultShape));
+	// A provider inside another scopes its subtree only (one column of a demo
+	// drawn in a fixed shape): the page-wide radius stays the outer one's.
+	const nested = hasShapeProvider();
 	let transitionTimeout: ReturnType<typeof setTimeout> | null = null;
 
 	// Run a state change under the `.transitioning` guard (added + reflow-flushed
@@ -37,6 +45,7 @@
 	// system — e.g. the @layer base :focus-visible fallback ring in
 	// globals.css. Set on <html> so portalled content sees it too.
 	$effect(() => {
+		if (nested) return;
 		document.documentElement.style.setProperty(
 			'--shape-input-radius',
 			`${shapeMap[shape].bgRadius}px`,

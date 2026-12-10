@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/dropdown-sub.tsx @ 033f95e7
+// Ported from mickadesign/fluid-functionalism registry/default/dropdown-sub.tsx @ d26eb157
 // Svelte: SubmenuChevron is submenu-chevron.svelte; this file keeps the hooks and constants.
 import { untrack } from 'svelte';
 import type { UseFluidHoverReturn } from '#lib/hooks/use-fluid-hover.svelte.js';

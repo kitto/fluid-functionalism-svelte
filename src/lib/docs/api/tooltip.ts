@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/api/tooltip.ts @ 033f95e7
+// Ported from mickadesign/fluid-functionalism lib/docs/api/tooltip.ts @ d26eb157
 // Svelte: React's types read as Svelte's (string or Snippet for ReactNode, a snippet that
 // spreads its props for the trigger element, class for className).
 // The API reference of /docs/tooltip: its PropsTables and the API section

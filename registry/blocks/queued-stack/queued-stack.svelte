@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/blocks/queued-stack.tsx @ 033f95e7 (QueuedStack) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/blocks/queued-stack.tsx @ d26eb157 (QueuedStack) -->
 <script lang="ts">
 	import { untrack } from 'svelte';
 	import type { HTMLAttributes, HTMLButtonAttributes } from 'svelte/elements';

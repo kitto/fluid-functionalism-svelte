@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/components.ts @ 033f95e7
+// Ported from mickadesign/fluid-functionalism lib/docs/components.ts @ d26eb157
 // Svelte: site code, as upstream's lib/. The sidebar order note points at our docs layout.
 export interface ComponentEntry {
 	slug: string;
@@ -27,6 +27,15 @@ export const systemList: SystemEntry[] = [
 			'Hover that glides from item to item under your cursor instead of blinking between them.',
 		installSlug: 'use-fluid-hover',
 		installNote: 'The useFluidHover hook and its highlight, already in every list and menu.',
+	},
+	{
+		slug: 'icons',
+		name: 'Icons',
+		description:
+			'68 icons for every slot the components look up, on one 24 grid. Their corners follow the Radius setting.',
+		installSlug: 'icons-fluid',
+		installNote:
+			"Installs the 68 Fluid icons. Pass fluidIcons to FluidProvider's icons prop and every component draws them.",
 	},
 	{
 		slug: 'motion',
@@ -349,11 +358,17 @@ export const skillEntry: SystemEntry = {
 		'Gives your coding agent the components and the craft behind them, then puts both to work on your project.',
 };
 
-/** The sidebar's System group, in its order: the systems plus the skill
- *  page, alphabetical like the rest of the list. */
-export const systemNavList: SystemEntry[] = [...systemList, skillEntry].sort((a, b) =>
-	a.name.localeCompare(b.name),
-);
+/** The sidebar's System group, in its order: the listed systems plus the
+ *  skill page, alphabetical like the rest of the list. An unlisted system
+ *  stays in `systemList`, which its own page and install prompt read. */
+export const systemNavList: SystemEntry[] = [...systemList, skillEntry]
+	.filter((s) => !UNLISTED_SLUGS.has(s.slug))
+	.sort((a, b) => a.name.localeCompare(b.name));
+
+/** System pages announced in the sidebar before they exist: a disabled row
+ *  marked Soon, in alphabetical place, and nowhere else (no URL, ⌘K,
+ *  prev/next or count). Move an entry to `systemList` when its page ships. */
+export const systemSoonList: Pick<SystemEntry, 'slug' | 'name'>[] = [];
 
 /** Combined prev/next navigation order for doc pages.
  *  Used by DocPage's arrow nav. Keep in sync with the sidebar order in

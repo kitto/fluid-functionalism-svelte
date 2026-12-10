@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/table.tsx @ 033f95e7 (TableEmpty) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/table.tsx @ d26eb157 (TableEmpty) -->
 <script lang="ts">
 	// Rendered in place of the body rows when there are none. Not a fluid hover
 	// item (no `index`), so it never lights up.

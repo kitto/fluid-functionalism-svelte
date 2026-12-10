@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/thinking-steps.tsx @ 033f95e7 (CollapsePanel) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/thinking-steps.tsx @ d26eb157 (CollapsePanel) -->
 <script lang="ts">
 	import type { HTMLAttributes } from 'svelte/elements';
 	import { Collapsible } from '@mattpilott/base-ui-svelte/collapsible';

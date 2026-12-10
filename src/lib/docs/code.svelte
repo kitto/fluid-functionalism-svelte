@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/motion/page.tsx @ 033f95e7 (Code) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/motion/page.tsx @ d26eb157 (Code) -->
 <script lang="ts">
 	// Upstream defines this inline code chip in each system page; one shared copy here.
 	import type { Snippet } from 'svelte';

@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/api/slider.ts @ 033f95e7
+// Ported from mickadesign/fluid-functionalism lib/docs/api/slider.ts @ d26eb157
 // The API reference of /docs/slider: its PropsTables and the API section
 // of /docs/slider.md both read these, so the two cannot drift.
 import type { ApiTable, PropDef } from './types.js';

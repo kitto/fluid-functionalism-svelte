@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/checkbox-group/page.tsx @ 033f95e7 -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/checkbox-group/page.tsx @ d26eb157 -->
 <script lang="ts">
 	// Svelte: the code sample is Svelte, and the checked set a SvelteSet, for upstream's
 	// useState of a Set. Upstream's page draws the Radix flavor; this one draws the Base UI

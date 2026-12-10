@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ 033f95e7 (DataTableFilters) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ d26eb157 (DataTableFilters) -->
 <script lang="ts" module>
 	import type { Table as TanStackTable } from '@tanstack/table-core';
 	import type { SizeVariant } from '#lib/size-context/index.js';

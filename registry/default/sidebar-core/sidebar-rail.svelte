@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/sidebar-core.tsx @ 033f95e7 (SidebarRail) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/sidebar-core.tsx @ d26eb157 (SidebarRail) -->
 <script lang="ts">
 	// The grab strip on the sidebar's inner edge, rendered by default inside
 	// the desktop shell: drag it to resize (clamped), click it to collapse, and

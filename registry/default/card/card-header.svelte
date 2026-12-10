@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/card.tsx @ 033f95e7 (CardHeader) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/card.tsx @ d26eb157 (CardHeader) -->
 <script lang="ts">
 	// ── CardHeader ───────────────────────────────────────────
 	// shadcn's header grid: title + description stack, with CardAction pinned to

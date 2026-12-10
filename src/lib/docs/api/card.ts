@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/api/card.ts @ 033f95e7
+// Ported from mickadesign/fluid-functionalism lib/docs/api/card.ts @ d26eb157
 // Svelte: React's types read as Svelte's (Snippet for ReactNode, onclick for onClick), as
 // .upstream/DIVERGENCES.md says.
 // The API reference of /docs/card: its PropsTables and the API section
@@ -136,7 +136,7 @@ export const partProps: PropDef[] = [
 		name: 'CardMedia',
 		type: 'IconComponent | logo',
 		description:
-			'Leading icon in a tinted 32×32 tile, or a brand logo / [logoA, logoB] tuple. Logos get a subtle inset image outline.',
+			"Leading icon in a tinted 32×32 tile, or a brand logo / [logoA, logoB] tuple. Logos get a subtle inset image outline. `accent` draws the icon and its tile in the app's accent, on cards with no hover fill (fluid hover off, or not clickable).",
 	},
 	{
 		name: 'CardImage',

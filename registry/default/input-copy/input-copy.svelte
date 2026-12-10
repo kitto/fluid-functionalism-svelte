@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/input-copy.tsx @ 033f95e7 (InputCopy) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/input-copy.tsx @ d26eb157 (InputCopy) -->
 <script lang="ts">
 	// ---------------------------------------------------------------------------
 	// InputCopy shows a value and copies it on click. The whole row is one

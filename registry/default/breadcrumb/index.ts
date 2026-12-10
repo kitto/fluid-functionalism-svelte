@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/breadcrumb.tsx @ 033f95e7 (exports)
+// Ported from mickadesign/fluid-functionalism registry/default/breadcrumb.tsx @ d26eb157 (exports)
 export { default as Breadcrumb, default } from './breadcrumb.svelte';
 export { default as BreadcrumbList } from './breadcrumb-list.svelte';
 export { default as BreadcrumbItem } from './breadcrumb-item.svelte';

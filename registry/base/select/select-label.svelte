@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/select.tsx @ 033f95e7 (SelectLabel) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/select.tsx @ d26eb157 (SelectLabel) -->
 <script lang="ts">
 	import { cn } from '#lib/utils.js';
 	import { typeClass, useSize } from '#lib/size-context/index.js';

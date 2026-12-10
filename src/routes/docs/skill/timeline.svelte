@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/skill/timeline.tsx @ 033f95e7 (Timeline) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/skill/timeline.tsx @ d26eb157 (Timeline) -->
 <script lang="ts">
 	// ---------------------------------------------------------------------------
 	// The "What it does" timeline: one continuous line from the top of the first

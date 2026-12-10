@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/tabs.tsx @ 033f95e7 (Tabs) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/tabs.tsx @ d26eb157 (Tabs) -->
 <script lang="ts">
 	import { onDestroy, untrack } from 'svelte';
 	import { Tabs as TabsPrimitive } from '@mattpilott/base-ui-svelte/tabs';

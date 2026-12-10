@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/sizes/toolbar-demo.tsx @ 033f95e7 (ToolbarRow, SearchField) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/sizes/toolbar-demo.tsx @ d26eb157 (ToolbarRow, SearchField) -->
 <script lang="ts">
 	import { ListFilter, Plus, Search, SquareKanban, Table2 } from '@lucide/svelte';
 	import { SizeProvider, sizeMap, type SizeVariant } from '#lib/size-context/index.js';

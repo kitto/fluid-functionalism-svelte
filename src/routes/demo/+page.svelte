@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/demo/page.tsx @ 033f95e7 -->
+<!-- Ported from mickadesign/fluid-functionalism app/demo/page.tsx @ d26eb157 -->
 <script lang="ts">
 	// Svelte: the site has no playgrounds yet (lib/docs/playgrounds), so every slide is its
 	// bento preview and there is no pen menu. No Compare button: /compare, which sets stock

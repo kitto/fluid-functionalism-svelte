@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/components/bento-previews.tsx @ 033f95e7 (TabsPreview) -->
+<!-- Ported from mickadesign/fluid-functionalism app/components/bento-previews.tsx @ d26eb157 (TabsPreview) -->
 <script lang="ts">
 	import { Tabs, TabsItem } from '#lib/components/ui/tabs/index.js';
 	import { useIcon } from '#lib/icon-context/index.js';

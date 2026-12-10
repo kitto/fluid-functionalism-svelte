@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/dropdown-search.tsx @ 033f95e7
+// Ported from mickadesign/fluid-functionalism registry/default/dropdown-search.tsx @ d26eb157
 export { default as DropdownSearch } from './dropdown-search.svelte';
 export { default as DropdownEmpty } from './dropdown-empty.svelte';
 export type { DropdownSearchProps } from './dropdown-search.svelte';

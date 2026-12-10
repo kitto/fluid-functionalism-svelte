@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/code-block/page.tsx @ 033f95e7 -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/code-block/page.tsx @ d26eb157 -->
 <script lang="ts">
 	// Svelte: the code samples are Svelte. The Highlighted demo takes the sample's colors from
 	// the site's build-time highlighting (the docs layout's server load), not a client effect.

@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/standard/fluid-hover-highlight.tsx @ 033f95e7 (FluidHoverHighlight) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/standard/fluid-hover-highlight.tsx @ d26eb157 (FluidHoverHighlight) -->
 <script lang="ts">
 	import { cn } from '#lib/utils.js';
 	import { resolveHighlightRect, type FluidHoverHighlightProps } from './fluid-hover-highlight.js';

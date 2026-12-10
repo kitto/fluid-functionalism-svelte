@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/accordion.tsx @ 033f95e7 (AccordionItem) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/accordion.tsx @ d26eb157 (AccordionItem) -->
 <script lang="ts">
 	import type { HTMLAttributes } from 'svelte/elements';
 	import { Accordion as AccordionPrimitive } from '@mattpilott/base-ui-svelte/accordion';

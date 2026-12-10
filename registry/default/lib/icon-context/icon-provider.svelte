@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/lib/icon-context.tsx @ 033f95e7 (IconProvider) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/lib/icon-context.tsx @ d26eb157 (IconProvider) -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import {

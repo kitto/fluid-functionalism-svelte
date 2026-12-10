@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism app/components/right-panel.tsx @ 033f95e7 (SettingHoverContext, SettingInsetContext)
+// Ported from mickadesign/fluid-functionalism app/components/right-panel.tsx @ d26eb157 (SettingHoverContext, SettingInsetContext)
 import { getContext, setContext } from 'svelte';
 
 type RegisterHover = (index: number, element: HTMLElement | null) => void;

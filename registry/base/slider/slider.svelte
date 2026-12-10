@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/slider.tsx @ 033f95e7 (Slider) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/slider.tsx @ d26eb157 (Slider) -->
 <script lang="ts">
 	// ---------------------------------------------------------------------------
 	// Slider — the public component, riding the size ladder.

@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/components/bento-previews.tsx @ 033f95e7 (DialogPreview) -->
+<!-- Ported from mickadesign/fluid-functionalism app/components/bento-previews.tsx @ d26eb157 (DialogPreview) -->
 <script lang="ts">
 	// Svelte: the Base UI flavor's Dialog, where upstream's tile draws the Radix one.
 	import {

@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/field.tsx @ 033f95e7 (FieldGroup) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/field.tsx @ d26eb157 (FieldGroup) -->
 <script lang="ts">
 	import { cn } from '#lib/utils.js';
 	import type { FieldPartProps } from './field.js';

@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/registry-urls.mjs @ 033f95e7 (fluidHoverClosure)
+// Ported from mickadesign/fluid-functionalism lib/registry-urls.mjs @ d26eb157 (fluidHoverClosure)
 // Svelte: only the closure. Upstream's URL helpers serve its site's install buttons, which are not
 // ported yet; our payloads use relative dependency URLs (see postbuild-registry.mjs).
 

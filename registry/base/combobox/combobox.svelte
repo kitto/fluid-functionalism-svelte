@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/combobox.tsx @ 033f95e7 (Combobox) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/combobox.tsx @ d26eb157 (Combobox) -->
 <script
 	lang="ts"
 	generics="T extends ComboboxItemData = ComboboxItemData, Multiple extends boolean = false"

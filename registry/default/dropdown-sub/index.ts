@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/dropdown-sub.tsx @ 033f95e7
+// Ported from mickadesign/fluid-functionalism registry/default/dropdown-sub.tsx @ d26eb157
 export { default as SubmenuChevron } from './submenu-chevron.svelte';
 export {
 	SUBMENU_SIDE_OFFSET,

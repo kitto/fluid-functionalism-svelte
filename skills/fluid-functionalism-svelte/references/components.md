@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism skills/fluid-functionalism/references/components.md @ 033f95e7 -->
+<!-- Ported from mickadesign/fluid-functionalism skills/fluid-functionalism/references/components.md @ d26eb157 -->
 
 # Fluid Functionalism for Svelte — component catalog
 
@@ -77,10 +77,10 @@ needs it.
 
 Wiring for a whole app rather than one component.
 
-| Piece          | Registry name                                         | What it does                                                                                                                                                                 |
-| -------------- | ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Fluid Provider | `fluid-provider`                                      | One wrapper for the system: reduced motion that follows the OS, the radius (rounded, pill or sharp), the size step, and the icon set. Render it in the root `+layout.svelte` |
-| Icon sets      | `icons-tabler` · `icons-phosphor` · `icons-hugeicons` | Every icon slot filled from one library. Pass the map to `FluidProvider`'s `icons` prop (or `IconProvider`)                                                                  |
+| Piece          | Registry name                                                         | What it does                                                                                                                                                                                                                                                                |
+| -------------- | --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Fluid Provider | `fluid-provider`                                                      | One wrapper for the system: reduced motion that follows the OS, the radius (rounded, pill or sharp), the size step, and the icon set. Render it in the root `+layout.svelte`                                                                                                |
+| Icon sets      | `icons-tabler` · `icons-phosphor` · `icons-hugeicons` · `icons-fluid` | Every icon slot filled from one library. Pass the map to `FluidProvider`'s `icons` prop (or `IconProvider`). Fluid's corners follow the Radius setting. The full Fluid set, and a skill that draws new icons in the same style, are at https://icons.fluidfunctionalism.com |
 
 Other installable libs and hooks (usually arrive as dependencies):
 `font-weight` (variable weight tokens for the ghost-span pattern),

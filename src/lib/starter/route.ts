@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/starter/route.ts @ 033f95e7
+// Ported from mickadesign/fluid-functionalism lib/starter/route.ts @ d26eb157
 // Svelte: SvelteKit `+server.ts` handlers, not prerendered (a slug is any order of up to six
 // words). The registry's item names come from registry.json; the app shell from the served
 // sidebar-app block, read through the request's own fetch. Dependency URLs are relative, so

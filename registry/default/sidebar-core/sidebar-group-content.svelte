@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/sidebar-core.tsx @ 033f95e7 (SidebarGroupContent) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/sidebar-core.tsx @ d26eb157 (SidebarGroupContent) -->
 <script lang="ts">
 	// Svelte: inside a collapsible SidebarGroup this part draws upstream's collapse wrapper
 	// around itself (upstream's SidebarGroup wraps everything after the label in it). Outside

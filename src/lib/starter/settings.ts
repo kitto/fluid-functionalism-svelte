@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/starter/settings.ts @ 033f95e7
+// Ported from mickadesign/fluid-functionalism lib/starter/settings.ts @ d26eb157
 // ---------------------------------------------------------------------------
 // The starter's settings travel in its URL as a readable slug: one word per
 // setting that differs from the default, in a fixed order, joined by dashes.
@@ -17,10 +17,16 @@ import { DEFAULT_SETTINGS, SETTING_VALUES, type SiteSettings } from '#lib/docs/s
 
 export type StarterSettings = SiteSettings;
 
-/** The slug's baseline. Shape stays "rounded" even though the site now opens
- *  on sharp: slugs already shared (`default`, `radix-dark`, ...) leave shape
- *  out, so moving the baseline would change what those links install. */
-export const STARTER_DEFAULTS: StarterSettings = { ...DEFAULT_SETTINGS, shape: 'rounded' };
+/** The slug's baseline. Shape stays "rounded" and icons "untitledui" even
+ *  though the site now opens on sharp and Fluid: slugs already shared
+ *  (`default`, `radix-dark`, ...) leave both out, so moving the baseline
+ *  would change what those links install. */
+// Svelte: icons stay "lucide", this port's baseline before Fluid (no Untitled UI here).
+export const STARTER_DEFAULTS: StarterSettings = {
+	...DEFAULT_SETTINGS,
+	shape: 'rounded',
+	icons: 'lucide',
+};
 
 /** Slug order: the order settings appear in the slug. */
 const KEYS = [

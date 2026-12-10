@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/input-copy.tsx @ 033f95e7 (types)
+// Ported from mickadesign/fluid-functionalism registry/default/input-copy.tsx @ d26eb157 (types)
 import type { HTMLAttributes } from 'svelte/elements';
 import type { SizeVariant } from '#lib/size-context/index.js';
 

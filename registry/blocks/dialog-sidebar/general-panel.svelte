@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/blocks/dialog-sidebar/settings-dialog.tsx @ 033f95e7 (GeneralPanel) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/blocks/dialog-sidebar/settings-dialog.tsx @ d26eb157 (GeneralPanel) -->
 <script lang="ts">
 	import { InputGroup, InputField } from '#lib/components/ui/input-group/index.js';
 	import {

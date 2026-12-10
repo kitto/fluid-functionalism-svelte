@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/message-scroller.tsx @ 033f95e7 (MessageScrollerItem) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/message-scroller.tsx @ d26eb157 (MessageScrollerItem) -->
 <script lang="ts">
 	import { cn } from '#lib/utils.js';
 	import { useScrollerContext, type MessageScrollerItemProps } from './message-scroller.svelte.js';

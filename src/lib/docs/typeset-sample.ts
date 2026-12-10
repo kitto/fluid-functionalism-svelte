@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/typeset-sample.tsx @ 033f95e7 (sample, extensions, inspect math)
+// Ported from mickadesign/fluid-functionalism lib/docs/typeset-sample.tsx @ d26eb157 (sample, extensions, inspect math)
 // Svelte: the editor is typeset-editor.svelte, on @tiptap/core (upstream: @tiptap/react).
 import StarterKit from '@tiptap/starter-kit';
 import { TaskItem, TaskList } from '@tiptap/extension-list';
