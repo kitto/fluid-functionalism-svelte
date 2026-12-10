@@ -157,7 +157,7 @@ Every place our public API differs from upstream, and why. One line each, groupe
 - `Card` also takes an `image` prop (`{ src, alt?, class? }`, CardImage's fields), which upstream doesn't have. The card knows about it before it renders, so server-rendered HTML already has the image and the inline layout. Pass the image this way or as a `CardImage` child, not both.
 - Cards in a `CardGroup` claim their places as they initialize, where upstream counts the group's children first. In server-rendered HTML each card renders before the ones after it, so it counts as the last: the group's dividers, and the divider a selected card drops, arrive at hydration.
 - A card inside a wrapper element in a `CardGroup` gives its place back once it mounts, as upstream's `cloneElement` numbers only direct children. Upstream also counts the wrapper itself as a place; here only cards count, so the cards after a wrapper number one lower.
-- An inline card that opens with a `CardMedia` takes the media's 14px inset (13px in a frame) through a `has-[>div>[data-slot=card-media]:first-child]:` variant, where upstream checks the card's first child. The CSS finds it in server-rendered HTML too. A caller's own `pl-*` class doesn't replace that inset, as twMerge would upstream; set it with the same `has-[…]:` variant.
+- An inline card that opens with a `CardMedia` takes the media's 14px inset (13px in a frame) through a `has-[>div>[data-slot=card-media]:first-child]:` variant, where upstream checks the card's first child. The CSS finds it in server-rendered HTML too. twMerge can't merge a variant with plain padding, so the card leaves the inset out when its `class` holds a plain `p-`, `px-` or `pl-` utility, which is what upstream's merge does.
 
 ## checkbox-group-base
 
