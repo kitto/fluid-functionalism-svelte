@@ -121,9 +121,12 @@
 	// Text-led rows keep the wider text inset.
 	// Svelte: the card's own markup can't see its first child before it renders, so a `has-`
 	// variant finds a leading CardMedia in CSS and server-rendered HTML lays out right too.
+	// cn() can't merge a variant with the caller's plain padding as it merges upstream's
+	// plain pl-*, so a `p-`, `px-` or `pl-` in `class` drops the inset here, as there.
 	const framed = $derived(!!group && separated && outlined);
 	const leadsWithMedia = $derived(
 		isInline &&
+			!/(^|\s)!?(p|px|pl)-/.test(cn(className)) &&
 			(framed
 				? 'has-[>div>[data-slot=card-media]:first-child]:pl-[13px]'
 				: 'has-[>div>[data-slot=card-media]:first-child]:pl-3.5'),

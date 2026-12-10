@@ -21,6 +21,11 @@
 			"reason": "Upstream's own bug since d26eb157: pressing Send on its arrow sends nothing on upstream's site. The Fluid icon (icons-fluid makeIcon) sets each layer with dangerouslySetInnerHTML, and the re-render on press swaps the path under the pointer between pointerdown and pointerup, so no click reaches the button (checked with a MutationObserver: one g child replaced during the click). Here the message sends, so the bubble appears and the composer empties; the next step (leave) starts from that state. When upstream fixes this, the step's only difference goes back to the demo's art: restore the entry for `[role=status].animate-spin` and `img.absolute.h-full.inset-0` (Site-only: our own generated PDF and picture, art.ts, not upstream's receipt and photo)."
 		},
 		{
+			"case": "^/docs/dropdown Submenus 0 3: hover popup menuitem \"Share\"$",
+			"element": "fluid-hover-highlight",
+			"reason": "Upstream's own behaviour since d26eb157, same cause as the input-message Attachments entry: its Fluid icons set each layer with dangerouslySetInnerHTML, and every re-render of a hovered item swaps the icon's paths (a MutationObserver sees the g children of the Move to and Share icons replaced on this hover), which sends the pointer extra over/out events and moves upstream's submenu highlight a row on the first frame. Main fails this step against the d26eb157 recording too; ours keeps the icon nodes."
+		},
+		{
 			"case": "^/docs/(slider|surfaces) ",
 			"element": "div\\.absolute\\.h-full\\.pointer-events-none|div\\.absolute\\.bg-selected/50|div\\.absolute\\.border\\.border-\\[color:var\\(--focus-ring|span\\.block\\.rounded-none",
 			"reason": "Site-only: upstream's Slider and Surfaces pages render the Radix Slider (app/docs/slider and app/docs/surfaces import registry/radix/slider); this site renders the Base UI one, whose thumb, fill and focus ring follow the thumb differently."
