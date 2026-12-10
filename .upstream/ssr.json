@@ -51,6 +51,34 @@
 			"viewport": "mobile",
 			"match": "> span.duration-80.flex \"A",
 			"reason": "The avatar rows (a sidebar row whose children render elements) are drawn by the server as the row they become, and swapped for it in place at hydration (desktop passes). On mobile the sheet narrows every row at hydration, as upstream's does, so the swapped-in row lands at the new width."
+		},
+		{
+			"page": "/docs/icons",
+			"match": "replaced: span.block (",
+			"reason": "The keyline tile steps to the next icon every 1.4s from the moment it mounts, on both sites, so the icon and name it shows once the page settles depend on how long that took."
+		},
+		{
+			"page": "/docs/icons",
+			"match": "button.aspect-[3/4].bg-black > span.absolute.bottom-5 > span \"",
+			"reason": "The keyline tile steps to the next icon every 1.4s from the moment it mounts, on both sites, so the icon and name it shows once the page settles depend on how long that took."
+		},
+		{
+			"page": "/docs/sidebar",
+			"viewport": "mobile",
+			"match": "li.group/menu-item.relative > button.cursor-pointer.duration-80 \"",
+			"reason": "Upstream narrows these rows on mobile at hydration too (the sheet goes from 256 to 176px wide, or out to the full width), and its 033f95e7 recording listed them. Since d26eb157 the rows hold Fluid icons, which upstream draws again on the client (a replaced or added g inside the svg), so its recording reports the icon nodes and leaves the row out as their consequence. Ours renders the icons the same on server and client, so the row itself is what gets reported."
+		},
+		{
+			"page": "/docs/sidebar",
+			"viewport": "mobile",
+			"match": "main[data-slot=sidebar-inset] > header.flex.gap-2 (",
+			"reason": "Upstream narrows these rows on mobile at hydration too (the sheet goes from 256 to 176px wide, or out to the full width), and its 033f95e7 recording listed them. Since d26eb157 the rows hold Fluid icons, which upstream draws again on the client (a replaced or added g inside the svg), so its recording reports the icon nodes and leaves the row out as their consequence. Ours renders the icons the same on server and client, so the row itself is what gets reported."
+		},
+		{
+			"page": "/docs/date-picker",
+			"viewport": "mobile",
+			"match": "resized: span[data-slot=date-picker-time] \"",
+			"reason": "Upstream wraps the time fields onto their own line on mobile at hydration too, and its 033f95e7 recording listed them. Since d26eb157 the fields hold Fluid icons, which upstream draws again on the client (a replaced or added g inside the svg), so its recording reports the icon nodes and leaves the field out as their consequence. Ours renders the icons the same on server and client, so the field itself is what gets reported."
 		}
 	]
 }
