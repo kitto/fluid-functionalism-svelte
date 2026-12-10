@@ -1,6 +1,6 @@
 <!-- Ported from mickadesign/fluid-functionalism lib/docs/icons/sections.tsx @ d26eb157 (StrokeWeight) -->
 <script lang="ts">
-	// Svelte: the stylesheet goes in with {@html}, as a <style> element inside markup.
+	// Svelte: the stylesheet goes in as a <svelte:element> style, as upstream's <style> inside markup.
 	import { untrack, type Snippet } from 'svelte';
 	import {
 		STROKE_WEIGHT_CSS,
@@ -50,7 +50,7 @@
 </script>
 
 {#if section}
-	{@html `<style>${STROKE_WEIGHT_CSS}</style>`}
+	<svelte:element this={"style"}>{STROKE_WEIGHT_CSS}</svelte:element>
 	{@render children()}
 {:else}
 	<div
@@ -59,7 +59,7 @@
 		style:--w-semibold={vars.semibold}
 		style:--w-bold={vars.bold}
 	>
-		{@html `<style>${STROKE_WEIGHT_CSS}</style>`}
+		<svelte:element this={"style"}>{STROKE_WEIGHT_CSS}</svelte:element>
 		{@render children()}
 	</div>
 {/if}
