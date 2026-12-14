@@ -124,9 +124,13 @@ Every place our public API differs from upstream, and why. One line each, groupe
 - An adapter is a component function that calls the glyph's component with mapped props through getters, where upstream's is a React function component.
 - `phosphor-svelte` declares a peer dependency on Vite 5 or later.
 
+## icons-fluid
+
+- One more file than upstream's: `fluid-icon.svelte` draws a glyph (upstream's `makeIcon` returns a React component), and each slot is an adapter that calls it with the size, stroke and class through getters, as the other sets do. The mask ids come from `$props.id()` where upstream's come from `useId()`.
+
 ## icons-untitledui
 
-- Not ported (Matt, 2026-12-02). `@untitledui/icons` is React only, and its LICENSE bans redistributing the icons or building icon libraries from them, so the glyphs can't be vendored. The other four sets cover the icon slots.
+- Not ported (Matt, 2026-12-02). `@untitledui/icons` is React only, and its LICENSE bans redistributing the icons or building icon libraries from them, so the glyphs can't be vendored. The other five sets cover the icon slots.
 
 ## reveal
 
@@ -153,6 +157,7 @@ Every place our public API differs from upstream, and why. One line each, groupe
 - `Card` also takes an `image` prop (`{ src, alt?, class? }`, CardImage's fields), which upstream doesn't have. The card knows about it before it renders, so server-rendered HTML already has the image and the inline layout. Pass the image this way or as a `CardImage` child, not both.
 - Cards in a `CardGroup` claim their places as they initialize, where upstream counts the group's children first. In server-rendered HTML each card renders before the ones after it, so it counts as the last: the group's dividers, and the divider a selected card drops, arrive at hydration.
 - A card inside a wrapper element in a `CardGroup` gives its place back once it mounts, as upstream's `cloneElement` numbers only direct children. Upstream also counts the wrapper itself as a place; here only cards count, so the cards after a wrapper number one lower.
+- An inline card that opens with a `CardMedia` takes the media's 14px inset (13px in a frame) through a `has-[>div>[data-slot=card-media]:first-child]:` variant, where upstream checks the card's first child. The CSS finds it in server-rendered HTML too. twMerge can't merge a variant with plain padding, so the card leaves the inset out when its `class` holds a plain `p-`, `px-` or `pl-` utility, which is what upstream's merge does.
 
 ## checkbox-group-base
 
@@ -368,7 +373,9 @@ Every place our public API differs from upstream, and why. One line each, groupe
 
 ## docs site (icons)
 
-- The site's icon switcher has no Untitled UI set (its icons stay out of this port), so the site opens on Lucide where upstream's opens on Untitled UI. The site's Lucide entry draws the way upstream's default set does: a glyph takes the stroke width its component passes, else SVG's 1px, where Lucide's own default is 2px. The registry's `defaultIcons` keep Lucide's 2px, as upstream's do.
+- The site's icon switcher has no Untitled UI set (its icons stay out of this port). The site opens on Fluid, as upstream's does.
+- The starter's slug baseline keeps `lucide` icons where upstream's keeps `untitledui`: each is the set the port's slugs were cut against before Fluid, so a shared `default` link installs what it did.
+- The Icons page leaves out `CtaTile`, which only the icon site draws.
 
 ## docs site (data-table)
 

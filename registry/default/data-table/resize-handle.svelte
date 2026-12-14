@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ 033f95e7 (ResizeHandle) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ d26eb157 (ResizeHandle) -->
 <script lang="ts">
 	import { cn } from '#lib/utils.js';
 	import { MIN_COLUMN_WIDTH, RESIZE_STEP } from './data-table.svelte.js';

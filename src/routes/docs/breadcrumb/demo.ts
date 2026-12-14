@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/playgrounds/breadcrumb.tsx and app/docs/breadcrumb/page.tsx @ 033f95e7 (shared demo bits)
+// Ported from mickadesign/fluid-functionalism lib/docs/playgrounds/breadcrumb.tsx and app/docs/breadcrumb/page.tsx @ d26eb157 (shared demo bits)
 
 export { BREADCRUMB_MENU_CLASS, hiddenLabel } from '#lib/docs/playgrounds/breadcrumb.js';
 

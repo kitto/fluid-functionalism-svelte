@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism lib/docs/workspace-demo.tsx @ 033f95e7 (WorkspaceMenuItems) -->
+<!-- Ported from mickadesign/fluid-functionalism lib/docs/workspace-demo.tsx @ d26eb157 (WorkspaceMenuItems) -->
 <script lang="ts">
 	// Standardized workspace-switcher menu content, shared by every sidebar demo
 	// with a workspace header (doc page shells + the playground). Rows carry the

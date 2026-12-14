@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism lib/docs/DocPage.tsx @ 033f95e7 (DocPage) -->
+<!-- Ported from mickadesign/fluid-functionalism lib/docs/DocPage.tsx @ d26eb157 (DocPage) -->
 <script lang="ts">
 	// Svelte: the install prompt is a SvelteKit brief with a shadcn-svelte command
 	// (install-prompt.ts), and it reads the site's address when it is copied: the site is

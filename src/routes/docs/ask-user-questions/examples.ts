@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism app/docs/ask-user-questions/page.tsx @ 033f95e7 (the examples)
+// Ported from mickadesign/fluid-functionalism app/docs/ask-user-questions/page.tsx @ d26eb157 (the examples)
 // Svelte: the page's question sets and code samples, moved out of the page. The samples are
 // upstream's: the question data and `<AskUserQuestions questions={questions} />` read the same in
 // Svelte, except the controlled one, which binds.

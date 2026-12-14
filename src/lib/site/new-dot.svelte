@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/components/sidebar.tsx @ 033f95e7 (NewDot) -->
+<!-- Ported from mickadesign/fluid-functionalism app/components/sidebar.tsx @ d26eb157 (NewDot) -->
 <script lang="ts">
 	/** The New dot, in the accent (the changelog's New color): on every page
 	 *  added since NEW_SINCE (recentNew in lib/changelog/load.server.ts). */

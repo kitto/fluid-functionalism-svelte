@@ -1,2 +1,2 @@
-// Ported from mickadesign/fluid-functionalism registry/default/lib/icons-phosphor.tsx @ 033f95e7
+// Ported from mickadesign/fluid-functionalism registry/default/lib/icons-phosphor.tsx @ d26eb157
 export { phosphorIcons } from './icons-phosphor.js';

@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/checkbox-group.tsx @ 033f95e7 (CheckboxItem) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/checkbox-group.tsx @ d26eb157 (CheckboxItem) -->
 <script lang="ts">
 	import { animate } from 'motion';
 	import { Checkbox as CheckboxPrimitive } from '@mattpilott/base-ui-svelte/checkbox';

@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/api/reveal.ts @ 033f95e7
+// Ported from mickadesign/fluid-functionalism lib/docs/api/reveal.ts @ d26eb157
 // The API reference of /docs/reveal: its PropsTable and the API section
 // of /docs/reveal.md both read these, so the two cannot drift.
 import type { ApiTable, PropDef } from './types.js';

@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/sidebar-core.tsx @ 033f95e7 (SlotElement) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/sidebar-core.tsx @ d26eb157 (SlotElement) -->
 <script lang="ts">
 	// Svelte: `render` is a tag name or a snippet (see SlotRender), never a React element to
 	// clone, so there is no template to merge into: a snippet receives the part's props and

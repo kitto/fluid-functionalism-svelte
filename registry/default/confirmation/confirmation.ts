@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/confirmation.tsx @ 033f95e7 (types)
+// Ported from mickadesign/fluid-functionalism registry/default/confirmation.tsx @ d26eb157 (types)
 import type { Snippet } from 'svelte';
 import type { SizeVariant } from '#lib/size-context/index.js';
 import type { IconName } from '#lib/icon-context/index.js';

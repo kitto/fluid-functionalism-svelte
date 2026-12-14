@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/sidebar-core.tsx @ 033f95e7 (SidebarGroupActions) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/sidebar-core.tsx @ d26eb157 (SidebarGroupActions) -->
 <script lang="ts">
 	// Header action cluster: 1–3 SidebarGroupActions laid out in a row over the
 	// group label's right edge. Use instead of a lone SidebarGroupAction when a

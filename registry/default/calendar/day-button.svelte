@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/calendar.tsx @ 033f95e7 (DayButton) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/calendar.tsx @ d26eb157 (DayButton) -->
 <script lang="ts">
 	import type { DayButtonProps } from '#lib/day-picker/index.js';
 	import { fontWeights } from '#lib/font-weight.js';

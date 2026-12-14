@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/lib/shape-context.tsx @ 033f95e7
+// Ported from mickadesign/fluid-functionalism registry/default/lib/shape-context.tsx @ d26eb157
 // Svelte: the provider is `shape-provider.svelte`. Hooks return live views (see `live.ts`).
 import { getContext, setContext } from 'svelte';
 import { live } from '#lib/live.js';
@@ -113,11 +113,24 @@ function usePopupShape(): ShapeClasses {
 	return live(() => (shape.variant === 'sharp' ? shapeMap.sharp : shapeMap.rounded));
 }
 
+/** Svelte: whether a ShapeProvider sits above this one (upstream reads the context directly). */
+function hasShapeProvider(): boolean {
+	return getContext<ShapeContextValue | undefined>(ShapeContext) !== undefined;
+}
+
 function useShapeContext() {
 	const ctx = getContext<ShapeContextValue | undefined>(ShapeContext);
 	if (!ctx) throw new Error('useShapeContext must be used within a ShapeProvider');
 	return ctx;
 }
 
-export { useShape, usePopupShape, useShapeContext, setShapeContext, shapeMap, nestedRadius };
+export {
+	useShape,
+	usePopupShape,
+	useShapeContext,
+	setShapeContext,
+	hasShapeProvider,
+	shapeMap,
+	nestedRadius,
+};
 export type { ShapeVariant, ShapeClasses, ShapeContextValue };

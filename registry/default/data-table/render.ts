@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ 033f95e7 (in place of flexRender)
+// Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ d26eb157 (in place of flexRender)
 // Svelte-only: TanStack's `flexRender` draws whatever a column's `header` or
 // `cell` returns, and React columns return elements. Svelte columns return one of these instead
 // (see DIVERGENCES.md), as shadcn-svelte's data table does.

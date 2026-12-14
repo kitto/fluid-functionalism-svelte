@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism lib/docs/DocPage.tsx @ 033f95e7 (DocSectionTitle) -->
+<!-- Ported from mickadesign/fluid-functionalism lib/docs/DocPage.tsx @ d26eb157 (DocSectionTitle) -->
 <script lang="ts">
 	/** A section's heading, for content that places it itself. */
 	import type { Snippet } from 'svelte';

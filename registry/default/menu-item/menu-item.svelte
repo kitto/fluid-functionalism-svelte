@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/menu-item.tsx @ 033f95e7 (MenuItem) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/menu-item.tsx @ d26eb157 (MenuItem) -->
 <script lang="ts">
 	import { animate } from 'motion';
 	import type { HTMLAttributes } from 'svelte/elements';

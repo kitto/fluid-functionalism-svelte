@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/api/color-picker.ts @ 033f95e7
+// Ported from mickadesign/fluid-functionalism lib/docs/api/color-picker.ts @ d26eb157
 // Svelte: `value` reads as bindable, as .upstream/DIVERGENCES.md says.
 // The API reference of /docs/color-picker: its PropsTables and the API section
 // of /docs/color-picker.md both read these, so the two cannot drift.

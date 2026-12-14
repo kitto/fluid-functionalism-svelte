@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/accordion/page.tsx @ 033f95e7 -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/accordion/page.tsx @ d26eb157 -->
 <script lang="ts">
 	// Svelte: the code samples are Svelte. Upstream's page shows the Radix flavor; only the
 	// Base UI flavor is ported, so the previews use it.

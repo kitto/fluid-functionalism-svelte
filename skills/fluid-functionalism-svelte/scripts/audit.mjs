@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // @ts-nocheck: a standalone Node script the skill ships, checked by its tests, not the app types.
-// Ported from mickadesign/fluid-functionalism skills/fluid-functionalism/scripts/audit.mjs @ 033f95e7
+// Ported from mickadesign/fluid-functionalism skills/fluid-functionalism/scripts/audit.mjs @ d26eb157
 // Svelte: unchanged but for the example URL (Vite's dev port) and playwright-core loaded through
 // createRequire, so Vite-run tests can import the helpers. It reads the rendered page, which
 // the port's components draw as upstream's do (fluid hover's data-fluid-hover-active-index included).

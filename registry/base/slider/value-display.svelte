@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/slider.tsx @ 033f95e7 (ValueDisplay, internal) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/slider.tsx @ d26eb157 (ValueDisplay, internal) -->
 <script lang="ts">
 	import { untrack } from 'svelte';
 	import { cn } from '#lib/utils.js';

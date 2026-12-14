@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/components/bento-previews.tsx @ 033f95e7 (TooltipPreview) -->
+<!-- Ported from mickadesign/fluid-functionalism app/components/bento-previews.tsx @ d26eb157 (TooltipPreview) -->
 <script lang="ts">
 	// Svelte: the Base UI flavor's Tooltip, where upstream's tile draws the Radix one.
 	import { Tooltip } from '#lib/components/ui/tooltip/index.js';

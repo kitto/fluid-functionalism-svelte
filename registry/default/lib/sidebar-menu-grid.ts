@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/lib/sidebar-menu-grid.ts @ 033f95e7
+// Ported from mickadesign/fluid-functionalism registry/default/lib/sidebar-menu-grid.ts @ d26eb157
 /**
  * Shared geometry for sidebar-anchored dropdown menus (the workspace switcher
  * in the header, the user menu in the footer).

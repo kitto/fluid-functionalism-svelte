@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/playgrounds/date-picker.tsx @ 033f95e7 (demoPresets)
+// Ported from mickadesign/fluid-functionalism lib/docs/playgrounds/date-picker.tsx @ d26eb157 (demoPresets)
 // Svelte: the playground itself is not ported yet; the doc page's range demo uses these.
 import type { DatePickerPreset } from '#lib/components/ui/date-picker/index.js';
 import { demoToday } from '../demo-today.js';

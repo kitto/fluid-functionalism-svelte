@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/input.tsx @ 033f95e7
+// Ported from mickadesign/fluid-functionalism registry/default/input.tsx @ d26eb157
 // Svelte: the component is `input.svelte`; this file keeps the class list and the props type.
 import type { HTMLInputAttributes } from 'svelte/elements';
 import type { SizeVariant } from '#lib/size-context/index.js';

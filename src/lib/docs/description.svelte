@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism lib/docs/api/description.tsx @ 033f95e7 (Description) -->
+<!-- Ported from mickadesign/fluid-functionalism lib/docs/api/description.tsx @ d26eb157 (Description) -->
 <script lang="ts">
 	// A description's `code` spans as inline code (the same text the .md
 	// pages render as Markdown), the rest as plain text.

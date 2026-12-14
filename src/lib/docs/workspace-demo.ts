@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/workspace-demo.tsx @ 033f95e7
+// Ported from mickadesign/fluid-functionalism lib/docs/workspace-demo.tsx @ d26eb157
 // Svelte: WorkspaceMenuItems is workspace-menu-items.svelte; this file keeps the letter-tile
 // icons, which are component functions that draw LetterTile with the icon slot's props.
 import type { IconComponent } from '#lib/icon-context/index.js';

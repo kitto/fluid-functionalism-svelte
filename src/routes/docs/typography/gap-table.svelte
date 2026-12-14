@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/typography/page.tsx @ 033f95e7 (GAPS, GapTable) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/typography/page.tsx @ d26eb157 (GAPS, GapTable) -->
 <script lang="ts">
 	/** Read from the sheet's own values, so it can't drift from them. Styled
 	 *  like PropsTable. */

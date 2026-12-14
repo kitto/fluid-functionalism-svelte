@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/input-copy/page.tsx @ 033f95e7 -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/input-copy/page.tsx @ d26eb157 -->
 <script lang="ts">
 	// Svelte: the code samples are Svelte.
 	import { InputCopy } from '#lib/components/ui/input-copy/index.js';

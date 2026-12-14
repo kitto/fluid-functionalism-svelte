@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/thinking-indicator.tsx @ 033f95e7 (ThinkingIndicator) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/thinking-indicator.tsx @ d26eb157 (ThinkingIndicator) -->
 <script lang="ts">
 	import { cn } from '#lib/utils.js';
 	import { fontWeights } from '#lib/font-weight.js';

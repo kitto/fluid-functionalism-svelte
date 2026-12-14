@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/changelog/parse.ts @ 033f95e7 (the entry kinds and links)
+// Ported from mickadesign/fluid-functionalism lib/changelog/parse.ts @ d26eb157 (the entry kinds and links)
 // Svelte: reads only what the release marks need from each release in content/changelog/
 // (its month, and each entry's kind and link). Upstream's full parser, which checks the file's
 // shape and keeps each entry's sentence, refs and diff, ports with the changelog page.

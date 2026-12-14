@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/components/bento-grid.tsx @ 033f95e7 (TileStage) -->
+<!-- Ported from mickadesign/fluid-functionalism app/components/bento-grid.tsx @ d26eb157 (TileStage) -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { cn } from '#lib/utils.js';

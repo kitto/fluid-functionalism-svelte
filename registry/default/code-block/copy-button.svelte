@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/code-block.tsx @ 033f95e7 (CopyButton) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/code-block.tsx @ d26eb157 (CopyButton) -->
 <script lang="ts">
 	import { cn } from '#lib/utils.js';
 	import { useIcons } from '#lib/icon-context/index.js';

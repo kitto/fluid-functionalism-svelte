@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ 033f95e7 (selectColumn header, PointerTooltip) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ d26eb157 (selectColumn header, PointerTooltip) -->
 <script lang="ts">
 	import type { Table } from '@tanstack/table-core';
 	import { Tooltip } from '#lib/components/ui/tooltip/index.js';

@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism app/docs/motion/page.tsx @ 033f95e7 (the code samples)
+// Ported from mickadesign/fluid-functionalism app/docs/motion/page.tsx @ d26eb157 (the code samples)
 // Svelte: kept out of the page, where Vite's dependency scan would read their imports.
 
 export const SPRING_TOKENS_CODE = `<script lang="ts">

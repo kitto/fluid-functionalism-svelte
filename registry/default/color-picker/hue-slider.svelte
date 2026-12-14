@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/color-picker.tsx @ 033f95e7 (HueSlider) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/color-picker.tsx @ d26eb157 (HueSlider) -->
 <script lang="ts">
 	import { Slider } from '#lib/components/ui/slider/index.js';
 

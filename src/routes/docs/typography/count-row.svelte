@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/typography/demos.tsx @ 033f95e7 (CountRow) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/typography/demos.tsx @ d26eb157 (CountRow) -->
 <script lang="ts">
 	/** A row whose count climbs. The blue line marks the narrowest count's
 	 *  width; whatever runs past it is tinted red. */

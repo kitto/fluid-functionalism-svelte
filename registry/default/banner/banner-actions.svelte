@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/banner.tsx @ 033f95e7 (BannerActions) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/banner.tsx @ d26eb157 (BannerActions) -->
 <script lang="ts">
 	// ── BannerActions ────────────────────────────────────────
 	// Trailing on the title row by default (pulled into the padding so a 28px

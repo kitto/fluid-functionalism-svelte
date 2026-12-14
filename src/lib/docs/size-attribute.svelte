@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism lib/docs/size-attribute.tsx @ 033f95e7 (SizeAttribute) -->
+<!-- Ported from mickadesign/fluid-functionalism lib/docs/size-attribute.tsx @ d26eb157 (SizeAttribute) -->
 <script lang="ts">
 	/**
 	 * Docs-site-only: mirrors the active size step onto `<html data-size>` so the

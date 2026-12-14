@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism skills/fluid-functionalism/references/stack-audit.md @ 033f95e7 -->
+<!-- Ported from mickadesign/fluid-functionalism skills/fluid-functionalism/references/stack-audit.md @ d26eb157 -->
 
 # Fluid Functionalism for Svelte — project stack audit
 

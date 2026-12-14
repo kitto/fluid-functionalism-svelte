@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism lib/docs/filters-preference.tsx @ 033f95e7 (FiltersPreferenceProvider) -->
+<!-- Ported from mickadesign/fluid-functionalism lib/docs/filters-preference.tsx @ d26eb157 (FiltersPreferenceProvider) -->
 <script lang="ts">
 	/**
 	 * Docs-site-only: the reader's choice to show or hide a table's filter

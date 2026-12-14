@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/breadcrumb.tsx @ 033f95e7 (BreadcrumbLink) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/breadcrumb.tsx @ d26eb157 (BreadcrumbLink) -->
 <script lang="ts">
 	import { createAttachmentKey } from 'svelte/attachments';
 	import { cn } from '#lib/utils.js';

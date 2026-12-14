@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/blocks/sidebar-workspace-header.tsx @ 033f95e7 (props)
+// Ported from mickadesign/fluid-functionalism registry/blocks/sidebar-workspace-header.tsx @ d26eb157 (props)
 import type { Snippet } from 'svelte';
 
 export interface SidebarWorkspaceHeaderProps {

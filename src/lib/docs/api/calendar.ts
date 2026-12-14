@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/api/calendar.ts @ 033f95e7
+// Ported from mickadesign/fluid-functionalism lib/docs/api/calendar.ts @ d26eb157
 // Svelte: `selected` is bindable, and `dayDetail` returns text with `dayDetailContent` drawing
 // it, as .upstream/DIVERGENCES.md says.
 // The API reference of /docs/calendar: its PropsTable and the API section

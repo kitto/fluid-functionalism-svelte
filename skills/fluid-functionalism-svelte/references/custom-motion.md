@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism skills/fluid-functionalism/references/custom-motion.md @ 033f95e7 -->
+<!-- Ported from mickadesign/fluid-functionalism skills/fluid-functionalism/references/custom-motion.md @ d26eb157 -->
 
 # Fluid Functionalism for Svelte — writing custom UI that fits the system
 

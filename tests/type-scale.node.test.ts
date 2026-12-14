@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism tests/type-scale.test.mjs @ 033f95e7
+// Ported from mickadesign/fluid-functionalism tests/type-scale.test.mjs @ d26eb157
 // @ts-nocheck -- upstream's plain JavaScript test, kept as written.
 /**
  * The type scale has one source (registry/default/lib/type-scale.ts) and

@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/scroll-area.tsx @ 033f95e7 (ScrollBar) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/scroll-area.tsx @ d26eb157 (ScrollBar) -->
 <script lang="ts">
 	import { ScrollArea as ScrollAreaPrimitive } from '@mattpilott/base-ui-svelte/scroll-area';
 	import { cn } from '#lib/utils.js';

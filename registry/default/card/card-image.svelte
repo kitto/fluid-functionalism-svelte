@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/card.tsx @ 033f95e7 (CardImage) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/card.tsx @ d26eb157 (CardImage) -->
 <script lang="ts">
 	// ── CardImage ────────────────────────────────────────────
 	// FF addition: the prominent, full-bleed image (distinct from a small logo).

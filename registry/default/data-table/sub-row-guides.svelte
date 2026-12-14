@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ 033f95e7 (SubRowGuides) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ d26eb157 (SubRowGuides) -->
 <script lang="ts">
 	import type { Row } from '@tanstack/table-core';
 	import { cn } from '#lib/utils.js';

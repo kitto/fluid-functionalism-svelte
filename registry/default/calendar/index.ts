@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/calendar.tsx @ 033f95e7 (exports)
+// Ported from mickadesign/fluid-functionalism registry/default/calendar.tsx @ d26eb157 (exports)
 export { default as Calendar } from './calendar.svelte';
 export {
 	dayNumber,

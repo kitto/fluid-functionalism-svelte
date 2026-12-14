@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/code-block.tsx @ 033f95e7
+// Ported from mickadesign/fluid-functionalism registry/default/code-block.tsx @ d26eb157
 // Svelte: the components are `code-block.svelte` and `copy-button.svelte`; this file keeps the
 // props type, the copy helper and the icon swap's targets.
 import type { Snippet } from 'svelte';

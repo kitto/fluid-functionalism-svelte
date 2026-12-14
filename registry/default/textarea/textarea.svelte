@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/textarea.tsx @ 033f95e7 (Textarea) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/textarea.tsx @ d26eb157 (Textarea) -->
 <script lang="ts">
 	// ---------------------------------------------------------------------------
 	// A multi-line text field with the Input's hairline: fixed --border at rest,

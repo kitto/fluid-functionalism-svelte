@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/calendar.tsx @ 033f95e7 (NavGroup) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/calendar.tsx @ d26eb157 (NavGroup) -->
 <script lang="ts">
 	import { FluidHoverHighlight } from '#lib/components/ui/fluid-hover-highlight/index.js';
 	import { TooltipGroup } from '#lib/components/ui/tooltip/index.js';

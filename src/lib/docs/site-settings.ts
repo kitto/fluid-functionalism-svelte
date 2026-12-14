@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/site-settings.ts @ 033f95e7
+// Ported from mickadesign/fluid-functionalism lib/docs/site-settings.ts @ d26eb157
 // ---------------------------------------------------------------------------
 // The "Make them yours" settings (theme, radius, size, icons, primitive,
 // accent) and where the browser keeps them: one cookie each, so the server
@@ -34,8 +34,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
 	theme: 'system',
 	shape: 'sharp',
 	size: 'default',
-	// Svelte: Lucide, since Untitled UI's icons stay out of this port.
-	icons: 'lucide',
+	icons: 'fluid',
 	base: 'base',
 	accent: 'blue',
 };
@@ -46,7 +45,7 @@ export const SETTING_VALUES = {
 	shape: ['sharp', 'rounded', 'pill'],
 	size: ['default', 'compact'],
 	// Svelte: no Untitled UI, and only the Base UI flavor is ported.
-	icons: ['lucide', 'tabler', 'phosphor', 'hugeicons'],
+	icons: ['fluid', 'lucide', 'tabler', 'phosphor', 'hugeicons'],
 	base: ['base'],
 	accent: ACCENT_ORDER,
 } as const satisfies { [K in keyof SiteSettings]: readonly SiteSettings[K][] };

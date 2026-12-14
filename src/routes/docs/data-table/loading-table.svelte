@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/data-table/demo-data.tsx @ 033f95e7 (LoadingTable) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/data-table/demo-data.tsx @ d26eb157 (LoadingTable) -->
 <script lang="ts">
 	import { useDataTable, DataTable, DataTableTitle } from '#lib/components/ui/data-table/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';

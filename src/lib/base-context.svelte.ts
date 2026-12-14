@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/base-context.tsx @ 033f95e7
+// Ported from mickadesign/fluid-functionalism lib/base-context.tsx @ d26eb157
 // Svelte: only the Base UI flavor is ported, so "radix" is a value the type knows and no
 // page offers. The provider is base-provider.svelte; install URLs stay in DocPage.
 import { getContext, setContext } from 'svelte';

@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ 033f95e7 (RowReveal, RowRevealPart) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ d26eb157 (RowReveal, RowRevealPart) -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import type { TransitionConfig } from 'svelte/transition';

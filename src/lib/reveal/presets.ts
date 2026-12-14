@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/reveal/presets.ts @ 033f95e7
+// Ported from mickadesign/fluid-functionalism lib/reveal/presets.ts @ d26eb157
 // Svelte: site code, as upstream's lib/; the docs' reveal page reads it too.
 // The reveal presets' values: the one source for the CSS that
 // scripts/generate-reveal.mjs writes into src/app.css and the `reveal`

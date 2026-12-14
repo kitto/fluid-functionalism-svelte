@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/base/tooltip.tsx @ 033f95e7 (usePopupExit)
+// Ported from mickadesign/fluid-functionalism registry/base/tooltip.tsx @ d26eb157 (usePopupExit)
 // Each Base UI popup folder carries its own copy, as upstream's files do: registry items install
 // one by one. tests/popup-exit-sync.node.test.ts keeps the copies identical.
 import { untrack } from 'svelte';

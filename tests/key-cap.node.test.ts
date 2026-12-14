@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism tests/key-cap.test.mjs @ 033f95e7
+// Ported from mickadesign/fluid-functionalism tests/key-cap.test.mjs @ d26eb157
 /**
  * A keystroke looks the same everywhere on the site and in the registry:
  * KeyCap (registry/default/lib/key-cap), a filled cap with no outline.

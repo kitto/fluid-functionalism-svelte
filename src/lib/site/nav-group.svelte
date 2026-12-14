@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/components/sidebar.tsx @ 033f95e7 (NavGroup) -->
+<!-- Ported from mickadesign/fluid-functionalism app/components/sidebar.tsx @ d26eb157 (NavGroup) -->
 <script lang="ts">
 	import {
 		SidebarGroup,
@@ -6,6 +6,7 @@
 		SidebarMenu,
 		SidebarMenuItem,
 		SidebarMenuButton,
+		SidebarMenuBadge,
 	} from '#lib/components/ui/sidebar/index.js';
 	import { useReleaseMarks } from '#lib/changelog/marks.svelte.js';
 	import NewDot from './new-dot.svelte';
@@ -13,6 +14,8 @@
 	interface NavEntry {
 		slug: string;
 		name: string;
+		/** Announced, not built yet: a disabled row with a Soon badge. */
+		soon?: boolean;
 	}
 
 	let {
@@ -38,7 +41,7 @@
 			<span
 				class="ml-auto flex h-5 min-w-5 items-center justify-center px-1 font-sans text-site-caption tabular-nums text-muted-foreground"
 			>
-				{entries.length}
+				{entries.filter((e) => !e.soon).length}
 			</span>
 		</SidebarGroupLabel>
 	{/if}
@@ -50,11 +53,18 @@
 	<SidebarMenu aria-label={ariaLabel}>
 		{#each entries as entry (entry.slug)}
 			{@const href = `/docs/${entry.slug}`}
-			<SidebarMenuItem>
-				<SidebarMenuButton render="a" {href} isActive={pathname === href} label={entry.name}>
-					{#if marks.isRecent(entry.slug)}<NewDot />{/if}
-				</SidebarMenuButton>
-			</SidebarMenuItem>
+			{#if entry.soon}
+				<SidebarMenuItem>
+					<SidebarMenuButton disabled label={entry.name} />
+					<SidebarMenuBadge>Soon</SidebarMenuBadge>
+				</SidebarMenuItem>
+			{:else}
+				<SidebarMenuItem>
+					<SidebarMenuButton render="a" {href} isActive={pathname === href} label={entry.name}>
+						{#if marks.isRecent(entry.slug)}<NewDot />{/if}
+					</SidebarMenuButton>
+				</SidebarMenuItem>
+			{/if}
 		{/each}
 	</SidebarMenu>
 </SidebarGroup>

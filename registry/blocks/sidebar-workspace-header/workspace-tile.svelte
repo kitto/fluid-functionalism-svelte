@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/blocks/sidebar-workspace-header.tsx @ 033f95e7 (WorkspaceTile) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/blocks/sidebar-workspace-header.tsx @ d26eb157 (WorkspaceTile) -->
 <script lang="ts">
 	/** The 20px letter-tile treatment the switcher's trigger and its menu rows
 	 *  share — squared to the shape system, semibold 10px glyph. */

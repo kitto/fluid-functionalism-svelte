@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/combobox.tsx @ 033f95e7 (ComboboxChips) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/combobox.tsx @ d26eb157 (ComboboxChips) -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import type { Attachment } from 'svelte/attachments';

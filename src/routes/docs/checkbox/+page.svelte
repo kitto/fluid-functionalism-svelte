@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/checkbox/page.tsx @ 033f95e7 -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/checkbox/page.tsx @ d26eb157 -->
 <script lang="ts">
 	// Svelte: the code samples are Svelte. Upstream's page draws the flavor the site is set to;
 	// this one draws the Base UI flavor, the only one ported.

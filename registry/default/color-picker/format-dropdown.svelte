@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/color-picker.tsx @ 033f95e7 (FormatDropdown) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/color-picker.tsx @ d26eb157 (FormatDropdown) -->
 <script lang="ts">
 	// ---------------------------------------------------------------------------
 	// FormatDropdown

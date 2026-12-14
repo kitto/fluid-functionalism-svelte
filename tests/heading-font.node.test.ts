@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism tests/heading-font.test.ts @ 033f95e7
+// Ported from mickadesign/fluid-functionalism tests/heading-font.test.ts @ d26eb157
 import { describe, expect, it } from 'vitest';
 import {
 	CUSTOM_FONT_COOKIE,

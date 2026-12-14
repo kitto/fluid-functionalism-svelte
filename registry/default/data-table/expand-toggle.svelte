@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ 033f95e7 (ExpandToggle) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ d26eb157 (ExpandToggle) -->
 <script lang="ts">
 	import { cn } from '#lib/utils.js';
 	import { spring } from '#lib/springs.js';

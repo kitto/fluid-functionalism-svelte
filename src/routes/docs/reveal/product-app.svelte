@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/reveal/demos.tsx @ 033f95e7 (ProductApp) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/reveal/demos.tsx @ d26eb157 (ProductApp) -->
 <script lang="ts">
 	/** The app with real-world data: every request takes its own time, drawn
 	 *  fresh on each replay, so blocks land in a different order each run. The

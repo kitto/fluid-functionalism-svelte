@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/card.tsx @ 033f95e7 (CardGroup) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/card.tsx @ d26eb157 (CardGroup) -->
 <script lang="ts">
 	import { cn } from '#lib/utils.js';
 	import { useShape } from '#lib/shape-context/index.js';
@@ -78,6 +78,9 @@
 		},
 		get outlined() {
 			return outlined;
+		},
+		get fluidHover() {
+			return fluidHover;
 		},
 		get element() {
 			return ref;

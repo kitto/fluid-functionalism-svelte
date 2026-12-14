@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/combobox.tsx @ 033f95e7 (ComboboxContent) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/combobox.tsx @ d26eb157 (ComboboxContent) -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { mergeProps } from '@mattpilott/base-ui-svelte';

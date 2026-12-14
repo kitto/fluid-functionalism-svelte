@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/use-fonts-ready.ts @ 033f95e7
+// Ported from mickadesign/fluid-functionalism lib/docs/use-fonts-ready.ts @ d26eb157
 // Svelte: a getter. There is no transition to land the rows in; they land on the next update.
 
 /**

@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/breadcrumb.tsx @ 033f95e7 (CrumbSeparator, internal) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/breadcrumb.tsx @ d26eb157 (CrumbSeparator, internal) -->
 <script lang="ts">
 	import { cn } from '#lib/utils.js';
 	import { useIcons } from '#lib/icon-context/index.js';

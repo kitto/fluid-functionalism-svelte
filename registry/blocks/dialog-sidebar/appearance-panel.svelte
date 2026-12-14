@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/blocks/dialog-sidebar/settings-dialog.tsx @ 033f95e7 (AppearancePanel) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/blocks/dialog-sidebar/settings-dialog.tsx @ d26eb157 (AppearancePanel) -->
 <script lang="ts">
 	import {
 		Select,

@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/base/combobox.tsx @ 033f95e7
+// Ported from mickadesign/fluid-functionalism registry/base/combobox.tsx @ d26eb157
 // Svelte: the components are `combobox*.svelte`; this file keeps the types, the contexts, the
 // item helpers and the field classes they share.
 import { getContext, setContext, type Snippet } from 'svelte';

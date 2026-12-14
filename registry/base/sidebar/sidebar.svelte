@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/sidebar.tsx @ 033f95e7 (Sidebar) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/sidebar.tsx @ d26eb157 (Sidebar) -->
 <script lang="ts">
 	import { cn } from '#lib/utils.js';
 	import { SidebarShell, useSidebar } from '#lib/components/ui/sidebar-core/index.js';

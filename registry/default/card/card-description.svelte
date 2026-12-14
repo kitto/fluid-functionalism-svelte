@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/card.tsx @ 033f95e7 (CardDescription) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/card.tsx @ d26eb157 (CardDescription) -->
 <script lang="ts">
 	import { cn } from '#lib/utils.js';
 	import { useSize, typeClass } from '#lib/size-context/index.js';

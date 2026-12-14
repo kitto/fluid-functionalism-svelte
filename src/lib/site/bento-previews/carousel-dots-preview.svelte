@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/components/bento-previews.tsx @ 033f95e7 (CarouselDotsPreview) -->
+<!-- Ported from mickadesign/fluid-functionalism app/components/bento-previews.tsx @ d26eb157 (CarouselDotsPreview) -->
 <script lang="ts">
 	import { CarouselDots } from '#lib/components/ui/carousel-dots/index.js';
 	import {

@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/reveal/demos.tsx @ 033f95e7 (AppScreen) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/reveal/demos.tsx @ d26eb157 (AppScreen) -->
 <script lang="ts" module>
 	export interface AppReady {
 		sidebar: boolean;

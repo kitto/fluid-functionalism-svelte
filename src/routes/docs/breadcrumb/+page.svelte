@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/breadcrumb/page.tsx @ 033f95e7 -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/breadcrumb/page.tsx @ d26eb157 -->
 <script lang="ts">
 	// Svelte: the code samples are Svelte. The Playground section waits for the playgrounds
 	// (not in version 1).

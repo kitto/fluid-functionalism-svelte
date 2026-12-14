@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/lib/key-cap.tsx @ 033f95e7
+// Ported from mickadesign/fluid-functionalism registry/default/lib/key-cap.tsx @ d26eb157
 // Svelte: KeyCap and KeyCaps are `key-cap.svelte` and `key-caps.svelte`.
 // One look for every keystroke: an 18px filled cap, no outline. `inverted`
 // is the same cap on a dark surface (a tooltip, a toast, a primary button).

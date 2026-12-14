@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism app/docs/skill/menu-example.tsx @ 033f95e7 (ROWS, ROW_H, LIST_PAD, rowTop, TURN, HOLD_MS, rowBase)
+// Ported from mickadesign/fluid-functionalism app/docs/skill/menu-example.tsx @ d26eb157 (ROWS, ROW_H, LIST_PAD, rowTop, TURN, HOLD_MS, rowBase)
 
 export const ROWS = [
 	{ label: 'Inbox', count: 12 },

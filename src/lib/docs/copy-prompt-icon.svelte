@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism lib/docs/copy-prompt-button.tsx @ 033f95e7 (CopyPromptIcon) -->
+<!-- Ported from mickadesign/fluid-functionalism lib/docs/copy-prompt-button.tsx @ d26eb157 (CopyPromptIcon) -->
 <script lang="ts">
 	/**
 	 * The button's leading icon: the copy glyph, crossfading to a check while

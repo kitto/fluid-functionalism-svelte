@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/api/tabs.ts @ 033f95e7
+// Ported from mickadesign/fluid-functionalism lib/docs/api/tabs.ts @ d26eb157
 // Svelte: ReactNode reads as Snippet.
 // The API reference of /docs/tabs: its PropsTables and the API section
 // of /docs/tabs.md both read these, so the two cannot drift.

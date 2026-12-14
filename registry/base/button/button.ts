@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/base/button.tsx @ 033f95e7
+// Ported from mickadesign/fluid-functionalism registry/base/button.tsx @ d26eb157
 // Svelte: the component is `button.svelte`; this file keeps the variants and the types.
 import type { Snippet } from 'svelte';
 import type { HTMLAnchorAttributes, HTMLButtonAttributes } from 'svelte/elements';

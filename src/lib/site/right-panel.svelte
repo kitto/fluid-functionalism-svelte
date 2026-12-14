@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/components/right-panel.tsx @ 033f95e7 (RightPanel) -->
+<!-- Ported from mickadesign/fluid-functionalism app/components/right-panel.tsx @ d26eb157 (RightPanel) -->
 <script lang="ts">
 	/** Desktop-only right column that mirrors the left sidebar styling. */
 	import { onMount } from 'svelte';

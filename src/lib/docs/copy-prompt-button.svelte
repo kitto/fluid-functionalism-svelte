@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism lib/docs/copy-prompt-button.tsx @ 033f95e7 (CopyPromptButton) -->
+<!-- Ported from mickadesign/fluid-functionalism lib/docs/copy-prompt-button.tsx @ d26eb157 (CopyPromptButton) -->
 <script lang="ts">
 	/**
 	 * Primary "Copy prompt" button for the Installation block of every doc

@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/accordion.tsx @ 033f95e7 (AccordionGroup) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/accordion.tsx @ d26eb157 (AccordionGroup) -->
 <script lang="ts">
 	import { untrack } from 'svelte';
 	import type { HTMLAttributes } from 'svelte/elements';

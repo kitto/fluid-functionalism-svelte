@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/sidebar-core.tsx @ 033f95e7 (useShortcutKey)
+// Ported from mickadesign/fluid-functionalism registry/default/sidebar-core.tsx @ d26eb157 (useShortcutKey)
 import {
 	SIDEBAR_KEYBOARD_SHORTCUT,
 	SIDEBAR_KEYBOARD_SHORTCUT_RIGHT,

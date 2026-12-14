@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism lib/docs/playgrounds/banner.tsx @ 033f95e7 (MockPage) -->
+<!-- Ported from mickadesign/fluid-functionalism lib/docs/playgrounds/banner.tsx @ d26eb157 (MockPage) -->
 <script lang="ts" module>
 	const ROW_WIDTHS = [92, 84, 88, 60, 95, 78, 86, 70, 50, 90, 82, 94, 66, 88, 74, 58];
 </script>

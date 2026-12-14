@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/chat-message.tsx @ 033f95e7 (ChatMessage) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/chat-message.tsx @ d26eb157 (ChatMessage) -->
 <script lang="ts">
 	import { cn } from '#lib/utils.js';
 	import { spring } from '#lib/springs.js';

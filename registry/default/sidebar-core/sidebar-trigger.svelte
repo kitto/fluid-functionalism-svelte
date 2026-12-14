@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/sidebar-core.tsx @ 033f95e7 (SidebarTrigger) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/sidebar-core.tsx @ d26eb157 (SidebarTrigger) -->
 <script lang="ts">
 	// Ghost icon button calling toggleSidebar(). The icon mirrors the
 	// sidebar's side, and its tooltip names the action with the toggle

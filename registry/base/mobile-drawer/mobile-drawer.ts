@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/base/mobile-drawer.tsx @ 033f95e7 (types)
+// Ported from mickadesign/fluid-functionalism registry/base/mobile-drawer.tsx @ d26eb157 (types)
 import type { Snippet } from 'svelte';
 import type { DialogRootActions } from '@mattpilott/base-ui-svelte/dialog';
 

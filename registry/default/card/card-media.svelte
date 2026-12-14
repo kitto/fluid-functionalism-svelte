@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/card.tsx @ 033f95e7 (CardMedia) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/card.tsx @ d26eb157 (CardMedia) -->
 <script lang="ts">
 	// ── CardMedia ────────────────────────────────────────────
 	// FF addition: a leading icon or brand logo(s). Not part of shadcn's anatomy,
@@ -9,9 +9,17 @@
 	import { useSize } from '#lib/size-context/index.js';
 	import { useCardContext, type CardMediaProps } from './card.svelte.js';
 
-	let { logo, logoAlt, icon: Icon, size = 22, class: className }: CardMediaProps = $props();
+	let {
+		logo,
+		logoAlt,
+		icon: Icon,
+		size = 22,
+		accent = false,
+		class: className,
+	}: CardMediaProps = $props();
 
 	const card = useCardContext();
+	const tinted = $derived(accent && !card.hovers);
 	const shape = useShape();
 	const sizeClasses = useSize();
 	const compact = $derived(sizeClasses.variant === 'compact');
@@ -49,8 +57,17 @@
 	     blends over whatever is behind it — the substrate or the hover highlight. -->
 	<span
 		data-slot="card-media"
-		class={cn('inline-flex items-center justify-center shrink-0 size-8 bg-hover', shape.bg, wrap)}
+		class={cn(
+			'inline-flex items-center justify-center shrink-0 size-8',
+			tinted ? 'bg-[color-mix(in_oklab,var(--fluid-accent,#6B97FF)_16%,transparent)]' : 'bg-hover',
+			shape.bg,
+			wrap,
+		)}
 	>
-		<Icon size={compact ? 16 : 18} strokeWidth={1.5} class="text-muted-foreground" />
+		<Icon
+			size={compact ? 16 : 18}
+			strokeWidth={1.5}
+			class={tinted ? 'text-[color:var(--fluid-accent,#6B97FF)]' : 'text-muted-foreground'}
+		/>
 	</span>
 {/if}

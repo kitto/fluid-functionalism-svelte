@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/highlight.ts @ 033f95e7 (highlight)
+// Ported from mickadesign/fluid-functionalism lib/docs/highlight.ts @ d26eb157 (highlight)
 // Svelte: runs at build time, from the docs layout's server load, and never in the browser
 // (a .server module, which SvelteKit keeps out of client code). It returns the tokens as data
 // rather than an HTML string, and HighlightedCode draws them as markup, so no {@html} renders

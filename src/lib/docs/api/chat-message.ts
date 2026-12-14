@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/api/chat-message.ts @ 033f95e7
+// Ported from mickadesign/fluid-functionalism lib/docs/api/chat-message.ts @ d26eb157
 // The API reference of /docs/chat-message: its PropsTables and the API section
 // of /docs/chat-message.md both read these, so the two cannot drift.
 import type { ApiTable, PropDef } from './types.js';

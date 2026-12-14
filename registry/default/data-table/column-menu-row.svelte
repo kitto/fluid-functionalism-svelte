@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ 033f95e7 (ColumnMenuRow) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ d26eb157 (ColumnMenuRow) -->
 <script lang="ts" module>
 	import type { Column } from '@tanstack/table-core';
 	import type { reorderGroup } from '#lib/motion/index.js';

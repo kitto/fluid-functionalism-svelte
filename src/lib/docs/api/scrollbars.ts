@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/api/scrollbars.ts @ 033f95e7
+// Ported from mickadesign/fluid-functionalism lib/docs/api/scrollbars.ts @ d26eb157
 // Svelte: className reads as class.
 // The API reference of /docs/scrollbars: its PropsTables and the API section
 // of /docs/scrollbars.md both read these, so the two cannot drift.

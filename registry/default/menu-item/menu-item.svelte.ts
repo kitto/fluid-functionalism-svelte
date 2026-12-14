@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/menu-item.tsx @ 033f95e7
+// Ported from mickadesign/fluid-functionalism registry/default/menu-item.tsx @ d26eb157
 // Svelte: MenuItem is menu-item.svelte; this file keeps the context, the types and
 // useControllableOpen.
 import { getContext, setContext, untrack, type Snippet } from 'svelte';

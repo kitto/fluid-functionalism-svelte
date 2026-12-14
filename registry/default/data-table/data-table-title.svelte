@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ 033f95e7 (DataTableTitle) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/data-table.tsx @ d26eb157 (DataTableTitle) -->
 <script lang="ts" module>
 	import type { HTMLAttributes } from 'svelte/elements';
 	import type { Table as TanStackTable } from '@tanstack/table-core';

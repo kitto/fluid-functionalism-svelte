@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/select.tsx @ 033f95e7 (SelectContent) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/select.tsx @ d26eb157 (SelectContent) -->
 <!-- Svelte: in the Select's collecting pass (see SelectCollector in select.ts) the content only
      renders its children, so each SelectItem hands over its value and label. Otherwise it draws
      the popup (select-content-popup.svelte). -->

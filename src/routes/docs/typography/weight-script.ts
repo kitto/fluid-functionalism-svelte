@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism app/docs/typography/demos.tsx @ 033f95e7 (the weight demo's script)
+// Ported from mickadesign/fluid-functionalism app/docs/typography/demos.tsx @ d26eb157 (the weight demo's script)
 // The script, one loop shared by both items so they click together: the
 // cursor comes down onto the label, rests a beat, clicks it on, holds long
 // enough to read the result, clicks it off, and leaves. The item is 36px

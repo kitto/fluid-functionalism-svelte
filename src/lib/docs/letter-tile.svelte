@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism lib/docs/workspace-demo.tsx @ 033f95e7 (LetterTile) -->
+<!-- Ported from mickadesign/fluid-functionalism lib/docs/workspace-demo.tsx @ d26eb157 (LetterTile) -->
 <script lang="ts">
 	// A letter tile drawn in a MenuItem's icon slot. `className` must flow through: MenuItem
 	// stacks the icon in a grid cell via `col-start-1 row-start-1` classes — dropping them would

@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/api/date-picker.ts @ 033f95e7
+// Ported from mickadesign/fluid-functionalism lib/docs/api/date-picker.ts @ d26eb157
 // Svelte: `value`, `open`, `time` and `timeRange` are bindable, and `className` is `class`, as
 // .upstream/DIVERGENCES.md says.
 // The API reference of /docs/date-picker: its PropsTable and the API

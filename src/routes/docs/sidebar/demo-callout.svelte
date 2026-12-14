@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/sidebar/page.tsx @ 033f95e7 (DemoCallout) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/sidebar/page.tsx @ d26eb157 (DemoCallout) -->
 <script lang="ts">
 	// The anchored callout — a Card on a surface one step above the rail.
 	// Svelte: CardImage tells its Card it is there through context, so the media

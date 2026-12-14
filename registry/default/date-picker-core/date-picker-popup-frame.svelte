@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/date-picker-core.tsx @ 033f95e7 (DatePickerPopupFrame) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/date-picker-core.tsx @ d26eb157 (DatePickerPopupFrame) -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { cn } from '#lib/utils.js';

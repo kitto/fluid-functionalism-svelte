@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/sidebar-menu.tsx @ 033f95e7
+// Ported from mickadesign/fluid-functionalism registry/default/sidebar-menu.tsx @ d26eb157
 // Svelte: the components are one .svelte file each; this file keeps the menu scope, the row
 // hook, the contexts and the shared class helpers.
 import { getContext, setContext, untrack, type Snippet } from 'svelte';

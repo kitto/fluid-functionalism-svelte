@@ -25,6 +25,7 @@ export const PORTED_DOCS: ReadonlySet<string> = new Set([
 	'dropdown',
 	'field',
 	'fluid-hover',
+	'icons',
 	'input',
 	'input-copy',
 	'input-group',

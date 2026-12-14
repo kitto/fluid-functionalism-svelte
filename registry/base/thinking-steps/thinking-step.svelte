@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/thinking-steps.tsx @ 033f95e7 (ThinkingStep) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/thinking-steps.tsx @ d26eb157 (ThinkingStep) -->
 <script lang="ts">
 	import { cn } from '#lib/utils.js';
 	import { spring } from '#lib/springs.js';

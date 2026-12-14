@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/lib/font-weight.ts @ 033f95e7
+// Ported from mickadesign/fluid-functionalism registry/default/lib/font-weight.ts @ d26eb157
 // Inter (variable) weight tokens for `fontVariationSettings`. Text uses 3:
 // `normal` for text, `semibold` for headings and selected items, `bold` for
 // the display style only.

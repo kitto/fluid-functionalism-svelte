@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/components/right-panel.tsx @ 033f95e7 (AccentContrastNote) -->
+<!-- Ported from mickadesign/fluid-functionalism app/components/right-panel.tsx @ d26eb157 (AccentContrastNote) -->
 <script lang="ts">
 	/**
 	 * Warns under the Accent row when a custom color nearly vanishes against

@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/changelog/load.ts @ 033f95e7
+// Ported from mickadesign/fluid-functionalism lib/changelog/load.ts @ d26eb157
 import { entrySlug, readRelease, type ChangeKind, type Release } from './releases.js';
 import type { ReleaseMarks } from './marks.svelte.js';
 
@@ -46,6 +46,7 @@ export const AHEAD_OF_RELEASE: AheadOfRelease[] = [
 		month: '2026-11',
 		slugs: ['field', 'checkbox', 'input', 'textarea', 'breadcrumb', 'context-menu', 'data-table'],
 	},
+	{ month: '2026-12', slugs: ['icons'] },
 ];
 
 /** The first month whose new pages the sidebar dots (recentNew below). */

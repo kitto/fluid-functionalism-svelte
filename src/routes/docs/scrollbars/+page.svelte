@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/scrollbars/page.tsx @ 033f95e7 -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/scrollbars/page.tsx @ d26eb157 -->
 <script lang="ts">
 	// Svelte: the scripted cursor runs on motion's vanilla `animate`, `interpolate` and `inView`
 	// in place of motion/react's motion values. The site has one primitive flavor and no

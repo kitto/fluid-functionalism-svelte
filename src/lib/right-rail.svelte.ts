@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/right-rail.tsx @ 033f95e7 (context)
+// Ported from mickadesign/fluid-functionalism lib/right-rail.tsx @ d26eb157 (context)
 // ---------------------------------------------------------------------------
 // A slot in the desktop right rail (below "Make them yours") that any page can
 // fill. The page keeps ownership of the content — it renders through a portal

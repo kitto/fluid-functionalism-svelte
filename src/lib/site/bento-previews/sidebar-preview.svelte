@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/components/bento-previews.tsx @ 033f95e7 (SidebarPreview) -->
+<!-- Ported from mickadesign/fluid-functionalism app/components/bento-previews.tsx @ d26eb157 (SidebarPreview) -->
 <script lang="ts">
 	/**
 	 * Svelte: the user row has no photo. Upstream's is the author's, which this port doesn't

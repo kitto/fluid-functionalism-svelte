@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/api/accordion.ts @ 033f95e7
+// Ported from mickadesign/fluid-functionalism lib/docs/api/accordion.ts @ d26eb157
 // The API reference of /docs/accordion: its PropsTables and the API section
 // of /docs/accordion.md both read these, so the two cannot drift.
 import type { ApiTable, PropDef } from './types.js';

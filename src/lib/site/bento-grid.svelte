@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/components/bento-grid.tsx @ 033f95e7 (BentoGrid) -->
+<!-- Ported from mickadesign/fluid-functionalism app/components/bento-grid.tsx @ d26eb157 (BentoGrid) -->
 <script lang="ts">
 	/**
 	 * Svelte: the column count stays in the responsive classes. Upstream moves it into React

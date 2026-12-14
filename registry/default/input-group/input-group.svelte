@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/input-group.tsx @ 033f95e7 (InputGroup) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/input-group.tsx @ d26eb157 (InputGroup) -->
 <script lang="ts">
 	import { cn } from '#lib/utils.js';
 	import { SizeProvider } from '#lib/size-context/index.js';

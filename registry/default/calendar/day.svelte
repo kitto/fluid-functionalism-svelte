@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/calendar.tsx @ 033f95e7 (Day) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/calendar.tsx @ d26eb157 (Day) -->
 <script lang="ts">
 	/**
 	 * One gridcell. Draws its slice of the range band: from its center to the

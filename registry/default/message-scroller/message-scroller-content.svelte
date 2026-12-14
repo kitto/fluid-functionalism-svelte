@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/message-scroller.tsx @ 033f95e7 (MessageScrollerContent) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/message-scroller.tsx @ d26eb157 (MessageScrollerContent) -->
 <script lang="ts">
 	/** The column of rows. It is a `role="log"`, a polite live region: pass
 	 *  `aria-busy` while a reply streams, so a screen reader reads the reply

@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/badge.tsx @ 033f95e7 (Badge) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/badge.tsx @ d26eb157 (Badge) -->
 <script lang="ts">
 	import { cn } from '#lib/utils.js';
 	import { useShape } from '#lib/shape-context/index.js';

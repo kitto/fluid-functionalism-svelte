@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/base/checkbox.tsx @ 033f95e7
+// Ported from mickadesign/fluid-functionalism registry/base/checkbox.tsx @ d26eb157
 // Svelte: the component is `checkbox.svelte`; this file keeps the props type.
 import type { CheckboxRootProps } from '@mattpilott/base-ui-svelte/checkbox';
 import type { SizeVariant } from '#lib/size-context/index.js';

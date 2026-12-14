@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/api/index.ts @ 033f95e7
+// Ported from mickadesign/fluid-functionalism lib/docs/api/index.ts @ d26eb157
 // Every doc page's API reference, keyed by page slug. One module per page
 // (lib/docs/api/<slug>.ts).
 // Svelte: the pages this site has (and field, for the DataTable rows); `sizes` waits for its page.

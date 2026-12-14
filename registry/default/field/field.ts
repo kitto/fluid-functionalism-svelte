@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/field.tsx @ 033f95e7
+// Ported from mickadesign/fluid-functionalism registry/default/field.tsx @ d26eb157
 // Svelte: the components are `field*.svelte`; this file keeps the types and the helpers they share.
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes, HTMLFieldsetAttributes, HTMLLabelAttributes } from 'svelte/elements';

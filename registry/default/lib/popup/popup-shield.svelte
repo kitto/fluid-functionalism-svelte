@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/lib/popup.ts @ 033f95e7 (PopupShield) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/lib/popup.ts @ d26eb157 (PopupShield) -->
 <script lang="ts">
 	import { scrollerFor } from './popup.js';
 

@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism scripts/build-skill-craft.mjs @ 033f95e7
+// Ported from mickadesign/fluid-functionalism scripts/build-skill-craft.mjs @ d26eb157
 // @ts-nocheck: a standalone Node script, checked by its tests, not the app types.
 // Svelte: reads the craft arrays by importing src/lib/docs/prompt-entries.ts (Node strips its
 // types), where upstream matches them with a regex, and writes the Svelte skill's craft.md.
@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const OUT = join(ROOT, 'skills/fluid-functionalism-svelte/references/craft.md');
 
-// Section order: the seven systems first (one adopted system lifts every
+// Section order: the eight systems first (one adopted system lifts every
 // surface), then components alphabetically. Display names match the docs.
 export const SYSTEMS = [
 	['motion', 'Motion (springs)'],
@@ -29,6 +29,7 @@ export const SYSTEMS = [
 	['typography', 'Typography (type-scale, typography)'],
 	['scrollbars', 'Scrollbars (scroll-area)'],
 	['reveal', 'Reveal (reveal)'],
+	['icons', 'Icons (icons-fluid)'],
 ];
 export const COMPONENTS = [
 	['accordion', 'Accordion'],

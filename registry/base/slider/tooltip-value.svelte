@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/slider.tsx @ 033f95e7 (TooltipValue, internal) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/slider.tsx @ d26eb157 (TooltipValue, internal) -->
 <script lang="ts">
 	import type { Attachment } from 'svelte/attachments';
 	import { styleEffect, transformValue, type MotionValue } from 'motion';

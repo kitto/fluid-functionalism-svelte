@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism tests/input-number.test.tsx @ 033f95e7
+// Ported from mickadesign/fluid-functionalism tests/input-number.test.tsx @ d26eb157
 import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
 import { afterEach, describe, expect, it } from 'vitest';
 import InputStepper from './fixtures/field/InputStepper.svelte';

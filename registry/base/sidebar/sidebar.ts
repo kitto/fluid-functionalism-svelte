@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/base/sidebar.tsx @ 033f95e7 (props)
+// Ported from mickadesign/fluid-functionalism registry/base/sidebar.tsx @ d26eb157 (props)
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes } from 'svelte/elements';
 import type {

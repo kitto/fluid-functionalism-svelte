@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism tests/omit.test.tsx @ 033f95e7
+// Ported from mickadesign/fluid-functionalism tests/omit.test.tsx @ d26eb157
 /**
  * Registry components drop props before a spread with omit() rather than a
  * `{ key: _key, ...rest }` destructure: a fresh Next app's lint has no `^_`

@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/sidebar.tsx @ 033f95e7 (SidebarSheet) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/sidebar.tsx @ d26eb157 (SidebarSheet) -->
 <script lang="ts">
 	// ─── Mobile sheet ────────────────────────────────────────────────────────
 	//

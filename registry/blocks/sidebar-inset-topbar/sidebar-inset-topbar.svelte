@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/blocks/sidebar-app/inset-topbar.tsx @ 033f95e7 (SidebarInsetTopbar) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/blocks/sidebar-app/inset-topbar.tsx @ d26eb157 (SidebarInsetTopbar) -->
 <script lang="ts">
 	// ---------------------------------------------------------------------------
 	// The main region's topbar. While the sidebar is only PEEKED the trigger

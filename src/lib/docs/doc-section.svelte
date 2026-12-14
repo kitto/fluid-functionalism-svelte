@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism lib/docs/DocPage.tsx @ 033f95e7 (DocSection) -->
+<!-- Ported from mickadesign/fluid-functionalism lib/docs/DocPage.tsx @ d26eb157 (DocSection) -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import DocSectionTitle from './doc-section-title.svelte';

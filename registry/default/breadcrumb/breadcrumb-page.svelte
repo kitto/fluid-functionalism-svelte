@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/breadcrumb.tsx @ 033f95e7 (BreadcrumbPage) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/breadcrumb.tsx @ d26eb157 (BreadcrumbPage) -->
 <script lang="ts">
 	// The current page: foreground text, not a link, announced as the current
 	// page. It joins the hover like every crumb, and keeps the crumb padding so

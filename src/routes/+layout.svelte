@@ -1,5 +1,5 @@
 <script lang="ts">
-	// Ported from mickadesign/fluid-functionalism app/layout.tsx @ 033f95e7 (RootLayout's providers)
+	// Ported from mickadesign/fluid-functionalism app/layout.tsx @ d26eb157 (RootLayout's providers)
 	// Svelte: the site is prerendered, so the providers start at the first-visit defaults and
 	// SettingsRestore hands them the visitor's saved cookies once the page is up. app.html's
 	// head script paints the theme, size, heading font and accent before that. There is no

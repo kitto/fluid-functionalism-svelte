@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/demo-today.ts @ 033f95e7
+// Ported from mickadesign/fluid-functionalism lib/demo-today.ts @ d26eb157
 
 /** Today for a demo's starting dates, read in UTC so the server and the
  *  browser agree. A server in UTC and a viewer west of it are on different

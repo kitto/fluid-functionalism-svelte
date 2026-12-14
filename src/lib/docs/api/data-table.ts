@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism lib/docs/api/data-table.ts @ 033f95e7
+// Ported from mickadesign/fluid-functionalism lib/docs/api/data-table.ts @ d26eb157
 // Svelte: React's types read as Svelte's (Snippet for ReactNode, `class` for className), and
 // useDataTable takes a getter of its options, as .upstream/DIVERGENCES.md says.
 // The API reference of /docs/data-table: its PropsTables and the API section

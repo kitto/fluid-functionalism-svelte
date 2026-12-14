@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/blocks/dialog-sidebar/settings-dialog.tsx @ 033f95e7 (NotificationsPanel) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/blocks/dialog-sidebar/settings-dialog.tsx @ d26eb157 (NotificationsPanel) -->
 <script lang="ts">
 	import { Switch } from '#lib/components/ui/switch/index.js';
 	import { SWITCH_LABEL_HIDDEN } from './settings-dialog.js';

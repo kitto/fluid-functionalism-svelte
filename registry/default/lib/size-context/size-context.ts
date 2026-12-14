@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/lib/size-context.tsx @ 033f95e7
+// Ported from mickadesign/fluid-functionalism registry/default/lib/size-context.tsx @ d26eb157
 // Svelte: the provider is `size-provider.svelte`. A hook's `override` is a getter, and hooks
 // return a getter (`useSizeVariant`) or a live view (`useSize`, `useTypeScale`); see `live.ts`.
 import { getContext, setContext } from 'svelte';

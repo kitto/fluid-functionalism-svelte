@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/command-menu.tsx @ 033f95e7 (exports)
+// Ported from mickadesign/fluid-functionalism registry/default/command-menu.tsx @ d26eb157 (exports)
 export { default as CommandMenu } from './command-menu.svelte';
 export { default as CommandMenuDialog } from './command-menu-dialog.svelte';
 export { default as CommandMenuInput } from './command-menu-input.svelte';

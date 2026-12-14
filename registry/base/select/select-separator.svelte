@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/select.tsx @ 033f95e7 (SelectSeparator) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/select.tsx @ d26eb157 (SelectSeparator) -->
 <script lang="ts">
 	import { cn } from '#lib/utils.js';
 	import { useSelectCollector, type SelectSeparatorProps } from './select.js';

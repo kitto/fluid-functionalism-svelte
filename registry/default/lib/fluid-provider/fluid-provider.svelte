@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/lib/fluid-provider.tsx @ 033f95e7 (FluidProvider) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/lib/fluid-provider.tsx @ d26eb157 (FluidProvider) -->
 <script lang="ts">
 	// ---------------------------------------------------------------------------
 	// One wrapper for the whole system. Put it near the root, once, and every
@@ -10,7 +10,8 @@
 	//   - shape: rounded, pill or sharp corners (ShapeProvider).
 	//   - size: the 36px default step or the 28px compact one (SizeProvider).
 	//   - icons: Lucide, unless you pass another set (icons-tabler,
-	//     icons-phosphor, icons-hugeicons, icons-untitledui) or your own map.
+	//     icons-phosphor, icons-hugeicons, icons-untitledui, icons-fluid) or
+	//     your own map.
 	// ---------------------------------------------------------------------------
 	// Svelte: upstream's note on Next.js server components does not apply; an icon map can be passed
 	// from any `+layout.svelte`.

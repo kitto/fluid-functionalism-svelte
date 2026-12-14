@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/base/thinking-steps.tsx @ 033f95e7 (exports)
+// Ported from mickadesign/fluid-functionalism registry/base/thinking-steps.tsx @ d26eb157 (exports)
 export { default as ThinkingSteps } from './thinking-steps.svelte';
 export { default as ThinkingStepsHeader } from './thinking-steps-header.svelte';
 export { default as ThinkingStepsContent } from './thinking-steps-content.svelte';

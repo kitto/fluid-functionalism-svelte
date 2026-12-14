@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/thinking-steps/page.tsx @ 033f95e7 -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/thinking-steps/page.tsx @ d26eb157 -->
 <script lang="ts">
 	// Svelte: the code samples are Svelte, and the With Images and Full Example demos show our
 	// own picture (art.ts), not upstream's social card.

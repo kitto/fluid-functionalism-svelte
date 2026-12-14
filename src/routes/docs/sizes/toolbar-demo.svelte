@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/sizes/toolbar-demo.tsx @ 033f95e7 (ToolbarDemo) -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/sizes/toolbar-demo.tsx @ d26eb157 (ToolbarDemo) -->
 <script lang="ts">
 	// The toolbar demo: the same toolbar line at each step of the ladder.
 	import ToolbarRow from './toolbar-row.svelte';

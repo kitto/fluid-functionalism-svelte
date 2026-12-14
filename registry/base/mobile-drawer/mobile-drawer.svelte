@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/base/mobile-drawer.tsx @ 033f95e7 (MobileDrawer) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/base/mobile-drawer.tsx @ d26eb157 (MobileDrawer) -->
 <script lang="ts">
 	// Built on Base UI Dialog rather than Base UI Drawer: Drawer's
 	// swipe-to-dismiss writes inline `transform` + `--drawer-swipe-movement-*`

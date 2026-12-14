@@ -1,4 +1,4 @@
-// Ported from mickadesign/fluid-functionalism registry/default/lib/theme-context.tsx @ 033f95e7 (context, swapTheme)
+// Ported from mickadesign/fluid-functionalism registry/default/lib/theme-context.tsx @ d26eb157 (context, swapTheme)
 // Svelte: site code. Upstream keeps it under registry/default/lib, but no registry item ships it.
 import { getContext, setContext } from 'svelte';
 

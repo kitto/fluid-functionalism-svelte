@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/banner.tsx @ 033f95e7 (BannerMotion) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/banner.tsx @ d26eb157 (BannerMotion) -->
 <script lang="ts">
 	// Svelte: AnimatePresence + usePresence become `present`, which keeps the banner mounted
 	// until its dismiss finishes; `open` coming back mid-dismiss picks the appear up from

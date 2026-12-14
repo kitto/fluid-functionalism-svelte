@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism registry/default/color-picker.tsx @ 033f95e7 (SaturationSquare) -->
+<!-- Ported from mickadesign/fluid-functionalism registry/default/color-picker.tsx @ d26eb157 (SaturationSquare) -->
 <script lang="ts">
 	import { cn } from '#lib/utils.js';
 	import { nestedRadius, useShape } from '#lib/shape-context/index.js';

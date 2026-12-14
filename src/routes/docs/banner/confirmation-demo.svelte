@@ -1,4 +1,4 @@
-<!-- Ported from mickadesign/fluid-functionalism app/docs/banner/confirmation-demo.tsx @ 033f95e7 -->
+<!-- Ported from mickadesign/fluid-functionalism app/docs/banner/confirmation-demo.tsx @ d26eb157 -->
 <script lang="ts">
 	import { Confirmation, type ConfirmationState } from '#lib/components/ui/confirmation/index.js';
 	import { Button } from '#lib/components/ui/button/index.js';
