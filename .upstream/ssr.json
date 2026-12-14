@@ -37,6 +37,11 @@
 		},
 		{
 			"page": "/",
+			"match": "div.flex.reveal-scroll > div.bento-card-border.border >",
+			"reason": "The wide bento tiles (reveal-scroll) play a load step after the hero, on the same reveal timing as the hero above, as upstream's do. A reading that lands mid-step finds a card's contents shown or its link scaled; the tile itself matches upstream's recording either way."
+		},
+		{
+			"page": "/",
 			"match": "div.bento-grid.gap-3 > div.col-span-1.flex \"Thinking…",
 			"reason": "The ThinkingIndicator tile cycles its words, so its text differs from upstream's recording at any moment; upstream reveals the same tile."
 		},
