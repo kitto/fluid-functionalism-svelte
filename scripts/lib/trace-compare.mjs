@@ -44,6 +44,35 @@ export function edges(frames, i, span = 1) {
 	return out;
 }
 
+/**
+ * The highest opacity element `i` shows within `ms` before it first leaves (after it first
+ * arrives): how far an exit's end (an entry's start) can move inside the time slack. On a
+ * short ease-in fade the last frame before an element goes can read anywhere from 0 to ~0.4,
+ * depending on where the frame boundary falls, so one side ending a frame sooner is not a cut.
+ * @param {Frames} frames
+ * @param {number} i
+ * @param {number} ms
+ */
+export function edgeWindow(frames, i, ms) {
+	/** @type {{ exit: number | null, enter: number | null }} */
+	const out = { exit: null, enter: null };
+	for (let k = 1; k < frames.length; k++) {
+		const prev = frames[k - 1][1][i] ?? null;
+		const cur = frames[k][1][i] ?? null;
+		if (out.exit === null && prev !== null && cur === null) {
+			const t = frames[k][0];
+			const near = frames.slice(0, k).filter(([at, e]) => at >= t - ms && e[i]);
+			out.exit = Math.max(prev.o ?? 1, ...near.map(([, e]) => e[i]?.o ?? 1));
+		}
+		if (out.enter === null && prev === null && cur !== null) {
+			const t = frames[k][0];
+			const near = frames.slice(k).filter(([at, e]) => at <= t + ms && e[i]);
+			out.enter = Math.max(cur.o ?? 0, ...near.map(([, e]) => e[i]?.o ?? 0));
+		}
+	}
+	return out;
+}
+
 /** @param {any} a @param {any} b */
 const differs = (a, b) =>
 	Array.isArray(a)
@@ -196,11 +225,22 @@ export function compareFrames(
 	for (let i = 0; i < count; i++) {
 		const a = edges(ours, i);
 		const b = edges(theirs, i, gone ? 2 : 1);
-		if (b.exit !== null && a.exit !== null && a.exit - b.exit > EDGE_OPACITY)
+		const w = edgeWindow(theirs, i, slack);
+		if (
+			b.exit !== null &&
+			a.exit !== null &&
+			a.exit - b.exit > EDGE_OPACITY &&
+			a.exit - (w.exit ?? b.exit) > EDGE_OPACITY
+		)
 			problems.push(
 				`cut: ${label(i)} vanished at opacity ${a.exit.toFixed(2)}, upstream faded to ${b.exit.toFixed(2)} first`,
 			);
-		if (b.enter !== null && a.enter !== null && a.enter - b.enter > EDGE_OPACITY)
+		if (
+			b.enter !== null &&
+			a.enter !== null &&
+			a.enter - b.enter > EDGE_OPACITY &&
+			a.enter - (w.enter ?? b.enter) > EDGE_OPACITY
+		)
 			problems.push(
 				`popped: ${label(i)} appeared at opacity ${a.enter.toFixed(2)}, upstream faded in from ${b.enter.toFixed(2)}`,
 			);
