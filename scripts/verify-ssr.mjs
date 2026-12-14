@@ -279,24 +279,44 @@ const allowed = (() => {
 	}
 })();
 
+/** How much of an element's text a reading keeps (the in-page `.slice(0, 40)` above). */
+const TEXT_CAP = 40;
+
 /**
  * A change named by its kind, its own node and its text (numbers aside), without the nodes
  * around it: the docs pages around a component are ours, so their classes can differ from
- * upstream's.
+ * upstream's. `cut` when the reading's text hit TEXT_CAP: a date with a two-digit day pushes
+ * the cap one character earlier than a one-digit day, so the cut ends on another letter and
+ * only the part before it can be compared.
  * @param {string} line
  */
 const looseKey = (line) => {
 	const m = /^(\w+): (.*?)(?: "([^"]*)")?$/.exec(normalize(line));
+	if (!m) return { head: line, text: '', cut: false };
+	const raw = m[3] ?? '';
+	const cut = raw.length >= TEXT_CAP;
 	// Text after a colon is often a measured readout ("Weight only: 2.4px wider", "same width"),
 	// which varies with the machine's font rendering, and so are numbers elsewhere in text. Day
-	// and month names come from today's date (a date picker's trigger), so they go too.
-	const text = (m?.[3] ?? '')
+	// and month names come from today's date (a date picker's trigger), so they go too, and so
+	// does a name the cap cut short ("Ap" of "Apr").
+	const text = (cut ? raw.replace(/[A-Z][a-z]?$/, '') : raw)
 		.replace(/:.*/, ':')
 		.replace(/\d+(?:\.\d+)?/g, '#')
 		.replace(/Mon|Tue|Wed|Thu|Fri|Sat|Sun/g, 'D')
 		.replace(/Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec/g, 'M');
-	return m ? `${m[1]}: ${m[2].split(' > ').at(-1)} "${text}"` : line;
+	return { head: `${m[1]}: ${m[2].split(' > ').at(-1)}`, text, cut };
 };
+
+/**
+ * Whether two loose keys name the same change: the same text, or, where either text was cut,
+ * one text the start of the other.
+ * @param {ReturnType<typeof looseKey>} a
+ * @param {ReturnType<typeof looseKey>} b
+ */
+const sameLoose = (a, b) =>
+	a.head === b.head &&
+	(a.text === b.text ||
+		((a.cut || b.cut) && (a.text.startsWith(b.text) || b.text.startsWith(a.text))));
 
 /**
  * Each change upstream makes on a page can excuse one of ours: the same change, or failing
@@ -313,7 +333,7 @@ function upstreamPool(key) {
 	return (line) => {
 		const hit =
 			lines.find((l) => !l.used && l.exact === normalize(line)) ??
-			lines.find((l) => !l.used && l.loose === looseKey(line));
+			lines.find((l) => !l.used && sameLoose(l.loose, looseKey(line)));
 		if (hit) hit.used = true;
 		return !!hit;
 	};
